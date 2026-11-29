@@ -20,7 +20,7 @@ permissions:
 jobs:
   render:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'full-render'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # python3.12-venv is not in ubuntu-latest (26.04)
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
