@@ -913,3 +913,333 @@ class S07(EpisodeScene):
                 anims.append(Transform(labels[g], tag(str(counts[g]), PURPLE_, 20).move_to(labels[g])))
             self.play(*anims, run_time=rt * 0.5)
             self.play(FadeOut(boxes), run_time=rt * 0.5)
+
+
+# ================================================================== chapter 4
+DAYS = {"Sep 27": 0, "Oct 9": 12, "Oct 16": 19, "Oct 17": 20, "Oct 20": 23, "Nov 13": 47, "Nov 27": 61}
+
+
+class Timeline:
+    """Sep 27 -> Nov 27 along the top of the frame (journey.csv dates)."""
+    x0, x1, y = -5.6, 6.2, 2.05
+
+    def __init__(self):
+        self.line = Line([self.x0, self.y, 0], [self.x1, self.y, 0], color=DIM, stroke_width=3)
+
+    def x(self, day):
+        return self.x0 + (self.x1 - self.x0) * day / 61
+
+    def mark(self, label, color=WHITE_, below=False, dx=0.0):
+        d = DAYS[label]
+        p = np.array([self.x(d), self.y, 0])
+        dot = Dot(p, radius=0.07, color=color)
+        txt = T(label, 18, color).move_to(p + (DOWN if below else UP) * 0.28 + RIGHT * dx)
+        return VGroup(dot, txt)
+
+
+def pq_bar(plot_x, value, color, label, width=0.62, y0=-2.15, scale=4.6, size=18):
+    """A vertical PQ bar (0..0.8 mapped onto `scale` units) with its value on top."""
+    h = max(value / 0.8 * scale * 0.8, 0.02)
+    r = Rectangle(width=width, height=h, stroke_width=0, fill_color=color, fill_opacity=0.9)
+    r.move_to([plot_x, y0 + h / 2, 0])
+    v = T(f"{value:.3f}", size, color).next_to(r, UP, buff=0.08)
+    lab = VGroup(*[T(w, 15, GREY_) for w in label.split("\n") if w]).arrange(DOWN, buff=0.04)
+    lab.next_to(r, DOWN, buff=0.1)
+    return VGroup(r, v, lab)
+
+
+class S08(EpisodeScene):
+    def construct(self):
+        self.header()
+        tl = Timeline()
+        with self.say(0) as vo:
+            self.cue(vo, 0.3, Create(tl.line), run_time=0.8)
+            m0 = tl.mark("Sep 27")
+            self.at_word(vo, "September", FadeIn(m0, shift=DOWN * 0.1))
+        with self.say(1) as vo:
+            idea = VGroup(T("Idea 1", 26, GOLD_, bold=True),
+                          T("base model  →  RL (GRPO)", 34, WHITE_),
+                          T("no supervised training first", 24, GREY_)).arrange(DOWN, buff=0.2).move_to([0, 0.5, 0])
+            self.cue(vo, 0.05, FadeIn(idea[0]), FadeIn(idea[1], shift=UP * 0.1), run_time=0.6)
+            self.at_word(vo, "straight from", FadeIn(idea[2]))
+        with self.say(2) as vo:
+            m1 = tl.mark("Oct 9", GOLD_)
+            self.cue(vo, 0.02, FadeIn(m1), idea.animate.scale(0.7).move_to([-4.8, 1.1, 0]), run_time=0.6)
+            row = VGroup(T("PQ", 30, TEAL_, bold=True), T("0.013", 46, TEAL_), Arrow(LEFT, RIGHT, color=GREY_),
+                         T("0.013", 46, TEAL_)).arrange(RIGHT, buff=0.35).move_to([1.6, 0.6, 0])
+            note = T("50 GRPO steps · Qwen2.5-VL-7B · 16 pilot crops", 20, GREY_).next_to(row, DOWN, buff=0.2)
+            self.at_word(vo, "0.013", FadeIn(row[:2]), run_time=0.4)
+            self.play(GrowArrow(row[2]), FadeIn(row[3]), FadeIn(note), run_time=0.6)
+            self.at_word(vo, "Nothing", Indicate(row[3], color=RED_), run_time=0.5)
+        with self.say(3) as vo:
+            m2 = tl.mark("Oct 16", GOLD_)
+            self.cue(vo, 0.02, FadeIn(m2), FadeOut(row), FadeOut(note), run_time=0.5)
+            ov = VGroup(T("overnight RL from base models (7B, 32B)", 24, GREY_),
+                        T("best final PQ 0.046", 34, TEAL_)).arrange(DOWN, buff=0.15).move_to([1.6, 0.9, 0])
+            self.play(FadeIn(ov), run_time=0.5)
+            dots = VGroup(*[Dot(radius=0.06, color=DIM) for _ in range(384)]).arrange_in_grid(12, 32, buff=0.07)
+            dots.move_to([1.6, -1.2, 0])
+            dl = T("384 validation nuclei", 20, GREY_).next_to(dots, LEFT, buff=0.3)
+            self.play(FadeIn(dots), FadeIn(dl), run_time=0.5)
+            self.at_word(vo, "at most 12", *[dots[i].animate.set_color(GREEN_).scale(1.6)
+                                              for i in (5, 40, 77, 101, 150, 170, 199, 230, 266, 301, 333, 370)],
+                         run_time=0.6)
+            ml = T("at most 12 matched", 22, GREEN_).next_to(dots, DOWN, buff=0.15)
+            self.play(FadeIn(ml), run_time=0.3)
+        with self.say(4) as vo:
+            self.cue(vo, 0.05, FadeOut(dots), FadeOut(dl), FadeOut(ml), FadeOut(ov), FadeOut(idea), run_time=0.4)
+            b1 = Rectangle(width=1.89 * 1.1, height=0.55, stroke_width=0, fill_color=BLUE_, fill_opacity=0.9)
+            b2 = Rectangle(width=6.0 * 1.1, height=0.55, stroke_width=0, fill_color=YELLOW_, fill_opacity=0.9)
+            l1 = T("objects written per patch: 1.02–1.89", 24, BLUE_)
+            l2 = T("real nuclei per patch: 6.0 on average", 24, YELLOW_)
+            g1 = VGroup(l1, b1).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+            g2 = VGroup(l2, b2).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+            bars = VGroup(g1, g2).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([-0.6, -0.4, 0])
+            self.play(FadeIn(g1), run_time=0.5)
+            self.at_word(vo, "six nuclei", FadeIn(g2), run_time=0.5)
+            moral = T("RL cannot reward what the model never tries", 30, GOLD_).move_to([0, -2.1, 0])
+            self.at_word(vo, "RL cannot", FadeIn(moral, shift=UP * 0.1))
+        self.finish()
+
+
+class S09(EpisodeScene):
+    def construct(self):
+        self.header()
+        tl = Timeline()
+        self.add(tl.line, tl.mark("Sep 27"), tl.mark("Oct 9", GOLD_), tl.mark("Oct 16", GOLD_))
+        ax = Line([0.3, -2.15, 0], [6.6, -2.15, 0], color=GREY_, stroke_width=2)
+        xs = [0.8, 1.6, 2.6, 3.4, 4.6, 5.9]
+        with self.say(0) as vo:
+            C = CropView("C", 2.9, (-4.3, -0.4))
+            self.cue(vo, 0.05, FadeIn(C.group()), run_time=0.5)
+            gtb = VGroup(*[C.box(g["box_px"], YELLOW_, 3) for g in C.data["gt"]])
+            self.at_word(vo, "true boxes", Create(gtb), run_time=0.7)
+            sft = T("SFT: imitate the true boxes + points", 22, YELLOW_).next_to(C.frame, DOWN, buff=0.15)
+            self.play(FadeIn(sft), FadeIn(ax), run_time=0.4)
+        with self.say(1) as vo:
+            m = tl.mark("Oct 17", WHITE_, below=True, dx=-0.3)
+            bars = [pq_bar(xs[0], 0.038, DIM, "9B\nbase"), pq_bar(xs[1], 0.375, TEAL_, "9B\nSFT"),
+                    pq_bar(xs[2], 0.158, DIM, "27B\nbase"), pq_bar(xs[3], 0.429, TEAL_, "27B\nSFT")]
+            self.cue(vo, 0.05, FadeIn(m), FadeIn(bars[0]), run_time=0.4)
+            self.at_word(vo, "to 0.375", GrowFromEdge(bars[1], DOWN), run_time=0.6)
+            self.at_word(vo, "twenty-seven", FadeIn(bars[2]), run_time=0.4)
+            self.at_word(vo, "to 0.429", GrowFromEdge(bars[3], DOWN), run_time=0.6)
+            ylab = T("PQ", 22, TEAL_).move_to([0.3, 1.4, 0])
+            self.play(FadeIn(ylab), run_time=0.2)
+        with self.say(2) as vo:
+            self.cue(vo, 0.02, FadeOut(gtb), FadeOut(sft), run_time=0.3)
+            small = Group(crop_image("C", 1.6), Square(1.6, stroke_color=GREY_, stroke_width=1.5)).move_to([-5.3, 0.3, 0])
+            big = Group(crop_image("C", 2.9), Square(2.9, stroke_color=GREY_, stroke_width=1.5)).move_to([-2.6, -0.35, 0])
+
+            def grid(sq, n, color):
+                s = sq.width
+                g = VGroup()
+                for i in range(1, n):
+                    g.add(Line(sq.get_corner(UL) + RIGHT * s * i / n, sq.get_corner(DL) + RIGHT * s * i / n,
+                               color=color, stroke_width=1.2))
+                    g.add(Line(sq.get_corner(UL) + DOWN * s * i / n, sq.get_corner(UR) + DOWN * s * i / n,
+                               color=color, stroke_width=1.2))
+                return g
+
+            self.play(FadeOut(C.group()), FadeIn(small), run_time=0.5)
+            g7 = grid(small[1], 7, WHITE_)
+            l7 = T("224 px: 7 × 7 tokens", 20).next_to(small, DOWN, buff=0.15)
+            self.at_word(vo, "seven by seven", Create(g7), FadeIn(l7), run_time=0.6)
+            g14 = grid(big[1], 14, WHITE_)
+            l14 = T("448 px: 14 × 14 tokens", 20).next_to(big, DOWN, buff=0.15)
+            self.at_word(vo, "fourteen", FadeIn(big), Create(g14), FadeIn(l14), run_time=0.8)
+            up = T("128 px patch, enlarged", 18, GREY_).next_to(small, UP, buff=0.12)
+            self.play(FadeIn(up), run_time=0.3)
+        with self.say(3) as vo:
+            m = tl.mark("Oct 20", WHITE_, below=True, dx=0.32)
+            b5 = pq_bar(xs[4], 0.450, GREEN_, "9B SFT\n448 px")
+            self.cue(vo, 0.1, FadeIn(m), GrowFromEdge(b5, DOWN), run_time=0.7)
+            star = T("our strong start", 20, GREEN_, bold=True).next_to(b5[1], UP, buff=0.1)
+            self.at_word(vo, "strong start", FadeIn(star))
+        with self.say(4) as vo:
+            b6 = pq_bar(xs[5], 0.773, YELLOW_, "ceiling\n(oracle)")
+            self.cue(vo, 0.35, GrowFromEdge(b6, DOWN), run_time=0.8)
+            how = VGroup(T("true boxes + points", 20, YELLOW_), T("→ frozen SAM: 372 of 384", 20, YELLOW_)
+                         ).arrange(DOWN, buff=0.05).next_to(b6[1], LEFT, buff=0.15)
+            self.at_word(vo, "372", FadeIn(how))
+        with self.say(5) as vo:
+            top45 = b5[0].get_top()[1]
+            top77 = b6[0].get_top()[1]
+            br = BraceBetweenPoints([6.35, top45, 0], [6.35, top77, 0], direction=RIGHT, color=GOLD_)
+            self.cue(vo, 0.05, FadeOut(how), run_time=0.2)
+            gl = VGroup(T("the gap is", 18, GOLD_), T("in the pointing", 20, GOLD_, bold=True)
+                        ).arrange(DOWN, buff=0.04).move_to([xs[4] + 0.05, (top45 + top77) / 2 + 0.45, 0])
+            dash = DashedLine([xs[4] - 0.3, top45, 0], [6.4, top45, 0], color=GOLD_, stroke_width=2)
+            self.play(Create(dash), GrowFromCenter(br), FadeIn(gl), run_time=0.7)
+            tracer_ok = T("the tracer is fine", 24, TEAL_).move_to([2.4, 1.45, 0])
+            self.play(FadeIn(tracer_ok), run_time=0.3)
+        self.finish()
+
+
+class S10(EpisodeScene):
+    def construct(self):
+        self.header()
+        rng = np.random.default_rng(7)
+        heights = [0.9, 1.6, 0.5, 1.2, 2.0, 0.7, 1.4, 1.0]   # ILLUSTRATIVE (no per-try rewards in the pack)
+        xs = np.linspace(-4.9, 4.9, 8)
+        with self.say(0) as vo:
+            g = T("GRPO", 72, GOLD_, bold=True).move_to([0, 0.4, 0])
+            sub = T("group relative policy optimization", 24, GREY_).next_to(g, DOWN, buff=0.15)
+            self.cue(vo, 0.4, FadeIn(g, scale=1.1), FadeIn(sub), run_time=0.6)
+        cards = VGroup()
+        with self.say(1) as vo:
+            self.cue(vo, 0.0, FadeOut(g), FadeOut(sub), run_time=0.3)
+            for i, x in enumerate(xs):
+                fr = RoundedRectangle(corner_radius=0.08, width=1.05, height=1.05, stroke_color=BLUE_,
+                                      stroke_width=2).move_to([x, 1.25, 0])
+                bx = VGroup(*[Rectangle(width=0.18 + 0.1 * rng.random(), height=0.18 + 0.1 * rng.random(),
+                                        stroke_color=BLUE_, stroke_width=2).move_to(
+                    fr.get_center() + np.array([rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), 0]))
+                    for _ in range(int(rng.integers(2, 6)))])
+                lab = T(f"try {i + 1}", 18, GREY_).next_to(fr, UP, buff=0.08)
+                cards.add(VGroup(fr, bx, lab))
+            self.play(LaggedStart(*[FadeIn(c, shift=DOWN * 0.1) for c in cards], lag_ratio=0.12), run_time=1.6)
+            tl = T("8 tries per training patch · temperature 1", 24).move_to([0, 2.35, 0]).shift(RIGHT * 2.2)
+            self.play(FadeIn(tl), run_time=0.3)
+        base = -1.9
+        bars = VGroup()
+        with self.say(2) as vo:
+            for x, h in zip(xs, heights):
+                bars.add(Rectangle(width=0.7, height=h, stroke_width=0, fill_color=GREY_, fill_opacity=0.85
+                                   ).move_to([x, base + h / 2, 0]))
+            self.cue(vo, 0.15, LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.1), run_time=1.2)
+            rl = VGroup(T("reward: SAM's outlines vs the truth", 22), T("(illustrative heights)", 18, GREY_)
+                        ).arrange(RIGHT, buff=0.25).move_to([0, 0.25, 0])
+            self.play(FadeIn(rl), run_time=0.3)
+        with self.say(3) as vo:
+            avg = base + float(np.mean(heights))
+            mean = DashedLine([xs[0] - 0.6, avg, 0], [xs[-1] + 0.6, avg, 0], color=WHITE_, stroke_width=3)
+            ml = T("group average", 20).next_to(mean, RIGHT, buff=0.1).shift(LEFT * 1.6 + UP * 0.22)
+            self.cue(vo, 0.05, Create(mean), FadeIn(ml), run_time=0.6)
+            ups = [i for i, h in enumerate(heights) if base + h > avg]
+            dns = [i for i in range(8) if i not in ups]
+            arr_up = VGroup(*[Arrow([xs[i], 0.55, 0], [xs[i], 0.95, 0], color=GREEN_, buff=0, stroke_width=5)
+                              for i in ups])
+            arr_dn = VGroup(*[Arrow([xs[i], 0.95, 0], [xs[i], 0.55, 0], color=RED_, buff=0, stroke_width=5)
+                              for i in dns])
+            self.at_word(vo, "Better than", *[bars[i].animate.set_fill(GREEN_) for i in ups],
+                         *[cards[i][0].animate.set_stroke(GREEN_, width=4) for i in ups], FadeIn(arr_up),
+                         FadeOut(rl), run_time=0.6)
+            self.at_word(vo, "Worse", *[bars[i].animate.set_fill(RED_) for i in dns],
+                         *[cards[i][0].animate.set_stroke(RED_, width=3) for i in dns], FadeIn(arr_dn), run_time=0.6)
+        with self.say(4) as vo:
+            leash = VGroup(T("KL leash (β = 0.04) → stay near the SFT start", 22, GREY_)).move_to([0, -2.3, 0])
+            self.cue(vo, 0.1, FadeIn(leash), run_time=0.5)
+        with self.say(5) as vo:
+            self.cue(vo, 0.02, *[FadeOut(m) for m in (arr_up, arr_dn, leash, ml)], run_time=0.3)
+            zeros = VGroup(*[T("0", 26, RED_, bold=True).move_to(c[0].get_center()) for c in cards])
+            nuc = T("one hard nucleus: hit in 0 of 8 tries", 24, RED_).move_to([0, 0.25, 0])
+            self.play(*[c[1].animate.set_opacity(0.2) for c in cards], FadeIn(zeros), FadeIn(nuc), run_time=0.6)
+            q = ponder("What can GRPO learn about it?", width=6.4).move_to([0, -1.0, 0])
+            self.at_word(vo, "what can GRPO", FadeIn(self.veil(0.6)), FadeIn(q), run_time=0.5)
+        self.wait(0.9)
+        with self.say(6) as vo:
+            ans = VGroup(T("Nothing.", 40, WHITE_, bold=True),
+                         T("every try missed it the same way → no difference → no signal", 26, GREY_)
+                         ).arrange(DOWN, buff=0.2)
+            fr = SurroundingRectangle(ans, color=RED_, buff=0.35, corner_radius=0.15)
+            blk = VGroup(fr, ans).move_to([0, -1.0, 0])
+            self.cue(vo, 0.02, FadeOut(q), FadeIn(blk), run_time=0.5)
+        self.finish()
+
+
+class S11(EpisodeScene):
+    def construct(self):
+        self.header()
+        RLc, SFc = GOLD_, SFTBLUE
+        with self.say(0) as vo:
+            st = tag("same start", WHITE_, 24).move_to([0, 1.6, 0])
+            a = tag("RL (GRPO)", RLc, 26).move_to([-2.6, 0.6, 0])
+            b = tag("matched SFT", SFc, 26).move_to([2.6, 0.6, 0])
+            ar1 = Arrow(st.get_bottom(), a.get_top(), color=RLc, buff=0.1)
+            ar2 = Arrow(st.get_bottom(), b.get_top(), color=SFc, buff=0.1)
+            same = T("same number of steps", 22, GREY_).move_to([0, 0.15, 0])
+            self.cue(vo, 0.25, FadeIn(st), run_time=0.4)
+            self.play(GrowArrow(ar1), FadeIn(a), run_time=0.5)
+            self.at_word(vo, "matched SFT", GrowArrow(ar2), FadeIn(b), run_time=0.5)
+            self.at_word(vo, "trained just", FadeIn(same))
+        fork = VGroup(st, a, b, ar1, ar2, same)
+        with self.say(1) as vo:
+            self.cue(vo, 0.02, fork.animate.scale(0.6).move_to([-4.6, 1.75, 0]), run_time=0.6)
+            px = T("start: the 224 px model", 20, GREY_).next_to(fork, DOWN, buff=0.1)
+            self.play(FadeIn(px), run_time=0.3)
+            ax = Line([-6.4, -2.15, 0], [-1.6, -2.15, 0], color=GREY_)
+            bars = VGroup(pq_bar(-5.8, 0.470, RLc, "", width=0.55, scale=3.2),
+                          pq_bar(-5.1, 0.406, SFc, "", width=0.55, scale=3.2),
+                          pq_bar(-3.9, 0.479, RLc, "", width=0.55, scale=3.2),
+                          pq_bar(-3.2, 0.419, SFc, "", width=0.55, scale=3.2))
+            steps = VGroup(T("step 200", 16, GREY_).move_to([-5.45, -2.35, 0]),
+                           T("step 400", 16, GREY_).move_to([-3.55, -2.35, 0]))
+            pl = T("PQ", 22, TEAL_).move_to([-6.3, 0.25, 0])
+            self.at_word(vo, "RL reached", FadeIn(ax), FadeIn(pl), FadeIn(steps), GrowFromEdge(bars[0], DOWN),
+                         GrowFromEdge(bars[2], DOWN), run_time=0.7)
+            self.at_word(vo, "Matched SFT reached", GrowFromEdge(bars[1], DOWN), GrowFromEdge(bars[3], DOWN),
+                         run_time=0.7)
+        with self.say(2) as vo:
+            def hbar(y, val, color, lab):
+                r = Rectangle(width=val / 40, height=0.38, stroke_width=0, fill_color=color, fill_opacity=0.9)
+                r.move_to([0.2 + val / 80, y, 0])
+                return VGroup(r, T(f"{lab} {val}", 20, color).next_to(r, RIGHT, buff=0.12))
+            hd1 = T("step 400 · box hits", 22, GREEN_).move_to([1.9, 1.0, 0]).align_to([0.2, 0, 0], LEFT)
+            h1, h2 = hbar(0.5, 209, RLc, "RL"), hbar(0.0, 208, SFc, "SFT")
+            hd2 = T("step 400 · false alarms", 22, RED_).move_to([1.9, -0.6, 0]).align_to([0.2, 0, 0], LEFT)
+            f1, f2 = hbar(-1.1, 62, RLc, "RL"), hbar(-1.6, 135, SFc, "SFT")
+            self.cue(vo, 0.1, FadeIn(hd1), GrowFromEdge(h1, LEFT), GrowFromEdge(h2, LEFT), run_time=0.8)
+            self.at_word(vo, "False alarms", FadeIn(hd2), GrowFromEdge(f1, LEFT), GrowFromEdge(f2, LEFT),
+                         run_time=0.8)
+            verdict = T("same hits, half the false alarms", 26, GOLD_, bold=True).move_to([2.9, -2.2, 0])
+            self.at_word(vo, "Same hits", FadeIn(verdict))
+        with self.say(3) as vo:
+            self.cue(vo, 0.02, *[FadeOut(m) for m in self.mobjects if m not in self.title_group], run_time=0.4)
+            nl = NumberLine(x_range=[-40, 15, 5], length=9, color=GREY_, include_numbers=False).move_to([0.3, -0.3, 0])
+            nums = VGroup(*[T(f"{v:+d}" if v else "0", 18, GREY_).next_to(nl.n2p(v), DOWN, buff=0.12)
+                            for v in (-40, -20, 0, 10)])
+            zero = DashedLine(nl.n2p(0) + UP * 2.0, nl.n2p(0) + DOWN * 0.1, color=WHITE_)
+            hit_r = Line(nl.n2p(-20) + UP * 1.4, nl.n2p(11) + UP * 1.4, color=GREEN_, stroke_width=12)
+            fa_r = Line(nl.n2p(-40) + UP * 0.7, nl.n2p(-6) + UP * 0.7, color=RED_, stroke_width=12)
+            hl = T("hits: −20 … +11", 22, GREEN_).next_to(hit_r, UP, buff=0.12)
+            fl = T("false alarms: −40 … −6", 22, RED_).next_to(fa_r, UP, buff=0.12)
+            hd = T("27B · six matched pairs (RL − matched SFT)", 24).move_to([0.3, 2.0, 0])
+            self.play(FadeIn(hd), Create(nl), FadeIn(nums), Create(zero), run_time=0.7)
+            self.at_word(vo, "hits barely", Create(hit_r), FadeIn(hl), run_time=0.6)
+            self.at_word(vo, "false alarms fell", Create(fa_r), FadeIn(fl), run_time=0.6)
+        with self.say(4) as vo:
+            self.cue(vo, 0.02, *[FadeOut(m) for m in (nl, nums, zero, hit_r, fa_r, hl, fl, hd)], run_time=0.4)
+            sq = VGroup(*[Square(0.27, stroke_width=0, fill_color=PURPLE_, fill_opacity=0.85) for _ in range(100)]
+                        ).arrange_in_grid(10, 10, buff=0.05).move_to([-3.3, -0.25, 0])
+            self.play(FadeIn(sq), run_time=0.5)
+            never = sorted(np.random.default_rng(3).choice(100, 20, replace=False).tolist())
+            lbl = VGroup(T("19.7%", 44, WHITE_, bold=True), T("of nuclei: hit in none of the 8 tries", 22),
+                         T("→ no learning signal", 22, RED_),
+                         T("27B, 3-dataset mix, early in training", 18, GREY_),
+                         T("(MoNuSeg-only October runs: 26%)", 18, GREY_)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+            lbl.move_to([2.3, 0.0, 0])
+            self.at_word(vo, "19.7", *[sq[i].animate.set_fill(DIM) for i in never], FadeIn(lbl[:2]), run_time=0.7)
+            self.at_word(vo, "no signal", FadeIn(lbl[2:]))
+        with self.say(5) as vo:
+            self.cue(vo, 0.02, FadeOut(sq), FadeOut(lbl), run_time=0.4)
+            w = 8.0
+            g = Rectangle(width=w * 0.30, height=0.7, stroke_width=0, fill_color=GREEN_, fill_opacity=0.9)
+            r = Rectangle(width=w * 0.70, height=0.7, stroke_width=0, fill_color=RED_, fill_opacity=0.9)
+            split = VGroup(g, r).arrange(RIGHT, buff=0).move_to([0, 0.3, 0])
+            gl = T("0.30 hit", 24, BG, bold=True).move_to(g)
+            rl_ = T("0.70 false alarm", 24, BG, bold=True).move_to(r)
+            hd = T("one extra box, on average", 26).next_to(split, UP, buff=0.25)
+            self.play(FadeIn(hd), GrowFromEdge(split, LEFT), FadeIn(gl), FadeIn(rl_), run_time=0.8)
+            worth = T("reward ≈ +0.003 per extra box (MoNuSeg-only: 0.18 / 0.82)", 22, GREY_).next_to(split, DOWN, buff=0.25)
+            self.at_word(vo, "about nothing", FadeIn(worth))
+            moral = T("RL learned to drop boxes, not to find new nuclei", 30, GOLD_, bold=True).move_to([0, -1.6, 0])
+            self.at_word(vo, "So RL", FadeIn(moral, shift=UP * 0.1))
+        with self.say(6) as vo:
+            tl = Timeline()
+            self.cue(vo, 0.02, FadeOut(split), FadeOut(gl), FadeOut(rl_), FadeOut(hd), FadeOut(worth), run_time=0.3)
+            self.play(Create(tl.line), FadeIn(tl.mark("Sep 27")), FadeIn(tl.mark("Oct 20")),
+                      FadeIn(tl.mark("Nov 13", GOLD_)), moral.animate.move_to([0, 0.6, 0]), run_time=0.7)
+            n1 = tl.mark("Nov 27", RED_)
+            self.at_word(vo, "Night 1", FadeIn(n1, scale=1.3), Flash(n1[0], color=RED_), run_time=0.7)
+        self.finish()
