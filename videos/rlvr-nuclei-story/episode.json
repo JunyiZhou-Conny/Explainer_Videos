@@ -36,7 +36,7 @@
   },
   "topic": "Pickier or smarter? RL made a nucleus finder score higher but find fewer nuclei: the RLVR project story, Sep 27 to Night 1 (Nov 27, 2026)",
   "skill_source": "conny-explainer-video",
-  "scene_implementation_status": "scripting",
+  "scene_implementation_status": "authored",
   "sources": [
     "videos/rlvr-nuclei-story/SOURCES.md",
     "videos/rlvr-nuclei-story/data/",

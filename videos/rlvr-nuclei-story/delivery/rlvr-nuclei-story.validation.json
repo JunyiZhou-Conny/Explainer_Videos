@@ -1,0 +1,137 @@
+{
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "1185.033333"
+    }
+  },
+  "target_seconds": 1185.0,
+  "audio_mean_db": -19.4,
+  "caption_cues": 279,
+  "script_sha256": "813aebd84f10a327327db6c2f460f77e08c072d0aba848696955fff07046b923",
+  "source_matches_plan": true,
+  "chapters": [
+    {
+      "start": 0.0,
+      "id": "s01",
+      "title": "Higher score, fewer nuclei"
+    },
+    {
+      "start": 54.0,
+      "id": "s02",
+      "title": "What we are looking at"
+    },
+    {
+      "start": 118.03333333333333,
+      "id": "s03",
+      "title": "A pointer and a tracer"
+    },
+    {
+      "start": 182.76666666666665,
+      "id": "s04",
+      "title": "Everything starts with overlap"
+    },
+    {
+      "start": 218.06666666666666,
+      "id": "s05",
+      "title": "Hits, false alarms, near-misses"
+    },
+    {
+      "start": 267.6,
+      "id": "s06",
+      "title": "One number: PQ"
+    },
+    {
+      "start": 335.6,
+      "id": "s07",
+      "title": "Sixteen tries: coverage"
+    },
+    {
+      "start": 394.33333333333337,
+      "id": "s08",
+      "title": "RL from scratch"
+    },
+    {
+      "start": 442.33333333333337,
+      "id": "s09",
+      "title": "SFT, resolution and the ceiling"
+    },
+    {
+      "start": 513.1333333333333,
+      "id": "s10",
+      "title": "How GRPO learns"
+    },
+    {
+      "start": 555.9333333333333,
+      "id": "s11",
+      "title": "Fewer false alarms, no more nuclei"
+    },
+    {
+      "start": 638.6999999999999,
+      "id": "s12",
+      "title": "The 16-vote curve"
+    },
+    {
+      "start": 719.1333333333332,
+      "id": "s13",
+      "title": "Where RL lands"
+    },
+    {
+      "start": 785.4999999999999,
+      "id": "s14",
+      "title": "The price of a false box"
+    },
+    {
+      "start": 864.7666666666665,
+      "id": "s15",
+      "title": "The coverage cost"
+    },
+    {
+      "start": 920.9666666666666,
+      "id": "s16",
+      "title": "A weak start: real skill"
+    },
+    {
+      "start": 1005.7666666666665,
+      "id": "s17",
+      "title": "A claim we took back"
+    },
+    {
+      "start": 1087.0333333333333,
+      "id": "s18",
+      "title": "What's next"
+    },
+    {
+      "start": 1129.9666666666667,
+      "id": "s19",
+      "title": "Recap"
+    }
+  ],
+  "music": {
+    "score_coverage": 0.563,
+    "notes": 1629,
+    "fx": 105,
+    "chords": 169,
+    "dropped_in_silences": 0,
+    "duration": 1185.0,
+    "voice_lufs": -16.03,
+    "music_in_gaps_lufs": -22.03,
+    "music_under_speech_lufs": -32.93,
+    "mix_lufs": -16.17,
+    "mix_true_peak_dbtp": -0.98
+  }
+}

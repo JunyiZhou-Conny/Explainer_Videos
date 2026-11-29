@@ -1,0 +1,1394 @@
+1
+00:00:00,500 --> 00:00:03,316
+先看一个来自真实研究项目的谜题
+Here is a puzzle from a real research project.
+
+2
+00:00:03,636 --> 00:00:07,327
+我们用强化学习训练了一个模型，它的分数提高了
+We trained a model with reinforcement learning, and its score went up.
+
+3
+00:00:07,500 --> 00:00:12,108
+可是在这块图上，即使给它十六次机会，它能找到的细胞核反而变少了
+But on this patch, even given sixteen tries, it now finds fewer nuclei.
+
+4
+00:00:12,267 --> 00:00:19,844
+训练前，模型的回答画了四个框：两个落在真正的细胞核上，另外两个是误报
+Before training, the model's answer drew four boxes. Two land on real nuclei, and two are false alarms.
+
+5
+00:00:19,844 --> 00:00:22,272
+它在这块图上的得分是 0.280
+Its score on this patch is 0.280.
+
+6
+00:00:22,433 --> 00:00:24,972
+训练后，一个误报消失了
+After training, one false alarm is gone.
+
+7
+00:00:25,292 --> 00:00:29,409
+命中还是那两个，分数升到 0.351
+Same two hits, and the score rises to 0.351.
+
+8
+00:00:29,567 --> 00:00:31,786
+现在让模型尝试十六次
+Now let the model try sixteen times.
+
+9
+00:00:32,106 --> 00:00:36,585
+训练前，五个细胞核每一个都至少被某一次尝试找到过
+Before training, every one of the five nuclei was found by at least one try.
+
+10
+00:00:36,733 --> 00:00:41,768
+训练后，边缘那两个颜色很淡的细胞核，再也没有被任何一次尝试框到
+After training, the two pale nuclei at the edge are never boxed again, in any try.
+
+11
+00:00:42,088 --> 00:00:44,435
+五个里找到五个，变成了五个里找到三个
+Five of five has become three of five.
+
+12
+00:00:44,600 --> 00:00:49,025
+在这里停一下：分数怎么会在找到的细胞核变少的同时升高？
+So pause here. How can a score go up while fewer nuclei are found?
+
+13
+00:00:49,025 --> 00:00:50,825
+先记住这个问题
+Hold on to that question.
+
+14
+00:00:54,500 --> 00:00:56,300
+首先，我们在看什么？
+First, what are we looking at?
+
+15
+00:00:56,463 --> 00:01:01,860
+这是一片很薄的人体组织切片，经过染色，在四十倍放大下拍摄
+A thin slice of human tissue, stained and photographed at forty times magnification.
+
+16
+00:01:02,180 --> 00:01:03,980
+这种染色叫 H&E
+The stain is called H and E.
+
+17
+00:01:04,067 --> 00:01:07,280
+苏木精（H）把细胞核染成深紫色
+Hematoxylin stains the cell nuclei a dark purple.
+
+18
+00:01:07,280 --> 00:01:10,296
+伊红（E）把周围的大部分结构染成粉色
+Eosin stains most of what surrounds them pink.
+
+19
+00:01:10,467 --> 00:01:14,904
+细胞核里装着细胞的 DNA，在图上就是一团紫色的斑块
+A nucleus holds the cell's DNA, and here it shows up as a purple blob.
+
+20
+00:01:15,224 --> 00:01:18,829
+这块图里有六个，轮廓由数据集的标注者手工画出
+This patch has six, outlined by the dataset's annotators.
+
+21
+00:01:19,000 --> 00:01:23,672
+我们的任务：找出一块图里的每一个细胞核，并描出它准确的轮廓
+Our job: find every nucleus in a patch, and trace its exact outline.
+
+22
+00:01:23,833 --> 00:01:27,289
+图像来自公开数据集 MoNuSeg
+The images come from a public dataset called MoNuSeg.
+
+23
+00:01:27,609 --> 00:01:31,620
+它有三十张官方训练图像，我们用了其中二十三张
+It has thirty official training images, and we used twenty-three of them.
+
+24
+00:01:31,767 --> 00:01:36,482
+我们把它们切成 128 像素见方的小块
+We cut them into small square patches, 128 pixels wide.
+
+25
+00:01:36,482 --> 00:01:40,940
+256 块用于训练，64 块用于验证
+256 patches are for training, and 64 for validation.
+
+26
+00:01:41,100 --> 00:01:47,386
+这 64 块验证图里共有 384 个细胞核，来自四位训练中从未出现的病人
+The 64 validation patches hold 384 nuclei, from four patients never seen in training.
+
+27
+00:01:47,386 --> 00:01:51,379
+除非另有说明，结果都在它们上面测得
+Unless we say otherwise, results are measured on them.
+
+28
+00:01:51,379 --> 00:01:54,263
+官方测试集从未动用
+The official test set is never touched.
+
+29
+00:01:58,533 --> 00:02:00,333
+模型是怎么找到它们的？
+How does the model find them?
+
+30
+00:02:00,432 --> 00:02:02,150
+其实是两个模型搭档干活
+Two models work as a pair.
+
+31
+00:02:02,200 --> 00:02:06,829
+“指点者”是一个视觉语言模型 Qwen，有九十亿参数
+The pointer is a vision-language model, Qwen, with nine billion parameters.
+
+32
+00:02:07,149 --> 00:02:09,154
+它看着这块图，写出一段文字
+It looks at the patch and writes text.
+
+33
+00:02:09,500 --> 00:02:12,486
+对每个细胞核，它写出一个框和一个点
+For each nucleus, it writes a box and a point,
+
+34
+00:02:12,486 --> 00:02:15,537
+用的是 0 到 1000 网格上的数字
+as numbers on a grid from zero to one thousand.
+
+35
+00:02:15,857 --> 00:02:17,734
+每个回答最多八个目标
+At most eight objects per answer.
+
+36
+00:02:17,900 --> 00:02:20,951
+“描边者”是分割模型 SAM
+The tracer is SAM, a segmentation model.
+
+37
+00:02:21,271 --> 00:02:24,129
+给它一个框和一个点，它就描出一条轮廓
+Give it a box and a point, and it traces an outline.
+
+38
+00:02:24,449 --> 00:02:28,780
+这是一个真实的框和点，以及 SAM 据此画出的轮廓
+Here is one real box and point, and the outline SAM drew from them.
+
+39
+00:02:28,933 --> 00:02:31,410
+SAM 是冻结的，我们从不训练它
+SAM is frozen. We never train it.
+
+40
+00:02:31,410 --> 00:02:37,189
+只有指点者语言层上的一个小适配器在学习：秩为 16 的 LoRA
+Only a small adapter on the pointer's language layers learns: a rank-16 LoRA.
+
+41
+00:02:37,366 --> 00:02:41,313
+所以，这个故事里的每一次进步，都是指点者学会了该往哪里指
+So every improvement in this story is the pointer learning where to point.
+
+42
+00:02:41,466 --> 00:02:48,579
+做个小练习：在 0 到 1000 的网格上，模型写了一个从 500 到 600 的框
+A quick check. On the zero to one thousand grid, the model writes a box from 500 to 600.
+
+43
+00:02:48,579 --> 00:02:51,408
+它在 128 像素的图上落在哪里？
+Where is that on a 128-pixel patch?
+
+44
+00:02:52,566 --> 00:03:00,140
+乘以 128 再除以 1000：它从第 64 像素延伸到第 76.8 像素
+Multiply by 128 over 1000. It runs from pixel 64 to pixel 76.8.
+
+45
+00:03:03,267 --> 00:03:05,144
+那么，一个回答怎么打分？
+Now, how do we score an answer?
+
+46
+00:03:05,464 --> 00:03:08,174
+一切都从一个概念开始：重叠
+Everything starts with one idea: overlap.
+
+47
+00:03:08,334 --> 00:03:10,617
+拿模型的框和真实的框来比
+Take the model's box and the true box.
+
+48
+00:03:10,937 --> 00:03:14,641
+重叠分数叫 IoU：两者共有的面积
+The overlap score, called I-o-U, is the area they share,
+
+49
+00:03:14,641 --> 00:03:17,486
+除以两者合起来覆盖的面积
+divided by the area that either one covers.
+
+50
+00:03:17,634 --> 00:03:21,922
+完全相同的两个框得 1 分，互不接触的两个框得 0 分
+Identical boxes score one. Boxes that don't touch score zero.
+
+51
+00:03:22,100 --> 00:03:26,495
+如果一个框和某个细胞核的 IoU 超过 0.5，就算命中
+If a box's overlap with a nucleus is above one half, we call it a hit.
+
+52
+00:03:26,815 --> 00:03:29,610
+每个细胞核只能被一个框认领
+Each nucleus can be claimed by only one box.
+
+53
+00:03:29,767 --> 00:03:35,634
+没有匹配到任何细胞核的框，是误报；没有被任何框匹配到的细胞核，是漏检
+A box that matches no nucleus is a false alarm. A nucleus that no box matched is a miss.
+
+54
+00:03:38,567 --> 00:03:42,450
+这是一个真实的回答，在一块有三个细胞核的验证图上
+Here is a real answer, on a validation patch with three nuclei.
+
+55
+00:03:42,770 --> 00:03:44,570
+模型画了四个框
+The model drew four boxes.
+
+56
+00:03:44,700 --> 00:03:49,671
+其中两个是命中，IoU 分别是 0.69 和 0.65
+Two are hits, with overlaps of 0.69 and 0.65.
+
+57
+00:03:49,834 --> 00:03:53,659
+有一个框落在一团没有标注细胞核的淡色斑块上
+One box sits on a pale blob where no nucleus is marked.
+
+58
+00:03:53,659 --> 00:03:56,511
+IoU 为 0：一个单纯的误报
+Its overlap is zero: a plain false alarm.
+
+59
+00:03:56,667 --> 00:03:58,797
+这一个很有意思
+And this one is interesting.
+
+60
+00:03:58,797 --> 00:04:04,730
+它盖住了细胞核的一部分，但 IoU 只有 0.41，不够算命中
+It partly covers a nucleus, but its overlap is only 0.41. Not enough to count.
+
+61
+00:04:04,730 --> 00:04:06,530
+我们管它叫“擦边”
+We call it a near-miss.
+
+62
+00:04:06,634 --> 00:04:09,962
+停下来想一想：一个擦边会被惩罚几次？
+Pause and think. How many times is a near-miss punished?
+
+63
+00:04:11,334 --> 00:04:16,966
+两次。这个框算一次误报，而它下面的细胞核仍然算漏检
+Twice. The box is a false alarm, and the nucleus underneath still counts as missed.
+
+64
+00:04:17,134 --> 00:04:20,697
+所以这个回答是：两个命中、两个误报、一个漏检
+So this answer has two hits, two false alarms and one miss.
+
+65
+00:04:21,017 --> 00:04:25,816
+改用 SAM 的轮廓来评分，计数结果也一样
+Scored with SAM's outlines instead of boxes, the counts come out the same.
+
+66
+00:04:28,100 --> 00:04:31,742
+为了把命中、误报和漏检合成一个数字
+To turn hits, false alarms and misses into one number,
+
+67
+00:04:31,742 --> 00:04:34,372
+这个领域用的是全景质量，简称 PQ
+the field uses panoptic quality, or PQ.
+
+68
+00:04:34,692 --> 00:04:36,492
+开头谜题里的分数就是它
+That was the score in our puzzle.
+
+69
+00:04:36,567 --> 00:04:38,367
+它是两部分的乘积
+It multiplies two parts.
+
+70
+00:04:38,444 --> 00:04:42,092
+检测质量 DQ 问的是：你找对东西了吗？
+Detection quality, DQ, asks: did you find the right things?
+
+71
+00:04:42,267 --> 00:04:47,771
+DQ 等于命中数，除以“命中数 + 误报数的一半 + 漏检数的一半”
+DQ is the hits, divided by the hits plus half the false alarms plus half the misses.
+
+72
+00:04:47,933 --> 00:04:52,456
+分割质量 SQ 问的是：对于命中的那些，轮廓画得有多好？
+Segmentation quality, SQ, asks: for the hits, how good are the outlines?
+
+73
+00:04:52,776 --> 00:04:54,517
+它就是这些配对的平均 IoU
+It is their average overlap.
+
+74
+00:04:54,567 --> 00:04:58,110
+我们在一整张验证图像上算一遍
+Let's run it on one whole validation image.
+
+75
+00:04:58,110 --> 00:05:02,230
+模型一块一块地处理，画出 313 个轮廓
+Working tile by tile, the model drew 313 outlines.
+
+76
+00:05:02,230 --> 00:05:04,785
+参考标注里有 359 个细胞核
+The reference marks 359 nuclei.
+
+77
+00:05:04,933 --> 00:05:09,754
+也就是 283 个命中、30 个误报、76 个漏检
+That is 283 hits, 30 false alarms and 76 misses.
+
+78
+00:05:10,074 --> 00:05:15,515
+DQ = 283 / 336 = 0.842
+DQ is 283 over 336: 0.842.
+
+79
+00:05:15,667 --> 00:05:19,870
+命中的轮廓与真实轮廓的平均 IoU 是 0.732
+The hits overlap the truth by 0.732 on average.
+
+80
+00:05:20,190 --> 00:05:23,539
+两者相乘，PQ = 0.616
+Multiply, and PQ is 0.616.
+
+81
+00:05:23,700 --> 00:05:28,121
+从这里开始，PQ 指 64 块验证图的平均值
+From here on, PQ is averaged over the 64 validation patches,
+
+82
+00:05:28,121 --> 00:05:31,657
+每块图只用一个贪心解码的回答，不含随机性
+with one greedy answer per patch: no randomness.
+
+83
+00:05:36,100 --> 00:05:37,935
+PQ 评判的是一个回答
+PQ judges one answer.
+
+84
+00:05:38,255 --> 00:05:41,881
+但我们还可以问另一个问题：这个模型到底能找到哪些？
+But we can ask a different question: what can the model find at all?
+
+85
+00:05:42,033 --> 00:05:45,425
+在温度为 1 的设置下，对同一块图采样十六次
+Sample the same patch sixteen times, at temperature one.
+
+86
+00:05:45,745 --> 00:05:47,644
+每次尝试都略有不同
+Each try comes out a little different.
+
+87
+00:05:47,800 --> 00:05:53,133
+在开头那块谜题图上，五个细胞核分别被命中了 10、15、4、1、1 次
+On our puzzle patch, the five nuclei were hit 10, 15, 4, 1 and 1 times.
+
+88
+00:05:53,453 --> 00:05:55,352
+连最难的那两个也各被找到过一次
+Even the rare ones were found once.
+
+89
+00:05:55,500 --> 00:05:59,297
+只要十六次里有任何一次命中某个细胞核，它就算被覆盖
+A nucleus counts as covered if any of the sixteen tries hits it.
+
+90
+00:05:59,617 --> 00:06:04,033
+覆盖率就是全部 384 个细胞核里被覆盖的比例
+Coverage is the share of all 384 nuclei that are covered.
+
+91
+00:06:04,200 --> 00:06:09,038
+停一下想想：随机尝试一次能找到 42.8% 的细胞核
+Pause on this. One random try finds 42.8 percent of the nuclei.
+
+92
+00:06:09,038 --> 00:06:11,880
+你觉得十六次能找到多少？
+What do you think sixteen tries find?
+
+93
+00:06:13,033 --> 00:06:18,519
+两次找到 55.8%，八次 73.1%
+Two tries find 55.8 percent, eight find 73.1,
+
+94
+00:06:18,519 --> 00:06:24,127
+十六次 78.9%，也就是 384 个里的 303 个
+and sixteen find 78.9 percent: 303 of the 384.
+
+95
+00:06:24,300 --> 00:06:28,652
+请把两者分清：PQ 用一个回答、用 SAM 的轮廓
+Keep the two apart. PQ: one answer, SAM's outlines.
+
+96
+00:06:28,652 --> 00:06:31,809
+覆盖率用十六次尝试、用框的重叠
+Coverage: sixteen tries, box overlap.
+
+97
+00:06:34,833 --> 00:06:37,670
+有了评分方法，我们来回顾这个项目
+With scoring in hand, let's walk through the project.
+
+98
+00:06:37,990 --> 00:06:40,124
+它始于 9 月 27 日
+It began on September 27.
+
+99
+00:06:40,300 --> 00:06:43,713
+第一个想法最大胆：跳过监督训练
+The first idea was the boldest: skip supervised training,
+
+100
+00:06:43,713 --> 00:06:47,724
+直接从基础模型出发，用强化学习来学
+and learn with reinforcement learning straight from the base model.
+
+101
+00:06:47,900 --> 00:06:56,263
+10 月 9 日，一次 50 步的试验把 PQ 从 0.013 变成了 0.013
+On October 9, a pilot run of 50 steps moved PQ from 0.013 to 0.013.
+
+102
+00:06:56,583 --> 00:07:01,617
+毫无变化。10 月 16 日的几次通宵训练也好不了多少
+Nothing. Overnight runs on October 16 did little better.
+
+103
+00:07:01,617 --> 00:07:09,062
+最好的最终模型 PQ 只有 0.046，384 个细胞核里最多只匹配到 12 个
+The best final model reached a PQ of 0.046, and matched at most 12 of the 384 nuclei.
+
+104
+00:07:09,233 --> 00:07:15,658
+原因很简单：模型每块图大约只写一个目标，而一块图平均有六个细胞核
+The reason was simple. The models wrote about one object per patch, when a patch holds six nuclei
+
+105
+00:07:15,658 --> 00:07:19,366
+强化学习没法奖励模型从未尝试过的东西
+on average. RL cannot reward what the model never tries.
+
+106
+00:07:22,833 --> 00:07:25,513
+于是下一步是监督微调
+So the next step was supervised fine-tuning:
+
+107
+00:07:25,513 --> 00:07:29,532
+把真实的框和点给模型看，教会它输出格式
+show the model the true boxes and points, and teach it the format.
+
+108
+00:07:29,700 --> 00:07:37,579
+10 月 17 日，一个更新的 90 亿参数模型从 0.038 升到 0.375
+On October 17, a newer nine-billion model went from 0.038 to 0.375.
+
+109
+00:07:37,579 --> 00:07:43,929
+270 亿参数的模型从 0.158 升到 0.429
+A twenty-seven-billion model went from 0.158 to 0.429.
+
+110
+00:07:44,100 --> 00:07:45,650
+接下来是分辨率
+Next, resolution.
+
+111
+00:07:45,700 --> 00:07:52,031
+128 像素的小图会先放大，再交给视觉编码器
+The 128-pixel patch is enlarged before the vision encoder sees it:
+
+112
+00:07:52,031 --> 00:07:58,265
+放大到 224 像素时是 7×7 个 token，放大到 448 像素时是 14×14 个
+seven by seven tokens at 224 pixels, fourteen by fourteen at 448.
+
+113
+00:07:58,433 --> 00:08:04,662
+用同样的配方、放大到 448 像素，PQ 升到了 0.450
+With the same recipe at 448 pixels, PQ rose to 0.450.
+
+114
+00:08:04,982 --> 00:08:07,606
+这就是我们的强起点，Night 1 从这里开始
+This is our strong start, where Night 1 begins.
+
+115
+00:08:07,766 --> 00:08:09,566
+那么上限在哪里？
+And how far could this go?
+
+116
+00:08:09,643 --> 00:08:15,251
+把真实的框和点直接交给同一个冻结的 SAM
+Give the same frozen SAM the true boxes and points,
+
+117
+00:08:15,251 --> 00:08:21,078
+PQ 能达到 0.773，384 个里匹配到 372 个
+and PQ reaches 0.773, with 372 of 384 nuclei matched.
+
+118
+00:08:21,233 --> 00:08:22,954
+所以描边者没问题
+So the tracer is fine.
+
+119
+00:08:23,004 --> 00:08:29,105
+0.450 和 0.773 之间的差距，出在“指”上
+The gap between 0.450 and 0.773 is in the pointing.
+
+120
+00:08:33,633 --> 00:08:36,705
+现在强化学习有了可以施展的基础
+Now reinforcement learning has something to work with.
+
+121
+00:08:37,025 --> 00:08:38,860
+我们用的方法叫 GRPO
+The method is called GRPO.
+
+122
+00:08:39,033 --> 00:08:43,065
+对每一块训练图，模型在温度 1 下尝试八次
+For each training patch, the model makes eight tries, at temperature one.
+
+123
+00:08:43,233 --> 00:08:48,545
+每次尝试都会得到一个奖励，它通过比较 SAM 的轮廓与真实轮廓算出来
+Each try earns a reward, computed by comparing SAM's outlines with the true ones.
+
+124
+00:08:48,700 --> 00:08:51,888
+然后，每次尝试都和本组的平均值比较
+Then each try is compared with its group's average.
+
+125
+00:08:51,888 --> 00:08:55,013
+比平均好，就让这个回答更可能出现
+Better than average: make that answer more likely.
+
+126
+00:08:55,013 --> 00:08:56,813
+比平均差，就让它更不可能出现
+Worse: make it less likely.
+
+127
+00:08:56,866 --> 00:09:00,194
+一根短短的“缰绳”（KL 约束）让模型不要离监督训练的起点太远
+A small leash keeps the model close to its supervised start.
+
+128
+00:09:00,366 --> 00:09:01,745
+关键在这里
+Here is the catch.
+
+129
+00:09:01,795 --> 00:09:06,009
+停下来想一想：如果八次尝试没有一次命中某个细胞核
+Pause and think: if none of the eight tries ever hits some nucleus,
+
+130
+00:09:06,009 --> 00:09:07,833
+GRPO 能从它身上学到什么？
+what can GRPO learn about it?
+
+131
+00:09:08,900 --> 00:09:14,062
+什么也学不到。每次尝试都以同样的方式错过了它，没有差异，也就无从学起
+Nothing. Every try missed it in the same way, so there is no difference to learn from.
+
+132
+00:09:16,433 --> 00:09:18,175
+那么强化学习到底做了什么？
+So what did RL do?
+
+133
+00:09:18,225 --> 00:09:21,773
+我们拿一个公平的对照来比，叫“匹配 SFT”
+We compared it with a fair control we call matched SFT:
+
+134
+00:09:21,773 --> 00:09:26,417
+同样的起点、同样长的训练，只是换成继续做监督学习
+the same start, trained just as long, but with more supervised learning.
+
+135
+00:09:26,566 --> 00:09:32,889
+这批最早的实验从 224 像素的模型出发
+These first runs started from the 224-pixel model.
+
+136
+00:09:32,889 --> 00:09:39,337
+强化学习在第 200 步和第 400 步达到 PQ 0.470 和 0.479
+RL reached PQ 0.470 and 0.479 at steps 200 and 400.
+
+137
+00:09:39,337 --> 00:09:43,889
+匹配 SFT 是 0.406 和 0.419
+Matched SFT reached 0.406 and 0.419.
+
+138
+00:09:44,066 --> 00:09:49,914
+但看看提升来自哪里：第 400 步时，强化学习命中 209 个
+But look where the gain came from. At step 400: RL 209 hits,
+
+139
+00:09:49,914 --> 00:09:51,473
+匹配 SFT 命中 208 个
+matched SFT 208.
+
+140
+00:09:51,473 --> 00:09:57,613
+误报是 62 对 135。 命中一样多，误报只有一半
+False alarms: 62 against 135. Same hits, half the false alarms.
+
+141
+00:09:57,766 --> 00:10:02,447
+270 亿参数的模型在六组配对实验中讲的是同一个故事
+The twenty-seven-billion model told the same story in six matched pairs:
+
+142
+00:10:02,447 --> 00:10:06,022
+命中数几乎没变，误报在每一组里都减少了
+hits barely moved, and false alarms fell in every pair.
+
+143
+00:10:06,200 --> 00:10:11,103
+为什么？ 在一次用三个数据集混合训练的 270 亿参数实验早期
+Why? Early in a twenty-seven-billion run on a three-dataset mix,
+
+144
+00:10:11,103 --> 00:10:17,613
+19.7% 的细胞核在八次尝试里一次都没被命中，它们不提供任何信号
+19.7 percent of nuclei were never hit by any of the eight tries. They gave no signal.
+
+145
+00:10:17,766 --> 00:10:21,535
+而多画的一个框，只有 30% 的时候是命中
+And an extra box was a hit only 30 percent of the time,
+
+146
+00:10:21,535 --> 00:10:25,851
+其余都是误报，平均下来几乎得不到奖励
+and a false alarm the rest. On average it earned about nothing.
+
+147
+00:10:25,851 --> 00:10:29,414
+于是强化学习学会了少画框，而不是去找新的细胞核
+So RL learned to drop boxes, not to find new nuclei.
+
+148
+00:10:29,566 --> 00:10:31,678
+这就是我们到 11 月中旬为止的结论
+That was our story by mid-November.
+
+149
+00:10:31,998 --> 00:10:34,089
+Night 1 对它做了一次更严格的检验
+Night 1 put it to a sharper test.
+
+150
+00:10:39,200 --> 00:10:42,485
+Night 1 从 11 月 26 日跑到 27 日
+Night 1 ran from November 26 to 27.
+
+151
+00:10:42,805 --> 00:10:47,563
+它要回答的问题是：强化学习是在增加真本事，还是只让模型变得更挑剔？
+Its question: is RL adding real skill, or only making the model pickier?
+
+152
+00:10:47,733 --> 00:10:50,683
+要区分这两者，我们需要一种完全
+To tell those apart, we need a way to make the start
+
+153
+00:10:50,683 --> 00:10:53,066
+不训练、就能让起点模型变挑剔的办法
+model pickier without any training at all.
+
+154
+00:10:53,386 --> 00:10:54,650
+投票就可以做到
+Voting does that.
+
+155
+00:10:54,700 --> 00:10:59,052
+拿起点模型在一块图上的十六次尝试，把所有的框放在一起
+Take the start model's sixteen tries on a patch, and pool all their boxes.
+
+156
+00:10:59,200 --> 00:11:03,467
+互相重叠的框组成一组，票数就是有几次尝试画了它
+Boxes that overlap form a group, and its vote is how many tries drew it.
+
+157
+00:11:03,787 --> 00:11:07,947
+这里，这个细胞核得了 15 票，这几个颜色淡的只有几票
+Here, this nucleus got 15 votes, and these pale ones only a few.
+
+158
+00:11:08,300 --> 00:11:12,432
+现在设一个门槛 m：只保留至少有 m 票的组
+Now set a bar, m. Keep only groups with at least m votes.
+
+159
+00:11:12,432 --> 00:11:14,897
+门槛高，只留下几个很有把握的框
+A high bar keeps a few sure boxes.
+
+160
+00:11:14,897 --> 00:11:16,855
+门槛低，什么都留下
+A low bar keeps everything.
+
+161
+00:11:17,033 --> 00:11:21,235
+在全部 64 块图上，把门槛从 16 一路降到 1
+Sweep the bar from sixteen down to one, over all 64 patches,
+
+162
+00:11:21,235 --> 00:11:24,457
+每次都数一数命中和误报
+and count the hits and false alarms each time.
+
+163
+00:11:24,633 --> 00:11:29,559
+m = 16 时，28 个命中、2 个误报
+At m equals 16: 28 hits, 2 false alarms.
+
+164
+00:11:29,559 --> 00:11:33,500
+m = 5 时，226 个命中、82 个误报
+At 5: 226 hits, 82 false alarms.
+
+165
+00:11:33,500 --> 00:11:38,180
+m = 1 时，282 个命中，却有 1749 个误报
+At 1: 282 hits, but 1749 false alarms.
+
+166
+00:11:38,333 --> 00:11:43,620
+这就是起点模型的投票曲线：只靠变严或变松，它最多能做到哪里
+That is the start's vote curve: the best it can do just by being stricter or looser.
+
+167
+00:11:43,620 --> 00:11:48,530
+训练后模型的单个回答是图上的一个点：横轴是误报，纵轴是命中
+A trained model's single answer is a point here: false alarms across, hits up.
+
+168
+00:11:48,530 --> 00:11:51,236
+落在曲线上，只是变挑剔了的起点
+On the curve, it is the start made pickier.
+
+169
+00:11:51,236 --> 00:11:54,824
+落在曲线上方，同样的误报下命中更多，那才是真本事
+Above it, more hits at the same false alarms: real skill.
+
+170
+00:11:59,633 --> 00:12:01,633
+停一下，猜一猜：强化学习训练出的模型
+Pause, and make a guess.
+
+171
+00:12:01,633 --> 00:12:04,945
+会落在曲线上、曲线上方，还是曲线下方？
+Will the RL models land on the curve, above it, or below it?
+
+172
+00:12:06,100 --> 00:12:13,039
+先看起点模型自己的单个回答：231 个命中、127 个误报，在曲线上
+First, the start's own single answer: 231 hits and 127 false alarms. On the curve.
+
+173
+00:12:13,039 --> 00:12:18,708
+强化学习模型落在这里：误报更少，沿着曲线往下滑
+The RL models land here: fewer false alarms, sliding down along it.
+
+174
+00:12:18,866 --> 00:12:21,672
+把之前六次强化学习合起来
+Pooled over six earlier RL runs,
+
+175
+00:12:21,672 --> 00:12:25,706
+离曲线的距离是 -7.8 个命中
+the distance from the curve is minus 7.8 hits,
+
+176
+00:12:25,706 --> 00:12:31,757
+95% 置信区间从 -20.2 到 +3.7，在曲线上
+with a 95 percent interval from minus 20.2 to plus 3.7. On the curve.
+
+177
+00:12:31,757 --> 00:12:33,949
+匹配 SFT 也在曲线上
+Matched SFT is on it too.
+
+178
+00:12:34,100 --> 00:12:37,407
+只有一次实验略高于曲线，+14.2
+One run sits slightly above, at plus 14.2.
+
+179
+00:12:37,727 --> 00:12:40,926
+它换一个随机种子重跑的那次在曲线上
+Its repeat with another random seed is on the curve,
+
+180
+00:12:40,926 --> 00:12:44,062
+而且这个差距落在我们事先定好的区间之内
+and the gap is inside the band we fixed in advance.
+
+181
+00:12:44,233 --> 00:12:47,336
+每个回答也相当于某个票数门槛
+Each answer also behaves like some vote bar:
+
+182
+00:12:47,336 --> 00:12:51,213
+这个门槛保留下来的细胞核，和它找到的最吻合
+the bar whose kept nuclei best match the ones it found.
+
+183
+00:12:51,213 --> 00:12:55,796
+起点模型相当于门槛 4，大多数强化学习模型相当于门槛 6
+The start behaves like a bar of 4. Most RL runs, like a bar of 6.
+
+184
+00:12:55,966 --> 00:13:01,161
+所以在这个强起点上，强化学习的作用主要像一个学出来的置信度阈值
+So at this strong start, RL acts mostly like a learned confidence threshold.
+
+185
+00:13:01,161 --> 00:13:02,961
+更严格，而不是更聪明
+Stricter, not smarter.
+
+186
+00:13:06,000 --> 00:13:09,983
+我们的强化学习奖励里有一个旋钮：误报框的价格 λ
+Our RL reward has a dial: the price of a false box, lambda.
+
+187
+00:13:09,983 --> 00:13:14,844
+奖励把命中的 IoU 加起来，每个误报减去 λ
+The reward sums the hits' overlaps and subtracts lambda per false alarm.
+
+188
+00:13:14,844 --> 00:13:16,667
+漏检没有额外惩罚
+A miss costs nothing extra.
+
+189
+00:13:16,833 --> 00:13:21,167
+Night 1 用了四种价格，从 0.08 到 1.0
+Night 1 trained at four prices, from 0.08 to 1.0,
+
+190
+00:13:21,167 --> 00:13:25,500
+随机种子为 42，部分又用种子 43 重跑了一次
+with random seed 42, and some again with seed 43.
+
+191
+00:13:25,500 --> 00:13:30,188
+停一下：价格升高时，覆盖率会怎样？
+Pause. What happens to coverage as the price goes up?
+
+192
+00:13:31,167 --> 00:13:32,211
+它下降了
+It falls.
+
+193
+00:13:32,211 --> 00:13:39,285
+最便宜时两个种子分别是 0.753 和 0.789
+From 0.753 and 0.789 for the two seeds at the cheapest price,
+
+194
+00:13:39,285 --> 00:13:43,460
+最贵时降到 0.690
+down to 0.690 at the most expensive.
+
+195
+00:13:43,460 --> 00:13:45,780
+起点是 0.789
+The start had 0.789.
+
+196
+00:13:45,933 --> 00:13:52,841
+与此同时，不同价格之间 PQ 几乎不变：全在 0.464 到 0.493 之间
+Meanwhile, PQ barely moves between prices: all between 0.464 and 0.493,
+
+197
+00:13:52,841 --> 00:13:59,458
+都高于起点的 0.450，其中六个里有四个超过了噪声门槛
+above the start's 0.450, four of the six by more than our noise bar.
+
+198
+00:13:59,778 --> 00:14:03,512
+PQ 相对起点上升，只是在不同价格之间持平
+So PQ rises over the start, but is flat across prices.
+
+199
+00:14:03,667 --> 00:14:06,828
+这个旋钮在训练图上很灵敏
+The dial is strong on training patches.
+
+200
+00:14:06,828 --> 00:14:09,259
+在新图上却不对称
+On new patches it is lopsided:
+
+201
+00:14:09,259 --> 00:14:15,013
+和常用价格 0.25 相比，降价多出 38 到 40 个框
+compared with our usual price, 0.25, going cheaper adds 38 to 40 boxes,
+
+202
+00:14:15,013 --> 00:14:17,768
+最高价却只少了 11 个
+but the top price removes only 11.
+
+203
+00:14:17,933 --> 00:14:21,155
+我们的解读：误报框的价格，其实是一个覆盖率旋钮
+Our reading: the false-box price is a coverage dial.
+
+204
+00:14:25,267 --> 00:14:27,592
+那么，强化学习到底丢掉了多少覆盖率？
+So how much coverage does RL give up?
+
+205
+00:14:27,912 --> 00:14:29,484
+这会不会只是噪声？
+And is that just noise?
+
+206
+00:14:29,534 --> 00:14:33,355
+先看噪声：用新的随机种子给起点模型重新采样
+Noise first. Re-sample the start with a new seed,
+
+207
+00:14:33,355 --> 00:14:38,814
+覆盖率只下降 0.013，置信区间包含 0
+and coverage drops by just 0.013, with an interval that includes zero.
+
+208
+00:14:38,967 --> 00:14:45,089
+价格 0.25 的强化学习，在种子 42 和 43 下
+RL at price 0.25 sits 0.076 and 0.044 below the start's coverage, in seeds 42 and 43.
+
+209
+00:14:45,089 --> 00:14:50,210
+覆盖率分别比起点低 0.076 和 0.044
+RL at price 0.25 sits 0.076 and 0.044 below the start's coverage, in seeds 42 and 43.
+
+210
+00:14:50,530 --> 00:14:52,386
+两个置信区间都不包含 0
+Both intervals exclude zero.
+
+211
+00:14:52,534 --> 00:14:54,966
+公平的比较对象是匹配 SFT
+The fair comparison is matched SFT.
+
+212
+00:14:55,286 --> 00:14:58,374
+它比强化学习多保留了可找到的细胞核
+It keeps 38 more nuclei findable than RL in seed 42, and 14 more in seed 43.
+
+213
+00:14:58,374 --> 00:15:01,942
+种子 42 下多 38 个，种子 43 下多 14 个
+It keeps 38 more nuclei findable than RL in seed 42, and 14 more in seed 43.
+
+214
+00:15:02,134 --> 00:15:06,486
+我们预先登记过一个门槛：两个种子下都至少多 16 个
+We had pre-registered a bar: at least 16 more nuclei, in both seeds.
+
+215
+00:15:06,806 --> 00:15:09,579
+种子 43 差一点，只有 14 个
+Seed 43 fell just short, at 14.
+
+216
+00:15:09,734 --> 00:15:14,153
+所以在两个种子下，强化学习留下的可找到的细胞核都比匹配 SFT 少
+So in both seeds, RL leaves fewer nuclei findable than matched SFT,
+
+217
+00:15:14,153 --> 00:15:17,584
+只是在其中一个种子下，差距没达到我们事先定的标准
+though in one seed by less than we said would count.
+
+218
+00:15:21,467 --> 00:15:24,857
+那强化学习就从来不增加真本事吗？ 转折来了
+So does RL never add skill? Here's the twist.
+
+219
+00:15:24,857 --> 00:15:28,548
+回到那个更弱的起点：224 像素的模型
+Go back to the weaker start, the 224-pixel model,
+
+220
+00:15:28,548 --> 00:15:32,390
+在那里，强化学习保住了命中，误报减半
+where RL kept its hits and halved its false alarms.
+
+221
+00:15:32,567 --> 00:15:37,922
+它的 PQ 是 0.364，覆盖率 0.729
+Its PQ is 0.364, and its coverage 0.729.
+
+222
+00:15:38,242 --> 00:15:40,482
+用同样的方法，给它画出自己的投票曲线
+Build its own vote curve, the same way.
+
+223
+00:15:40,634 --> 00:15:42,575
+从它出发训练了四次强化学习
+Four RL runs trained from it.
+
+224
+00:15:42,895 --> 00:15:50,703
+合起来看，它们的回答比曲线高 15.7 个命中，置信区间从 5.1 到 28.3
+Pooled, their answers land 15.7 hits above the curve, with an interval from 5.1 to 28.3.
+
+225
+00:15:51,023 --> 00:15:52,184
+在曲线上方
+Above the curve.
+
+226
+00:15:52,234 --> 00:16:01,320
+其中三次比曲线高 20 多个命中，一次略低于曲线，匹配 SFT 在曲线上
+Three runs sit more than 20 hits above. One sits slightly below, and matched SFT is on the curve.
+
+227
+00:16:01,320 --> 00:16:06,847
+那三次在 PQ 上也胜过匹配 SFT，高出 0.043 到 0.055
+Those three also beat matched SFT on PQ, by 0.043 to 0.055.
+
+228
+00:16:07,000 --> 00:16:13,526
+我们原本预测，它们的 16 个测量点里至少 80% 会落在曲线附近
+We had predicted that at least 80 percent of their 16 measured points would sit near the curve.
+
+229
+00:16:13,526 --> 00:16:17,923
+结果只有 10 个。 在弱起点上，强化学习确实增加了真正的辨别力
+Only 10 of 16 did. At a weak start, RL adds real discrimination.
+
+230
+00:16:18,100 --> 00:16:24,028
+还有一个尚未确认的线索：270 亿参数的模型
+One more hint, still unconfirmed, at twenty-seven billion parameters,
+
+231
+00:16:24,028 --> 00:16:27,808
+在另一个含 977 个细胞核的验证集上
+on a different validation set of 977 nuclei:
+
+232
+00:16:27,808 --> 00:16:30,815
+强化学习比它的曲线高出 41.4 个命中
+RL lands 41.4 hits above its curve.
+
+233
+00:16:30,967 --> 00:16:35,827
+但 27B 起点自己的回答就已经比它的曲线高 19.6
+But the 27B start's own answer already sits 19.6 above its curve,
+
+234
+00:16:35,827 --> 00:16:38,220
+所以这把尺子在那里并不严格
+so the yardstick is loose there.
+
+235
+00:16:38,540 --> 00:16:41,100
+独立的重复实验还没有结果
+An independent replicate is still pending.
+
+236
+00:16:46,267 --> 00:16:49,791
+Night 1 还有一个结果，是一个被我们收回的结论
+One more Night-1 result is a claim we took back.
+
+237
+00:16:49,791 --> 00:16:53,536
+我们曾怀疑强化学习会超出运气地放弃“难的”细胞核
+We suspected RL abandons hard nuclei beyond chance:
+
+238
+00:16:53,536 --> 00:16:58,896
+起点模型十六次尝试里只命中一到三次的那些，共有 66 个
+ones the start's sixteen tries hit only one to three times. There are 66.
+
+239
+00:16:59,067 --> 00:17:01,990
+可是难的细胞核也可能因为运气而丢掉
+But hard nuclei can also be lost by chance.
+
+240
+00:17:02,310 --> 00:17:04,671
+给起点模型换个种子重新采样
+Re-sample the start with a new seed,
+
+241
+00:17:04,671 --> 00:17:08,475
+完全不训练，就有 28 个掉到零命中
+with no training at all, and 28 of them drop to zero hits.
+
+242
+00:17:08,634 --> 00:17:10,831
+为什么只是重跑一次就会丢 28 个？
+Why would a plain re-run lose 28?
+
+243
+00:17:11,151 --> 00:17:13,262
+因为当初找到它们本来就有一部分是运气
+Because finding them was partly luck.
+
+244
+00:17:13,498 --> 00:17:19,023
+一个简单的随机模型预测丢 14.9 个，实际重跑丢得更多
+A simple model of chance predicted 14.9, and the real re-run lost even more.
+
+245
+00:17:19,343 --> 00:17:21,143
+所以门槛要以真实的重跑为准
+So the bar comes from the re-run.
+
+246
+00:17:21,300 --> 00:17:24,635
+所以在运行任何任务之前，我们就冻结了一条规则
+So before running any job, we froze a rule:
+
+247
+00:17:24,635 --> 00:17:30,452
+只有损失至少是重采样的 1.5 倍才算数，也就是 42 个
+a loss counts only if it is at least 1.5 times the re-sample's. That is 42.
+
+248
+00:17:30,600 --> 00:17:35,932
+当时三次强化学习分别丢了 34、33、36 个，都不到 42
+The three RL runs had lost 34, 33 and 36. All under 42.
+
+249
+00:17:35,932 --> 00:17:38,259
+这个结论被收回了
+The claim was retracted.
+
+250
+00:17:38,434 --> 00:17:42,472
+后来的实验里，三次丢了 18 到 28 个，没到门槛
+The later runs: three lost 18 to 28, under the bar.
+
+251
+00:17:42,472 --> 00:17:48,332
+但最贵的价格 λ = 1.0 恰好丢了 42 个，达到了门槛
+But the most expensive price, lambda 1.0, lost exactly 42, which meets it.
+
+252
+00:17:48,500 --> 00:17:51,812
+剩下站得住的结论温和得多，而且只是探索性的
+What survives is gentler, and exploratory.
+
+253
+00:17:51,812 --> 00:17:56,702
+在起点从未命中的 81 个细胞核里，单纯重跑找到了 24 个
+Of the 81 nuclei the start never hit, a plain re-run found 24.
+
+254
+00:17:56,702 --> 00:17:59,700
+那三次强化学习只找到 10 到 12 个
+The three RL runs found only 10 to 12.
+
+255
+00:17:59,867 --> 00:18:02,533
+这就是为什么我们要在看结果之前，先把规则写下来
+This is why we write the rules down before we look.
+
+256
+00:18:07,533 --> 00:18:11,202
+Night 2 正在运行，它的答案不在本片里
+Night 2 is running now, and its answers are not in this video.
+
+257
+00:18:11,522 --> 00:18:14,381
+这里只有问题，以及我们事先冻结的预测
+Only the questions, and the predictions we froze.
+
+258
+00:18:14,533 --> 00:18:16,333
+第一：原谅擦边
+First: forgive near-misses.
+
+259
+00:18:16,538 --> 00:18:21,631
+如果奖励不再罚那些半压在未被认领的细胞核上的框
+If the reward stops fining a box that half-covers an unclaimed nucleus,
+
+260
+00:18:21,631 --> 00:18:25,648
+两个种子的覆盖率能不能回到 0.76 以上？
+does coverage come back to at least 0.76, in both seeds?
+
+261
+00:18:25,800 --> 00:18:28,296
+第二：27B 的线索是真的吗？
+Second: is the 27B hint real?
+
+262
+00:18:28,616 --> 00:18:30,685
+一对独立训练的模型会给出答案
+An independently trained pair will tell.
+
+263
+00:18:31,005 --> 00:18:34,376
+我们的预测是：它落在离自己曲线 25 个命中以内
+We predicted it lands within 25 hits of its curve.
+
+264
+00:18:34,533 --> 00:18:37,029
+第三：加一个种子，会不会改变任何结论？
+Third: does a third seed change any verdict?
+
+265
+00:18:37,200 --> 00:18:41,753
+还有那个密封的信封：官方测试集从未打开过
+And the sealed envelope. The official test set has never been opened.
+
+266
+00:18:41,753 --> 00:18:47,162
+它只会在 12 月 2 日分析冻结后运行一次，只跑事先列好的模型
+It runs once, after the analysis freeze on December 2, on models named in advance.
+
+267
+00:18:50,467 --> 00:18:52,094
+回到开头的谜题
+So, back to the puzzle.
+
+268
+00:18:52,094 --> 00:18:55,703
+PQ 给一个回答打分，并且惩罚误报
+PQ scores one answer, and it punishes false alarms.
+
+269
+00:18:55,703 --> 00:18:59,171
+覆盖率问的是十六次尝试里任何一次能找到什么
+Coverage asks what any of sixteen tries can find.
+
+270
+00:18:59,334 --> 00:19:04,027
+在我们的强起点上，强化学习主要像一个学出来的置信度阈值
+At our strong start, RL acted mostly like a learned confidence threshold.
+
+271
+00:19:04,347 --> 00:19:13,798
+它去掉了误报，所以 PQ 从 0.450 升到了 0.464 到 0.493 之间
+It dropped false alarms, so PQ rose from 0.450 to between 0.464 and 0.493.
+
+272
+00:19:13,967 --> 00:19:19,364
+但它不再去探索：十六次尝试里能找到的细胞核变少了，所以覆盖率下降
+But it stopped exploring: fewer nuclei turned up in any of sixteen tries, so coverage fell.
+
+273
+00:19:19,534 --> 00:19:22,245
+投票曲线能分辨“更严格”和“更聪明”
+The vote curve tells stricter from smarter.
+
+274
+00:19:22,245 --> 00:19:25,713
+落在曲线上是更挑剔，落在曲线上方才是真本事
+On the curve is pickier. Above the curve is real skill,
+
+275
+00:19:25,713 --> 00:19:28,046
+在弱起点上，强化学习确实增加了一些真本事
+and at a weak start, RL did add some.
+
+276
+00:19:28,200 --> 00:19:31,656
+而误报框的价格，决定了我们要拿多少覆盖率去换
+And the false-box price sets how much coverage we trade away.
+
+277
+00:19:31,976 --> 00:19:34,024
+所有这些，都还有待确认
+All of this is still to be confirmed.
+
+278
+00:19:34,200 --> 00:19:40,045
+图像来自 Kumar 等人发布的 MoNuSeg 数据集，按非商业许可共享
+The images are from MoNuSeg, by Kumar and colleagues, shared under a non-commercial licence.
+
+279
+00:19:40,365 --> 00:19:42,165
+感谢观看
+Thanks for watching.

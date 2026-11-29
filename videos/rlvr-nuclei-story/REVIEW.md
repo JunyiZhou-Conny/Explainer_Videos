@@ -28,3 +28,113 @@ without editing; all *wrong* and *confusing* findings were fixed in v2.
   (s13); "95 percent interval" said once (s13); coverage baseline restated (s14); number-dense
   sentences thinned (s07, s11, s16) with the dropped numbers kept on screen.
 - Spoken-form fixes from a Kokoro phoneme check: "I-o-U", "one to three", "re-sample".
+
+## Content gates (AGENTS.md)
+
+1. **Hook** — s01 opens on the puzzle on a real validation crop: the score goes up (PQ 0.450 →
+   0.486, and the crop's own 0.280 → 0.351) while the 16 tries find 3 of 5 nuclei instead of 5 of 5.
+   It ends on a pause card. ✔
+2. **Intuition before formalism; an animated mechanism per core idea:**
+   - live IoU overlap with a moving box (s04);
+   - crop B's real answer scored box by box, with the near-miss's double penalty (s05);
+   - DQ/SQ/PQ built on the real whole-image demo (s06);
+   - 16 tries replayed on crop A, with the hit counters checked against `B7` by an assert, and
+     the coverage-vs-tries curve (s07);
+   - pointer → box + point → the real SAM outline (s03);
+   - GRPO's group of 8 against the group average, with heights labelled illustrative (s10);
+   - crop A's real vote groups and the bar m sweeping, building the D1 curve (s12);
+   - each arm landing on the curve (s13);
+   - the price dial (s14). ✔
+3. **Pause-and-ponder and recap.** Pause cards in s01, s03, s05, s07, s10, s13, s14 and s15. The
+   s17 question and the s18 open questions add three more: about one every 1.8 minutes. s19 recaps
+   the terms and answers the puzzle, then shows the credits end card. ✔
+4. **Written for the ear, word-anchored cues.**
+   - The script was checked against Kokoro's phonemizer: "I-o-U", "one to three", "re-sample".
+   - Reveals are driven by `wait_until` word anchors. The full build fails on a missing anchor,
+     and none were missing.
+   - Numbers that are hard to follow by ear stay on screen rather than in the narration. ✔
+5. **Simulated target-viewer QA over the full draft** — see the next section. ✔
+6. **Measured checks** — see Verified. **Human review:** Conny waived listening review on
+   2026-10-22, as AGENTS.md records:
+
+   > 我大概率是不会进行审片的，因为我觉得做得已经非常好了，就让bugbot来检查就好了
+
+   This episode's own brief, BRIEF.md decision 1, still holds the merge until Conny's explicit
+   yes after watching the `full-render` output.
+
+## Whole-video QA (first full render, 2026-11-29)
+
+Two independent reviewers worked from the clean draft: frames every 15 s, the timed captions, the
+scene code and SOURCES.md. One acted as the simulated target viewer, the other as director and
+fact checker. **No wrong numbers were found.** All values on screen were checked against
+B3–B13, C2–C12, D1–D27 and E1–E4. The binding rules hold: UNCONFIRMED on the 27B hint, no Night-2
+results, no test-set numbers, no names beyond the citation, and the full §8 credits.
+
+Fixed in round 1 (commit 354c3e8e), then rebuilt:
+- [s06 ~5:22][caption band] PROBLEM: "118 s on one H200 GPU" sat inside the band. FIX: moved into
+  the caption above the image.
+- [s16 ~15:20][confusing] PROBLEM: the 224 px runs "only drop boxes" in chapter 4 but show "real
+  skill" in chapter 5. FIX: one bridging clause in the narration ("where RL kept its hits and
+  halved its false alarms", C9). Its 0.364 vs 0.375 is now labelled as the merged copy (D21).
+- [s16 ~16:20][confusing] PROBLEM: the 27B hint ran under the heading "A weak start". FIX: the
+  title switches to "A 27B hint (unconfirmed)".
+- [s16][layout / §0.1] PROBLEM: stacked per-run dTP labels. FIX: one line of run values; the
+  prediction block was kept out of the plot.
+- [s13][§0.1] PROBLEM: "seed 42: +5.1" had no interval. FIX: now [−11.4, +19.9]. The "stricter,
+  not smarter" card no longer covers the bar-4/bar-6 labels, and the start label moved off the
+  arrows.
+- [s14][confusing] PROBLEM: the PQ panel had no start line early on. FIX: the dashed "start 0.450"
+  now arrives with the axes.
+- [s11][confusing] PROBLEM: "an extra box earns about nothing" came before the reward was
+  explained. FIX: an on-screen note ("a hit earns its overlap; a false alarm pays a price").
+- [s10][confusing] PROBLEM: the no-signal step was unclear. FIX: it now says the rewards differ
+  only through other nuclei, and "illustrative heights" stays on screen.
+- Polish: s01 headline now names the run (λ 0.25, seed 42); "patches" is used everywhere on screen;
+  fixed s04 "example boxes", s07 78.9% label, s09 clipped labels, s12 m=1/m=5 labels, s15 label
+  spacing, s18 card widths, and s19 recap chart spacing.
+- Not changed, after checking: the s01 after-RL counts and the s14 start line already existed (they
+  animate between the 15 s samples); "hits barely moved" in s11 matches C10.
+
+## Verified (final local render, 2026-11-29)
+
+- **Output:** `outputs/rlvr-nuclei-story/rlvr-nuclei-story.mp4`, not tracked. sha256
+  `e47d819ffe7eb09ed924ccf2f80aa557d56a0947a5aca3694c7f0a114360b2a7`.
+  - 1185.03 s (target 1185.0), 1920×1080 @ 30 fps, H.264 + AAC.
+  - 279 bilingual cues (zh above en), 19 chapters.
+  - Sidecars are in `delivery/`.
+- **Engine checks:** the 3b1b pixel style check passed on sampled frames of the clean render
+  (background share, caption band tile by tile). Every scene was also checked at 480p against the
+  band while it was built.
+- **Mix:** voice −16.03 LUFS; music −32.93 LUFS under speech and −22.03 LUFS in gaps; mix −16.17
+  LUFS; true peak −0.98 dBTP. Score coverage 0.563, with 1,629 notes and 105 fx.
+- **Frame budgets:** every scene fits its budget with no `BUDGET OVERRUN`, and no voiceover anchor
+  is missing.
+- **Evidence:**
+  - Numbers come only from SOURCES.md; each script line cites its fact IDs.
+  - Charts read `data/` directly (vote curves, λ dial, crops); `data/` was not edited.
+  - Real images come only from `assets/`.
+  - Illustrative values (the GRPO bar heights, the 12 lit dots for "at most 12", the 20-of-100
+    grid for 19.7%, the IoU demo boxes) are labelled or are plain counts.
+  - `rl_pqcount_g8x` is in `vote_curve_9b.json` but not in SOURCES D3, so it is not plotted.
+
+## Toolkit problems met (not fixed in this episode PR)
+
+- **Score memory.** `explainer/music.py::render()` passed 13 GB RSS on a 19:45 timeline and was
+  OOM-killed twice in the 16 GB container. The local build used a 12 GB swapfile. The CI
+  `full-render` runner has no swap, so it may fail the same way. Raised on issue #134 as a
+  question; a separate toolkit task was started.
+- **Score length.** `add_score` decodes the clean render's AAC padding (55,555 frames = 1185.173 s)
+  into `voice.wav`, so the mux ran 0.17 s past the target and `validate_output` refused it. The
+  local final was built through an uncommitted wrapper that trims the voice to the target before the
+  mix. A toolkit fix is proposed: `-t target` on that extraction.
+- **Pillow 13.** Manim 0.19's `Camera.display_image_mobject` crashes with Pillow 13
+  (`Image.fromarray(np.zeros(...), mode="RGBA")`). `scenes.py` patches that one method locally.
+
+## Not claimed
+
+- No one has listened to the narration. No ASR round trip was run either: no speech recognizer is
+  installed in the container. Pronunciation was checked only at the phoneme level (Kokoro G2P) for
+  the episode's terms.
+- The Chinese captions were reviewed only by the fact checker for agreement with the English. No
+  separate translation pass was done.
+- The QA passes read frames every 15 s plus contact sheets at 480p. That is not continuous playback.
