@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "preset": "3b1b",
+  "duration_seconds": 1080.0,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "container": "mp4",
+    "codec": "h264"
+  },
+  "narration": {
+    "language": "en",
+    "voice": "af_heart",
+    "speed": 0.95
+  },
+  "subtitles": {
+    "languages": [
+      "zh-CN",
+      "en"
+    ],
+    "layout": "Chinese above English",
+    "burn_in": true,
+    "sidecar_formats": [
+      "srt",
+      "ass"
+    ]
+  },
+  "music": {
+    "enabled": true
+  },
+  "production": {
+    "workspace": ".",
+    "runner": "tools/render_episode.py",
+    "output_subdirectory": "outputs"
+  },
+  "topic": "Pickier or smarter? RL made a nucleus finder score higher but find fewer nuclei: the RLVR project story, Sep 27 to Night 1 (Nov 27, 2026)",
+  "skill_source": "conny-explainer-video",
+  "scene_implementation_status": "scripting",
+  "sources": [
+    "videos/rlvr-nuclei-story/SOURCES.md",
+    "videos/rlvr-nuclei-story/data/",
+    "videos/rlvr-nuclei-story/assets/"
+  ],
+  "style_snapshot": "style.md",
+  "style_sha256": "2459aa36f62367f8bcffd95219cd9a8f6c43c1872456aa3b6662cf11093dd027",
+  "licence_note": "Real crops are MoNuSeg (Kumar et al.) under CC BY-NC-SA 4.0; end card carries SOURCES.md §8 credits; upload non-commercial."
+}
