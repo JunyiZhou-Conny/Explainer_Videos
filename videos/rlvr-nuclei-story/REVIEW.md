@@ -121,12 +121,14 @@ Fixed in round 1 (commit 354c3e8e), then rebuilt:
 
 - **Score memory.** `explainer/music.py::render()` passed 13 GB RSS on a 19:45 timeline and was
   OOM-killed twice in the 16 GB container. The local build used a 12 GB swapfile. The CI
-  `full-render` runner has no swap, so it may fail the same way. Raised on issue #134 as a
-  question; a separate toolkit task was started.
+  `full-render` runner (2026-11-29, run 46221170183) composed the score without an OOM, so this is
+  specific to the container. A separate toolkit task was started anyway.
 - **Score length.** `add_score` decodes the clean render's AAC padding (55,555 frames = 1185.173 s)
   into `voice.wav`, so the mux ran 0.17 s past the target and `validate_output` refused it. The
   local final was built through an uncommitted wrapper that trims the voice to the target before the
-  mix. A toolkit fix is proposed: `-t target` on that extraction.
+  mix. The CI `full-render` failed on exactly this (`Final duration 1185.173 differs from target
+  1185.0`); its `episode-135` artifact still holds the complete burned MP4. A toolkit fix is
+  proposed: `-t target` on that extraction. Re-run `full-render` after it lands on `main`.
 - **Pillow 13.** Manim 0.19's `Camera.display_image_mobject` crashes with Pillow 13
   (`Image.fromarray(np.zeros(...), mode="RGBA")`). `scenes.py` patches that one method locally.
 
