@@ -854,10 +854,11 @@
    "title_zh": "弱起点：真本事",
    "lines": [
     {
-     "en": "So does RL never add skill? Here's the twist. Go back to the weaker start: the 224-pixel model.",
-     "zh": "那强化学习就从来不增加真本事吗？转折来了。回到那个更弱的起点：224 像素的模型。",
+     "en": "So does RL never add skill? Here's the twist. Go back to the weaker start, the 224-pixel model, where RL kept its hits and halved its false alarms.",
+     "zh": "那强化学习就从来不增加真本事吗？转折来了。回到那个更弱的起点：224 像素的模型。在那里，强化学习保住了命中，误报减半。",
      "facts": [
-      "D21"
+      "D21",
+      "C9"
      ]
     },
     {
