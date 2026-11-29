@@ -267,15 +267,17 @@ def compose_music(project: Path, spec: dict, scenes: list[tuple[str, float, Path
               "duration": round(total, 3)}
     mix_path = None
     if voice_wav is not None:
-        voice, sr = sf.read(str(voice_wav), always_2d=True)
+        voice, sr = sf.read(str(voice_wav), always_2d=True, dtype="float32")   # (float32: half the memory)
         if sr != mu.SR:
             from scipy import signal
-            voice = signal.resample_poly(voice, mu.SR, sr, axis=0)
-        mixed, music, rep = mu.mix_under_voice(bed, acc, voice.astype(float), settings)
+            voice = signal.resample_poly(voice, mu.SR, sr, axis=0).astype(np.float32)
+        mixed, music, rep = mu.mix_under_voice(bed, acc, voice, settings)
+        del voice
         report.update(rep)
         mix_path = out_dir / "mix.wav"
         out_dir.mkdir(parents=True, exist_ok=True)
-        sf.write(mix_path, mixed.astype(np.float32), mu.SR)
+        sf.write(mix_path, np.asarray(mixed, np.float32), mu.SR)
+        del mixed
     else:
         music, rep = mu.music_only(bed, acc, settings)
         report.update(rep)

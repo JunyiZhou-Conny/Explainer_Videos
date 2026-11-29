@@ -445,3 +445,187 @@ def test_a_partial_build_of_a_longer_plan(tmp_path):
     assert len(bed) == int(round(7 * G.bar * mu.SR))
     assert all(n["dur"] > 0 for n in score.notes)
     assert all(n["t"] < 7 * G.bar for n in score.notes if n["inst"] in ("pad", "bass"))
+
+
+# ---------------------------------------------------------------- memory: the streamed render and mix
+
+def _reference_render(score, ctx, settings, length):
+    """The whole-signal render the streamed one replaced (float64 buses, full-length convolutions and
+    copies; ~13 GB for a 20-minute episode), kept as the reference the new render must match."""
+    from scipy import signal
+    SR = mu.SR
+    L = int(round(length * SR))
+    narrated = bool(ctx["speech"])
+    mood = mu.MOODS[settings.mood]
+    buses = {b: np.zeros((L, 2)) for b in ("pad", "keys", "fx", "acc_fx", "low", "hit")}
+    for i, n in enumerate(score.notes):
+        rng = np.random.default_rng(mu.seed_for(settings.seed, "note", i, n["inst"], n["m"], n["t"]))
+        y = mu.SYN[n["inst"]](n, rng)
+        if n["inst"] != "glass_rev":
+            y = mu._tail_fade(y)
+        bus = "pad" if n["inst"] == "pad" else "low" if n["inst"] == "bass" else "keys"
+        mu._add(buses[bus], n["t"] - (len(y) / SR if n["inst"] == "glass_rev" else 0.0), y)
+    for i, f in enumerate(score.fx):
+        rng = np.random.default_rng(mu.seed_for(settings.seed, "fx", i, f["kind"], f["t"]))
+        start = f["t"] - (float(f.get("dur", 0.3)) if f["kind"] == "whoosh_rev" else 0.0)
+        mu._add(buses[mu.FX_BUS[f["kind"]]], start, mu._tail_fade(mu.fx_sound(f, rng), 0.03))
+    tt, act = ctx["activity"]
+    lo, hi = (700, 2300) if narrated else (mood["cut_lo"], mood["cut_hi"])
+    risers = [(f["t"], f["t"] + f.get("dur", 0)) for f in score.fx if f["kind"] == "riser"]
+
+    def cutoff(t):
+        fc = lo + (hi - lo) * min(float(np.interp(t, tt, act)), 1.0)
+        for r0, r1 in risers:
+            if r0 <= t <= r1 and r1 > r0:
+                fc += 0.6 * (hi - lo) * ((t - r0) / (r1 - r0)) ** 2
+        return fc
+    buses["pad"] = mu.tv_lowpass(buses["pad"], cutoff)
+    buses["fx"] = signal.sosfilt(signal.butter(2, 7500 / (SR / 2), output="sos"), buses["fx"], axis=0)
+    if narrated:
+        b, a = mu.peaking(2500, -4.0, 0.8)
+        for k in ("pad", "keys"):
+            buses[k] = signal.lfilter(b, a, buses[k], axis=0)
+    elif mood["sparkle"]:
+        buses["keys"] = signal.lfilter(*mu.high_shelf(3000, mood["sparkle"]), buses["keys"], axis=0)
+    ir, rv = mu.reverb_ir(), mood["reverb"]
+    bed, acc = np.zeros((L, 2)), np.zeros((L, 2))
+    gain = {} if narrated else {"low": mood["bass"], "keys": mood["keys"], "acc_fx": mood["keys"]}
+    for k, w, out in (("pad", rv, bed), ("fx", 0.3, bed), ("low", 0.06, bed), ("keys", rv + 0.12, acc),
+                      ("acc_fx", 0.3, acc), ("hit", 0.1, acc)):
+        x = buses.pop(k) * gain.get(k, 1.0)
+        out += x
+        if np.any(x):
+            out += signal.oaconvolve(x, ir, axes=0)[:L] * w
+    curve = ctx.get("levels")
+    if curve is not None:
+        ts = np.arange(L) / SR
+        bed = bed * (10 ** (np.interp(ts, curve[0], curve[1]) / 20))[:, None]
+        acc = acc * (10 ** (np.interp(ts, curve[0], curve[2]) / 20))[:, None]
+    hp = signal.butter(2, 32 / (SR / 2), "high", output="sos")
+    bed, acc = (signal.sosfilt(hp, x, axis=0) for x in (bed, acc))
+    bed, acc = (mu.apply_silences(x, score.silences) for x in (bed, acc))
+    fade = np.ones(L)
+    nf, nfi = min(L, int(2.0 * SR)), min(L, int(0.02 * SR))
+    fade[L - nf:] = np.cos(np.linspace(0, np.pi / 2, nf)) ** 2
+    fade[:nfi] *= np.linspace(0, 1, nfi)
+    return bed * fade[:, None], acc * fade[:, None]
+
+
+def _assert_close(new, ref, rel_db=-110.0):
+    """Equal to within `rel_db` of the reference's peak (float32 rounding sits near -135 dB)."""
+    assert new.shape == ref.shape
+    err = np.max(np.abs(new.astype(np.float64) - ref))
+    assert err <= np.max(np.abs(ref)) * 10 ** (rel_db / 20), f"max |diff| {err:.3g}"
+
+
+def _tape_stop_logs(tmp_path):
+    s1, s2 = short_logs()
+    s1["events"].append({"type": "mark", "t": 5.0, "kind": "tape_stop", "dur": 1.0})
+    p1, p2 = tmp_path / "One.events.json", tmp_path / "Two.events.json"
+    p1.write_text(json.dumps(s1))
+    p2.write_text(json.dumps(s2))
+    return [("s01", 0.0, p1), ("s02", 4 * G.bar, p2)]
+
+
+@pytest.mark.parametrize("spec", [SPEC, {**SPEC, "music": {**SPEC["music"], "mood": "bright",
+                                                          "levels": {"1.1": {"bed": -20, "accents": -10}, 3: 0}}}])
+def test_streamed_render_matches_the_whole_signal_render(tmp_path, spec):
+    """The streamed render (one float32 bus at a time, overlap-add reverb, in-place filters, levels,
+    silences, tape stops and fades) sounds the same as the whole-signal float64 render it replaced."""
+    st = mu.Settings.from_spec(spec)
+    score, _, ctx, bed, acc = mu.compose(mu.load_timeline(_tape_stop_logs(tmp_path)), st, 7 * G.bar)
+    assert any(k == "tape_stop" for *_, k in score.silences)
+    assert bed.dtype == acc.dtype == np.float32
+    rbed, racc = _reference_render(score, ctx, st, 7 * G.bar)
+    _assert_close(bed, rbed)
+    _assert_close(acc, racc)
+
+
+def test_streamed_render_matches_for_narration(tmp_path):
+    """The narrated branch (the voice pocket on pads and keys, no mood gains) matches too."""
+    log = {"version": 1, "scene": "Hook", "fps": 60, "duration": 12.0, "frames": 720, "grid": None, "events": [
+        {"type": "voice", "t": 0.0, "dur": 5.0, "block": 0, "text": "x"},
+        {"type": "play", "t": 0.5, "dur": 1.0, "kinds": ["reveal"], "block": 0,
+         "anims": [leaf("Write", "Text", 0, 2, 6, 1.2, 0, 1.0)]},
+        {"type": "mark", "t": 6.0, "kind": "hit", "dur": 0.5},
+        {"type": "play", "t": 8.0, "dur": 1.0, "kinds": ["reveal"], "block": None,
+         "anims": [leaf("FadeIn", "VGroup", 0, 0, 5, 3, 0, 1.0)]}]}
+    p = tmp_path / "Hook.events.json"
+    p.write_text(json.dumps(log))
+    st = mu.Settings.from_spec({})
+    score, _, ctx, bed, acc = mu.compose(mu.load_timeline([("s01", 0.0, p)]), st, 12.0)
+    rbed, racc = _reference_render(score, ctx, st, 12.0)
+    _assert_close(bed, rbed)
+    _assert_close(acc, racc)
+
+
+def test_streamed_helpers_match_whole_signal_calls():
+    """Each block-wise helper equals the one-shot call it stands in for, across block boundaries."""
+    from scipy import signal
+    rng = np.random.default_rng(3)
+    n = 3 * mu.BLOCK + 1234
+    x = rng.standard_normal((n, 2)) * 0.1
+    x[mu.BLOCK:2 * mu.BLOCK] = 0                                      # a silent block is skipped
+    b, a = mu.peaking(2500, -4.0, 0.8)
+    assert np.allclose(mu.filter_inplace(x.copy(), (b, a)), signal.lfilter(b, a, x, axis=0), atol=1e-12)
+    sos = signal.butter(2, 32 / (mu.SR / 2), "high", output="sos")
+    assert np.allclose(mu.filter_inplace(x.copy(), sos=sos), signal.sosfilt(sos, x, axis=0), atol=1e-12)
+    ir = mu.reverb_ir()
+    out = x.copy()
+    mu.reverb_into(out, x, ir, 0.3, block=50_000)
+    assert np.allclose(out, x + signal.oaconvolve(x, ir, axes=0)[:n] * 0.3, atol=1e-9)
+    up = signal.resample_poly(x, 4, 1, axis=0)
+    assert mu.true_peak_db(x) == pytest.approx(20 * np.log10(np.max(np.abs(up))), abs=1e-9)
+    # integrated loudness, whole and over a mask, against the one-shot BS.1770 computation
+    y = x * np.where(np.arange(n) % 40000 < 30000, 1.0, 0.01)[:, None]
+    mask = (np.arange(n) // 7000) % 3 != 0
+    for sig in (y, y[mask]):
+        k = sig
+        for bb, aa in mu._KW:
+            k = signal.lfilter(bb, aa, k, axis=0)
+        w, hop = int(0.4 * mu.SR), int(0.1 * mu.SR)
+        sq = np.cumsum(np.concatenate([np.zeros((1, 2)), k ** 2]), axis=0)
+        st = np.arange(0, len(k) - w + 1, hop)
+        ms = ((sq[st + w] - sq[st]) / w).sum(axis=1)
+        ld = -0.691 + 10 * np.log10(ms + 1e-12)
+        keep = ld > -70
+        keep &= ld > -0.691 + 10 * np.log10(ms[keep].mean()) - 10
+        ref = -0.691 + 10 * np.log10(ms[keep].mean())
+        got = mu.lufs(y) if sig is y else mu.lufs(y, mask)
+        assert got == pytest.approx(ref, abs=1e-6)
+
+
+def test_render_and_mix_peak_memory_scales_with_a_few_buffers(tmp_path):
+    """Peak traced memory of render + mix on a 4-minute narrated timeline stays within a few
+    full-length buffers. The whole-signal version peaked near 28 float32 stereo buffers (13 GB at
+    19:45); this bound (8 of them, ~3.7 GB at 20 minutes) fails if a full-length float64 copy or
+    convolution creeps back in."""
+    import tracemalloc
+    total = 240.0
+    events = []
+    for t in np.arange(0.0, total - 5, 5.0):
+        events += [{"type": "voice", "t": float(t), "dur": 4.0, "block": int(t), "text": "x"},
+                   {"type": "play", "t": float(t) + 0.5, "dur": 1.0, "kinds": ["reveal"], "block": int(t),
+                    "anims": [leaf("Write", "Text", 0, 1, 4, 1, 0, 1.0)]}]
+    log = {"version": 1, "scene": "Long", "fps": 30, "duration": total, "frames": int(total * 30), "grid": None,
+           "events": events}
+    p = tmp_path / "Long.events.json"
+    p.write_text(json.dumps(log))
+    n = int(total * mu.SR)
+    tt = np.arange(n, dtype=np.float32) / mu.SR
+    voice = (0.1 * np.sin(2 * np.pi * 180 * tt) * ((tt % 5) < 4)).astype(np.float32)
+    voice = np.stack([voice, voice], 1)
+    del tt
+    buf = n * 2 * 4                                                   # one float32 stereo buffer
+    st = mu.Settings.from_spec({})
+    tracemalloc.start()
+    try:
+        tracemalloc.reset_peak()
+        base = tracemalloc.get_traced_memory()[0]
+        _, _, _, bed, acc = mu.compose(mu.load_timeline([("s01", 0.0, p)]), st, total)
+        mixed, music, rep = mu.mix_under_voice(bed, acc, voice, st)
+        peak = tracemalloc.get_traced_memory()[1] - base
+    finally:
+        tracemalloc.stop()
+    assert rep["mix_lufs"] > -40
+    assert peak < 8 * buf, f"peak {peak / buf:.1f} buffers"
