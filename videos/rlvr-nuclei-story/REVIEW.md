@@ -29,6 +29,25 @@ without editing; all *wrong* and *confusing* findings were fixed in v2.
   sentences thinned (s07, s11, s16) with the dropped numbers kept on screen.
 - Spoken-form fixes from a Kokoro phoneme check: "I-o-U", "one to three", "re-sample".
 
+## Owner's fact-check against the original result files (issue #134, 2026-11-29)
+
+The owner's local session checked `script.json` @ 278fc8e against SOURCES.md and the result files on the
+laptop. It found 7 items. All are applied as of the commit after dd46d504; they were missed in the first full
+cut and are corrected before the final build:
+1. s11 line 5, **major:** "RL learned to drop boxes" → "place its boxes more carefully". RL's box count
+   stayed about flat in the mechanism study. The on-screen moral was changed to match.
+2. s01 line 5: "never boxed again" → "never found again". Checked in `crops.json`: nucleus 4 still draws
+   boxes, best IoU 0.12 for seed 42 and 0.35 for seed 43, but is never hit. SOURCES B8 wording aligned.
+3. s11 line 1: the 0.470 / 0.479 RL run named as the PQ-reward run (C8).
+4. s11 line 3: "hits barely moved" → "minus 20 to plus 11, with no consistent gain". The suggested "hits
+   never went up" was not used, because C10's range includes +11.
+5. s14 line 1: λ 0.25 seed 42 and λ 0.5 ran just before Night 1, so the line now counts "Night 1 and the
+   two runs just before it". An on-screen note says the same.
+6. s19 line 1: PQ "as high as 0.493, clearing the noise bar in four of six runs" (§0 rule 2, D8). The
+   on-screen recap was changed to match.
+7. s18 line 0: "Night 2 was launched on November 28", and its results stay out. SOURCES §6 and BRIEF
+   rule 6 wording updated.
+
 ## Content gates (AGENTS.md)
 
 1. **Hook** — s01 opens on the puzzle on a real validation crop: the score goes up (PQ 0.450 →

@@ -63,8 +63,8 @@
      ]
     },
     {
-     "en": "After training, the two pale nuclei at the edge are never boxed again, in any try. Five of five has become three of five.",
-     "zh": "训练后，边缘那两个颜色很淡的细胞核，再也没有被任何一次尝试框到。五个里找到五个，变成了五个里找到三个。",
+     "en": "After training, the two pale nuclei are never found again, in any try. Five of five has become three of five.",
+     "zh": "训练后，那两个颜色很淡的细胞核，再也没有被任何一次尝试找到。五个里找到五个，变成了五个里找到三个。",
      "facts": [
       "B8"
      ]
@@ -582,8 +582,8 @@
      ]
     },
     {
-     "en": "These first runs started from the 224-pixel model. RL reached PQ 0.470 and 0.479 at steps 200 and 400. Matched SFT reached 0.406 and 0.419.",
-     "zh": "这批最早的实验从 224 像素的模型出发。强化学习在第 200 步和第 400 步达到 PQ 0.470 和 0.479；匹配 SFT 是 0.406 和 0.419。",
+     "en": "These first runs started from the 224-pixel model. RL with the PQ reward reached PQ 0.470 and 0.479 at steps 200 and 400. Matched SFT reached 0.406 and 0.419.",
+     "zh": "这批最早的实验从 224 像素的模型出发。用 PQ 作奖励的强化学习在第 200 步和第 400 步达到 PQ 0.470 和 0.479；匹配 SFT 是 0.406 和 0.419。",
      "facts": [
       "C8"
      ]
@@ -596,8 +596,8 @@
      ]
     },
     {
-     "en": "The twenty-seven-billion model told the same story in six matched pairs: hits barely moved, and false alarms fell in every pair.",
-     "zh": "270 亿参数的模型在六组配对实验中讲的是同一个故事：命中数几乎没变，误报在每一组里都减少了。",
+     "en": "The twenty-seven-billion model told the same story in six matched pairs: hits changed by minus 20 to plus 11, with no consistent gain, and false alarms fell in every pair.",
+     "zh": "270 亿参数的模型在六组配对实验中讲的是同一个故事：命中数变化在 -20 到 +11 之间，没有稳定的提升；误报在每一组里都减少了。",
      "facts": [
       "C10"
      ]
@@ -610,8 +610,8 @@
      ]
     },
     {
-     "en": "And an extra box was a hit only 30 percent of the time, and a false alarm the rest. On average it earned about nothing. So RL learned to drop boxes, not to find new nuclei.",
-     "zh": "而多画的一个框，只有 30% 的时候是命中，其余都是误报，平均下来几乎得不到奖励。于是强化学习学会了少画框，而不是去找新的细胞核。",
+     "en": "And an extra box was a hit only 30 percent of the time, and a false alarm the rest. On average it earned about nothing. So RL learned to place its boxes more carefully, not to find new nuclei.",
+     "zh": "而多画的一个框，只有 30% 的时候是命中，其余都是误报，平均下来几乎得不到奖励。于是强化学习学会了把框放得更准，而不是去找新的细胞核。",
      "facts": [
       "C12"
      ]
@@ -759,8 +759,8 @@
      ]
     },
     {
-     "en": "Night 1 trained at four prices, from 0.08 to 1.0, with random seed 42, and some again with seed 43. Pause. What happens to coverage as the price goes up?",
-     "zh": "Night 1 用了四种价格，从 0.08 到 1.0，随机种子为 42，部分又用种子 43 重跑了一次。停一下：价格升高时，覆盖率会怎样？",
+     "en": "Counting Night 1 and the two runs just before it, we have four prices, from 0.08 to 1.0, with random seed 42, and some again with seed 43. Pause. What happens to coverage as the price goes up?",
+     "zh": "加上 Night 1 之前的两次实验，我们一共有四种价格，从 0.08 到 1.0，随机种子为 42，部分又用种子 43 重跑了一次。停一下：价格升高时，覆盖率会怎样？",
      "facts": [
       "D9"
      ]
@@ -980,8 +980,8 @@
    "title_zh": "接下来",
    "lines": [
     {
-     "en": "Night 2 is running now, and its answers are not in this video. Only the questions, and the predictions we froze.",
-     "zh": "Night 2 正在运行，它的答案不在本片里。这里只有问题，以及我们事先冻结的预测。",
+     "en": "Night 2 was launched on November 28, and its answers are not in this video. Only the questions, and the predictions we froze.",
+     "zh": "Night 2 于 11 月 28 日启动，它的答案不在本片里。这里只有问题，以及我们事先冻结的预测。",
      "facts": [
       "§6"
      ]
@@ -1030,10 +1030,11 @@
      ]
     },
     {
-     "en": "At our strong start, RL acted mostly like a learned confidence threshold. It dropped false alarms, so PQ rose from 0.450 to between 0.464 and 0.493.",
-     "zh": "在我们的强起点上，强化学习主要像一个学出来的置信度阈值。它去掉了误报，所以 PQ 从 0.450 升到了 0.464 到 0.493 之间。",
+     "en": "At our strong start, RL acted mostly like a learned confidence threshold. It dropped false alarms, so PQ rose from 0.450 to as high as 0.493, clearing the noise bar in four of six runs.",
+     "zh": "在我们的强起点上，强化学习主要像一个学出来的置信度阈值。它去掉了误报，所以 PQ 从 0.450 最高升到 0.493，六次里有四次超过噪声门槛。",
      "facts": [
-      "E5"
+      "E5",
+      "D8"
      ]
     },
     {

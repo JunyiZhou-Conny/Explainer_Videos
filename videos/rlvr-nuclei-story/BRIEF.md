@@ -50,7 +50,7 @@ whole story of one RL-for-segmentation project, from Sep 27 to the Night-1 resul
      says the crops and outlines are ours. The text is in `SOURCES.md` §8.
    - The adapted images stay under CC BY-NC-SA 4.0, and the upload is non-commercial (no monetisation).
    - If any of this cannot be met, replace the real crops with drawn diagrams.
-6. **Night 2 is still running.** It appears only as open questions with frozen predictions (`E1`–`E3`). No Night-2
+6. **Night 2 (launched Nov 28) stays out.** It appears only as open questions with frozen predictions (`E1`–`E3`). No Night-2
    result.
 
 ## Must include: the six chapters

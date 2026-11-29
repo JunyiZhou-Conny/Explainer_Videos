@@ -1178,7 +1178,7 @@ class S11(EpisodeScene):
             steps = VGroup(T("step 200", 16, GREY_).move_to([-5.45, -2.35, 0]),
                            T("step 400", 16, GREY_).move_to([-3.55, -2.35, 0]))
             pl = T("PQ", 22, TEAL_).move_to([-6.3, 0.25, 0])
-            self.at_word(vo, "RL reached", FadeIn(ax), FadeIn(pl), FadeIn(steps), GrowFromEdge(bars[0], DOWN),
+            self.at_word(vo, "PQ reward reached", FadeIn(ax), FadeIn(pl), FadeIn(steps), GrowFromEdge(bars[0], DOWN),
                          GrowFromEdge(bars[2], DOWN), run_time=0.7)
             self.at_word(vo, "Matched SFT reached", GrowFromEdge(bars[1], DOWN), GrowFromEdge(bars[3], DOWN),
                          run_time=0.7)
@@ -1208,7 +1208,7 @@ class S11(EpisodeScene):
             fl = T("false alarms: −40 … −6", 22, RED_).next_to(fa_r, UP, buff=0.12)
             hd = T("27B · six matched pairs (RL − matched SFT)", 24).move_to([0.3, 2.0, 0])
             self.play(FadeIn(hd), Create(nl), FadeIn(nums), Create(zero), run_time=0.7)
-            self.at_word(vo, "hits barely", Create(hit_r), FadeIn(hl), run_time=0.6)
+            self.at_word(vo, "hits changed", Create(hit_r), FadeIn(hl), run_time=0.6)
             self.at_word(vo, "false alarms fell", Create(fa_r), FadeIn(fl), run_time=0.6)
         with self.say(4) as vo:
             self.cue(vo, 0.02, *[FadeOut(m) for m in (nl, nums, zero, hit_r, fa_r, hl, fl, hd)], run_time=0.4)
@@ -1237,7 +1237,7 @@ class S11(EpisodeScene):
             self.play(FadeIn(hd), GrowFromEdge(split, LEFT), FadeIn(gl), FadeIn(rl_), run_time=0.8)
             worth = T("reward ≈ +0.003 per extra box (MoNuSeg-only: 0.18 / 0.82)", 22, GREY_).next_to(split, DOWN, buff=0.25)
             self.at_word(vo, "about nothing", FadeIn(worth))
-            moral = T("RL learned to drop boxes, not to find new nuclei", 30, GOLD_, bold=True).move_to([0, -1.6, 0])
+            moral = T("RL learned to place boxes more carefully, not to find new nuclei", 28, GOLD_, bold=True).move_to([0, -1.6, 0])
             self.at_word(vo, "So RL", FadeIn(moral, shift=UP * 0.1))
         with self.say(6) as vo:
             tl = Timeline()
@@ -1479,7 +1479,7 @@ class S14(EpisodeScene):
                      run_time=0.5)
             dial = VGroup(*[tag(f"λ {l}", GOLD_, 22) for l in lams]).arrange(RIGHT, buff=0.35).move_to([3.1, 2.25, 0])
             self.play(LaggedStart(*[FadeIn(d) for d in dial], lag_ratio=0.15), run_time=0.7)
-            seeds = T("seed 42; λ 0.08 and 0.25 also seed 43", 18, GREY_).next_to(dial, DOWN, buff=0.1)
+            seeds = T("seed 42; λ 0.08 and 0.25 also seed 43 · λ 0.25 s42 and λ 0.5 ran just before Night 1", 16, GREY_, width=6.6).next_to(dial, DOWN, buff=0.1)
             self.at_word(vo, "seed 42", FadeIn(seeds), run_time=0.3)
             q = ponder("Price goes up. Coverage?", width=5.4).move_to([0, 0.2, 0])
             self.at_word(vo, "What happens", FadeIn(q), run_time=0.4)
@@ -1791,7 +1791,7 @@ class S18(EpisodeScene):
             return VGroup(fr, inner.move_to(fr)).move_to([x, 0.55, 0])
 
         with self.say(0) as vo:
-            n2 = VGroup(T("Night 2: running now", 30, WHITE_, bold=True),
+            n2 = VGroup(T("Night 2: launched Nov 28", 30, WHITE_, bold=True),
                         T("no results here — only the questions and the predictions we froze", 22, GREY_)
                         ).arrange(DOWN, buff=0.12).move_to([0, 0.5, 0])
             self.cue(vo, 0.05, FadeIn(n2), run_time=0.5)
@@ -1840,7 +1840,7 @@ class S19(EpisodeScene):
             self.at_word(vo, "Coverage asks", FadeIn(r2), run_time=0.4)
         with self.say(1) as vo:
             r3 = VGroup(T("strong start:", 22, GREY_), T("RL ≈ a learned confidence threshold", 22, WHITE_),
-                        T("fewer false alarms → PQ 0.450 → 0.464–0.493", 22, TEAL_)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+                        T("fewer false alarms → PQ 0.450 → up to 0.493 (4 of 6 beyond noise)", 22, TEAL_, width=7.6)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
             r3.next_to(col, DOWN, aligned_edge=LEFT, buff=0.35)
             self.cue(vo, 0.05, FadeIn(r3[:2]), run_time=0.4)
             self.at_word(vo, "dropped false", FadeIn(r3[2]), run_time=0.4)

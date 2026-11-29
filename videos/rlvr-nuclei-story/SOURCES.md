@@ -81,7 +81,7 @@ that is not in this file does not go on screen.** Each fact has an ID (`A1`, `D7
 | B5 | crop B: 2 hits, 1 near-miss, 1 box on no nucleus | Real crop TCGA-B0-5710 x768 y128 with 3 nuclei. The start model's answer has 4 boxes: hits at IoU 0.69 and 0.65, a near-miss at 0.41 on nucleus 1 (which stays missed), and one box with IoU 0.00 where no nucleus is annotated (a pale blob) | `data/crops.json` → `crops.B.greedy.start` (from `RLVR/S-Seg-RLVR-/runs/grpo_20261020/g6x-9b448c128-pq/before/completions.jsonl` + the crop's GT mask) |
 | B6 | crop B logged score: TP 2, FP 2, FN 1, PQ 0.415 | The same answer scored with SAM masks agrees with the box labels | same entry, `logged_sam` (from `completions.jsonl` fields `tp`, `fp`, `fn`, `pq` = 0.4148) |
 | B7 | crop A: 16 tries hit the 5 nuclei 10, 15, 4, 1, 1 times → 5 of 5 covered | Real crop TCGA-21-5786 x128 y512, start model, 16 sampled answers (1 invalid) | `data/crops.json` → `crops.A.answers_k16.start` (from `RLVR/local-notes/paper-1119/analysis/q2a-results/s9-h1c128/samples.jsonl`; equals its `tiles.jsonl` `hit_counts`) |
-| B8 | after RL (price 0.25): 16, 16, 0, 4, 0 → 3 of 5 (seed 42); 15, 16, 0, 1, 0 → 3 of 5 (seed 43) | The same crop after RL. The two pale nuclei at the crop's edge are never boxed again | `crops.A.answers_k16.rl_price025_s42` / `_s43` (from `q2a-results/q3a-obj025/` and `q2a-results/q4-obj025-s43-c300-try2/samples.jsonl`) |
+| B8 | after RL (price 0.25): 16, 16, 0, 4, 0 → 3 of 5 (seed 42); 15, 16, 0, 1, 0 → 3 of 5 (seed 43) | The same crop after RL. The two pale nuclei are never found (hit) again; one still draws near-miss boxes | `crops.A.answers_k16.rl_price025_s42` / `_s43` (from `q2a-results/q3a-obj025/` and `q2a-results/q4-obj025-s43-c300-try2/samples.jsonl`) |
 | B9 | crop A single answer: 2 hits + 2 false alarms → 2 hits + 1 false alarm; crop PQ 0.280 → 0.351 | Hook visual: same crop, before and after RL (seed 42; seed 43 gives PQ 0.335) | `crops.A.greedy.start.logged_sam` (pq 0.2802) and `crops.A.greedy.rl_price025_s42.logged_sam` (pq 0.3511), `..._s43` (0.335) |
 | B10 | coverage 0.789 = 303 of 384 | Start model coverage. One random try (temperature 1) finds 0.428 on average; the single greedy answer finds 231 of 384 = 0.602 (box) | `run_9b-gateA2.txt:394` (`union` 0.789, `psr` 0.428), `:534` (box 231/127); exact value 0.7890625 × 384 = 303 (`data/vote_curve_9b.json`) |
 | B11 | 1 try 0.428 → 2: 0.558 → 4: 0.660 → 8: 0.731 → 16: 0.789 | Share of nuclei found by at least one of k tries (start model) | `run_9b-gateA2.txt:439` (R@k, k = 1 2 4 8 16) |
@@ -208,7 +208,7 @@ use the nucleus counts.
 
 ## 6. What's next (chapter 6): open questions only
 
-Night 2 started on 2026-11-28. The tie-breakers (D4) and the 27B replicate (L1) are running. The near-miss test (D1)
+Night 2 was launched on 2026-11-28; its results are not in this episode. The tie-breakers (D4) and the 27B replicate (L1) are running. The near-miss test (D1)
 waits on new code and a 3-step canary, to launch by the morning of Nov 29 (`RESEARCH-PLAN.md:485-489`). **No Night-2
 result appears in this video.** The predictions below were frozen in
 `RLVR/local-notes/outside-the-box-1126/PREREG-20261126-PLAN.md`.
