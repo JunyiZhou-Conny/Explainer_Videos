@@ -174,3 +174,40 @@ def test_add_score_trims_voice_to_target(tmp_path, monkeypatch):
     assert seen["sr"] == 48000
     assert seen["frames"] <= 2.0 * 48000
     assert seen["frames"] >= 2.0 * 48000 - 48   # trimmed at the target, not short of it
+
+
+def test_add_score_trims_by_samples_when_joins_overlap(tmp_path, monkeypatch):
+    """Stitched clips whose audio runs past their video overlap at the joins: the decoded track then
+    holds more samples than its timestamps admit, and a timestamp cut (atrim=end) keeps the surplus
+    (this is how a 19-scene episode overshot by 0.18 s). The trim must count samples."""
+    import shutil
+    import subprocess
+    import soundfile as sf
+    from explainer import finishing
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    listing = tmp_path / "list.txt"
+    lines = []
+    for i in range(6):
+        seg = tmp_path / f"n{i}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=64x36:r=30:d=1.0",
+                        "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=1.1",
+                        "-c:v", "libx264", "-c:a", "aac", str(seg)], check=True)
+        lines += [f"file '{seg}'", "duration 1.0"]
+    listing.write_text("\n".join(lines) + "\n")
+    clean = tmp_path / "clean.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
+                    "-c:v", "copy", "-ar", "48000", "-c:a", "aac", "-t", "6.0", str(clean)], check=True)
+    movie = tmp_path / "S01.mp4"
+    movie.with_suffix(".events.json").write_text("[]")
+    seen = {}
+
+    def fake_compose(project, spec, scenes, total, out_dir, voice_wav=None):
+        seen["frames"] = sf.info(str(voice_wav)).frames
+        return {"mix": voice_wav, "report": {}}
+
+    monkeypatch.setattr(finishing, "compose_music", fake_compose)
+    monkeypatch.setattr(finishing, "mux", lambda *a, **k: None)
+    episode.add_score(clean, tmp_path / "final.mp4", [({"id": "s01", "duration": 6.0}, movie)], {},
+                      tmp_path, tmp_path / "build", 6.0)
+    assert seen["frames"] == 6 * 48000
