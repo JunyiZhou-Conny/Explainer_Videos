@@ -144,3 +144,33 @@ def test_validate_output_thresholds(tmp_path, monkeypatch):
     FakeRun.stderr = "mean_volume: -19.6 dB"
     with pytest.raises(RuntimeError, match="LUFS"):
         episode.validate_output(Path("f.mp4"), 300.0, 70, script, plan, [], {"mix_lufs": -3.0})
+
+
+def test_add_score_trims_voice_to_target(tmp_path, monkeypatch):
+    """The score mix takes its length from voice.wav; a clean render whose audio runs past the
+    target (AAC padding from stitched scene clips) must not push the final past the target."""
+    import shutil
+    import subprocess
+    import soundfile as sf
+    from explainer import finishing
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    clean = tmp_path / "clean.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=64x36:r=30:d=2.5",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=2.5",
+                    "-c:v", "libx264", "-c:a", "aac", "-shortest", str(clean)], check=True)
+    movie = tmp_path / "S01.mp4"
+    movie.with_suffix(".events.json").write_text("[]")
+    seen = {}
+
+    def fake_compose(project, spec, scenes, total, out_dir, voice_wav=None):
+        seen["frames"], seen["sr"] = sf.info(str(voice_wav)).frames, sf.info(str(voice_wav)).samplerate
+        return {"mix": voice_wav, "report": {}}
+
+    monkeypatch.setattr(finishing, "compose_music", fake_compose)
+    monkeypatch.setattr(finishing, "mux", lambda *a, **k: None)
+    episode.add_score(clean, tmp_path / "final.mp4", [({"id": "s01", "duration": 2.0}, movie)], {},
+                      tmp_path, tmp_path / "build", 2.0)
+    assert seen["sr"] == 48000
+    assert seen["frames"] <= 2.0 * 48000
+    assert seen["frames"] >= 2.0 * 48000 - 48   # trimmed at the target, not short of it
