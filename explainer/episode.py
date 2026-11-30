@@ -197,11 +197,14 @@ def add_score(clean: Path, final: Path, rendered: list[tuple], music: dict, proj
     work = build_dir / "music"
     work.mkdir(parents=True, exist_ok=True)
     voice_wav = work / "voice.wav"
-    # Trim to the target: the clean AAC track can decode past its edit-list duration (each stitched
-    # scene clip carries encoder padding), and the mix takes its length from this voice track.
+    # Trim to the target by SAMPLE COUNT: the stitched scene clips' audio overlaps at the joins, so
+    # the decoded track holds more samples than its timestamps say (a 19-scene 1185 s episode decoded
+    # to 1185.19 s); a timestamp cut (atrim=end, -t) keeps the surplus. Renumber the timestamps from
+    # the sample count first, then cut there. The mix takes its length from this voice track.
+    end = round(target * 48000)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(clean), "-vn",
-                    "-af", f"atrim=end={target:.6f}", "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le",
-                    str(voice_wav)], check=True)
+                    "-af", f"aresample=48000,asetpts=N/SR/TB,atrim=end_sample={end}",
+                    "-ac", "2", "-c:a", "pcm_f32le", str(voice_wav)], check=True)
     result = fin.compose_music(project, {"music": music}, scenes, target, work, voice_wav=voice_wav)
     fin.mux(clean, result["mix"], final)
     return result["report"]
