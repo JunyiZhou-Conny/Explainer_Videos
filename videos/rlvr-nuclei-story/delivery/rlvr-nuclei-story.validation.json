@@ -20,9 +20,9 @@
     }
   },
   "target_seconds": 1185.0,
-  "audio_mean_db": -19.4,
-  "caption_cues": 279,
-  "script_sha256": "813aebd84f10a327327db6c2f460f77e08c072d0aba848696955fff07046b923",
+  "audio_mean_db": -19.3,
+  "caption_cues": 282,
+  "script_sha256": "6d0a397899e88462528284899fa02715356ddf144693fc733c5d829fd780e3bc",
   "source_matches_plan": true,
   "chapters": [
     {
@@ -31,92 +31,92 @@
       "title": "Higher score, fewer nuclei"
     },
     {
-      "start": 54.0,
+      "start": 52.833333333333336,
       "id": "s02",
       "title": "What we are looking at"
     },
     {
-      "start": 118.03333333333333,
+      "start": 116.30000000000001,
       "id": "s03",
       "title": "A pointer and a tracer"
     },
     {
-      "start": 182.76666666666665,
+      "start": 180.4666666666667,
       "id": "s04",
       "title": "Everything starts with overlap"
     },
     {
-      "start": 218.06666666666666,
+      "start": 215.4666666666667,
       "id": "s05",
       "title": "Hits, false alarms, near-misses"
     },
     {
-      "start": 267.6,
+      "start": 264.6,
       "id": "s06",
       "title": "One number: PQ"
     },
     {
-      "start": 335.6,
+      "start": 332.03333333333336,
       "id": "s07",
       "title": "Sixteen tries: coverage"
     },
     {
-      "start": 394.33333333333337,
+      "start": 390.2666666666667,
       "id": "s08",
       "title": "RL from scratch"
     },
     {
-      "start": 442.33333333333337,
+      "start": 437.86666666666673,
       "id": "s09",
       "title": "SFT, resolution and the ceiling"
     },
     {
-      "start": 513.1333333333333,
+      "start": 508.0666666666667,
       "id": "s10",
       "title": "How GRPO learns"
     },
     {
-      "start": 555.9333333333333,
+      "start": 550.5,
       "id": "s11",
       "title": "Fewer false alarms, no more nuclei"
     },
     {
-      "start": 638.6999999999999,
+      "start": 638.5666666666666,
       "id": "s12",
       "title": "The 16-vote curve"
     },
     {
-      "start": 719.1333333333332,
+      "start": 718.3,
       "id": "s13",
       "title": "Where RL lands"
     },
     {
-      "start": 785.4999999999999,
+      "start": 784.0999999999999,
       "id": "s14",
       "title": "The price of a false box"
     },
     {
-      "start": 864.7666666666665,
+      "start": 865.1333333333332,
       "id": "s15",
       "title": "The coverage cost"
     },
     {
-      "start": 920.9666666666666,
+      "start": 920.8333333333333,
       "id": "s16",
       "title": "A weak start: real skill"
     },
     {
-      "start": 1005.7666666666665,
+      "start": 1004.9333333333333,
       "id": "s17",
       "title": "A claim we took back"
     },
     {
-      "start": 1087.0333333333333,
+      "start": 1085.5,
       "id": "s18",
       "title": "What's next"
     },
     {
-      "start": 1129.9666666666667,
+      "start": 1129.3666666666666,
       "id": "s19",
       "title": "Recap"
     }
@@ -128,10 +128,10 @@
     "chords": 169,
     "dropped_in_silences": 0,
     "duration": 1185.0,
-    "voice_lufs": -16.03,
-    "music_in_gaps_lufs": -22.03,
-    "music_under_speech_lufs": -32.93,
-    "mix_lufs": -16.17,
-    "mix_true_peak_dbtp": -0.98
+    "voice_lufs": -16.02,
+    "music_in_gaps_lufs": -22.02,
+    "music_under_speech_lufs": -33.18,
+    "mix_lufs": -16.13,
+    "mix_true_peak_dbtp": -0.99
   }
 }

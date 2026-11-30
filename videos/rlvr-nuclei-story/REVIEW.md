@@ -114,18 +114,18 @@ Fixed in round 1 (commit 354c3e8e), then rebuilt:
 - Not changed, after checking: the s01 after-RL counts and the s14 start line already existed (they
   animate between the 15 s samples); "hits barely moved" in s11 matches C10.
 
-## Verified (final local render, 2026-11-29)
+## Verified (final local render of 65e90b0d, 2026-11-30)
 
 - **Output:** `outputs/rlvr-nuclei-story/rlvr-nuclei-story.mp4`, not tracked. sha256
-  `e47d819ffe7eb09ed924ccf2f80aa557d56a0947a5aca3694c7f0a114360b2a7`.
+  `aab06f7c795f9dcf80200a95b88eebac96420b02b7a371ef82412510dfb01808`.
   - 1185.03 s (target 1185.0), 1920×1080 @ 30 fps, H.264 + AAC.
-  - 279 bilingual cues (zh above en), 19 chapters.
+  - 282 bilingual cues (zh above en), 19 chapters.
   - Sidecars are in `delivery/`.
 - **Engine checks:** the 3b1b pixel style check passed on sampled frames of the clean render
   (background share, caption band tile by tile). Every scene was also checked at 480p against the
   band while it was built.
-- **Mix:** voice −16.03 LUFS; music −32.93 LUFS under speech and −22.03 LUFS in gaps; mix −16.17
-  LUFS; true peak −0.98 dBTP. Score coverage 0.563, with 1,629 notes and 105 fx.
+- **Mix:** voice −16.02 LUFS; music −33.18 LUFS under speech and −22.02 LUFS in gaps; mix −16.13
+  LUFS; true peak −0.99 dBTP. Score coverage 0.563, with 1,629 notes and 105 fx.
 - **Frame budgets:** every scene fits its budget with no `BUDGET OVERRUN`, and no voiceover anchor
   is missing.
 - **Evidence:**
@@ -146,8 +146,8 @@ Fixed in round 1 (commit 354c3e8e), then rebuilt:
   into `voice.wav`, so the mux ran 0.17 s past the target and `validate_output` refused it. The
   local final was built through an uncommitted wrapper that trims the voice to the target before the
   mix. The CI `full-render` failed on exactly this (`Final duration 1185.173 differs from target
-  1185.0`); its `episode-135` artifact still holds the complete burned MP4. A toolkit fix is
-  proposed: `-t target` on that extraction. Re-run `full-render` after it lands on `main`.
+  1185.0`); its `episode-135` artifact still holds the complete burned MP4. The toolkit fix is
+  draft PR #138 (`atrim` at the target, with a test). Re-run `full-render` after it lands on `main`.
 - **Pillow 13.** Manim 0.19's `Camera.display_image_mobject` crashes with Pillow 13
   (`Image.fromarray(np.zeros(...), mode="RGBA")`). `scenes.py` patches that one method locally.
 
