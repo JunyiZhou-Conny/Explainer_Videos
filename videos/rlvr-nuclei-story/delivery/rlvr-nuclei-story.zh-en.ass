@@ -1,0 +1,296 @@
+[Script Info]
+Title: 
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Bilingual,Noto Sans CJK SC,43,&H00F3F0E7,&H00F3F0E7,&H00171717,&H00171717,0,0,0,0,100,100,0,0,1,0,0,2,90,90,27,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:03.32,Bilingual,,0,0,0,,先看一个来自真实研究项目的谜题\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Here is a puzzle from a real research project.
+Dialogue: 0,0:00:03.64,0:00:07.33,Bilingual,,0,0,0,,我们用强化学习训练了一个模型，它的分数提高了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We trained a model with reinforcement learning, and its score went up.
+Dialogue: 0,0:00:07.50,0:00:12.11,Bilingual,,0,0,0,,可是在这块图上，即使给它十六次机会，它能找到的细胞核反而变少了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But on this patch, even given sixteen tries, it now finds fewer nuclei.
+Dialogue: 0,0:00:12.27,0:00:19.84,Bilingual,,0,0,0,,训练前，模型的回答画了四个框：两个落在真正的细胞核上，另外两个是误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Before training, the model's answer drew four boxes. Two land on real nuclei, and two are false alarms.
+Dialogue: 0,0:00:19.84,0:00:22.27,Bilingual,,0,0,0,,它在这块图上的得分是 0.280\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Its score on this patch is 0.280.
+Dialogue: 0,0:00:22.43,0:00:24.97,Bilingual,,0,0,0,,训练后，一个误报消失了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}After training, one false alarm is gone.
+Dialogue: 0,0:00:25.29,0:00:29.41,Bilingual,,0,0,0,,命中还是那两个，分数升到 0.351\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Same two hits, and the score rises to 0.351.
+Dialogue: 0,0:00:29.57,0:00:31.79,Bilingual,,0,0,0,,现在让模型尝试十六次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Now let the model try sixteen times.
+Dialogue: 0,0:00:32.11,0:00:36.58,Bilingual,,0,0,0,,训练前，五个细胞核每一个都至少被某一次尝试找到过\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Before training, every one of the five nuclei was found by at least one try.
+Dialogue: 0,0:00:36.73,0:00:41.06,Bilingual,,0,0,0,,训练后，那两个颜色很淡的细胞核，再也没有被任何一次尝试找到\N{\fs30\fnInter\c&H00C9C9C9&\bord0}After training, the two pale nuclei are never found again, in any try.
+Dialogue: 0,0:00:41.38,0:00:43.73,Bilingual,,0,0,0,,五个里找到五个，变成了五个里找到三个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Five of five has become three of five.
+Dialogue: 0,0:00:43.90,0:00:48.32,Bilingual,,0,0,0,,在这里停一下：分数怎么会在找到的细胞核变少的同时升高？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So pause here. How can a score go up while fewer nuclei are found?
+Dialogue: 0,0:00:48.32,0:00:50.12,Bilingual,,0,0,0,,先记住这个问题\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Hold on to that question.
+Dialogue: 0,0:00:53.33,0:00:55.13,Bilingual,,0,0,0,,首先，我们在看什么？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}First, what are we looking at?
+Dialogue: 0,0:00:55.30,0:01:00.69,Bilingual,,0,0,0,,这是一片很薄的人体组织切片，经过染色，在四十倍放大下拍摄\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A thin slice of human tissue, stained and photographed at forty times magnification.
+Dialogue: 0,0:01:01.01,0:01:02.81,Bilingual,,0,0,0,,这种染色叫 H&E\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The stain is called H and E.
+Dialogue: 0,0:01:02.90,0:01:06.11,Bilingual,,0,0,0,,苏木精（H）把细胞核染成深紫色\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Hematoxylin stains the cell nuclei a dark purple.
+Dialogue: 0,0:01:06.11,0:01:09.13,Bilingual,,0,0,0,,伊红（E）把周围的大部分结构染成粉色\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Eosin stains most of what surrounds them pink.
+Dialogue: 0,0:01:09.30,0:01:13.74,Bilingual,,0,0,0,,细胞核里装着细胞的 DNA，在图上就是一团紫色的斑块\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A nucleus holds the cell's DNA, and here it shows up as a purple blob.
+Dialogue: 0,0:01:14.06,0:01:17.66,Bilingual,,0,0,0,,这块图里有六个，轮廓由数据集的标注者手工画出\N{\fs30\fnInter\c&H00C9C9C9&\bord0}This patch has six, outlined by the dataset's annotators.
+Dialogue: 0,0:01:17.83,0:01:22.51,Bilingual,,0,0,0,,我们的任务：找出一块图里的每一个细胞核，并描出它准确的轮廓\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Our job: find every nucleus in a patch, and trace its exact outline.
+Dialogue: 0,0:01:22.67,0:01:26.12,Bilingual,,0,0,0,,图像来自公开数据集 MoNuSeg\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The images come from a public dataset called MoNuSeg.
+Dialogue: 0,0:01:26.44,0:01:30.45,Bilingual,,0,0,0,,它有三十张官方训练图像，我们用了其中二十三张\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It has thirty official training images, and we used twenty-three of them.
+Dialogue: 0,0:01:30.60,0:01:35.32,Bilingual,,0,0,0,,我们把它们切成 128 像素见方的小块\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We cut them into small square patches, 128 pixels wide.
+Dialogue: 0,0:01:35.32,0:01:39.77,Bilingual,,0,0,0,,256 块用于训练，64 块用于验证\N{\fs30\fnInter\c&H00C9C9C9&\bord0}256 patches are for training, and 64 for validation.
+Dialogue: 0,0:01:39.93,0:01:46.22,Bilingual,,0,0,0,,这 64 块验证图里共有 384 个细胞核，来自四位训练中从未出现的病人\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The 64 validation patches hold 384 nuclei, from four patients never seen in training.
+Dialogue: 0,0:01:46.22,0:01:50.21,Bilingual,,0,0,0,,除非另有说明，结果都在它们上面测得\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Unless we say otherwise, results are measured on them.
+Dialogue: 0,0:01:50.21,0:01:53.10,Bilingual,,0,0,0,,官方测试集从未动用\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The official test set is never touched.
+Dialogue: 0,0:01:56.80,0:01:58.60,Bilingual,,0,0,0,,模型是怎么找到它们的？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}How does the model find them?
+Dialogue: 0,0:01:58.70,0:02:00.42,Bilingual,,0,0,0,,其实是两个模型搭档干活\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Two models work as a pair.
+Dialogue: 0,0:02:00.47,0:02:05.10,Bilingual,,0,0,0,,“指点者”是一个视觉语言模型 Qwen，有九十亿参数\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The pointer is a vision-language model, Qwen, with nine billion parameters.
+Dialogue: 0,0:02:05.42,0:02:07.42,Bilingual,,0,0,0,,它看着这块图，写出一段文字\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It looks at the patch and writes text.
+Dialogue: 0,0:02:07.77,0:02:10.75,Bilingual,,0,0,0,,对每个细胞核，它写出一个框和一个点\N{\fs30\fnInter\c&H00C9C9C9&\bord0}For each nucleus, it writes a box and a point,
+Dialogue: 0,0:02:10.75,0:02:13.80,Bilingual,,0,0,0,,用的是 0 到 1000 网格上的数字\N{\fs30\fnInter\c&H00C9C9C9&\bord0}as numbers on a grid from zero to one thousand.
+Dialogue: 0,0:02:14.12,0:02:16.00,Bilingual,,0,0,0,,每个回答最多八个目标\N{\fs30\fnInter\c&H00C9C9C9&\bord0}At most eight objects per answer.
+Dialogue: 0,0:02:16.17,0:02:19.22,Bilingual,,0,0,0,,“描边者”是分割模型 SAM\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The tracer is SAM, a segmentation model.
+Dialogue: 0,0:02:19.54,0:02:22.40,Bilingual,,0,0,0,,给它一个框和一个点，它就描出一条轮廓\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Give it a box and a point, and it traces an outline.
+Dialogue: 0,0:02:22.72,0:02:27.05,Bilingual,,0,0,0,,这是一个真实的框和点，以及 SAM 据此画出的轮廓\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Here is one real box and point, and the outline SAM drew from them.
+Dialogue: 0,0:02:27.20,0:02:29.68,Bilingual,,0,0,0,,SAM 是冻结的，我们从不训练它\N{\fs30\fnInter\c&H00C9C9C9&\bord0}SAM is frozen. We never train it.
+Dialogue: 0,0:02:29.68,0:02:35.46,Bilingual,,0,0,0,,只有指点者语言层上的一个小适配器在学习：秩为 16 的 LoRA\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Only a small adapter on the pointer's language layers learns: a rank-16 LoRA.
+Dialogue: 0,0:02:35.63,0:02:39.58,Bilingual,,0,0,0,,所以，这个故事里的每一次进步，都是指点者学会了该往哪里指\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So every improvement in this story is the pointer learning where to point.
+Dialogue: 0,0:02:39.73,0:02:46.85,Bilingual,,0,0,0,,做个小练习：在 0 到 1000 的网格上，模型写了一个从 500 到 600 的框\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A quick check. On the zero to one thousand grid, the model writes a box from 500 to 600.
+Dialogue: 0,0:02:46.85,0:02:49.68,Bilingual,,0,0,0,,它在 128 像素的图上落在哪里？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Where is that on a 128-pixel patch?
+Dialogue: 0,0:02:50.83,0:02:58.41,Bilingual,,0,0,0,,乘以 128 再除以 1000：它从第 64 像素延伸到第 76.8 像素\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Multiply by 128 over 1000. It runs from pixel 64 to pixel 76.8.
+Dialogue: 0,0:03:00.97,0:03:02.84,Bilingual,,0,0,0,,那么，一个回答怎么打分？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Now, how do we score an answer?
+Dialogue: 0,0:03:03.16,0:03:05.87,Bilingual,,0,0,0,,一切都从一个概念开始：重叠\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Everything starts with one idea: overlap.
+Dialogue: 0,0:03:06.03,0:03:08.32,Bilingual,,0,0,0,,拿模型的框和真实的框来比\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Take the model's box and the true box.
+Dialogue: 0,0:03:08.64,0:03:12.34,Bilingual,,0,0,0,,重叠分数叫 IoU：两者共有的面积\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The overlap score, called I-o-U, is the area they share,
+Dialogue: 0,0:03:12.34,0:03:15.19,Bilingual,,0,0,0,,除以两者合起来覆盖的面积\N{\fs30\fnInter\c&H00C9C9C9&\bord0}divided by the area that either one covers.
+Dialogue: 0,0:03:15.33,0:03:19.62,Bilingual,,0,0,0,,完全相同的两个框得 1 分，互不接触的两个框得 0 分\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Identical boxes score one. Boxes that don't touch score zero.
+Dialogue: 0,0:03:19.80,0:03:24.19,Bilingual,,0,0,0,,如果一个框和某个细胞核的 IoU 超过 0.5，就算命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}If a box's overlap with a nucleus is above one half, we call it a hit.
+Dialogue: 0,0:03:24.51,0:03:27.31,Bilingual,,0,0,0,,每个细胞核只能被一个框认领\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Each nucleus can be claimed by only one box.
+Dialogue: 0,0:03:27.47,0:03:33.33,Bilingual,,0,0,0,,没有匹配到任何细胞核的框，是误报；没有被任何框匹配到的细胞核，是漏检\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A box that matches no nucleus is a false alarm. A nucleus that no box matched is a miss.
+Dialogue: 0,0:03:35.97,0:03:39.85,Bilingual,,0,0,0,,这是一个真实的回答，在一块有三个细胞核的验证图上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Here is a real answer, on a validation patch with three nuclei.
+Dialogue: 0,0:03:40.17,0:03:41.97,Bilingual,,0,0,0,,模型画了四个框\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The model drew four boxes.
+Dialogue: 0,0:03:42.10,0:03:47.07,Bilingual,,0,0,0,,其中两个是命中，IoU 分别是 0.69 和 0.65\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Two are hits, with overlaps of 0.69 and 0.65.
+Dialogue: 0,0:03:47.23,0:03:51.06,Bilingual,,0,0,0,,有一个框落在一团没有标注细胞核的淡色斑块上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}One box sits on a pale blob where no nucleus is marked.
+Dialogue: 0,0:03:51.06,0:03:53.91,Bilingual,,0,0,0,,IoU 为 0：一个单纯的误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Its overlap is zero: a plain false alarm.
+Dialogue: 0,0:03:54.07,0:03:56.20,Bilingual,,0,0,0,,这一个很有意思\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And this one is interesting.
+Dialogue: 0,0:03:56.20,0:04:02.13,Bilingual,,0,0,0,,它盖住了细胞核的一部分，但 IoU 只有 0.41，不够算命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It partly covers a nucleus, but its overlap is only 0.41. Not enough to count.
+Dialogue: 0,0:04:02.13,0:04:03.93,Bilingual,,0,0,0,,我们管它叫“擦边”\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We call it a near-miss.
+Dialogue: 0,0:04:04.03,0:04:07.36,Bilingual,,0,0,0,,停下来想一想：一个擦边会被惩罚几次？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pause and think. How many times is a near-miss punished?
+Dialogue: 0,0:04:08.73,0:04:14.37,Bilingual,,0,0,0,,两次。这个框算一次误报，而它下面的细胞核仍然算漏检\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Twice. The box is a false alarm, and the nucleus underneath still counts as missed.
+Dialogue: 0,0:04:14.53,0:04:18.10,Bilingual,,0,0,0,,所以这个回答是：两个命中、两个误报、一个漏检\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So this answer has two hits, two false alarms and one miss.
+Dialogue: 0,0:04:18.42,0:04:23.22,Bilingual,,0,0,0,,改用 SAM 的轮廓来评分，计数结果也一样\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Scored with SAM's outlines instead of boxes, the counts come out the same.
+Dialogue: 0,0:04:25.10,0:04:28.74,Bilingual,,0,0,0,,为了把命中、误报和漏检合成一个数字\N{\fs30\fnInter\c&H00C9C9C9&\bord0}To turn hits, false alarms and misses into one number,
+Dialogue: 0,0:04:28.74,0:04:31.37,Bilingual,,0,0,0,,这个领域用的是全景质量，简称 PQ\N{\fs30\fnInter\c&H00C9C9C9&\bord0}the field uses panoptic quality, or PQ.
+Dialogue: 0,0:04:31.69,0:04:33.49,Bilingual,,0,0,0,,开头谜题里的分数就是它\N{\fs30\fnInter\c&H00C9C9C9&\bord0}That was the score in our puzzle.
+Dialogue: 0,0:04:33.57,0:04:35.37,Bilingual,,0,0,0,,它是两部分的乘积\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It multiplies two parts.
+Dialogue: 0,0:04:35.44,0:04:39.09,Bilingual,,0,0,0,,检测质量 DQ 问的是：你找对东西了吗？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Detection quality, DQ, asks: did you find the right things?
+Dialogue: 0,0:04:39.27,0:04:44.77,Bilingual,,0,0,0,,DQ 等于命中数，除以“命中数 + 误报数的一半 + 漏检数的一半”\N{\fs30\fnInter\c&H00C9C9C9&\bord0}DQ is the hits, divided by the hits plus half the false alarms plus half the misses.
+Dialogue: 0,0:04:44.93,0:04:49.46,Bilingual,,0,0,0,,分割质量 SQ 问的是：对于命中的那些，轮廓画得有多好？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Segmentation quality, SQ, asks: for the hits, how good are the outlines?
+Dialogue: 0,0:04:49.78,0:04:51.52,Bilingual,,0,0,0,,它就是这些配对的平均 IoU\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It is their average overlap.
+Dialogue: 0,0:04:51.57,0:04:55.11,Bilingual,,0,0,0,,我们在一整张验证图像上算一遍\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Let's run it on one whole validation image.
+Dialogue: 0,0:04:55.11,0:04:59.23,Bilingual,,0,0,0,,模型一块一块地处理，画出 313 个轮廓\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Working tile by tile, the model drew 313 outlines.
+Dialogue: 0,0:04:59.23,0:05:01.79,Bilingual,,0,0,0,,参考标注里有 359 个细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The reference marks 359 nuclei.
+Dialogue: 0,0:05:01.93,0:05:06.75,Bilingual,,0,0,0,,也就是 283 个命中、30 个误报、76 个漏检\N{\fs30\fnInter\c&H00C9C9C9&\bord0}That is 283 hits, 30 false alarms and 76 misses.
+Dialogue: 0,0:05:07.07,0:05:12.52,Bilingual,,0,0,0,,DQ = 283 / 336 = 0.842\N{\fs30\fnInter\c&H00C9C9C9&\bord0}DQ is 283 over 336: 0.842.
+Dialogue: 0,0:05:12.67,0:05:16.87,Bilingual,,0,0,0,,命中的轮廓与真实轮廓的平均 IoU 是 0.732\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The hits overlap the truth by 0.732 on average.
+Dialogue: 0,0:05:17.19,0:05:20.54,Bilingual,,0,0,0,,两者相乘，PQ = 0.616\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Multiply, and PQ is 0.616.
+Dialogue: 0,0:05:20.70,0:05:25.12,Bilingual,,0,0,0,,从这里开始，PQ 指 64 块验证图的平均值\N{\fs30\fnInter\c&H00C9C9C9&\bord0}From here on, PQ is averaged over the 64 validation patches,
+Dialogue: 0,0:05:25.12,0:05:28.66,Bilingual,,0,0,0,,每块图只用一个贪心解码的回答，不含随机性\N{\fs30\fnInter\c&H00C9C9C9&\bord0}with one greedy answer per patch: no randomness.
+Dialogue: 0,0:05:32.53,0:05:34.37,Bilingual,,0,0,0,,PQ 评判的是一个回答\N{\fs30\fnInter\c&H00C9C9C9&\bord0}PQ judges one answer.
+Dialogue: 0,0:05:34.69,0:05:38.31,Bilingual,,0,0,0,,但我们还可以问另一个问题：这个模型到底能找到哪些？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But we can ask a different question: what can the model find at all?
+Dialogue: 0,0:05:38.47,0:05:41.86,Bilingual,,0,0,0,,在温度为 1 的设置下，对同一块图采样十六次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Sample the same patch sixteen times, at temperature one.
+Dialogue: 0,0:05:42.18,0:05:44.08,Bilingual,,0,0,0,,每次尝试都略有不同\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Each try comes out a little different.
+Dialogue: 0,0:05:44.23,0:05:49.57,Bilingual,,0,0,0,,在开头那块谜题图上，五个细胞核分别被命中了 10、15、4、1、1 次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On our puzzle patch, the five nuclei were hit 10, 15, 4, 1 and 1 times.
+Dialogue: 0,0:05:49.89,0:05:51.79,Bilingual,,0,0,0,,连最难的那两个也各被找到过一次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Even the rare ones were found once.
+Dialogue: 0,0:05:51.93,0:05:55.73,Bilingual,,0,0,0,,只要十六次里有任何一次命中某个细胞核，它就算被覆盖\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A nucleus counts as covered if any of the sixteen tries hits it.
+Dialogue: 0,0:05:56.05,0:06:00.47,Bilingual,,0,0,0,,覆盖率就是全部 384 个细胞核里被覆盖的比例\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Coverage is the share of all 384 nuclei that are covered.
+Dialogue: 0,0:06:00.63,0:06:05.47,Bilingual,,0,0,0,,停一下想想：随机尝试一次能找到 42.8% 的细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pause on this. One random try finds 42.8 percent of the nuclei.
+Dialogue: 0,0:06:05.47,0:06:08.31,Bilingual,,0,0,0,,你觉得十六次能找到多少？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}What do you think sixteen tries find?
+Dialogue: 0,0:06:09.47,0:06:14.95,Bilingual,,0,0,0,,两次找到 55.8%，八次 73.1%\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Two tries find 55.8 percent, eight find 73.1,
+Dialogue: 0,0:06:14.95,0:06:20.56,Bilingual,,0,0,0,,十六次 78.9%，也就是 384 个里的 303 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and sixteen find 78.9 percent: 303 of the 384.
+Dialogue: 0,0:06:20.73,0:06:25.09,Bilingual,,0,0,0,,请把两者分清：PQ 用一个回答、用 SAM 的轮廓\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Keep the two apart. PQ: one answer, SAM's outlines.
+Dialogue: 0,0:06:25.09,0:06:28.24,Bilingual,,0,0,0,,覆盖率用十六次尝试、用框的重叠\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Coverage: sixteen tries, box overlap.
+Dialogue: 0,0:06:30.77,0:06:33.60,Bilingual,,0,0,0,,有了评分方法，我们来回顾这个项目\N{\fs30\fnInter\c&H00C9C9C9&\bord0}With scoring in hand, let's walk through the project.
+Dialogue: 0,0:06:33.92,0:06:36.06,Bilingual,,0,0,0,,它始于 9 月 27 日\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It began on September 27.
+Dialogue: 0,0:06:36.23,0:06:39.65,Bilingual,,0,0,0,,第一个想法最大胆：跳过监督训练\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The first idea was the boldest: skip supervised training,
+Dialogue: 0,0:06:39.65,0:06:43.66,Bilingual,,0,0,0,,直接从基础模型出发，用强化学习来学\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and learn with reinforcement learning straight from the base model.
+Dialogue: 0,0:06:43.83,0:06:52.20,Bilingual,,0,0,0,,10 月 9 日，一次 50 步的试验把 PQ 从 0.013 变成了 0.013\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On October 9, a pilot run of 50 steps moved PQ from 0.013 to 0.013.
+Dialogue: 0,0:06:52.52,0:06:57.55,Bilingual,,0,0,0,,毫无变化。10 月 16 日的几次通宵训练也好不了多少\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Nothing. Overnight runs on October 16 did little better.
+Dialogue: 0,0:06:57.55,0:07:05.00,Bilingual,,0,0,0,,最好的最终模型 PQ 只有 0.046，384 个细胞核里最多只匹配到 12 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The best final model reached a PQ of 0.046, and matched at most 12 of the 384 nuclei.
+Dialogue: 0,0:07:05.17,0:07:11.59,Bilingual,,0,0,0,,原因很简单：模型每块图大约只写一个目标，而一块图平均有六个细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The reason was simple. The models wrote about one object per patch, when a patch holds six nuclei
+Dialogue: 0,0:07:11.59,0:07:15.30,Bilingual,,0,0,0,,强化学习没法奖励模型从未尝试过的东西\N{\fs30\fnInter\c&H00C9C9C9&\bord0}on average. RL cannot reward what the model never tries.
+Dialogue: 0,0:07:18.37,0:07:21.05,Bilingual,,0,0,0,,于是下一步是监督微调\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So the next step was supervised fine-tuning:
+Dialogue: 0,0:07:21.05,0:07:25.07,Bilingual,,0,0,0,,把真实的框和点给模型看，教会它输出格式\N{\fs30\fnInter\c&H00C9C9C9&\bord0}show the model the true boxes and points, and teach it the format.
+Dialogue: 0,0:07:25.23,0:07:33.11,Bilingual,,0,0,0,,10 月 17 日，一个更新的 90 亿参数模型从 0.038 升到 0.375\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On October 17, a newer nine-billion model went from 0.038 to 0.375.
+Dialogue: 0,0:07:33.11,0:07:39.46,Bilingual,,0,0,0,,270 亿参数的模型从 0.158 升到 0.429\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A twenty-seven-billion model went from 0.158 to 0.429.
+Dialogue: 0,0:07:39.63,0:07:41.18,Bilingual,,0,0,0,,接下来是分辨率\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Next, resolution.
+Dialogue: 0,0:07:41.23,0:07:47.56,Bilingual,,0,0,0,,128 像素的小图会先放大，再交给视觉编码器\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The 128-pixel patch is enlarged before the vision encoder sees it:
+Dialogue: 0,0:07:47.56,0:07:53.80,Bilingual,,0,0,0,,放大到 224 像素时是 7×7 个 token，放大到 448 像素时是 14×14 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}seven by seven tokens at 224 pixels, fourteen by fourteen at 448.
+Dialogue: 0,0:07:53.97,0:08:00.20,Bilingual,,0,0,0,,用同样的配方、放大到 448 像素，PQ 升到了 0.450\N{\fs30\fnInter\c&H00C9C9C9&\bord0}With the same recipe at 448 pixels, PQ rose to 0.450.
+Dialogue: 0,0:08:00.52,0:08:03.14,Bilingual,,0,0,0,,这就是我们的强起点，Night 1 从这里开始\N{\fs30\fnInter\c&H00C9C9C9&\bord0}This is our strong start, where Night 1 begins.
+Dialogue: 0,0:08:03.30,0:08:05.10,Bilingual,,0,0,0,,那么上限在哪里？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And how far could this go?
+Dialogue: 0,0:08:05.18,0:08:10.78,Bilingual,,0,0,0,,把真实的框和点直接交给同一个冻结的 SAM\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Give the same frozen SAM the true boxes and points,
+Dialogue: 0,0:08:10.78,0:08:16.61,Bilingual,,0,0,0,,PQ 能达到 0.773，384 个里匹配到 372 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and PQ reaches 0.773, with 372 of 384 nuclei matched.
+Dialogue: 0,0:08:16.77,0:08:18.49,Bilingual,,0,0,0,,所以描边者没问题\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So the tracer is fine.
+Dialogue: 0,0:08:18.54,0:08:24.64,Bilingual,,0,0,0,,0.450 和 0.773 之间的差距，出在“指”上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The gap between 0.450 and 0.773 is in the pointing.
+Dialogue: 0,0:08:28.57,0:08:31.64,Bilingual,,0,0,0,,现在强化学习有了可以施展的基础\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Now reinforcement learning has something to work with.
+Dialogue: 0,0:08:31.96,0:08:33.79,Bilingual,,0,0,0,,我们用的方法叫 GRPO\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The method is called GRPO.
+Dialogue: 0,0:08:33.97,0:08:38.00,Bilingual,,0,0,0,,对每一块训练图，模型在温度 1 下尝试八次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}For each training patch, the model makes eight tries, at temperature one.
+Dialogue: 0,0:08:38.17,0:08:43.48,Bilingual,,0,0,0,,每次尝试都会得到一个奖励，它通过比较 SAM 的轮廓与真实轮廓算出来\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Each try earns a reward, computed by comparing SAM's outlines with the true ones.
+Dialogue: 0,0:08:43.63,0:08:46.82,Bilingual,,0,0,0,,然后，每次尝试都和本组的平均值比较\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Then each try is compared with its group's average.
+Dialogue: 0,0:08:46.82,0:08:49.95,Bilingual,,0,0,0,,比平均好，就让这个回答更可能出现\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Better than average: make that answer more likely.
+Dialogue: 0,0:08:49.95,0:08:51.75,Bilingual,,0,0,0,,比平均差，就让它更不可能出现\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Worse: make it less likely.
+Dialogue: 0,0:08:51.80,0:08:55.13,Bilingual,,0,0,0,,一根短短的“缰绳”（KL 约束）让模型不要离监督训练的起点太远\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A small leash keeps the model close to its supervised start.
+Dialogue: 0,0:08:55.30,0:08:56.68,Bilingual,,0,0,0,,关键在这里\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Here is the catch.
+Dialogue: 0,0:08:56.73,0:09:00.94,Bilingual,,0,0,0,,停下来想一想：如果八次尝试没有一次命中某个细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pause and think: if none of the eight tries ever hits some nucleus,
+Dialogue: 0,0:09:00.94,0:09:02.77,Bilingual,,0,0,0,,GRPO 能从它身上学到什么？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}what can GRPO learn about it?
+Dialogue: 0,0:09:03.83,0:09:09.00,Bilingual,,0,0,0,,什么也学不到。每次尝试都以同样的方式错过了它，没有差异，也就无从学起\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Nothing. Every try missed it in the same way, so there is no difference to learn from.
+Dialogue: 0,0:09:11.00,0:09:12.74,Bilingual,,0,0,0,,那么强化学习到底做了什么？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So what did RL do?
+Dialogue: 0,0:09:12.79,0:09:16.34,Bilingual,,0,0,0,,我们拿一个公平的对照来比，叫“匹配 SFT”\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We compared it with a fair control we call matched SFT:
+Dialogue: 0,0:09:16.34,0:09:20.98,Bilingual,,0,0,0,,同样的起点、同样长的训练，只是换成继续做监督学习\N{\fs30\fnInter\c&H00C9C9C9&\bord0}the same start, trained just as long, but with more supervised learning.
+Dialogue: 0,0:09:21.13,0:09:27.20,Bilingual,,0,0,0,,这批最早的实验从 224 像素的模型出发\N{\fs30\fnInter\c&H00C9C9C9&\bord0}These first runs started from the 224-pixel model.
+Dialogue: 0,0:09:27.20,0:09:30.72,Bilingual,,0,0,0,,用 PQ 作奖励的强化学习在第 200 步\N{\fs30\fnInter\c&H00C9C9C9&\bord0}RL with the PQ reward reached
+Dialogue: 0,0:09:30.72,0:09:35.58,Bilingual,,0,0,0,,和第 400 步达到 PQ 0.470 和 0.479\N{\fs30\fnInter\c&H00C9C9C9&\bord0}PQ 0.470 and 0.479 at steps 200 and 400.
+Dialogue: 0,0:09:35.58,0:09:39.95,Bilingual,,0,0,0,,匹配 SFT 是 0.406 和 0.419\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Matched SFT reached 0.406 and 0.419.
+Dialogue: 0,0:09:40.10,0:09:45.95,Bilingual,,0,0,0,,但看看提升来自哪里：第 400 步时，强化学习命中 209 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But look where the gain came from. At step 400: RL 209 hits,
+Dialogue: 0,0:09:45.95,0:09:47.51,Bilingual,,0,0,0,,匹配 SFT 命中 208 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}matched SFT 208.
+Dialogue: 0,0:09:47.51,0:09:53.65,Bilingual,,0,0,0,,误报是 62 对 135。 命中一样多，误报只有一半\N{\fs30\fnInter\c&H00C9C9C9&\bord0}False alarms: 62 against 135. Same hits, half the false alarms.
+Dialogue: 0,0:09:53.80,0:09:58.88,Bilingual,,0,0,0,,270 亿参数的模型在六组配对实验中讲的是同一个故事\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The twenty-seven-billion model told the same story in six matched pairs:
+Dialogue: 0,0:09:58.88,0:10:03.18,Bilingual,,0,0,0,,命中数变化在 -20 到 +11 之间，没有稳定的提升\N{\fs30\fnInter\c&H00C9C9C9&\bord0}hits changed by minus 20 to plus 11, with no consistent gain,
+Dialogue: 0,0:10:03.18,0:10:05.72,Bilingual,,0,0,0,,误报在每一组里都减少了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and false alarms fell in every pair.
+Dialogue: 0,0:10:05.90,0:10:10.80,Bilingual,,0,0,0,,为什么？ 在一次用三个数据集混合训练的 270 亿参数实验早期\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Why? Early in a twenty-seven-billion run on a three-dataset mix,
+Dialogue: 0,0:10:10.80,0:10:17.31,Bilingual,,0,0,0,,19.7% 的细胞核在八次尝试里一次都没被命中，它们不提供任何信号\N{\fs30\fnInter\c&H00C9C9C9&\bord0}19.7 percent of nuclei were never hit by any of the eight tries. They gave no signal.
+Dialogue: 0,0:10:17.47,0:10:21.02,Bilingual,,0,0,0,,而多画的一个框，只有 30% 的时候是命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And an extra box was a hit only 30 percent of the time,
+Dialogue: 0,0:10:21.02,0:10:25.10,Bilingual,,0,0,0,,其余都是误报，平均下来几乎得不到奖励\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and a false alarm the rest. On average it earned about nothing.
+Dialogue: 0,0:10:25.10,0:10:29.76,Bilingual,,0,0,0,,于是强化学习学会了把框放得更准，而不是去找新的细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So RL learned to place its boxes more carefully, not to find new nuclei.
+Dialogue: 0,0:10:29.93,0:10:32.04,Bilingual,,0,0,0,,这就是我们到 11 月中旬为止的结论\N{\fs30\fnInter\c&H00C9C9C9&\bord0}That was our story by mid-November.
+Dialogue: 0,0:10:32.36,0:10:34.46,Bilingual,,0,0,0,,Night 1 对它做了一次更严格的检验\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Night 1 put it to a sharper test.
+Dialogue: 0,0:10:39.07,0:10:42.35,Bilingual,,0,0,0,,Night 1 从 11 月 26 日跑到 27 日\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Night 1 ran from November 26 to 27.
+Dialogue: 0,0:10:42.67,0:10:47.43,Bilingual,,0,0,0,,它要回答的问题是：强化学习是在增加真本事，还是只让模型变得更挑剔？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Its question: is RL adding real skill, or only making the model pickier?
+Dialogue: 0,0:10:47.60,0:10:50.55,Bilingual,,0,0,0,,要区分这两者，我们需要一种完全\N{\fs30\fnInter\c&H00C9C9C9&\bord0}To tell those apart, we need a way to make the start
+Dialogue: 0,0:10:50.55,0:10:52.93,Bilingual,,0,0,0,,不训练、就能让起点模型变挑剔的办法\N{\fs30\fnInter\c&H00C9C9C9&\bord0}model pickier without any training at all.
+Dialogue: 0,0:10:53.25,0:10:54.52,Bilingual,,0,0,0,,投票就可以做到\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Voting does that.
+Dialogue: 0,0:10:54.57,0:10:58.92,Bilingual,,0,0,0,,拿起点模型在一块图上的十六次尝试，把所有的框放在一起\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Take the start model's sixteen tries on a patch, and pool all their boxes.
+Dialogue: 0,0:10:59.07,0:11:03.33,Bilingual,,0,0,0,,互相重叠的框组成一组，票数就是有几次尝试画了它\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Boxes that overlap form a group, and its vote is how many tries drew it.
+Dialogue: 0,0:11:03.65,0:11:07.81,Bilingual,,0,0,0,,这里，这个细胞核得了 15 票，这几个颜色淡的只有几票\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Here, this nucleus got 15 votes, and these pale ones only a few.
+Dialogue: 0,0:11:08.17,0:11:12.30,Bilingual,,0,0,0,,现在设一个门槛 m：只保留至少有 m 票的组\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Now set a bar, m. Keep only groups with at least m votes.
+Dialogue: 0,0:11:12.30,0:11:14.76,Bilingual,,0,0,0,,门槛高，只留下几个很有把握的框\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A high bar keeps a few sure boxes.
+Dialogue: 0,0:11:14.76,0:11:16.72,Bilingual,,0,0,0,,门槛低，什么都留下\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A low bar keeps everything.
+Dialogue: 0,0:11:16.90,0:11:21.10,Bilingual,,0,0,0,,在全部 64 块图上，把门槛从 16 一路降到 1\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Sweep the bar from sixteen down to one, over all 64 patches,
+Dialogue: 0,0:11:21.10,0:11:24.32,Bilingual,,0,0,0,,每次都数一数命中和误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and count the hits and false alarms each time.
+Dialogue: 0,0:11:24.50,0:11:29.43,Bilingual,,0,0,0,,m = 16 时，28 个命中、2 个误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}At m equals 16: 28 hits, 2 false alarms.
+Dialogue: 0,0:11:29.43,0:11:33.37,Bilingual,,0,0,0,,m = 5 时，226 个命中、82 个误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}At 5: 226 hits, 82 false alarms.
+Dialogue: 0,0:11:33.37,0:11:38.05,Bilingual,,0,0,0,,m = 1 时，282 个命中，却有 1749 个误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}At 1: 282 hits, but 1749 false alarms.
+Dialogue: 0,0:11:38.20,0:11:43.49,Bilingual,,0,0,0,,这就是起点模型的投票曲线：只靠变严或变松，它最多能做到哪里\N{\fs30\fnInter\c&H00C9C9C9&\bord0}That is the start's vote curve: the best it can do just by being stricter or looser.
+Dialogue: 0,0:11:43.49,0:11:48.40,Bilingual,,0,0,0,,训练后模型的单个回答是图上的一个点：横轴是误报，纵轴是命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A trained model's single answer is a point here: false alarms across, hits up.
+Dialogue: 0,0:11:48.40,0:11:51.10,Bilingual,,0,0,0,,落在曲线上，只是变挑剔了的起点\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On the curve, it is the start made pickier.
+Dialogue: 0,0:11:51.10,0:11:54.69,Bilingual,,0,0,0,,落在曲线上方，同样的误报下命中更多，那才是真本事\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Above it, more hits at the same false alarms: real skill.
+Dialogue: 0,0:11:58.80,0:12:00.80,Bilingual,,0,0,0,,停一下，猜一猜：强化学习训练出的模型\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pause, and make a guess.
+Dialogue: 0,0:12:00.80,0:12:04.11,Bilingual,,0,0,0,,会落在曲线上、曲线上方，还是曲线下方？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Will the RL models land on the curve, above it, or below it?
+Dialogue: 0,0:12:05.27,0:12:12.21,Bilingual,,0,0,0,,先看起点模型自己的单个回答：231 个命中、127 个误报，在曲线上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}First, the start's own single answer: 231 hits and 127 false alarms. On the curve.
+Dialogue: 0,0:12:12.21,0:12:17.88,Bilingual,,0,0,0,,强化学习模型落在这里：误报更少，沿着曲线往下滑\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The RL models land here: fewer false alarms, sliding down along it.
+Dialogue: 0,0:12:18.03,0:12:20.84,Bilingual,,0,0,0,,把之前六次强化学习合起来\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pooled over six earlier RL runs,
+Dialogue: 0,0:12:20.84,0:12:24.87,Bilingual,,0,0,0,,离曲线的距离是 -7.8 个命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}the distance from the curve is minus 7.8 hits,
+Dialogue: 0,0:12:24.87,0:12:30.92,Bilingual,,0,0,0,,95% 置信区间从 -20.2 到 +3.7，在曲线上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}with a 95 percent interval from minus 20.2 to plus 3.7. On the curve.
+Dialogue: 0,0:12:30.92,0:12:33.12,Bilingual,,0,0,0,,匹配 SFT 也在曲线上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Matched SFT is on it too.
+Dialogue: 0,0:12:33.27,0:12:36.57,Bilingual,,0,0,0,,只有一次实验略高于曲线，+14.2\N{\fs30\fnInter\c&H00C9C9C9&\bord0}One run sits slightly above, at plus 14.2.
+Dialogue: 0,0:12:36.89,0:12:40.09,Bilingual,,0,0,0,,它换一个随机种子重跑的那次在曲线上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Its repeat with another random seed is on the curve,
+Dialogue: 0,0:12:40.09,0:12:43.23,Bilingual,,0,0,0,,而且这个差距落在我们事先定好的区间之内\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and the gap is inside the band we fixed in advance.
+Dialogue: 0,0:12:43.40,0:12:46.50,Bilingual,,0,0,0,,每个回答也相当于某个票数门槛\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Each answer also behaves like some vote bar:
+Dialogue: 0,0:12:46.50,0:12:50.38,Bilingual,,0,0,0,,这个门槛保留下来的细胞核，和它找到的最吻合\N{\fs30\fnInter\c&H00C9C9C9&\bord0}the bar whose kept nuclei best match the ones it found.
+Dialogue: 0,0:12:50.38,0:12:54.96,Bilingual,,0,0,0,,起点模型相当于门槛 4，大多数强化学习模型相当于门槛 6\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The start behaves like a bar of 4. Most RL runs, like a bar of 6.
+Dialogue: 0,0:12:55.13,0:13:00.33,Bilingual,,0,0,0,,所以在这个强起点上，强化学习的作用主要像一个学出来的置信度阈值\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So at this strong start, RL acts mostly like a learned confidence threshold.
+Dialogue: 0,0:13:00.33,0:13:02.13,Bilingual,,0,0,0,,更严格，而不是更聪明\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Stricter, not smarter.
+Dialogue: 0,0:13:04.60,0:13:08.58,Bilingual,,0,0,0,,我们的强化学习奖励里有一个旋钮：误报框的价格 λ\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Our RL reward has a dial: the price of a false box, lambda.
+Dialogue: 0,0:13:08.58,0:13:13.44,Bilingual,,0,0,0,,奖励把命中的 IoU 加起来，每个误报减去 λ\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The reward sums the hits' overlaps and subtracts lambda per false alarm.
+Dialogue: 0,0:13:13.44,0:13:15.27,Bilingual,,0,0,0,,漏检没有额外惩罚\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A miss costs nothing extra.
+Dialogue: 0,0:13:15.43,0:13:21.22,Bilingual,,0,0,0,,加上 Night 1 之前的两次实验，我们一共有四种价格\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Counting Night 1 and the two runs just before it, we have four prices,
+Dialogue: 0,0:13:21.22,0:13:26.75,Bilingual,,0,0,0,,从 0.08 到 1.0，随机种子为 42，部分又用种子 43 重跑了一次\N{\fs30\fnInter\c&H00C9C9C9&\bord0}from 0.08 to 1.0, with random seed 42, and some again with seed 43.
+Dialogue: 0,0:13:26.75,0:13:31.13,Bilingual,,0,0,0,,停一下：价格升高时，覆盖率会怎样？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pause. What happens to coverage as the price goes up?
+Dialogue: 0,0:13:32.10,0:13:33.14,Bilingual,,0,0,0,,它下降了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It falls.
+Dialogue: 0,0:13:33.14,0:13:40.22,Bilingual,,0,0,0,,最便宜时两个种子分别是 0.753 和 0.789\N{\fs30\fnInter\c&H00C9C9C9&\bord0}From 0.753 and 0.789 for the two seeds at the cheapest price,
+Dialogue: 0,0:13:40.22,0:13:44.39,Bilingual,,0,0,0,,最贵时降到 0.690\N{\fs30\fnInter\c&H00C9C9C9&\bord0}down to 0.690 at the most expensive.
+Dialogue: 0,0:13:44.39,0:13:46.71,Bilingual,,0,0,0,,起点是 0.789\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The start had 0.789.
+Dialogue: 0,0:13:46.87,0:13:53.78,Bilingual,,0,0,0,,与此同时，不同价格之间 PQ 几乎不变：全在 0.464 到 0.493 之间\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Meanwhile, PQ barely moves between prices: all between 0.464 and 0.493,
+Dialogue: 0,0:13:53.78,0:14:00.39,Bilingual,,0,0,0,,都高于起点的 0.450，其中六个里有四个超过了噪声门槛\N{\fs30\fnInter\c&H00C9C9C9&\bord0}above the start's 0.450, four of the six by more than our noise bar.
+Dialogue: 0,0:14:00.71,0:14:04.44,Bilingual,,0,0,0,,PQ 相对起点上升，只是在不同价格之间持平\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So PQ rises over the start, but is flat across prices.
+Dialogue: 0,0:14:04.60,0:14:07.76,Bilingual,,0,0,0,,这个旋钮在训练图上很灵敏\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The dial is strong on training patches.
+Dialogue: 0,0:14:07.76,0:14:10.19,Bilingual,,0,0,0,,在新图上却不对称\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On new patches it is lopsided:
+Dialogue: 0,0:14:10.19,0:14:15.95,Bilingual,,0,0,0,,和常用价格 0.25 相比，降价多出 38 到 40 个框\N{\fs30\fnInter\c&H00C9C9C9&\bord0}compared with our usual price, 0.25, going cheaper adds 38 to 40 boxes,
+Dialogue: 0,0:14:15.95,0:14:18.70,Bilingual,,0,0,0,,最高价却只少了 11 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}but the top price removes only 11.
+Dialogue: 0,0:14:18.87,0:14:22.09,Bilingual,,0,0,0,,我们的解读：误报框的价格，其实是一个覆盖率旋钮\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Our reading: the false-box price is a coverage dial.
+Dialogue: 0,0:14:25.63,0:14:27.96,Bilingual,,0,0,0,,那么，强化学习到底丢掉了多少覆盖率？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So how much coverage does RL give up?
+Dialogue: 0,0:14:28.28,0:14:29.85,Bilingual,,0,0,0,,这会不会只是噪声？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And is that just noise?
+Dialogue: 0,0:14:29.90,0:14:33.72,Bilingual,,0,0,0,,先看噪声：用新的随机种子给起点模型重新采样\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Noise first. Re-sample the start with a new seed,
+Dialogue: 0,0:14:33.72,0:14:39.18,Bilingual,,0,0,0,,覆盖率只下降 0.013，置信区间包含 0\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and coverage drops by just 0.013, with an interval that includes zero.
+Dialogue: 0,0:14:39.33,0:14:45.46,Bilingual,,0,0,0,,价格 0.25 的强化学习，在种子 42 和 43 下\N{\fs30\fnInter\c&H00C9C9C9&\bord0}RL at price 0.25 sits 0.076 and 0.044 below the start's coverage, in seeds 42 and 43.
+Dialogue: 0,0:14:45.46,0:14:50.58,Bilingual,,0,0,0,,覆盖率分别比起点低 0.076 和 0.044\N{\fs30\fnInter\c&H00C9C9C9&\bord0}RL at price 0.25 sits 0.076 and 0.044 below the start's coverage, in seeds 42 and 43.
+Dialogue: 0,0:14:50.90,0:14:52.75,Bilingual,,0,0,0,,两个置信区间都不包含 0\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Both intervals exclude zero.
+Dialogue: 0,0:14:52.90,0:14:55.33,Bilingual,,0,0,0,,公平的比较对象是匹配 SFT\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The fair comparison is matched SFT.
+Dialogue: 0,0:14:55.65,0:14:58.74,Bilingual,,0,0,0,,它比强化学习多保留了可找到的细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It keeps 38 more nuclei findable than RL in seed 42, and 14 more in seed 43.
+Dialogue: 0,0:14:58.74,0:15:02.31,Bilingual,,0,0,0,,种子 42 下多 38 个，种子 43 下多 14 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It keeps 38 more nuclei findable than RL in seed 42, and 14 more in seed 43.
+Dialogue: 0,0:15:02.50,0:15:06.85,Bilingual,,0,0,0,,我们预先登记过一个门槛：两个种子下都至少多 16 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We had pre-registered a bar: at least 16 more nuclei, in both seeds.
+Dialogue: 0,0:15:07.17,0:15:09.95,Bilingual,,0,0,0,,种子 43 差一点，只有 14 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Seed 43 fell just short, at 14.
+Dialogue: 0,0:15:10.10,0:15:14.52,Bilingual,,0,0,0,,所以在两个种子下，强化学习留下的可找到的细胞核都比匹配 SFT 少\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So in both seeds, RL leaves fewer nuclei findable than matched SFT,
+Dialogue: 0,0:15:14.52,0:15:17.95,Bilingual,,0,0,0,,只是在其中一个种子下，差距没达到我们事先定的标准\N{\fs30\fnInter\c&H00C9C9C9&\bord0}though in one seed by less than we said would count.
+Dialogue: 0,0:15:21.33,0:15:24.72,Bilingual,,0,0,0,,那强化学习就从来不增加真本事吗？ 转折来了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So does RL never add skill? Here's the twist.
+Dialogue: 0,0:15:24.72,0:15:28.41,Bilingual,,0,0,0,,回到那个更弱的起点：224 像素的模型\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Go back to the weaker start, the 224-pixel model,
+Dialogue: 0,0:15:28.41,0:15:32.26,Bilingual,,0,0,0,,在那里，强化学习保住了命中，误报减半\N{\fs30\fnInter\c&H00C9C9C9&\bord0}where RL kept its hits and halved its false alarms.
+Dialogue: 0,0:15:32.43,0:15:37.79,Bilingual,,0,0,0,,它的 PQ 是 0.364，覆盖率 0.729\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Its PQ is 0.364, and its coverage 0.729.
+Dialogue: 0,0:15:38.11,0:15:40.35,Bilingual,,0,0,0,,用同样的方法，给它画出自己的投票曲线\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Build its own vote curve, the same way.
+Dialogue: 0,0:15:40.50,0:15:42.44,Bilingual,,0,0,0,,从它出发训练了四次强化学习\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Four RL runs trained from it.
+Dialogue: 0,0:15:42.76,0:15:50.57,Bilingual,,0,0,0,,合起来看，它们的回答比曲线高 15.7 个命中，置信区间从 5.1 到 28.3\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Pooled, their answers land 15.7 hits above the curve, with an interval from 5.1 to 28.3.
+Dialogue: 0,0:15:50.89,0:15:52.05,Bilingual,,0,0,0,,在曲线上方\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Above the curve.
+Dialogue: 0,0:15:52.10,0:16:01.19,Bilingual,,0,0,0,,其中三次比曲线高 20 多个命中，一次略低于曲线，匹配 SFT 在曲线上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Three runs sit more than 20 hits above. One sits slightly below, and matched SFT is on the curve.
+Dialogue: 0,0:16:01.19,0:16:06.71,Bilingual,,0,0,0,,那三次在 PQ 上也胜过匹配 SFT，高出 0.043 到 0.055\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Those three also beat matched SFT on PQ, by 0.043 to 0.055.
+Dialogue: 0,0:16:06.87,0:16:13.39,Bilingual,,0,0,0,,我们原本预测，它们的 16 个测量点里至少 80% 会落在曲线附近\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We had predicted that at least 80 percent of their 16 measured points would sit near the curve.
+Dialogue: 0,0:16:13.39,0:16:17.79,Bilingual,,0,0,0,,结果只有 10 个。 在弱起点上，强化学习确实增加了真正的辨别力\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Only 10 of 16 did. At a weak start, RL adds real discrimination.
+Dialogue: 0,0:16:17.97,0:16:23.89,Bilingual,,0,0,0,,还有一个尚未确认的线索：270 亿参数的模型\N{\fs30\fnInter\c&H00C9C9C9&\bord0}One more hint, still unconfirmed, at twenty-seven billion parameters,
+Dialogue: 0,0:16:23.89,0:16:27.67,Bilingual,,0,0,0,,在另一个含 977 个细胞核的验证集上\N{\fs30\fnInter\c&H00C9C9C9&\bord0}on a different validation set of 977 nuclei:
+Dialogue: 0,0:16:27.67,0:16:30.68,Bilingual,,0,0,0,,强化学习比它的曲线高出 41.4 个命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}RL lands 41.4 hits above its curve.
+Dialogue: 0,0:16:30.83,0:16:35.69,Bilingual,,0,0,0,,但 27B 起点自己的回答就已经比它的曲线高 19.6\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But the 27B start's own answer already sits 19.6 above its curve,
+Dialogue: 0,0:16:35.69,0:16:38.09,Bilingual,,0,0,0,,所以这把尺子在那里并不严格\N{\fs30\fnInter\c&H00C9C9C9&\bord0}so the yardstick is loose there.
+Dialogue: 0,0:16:38.41,0:16:40.97,Bilingual,,0,0,0,,独立的重复实验还没有结果\N{\fs30\fnInter\c&H00C9C9C9&\bord0}An independent replicate is still pending.
+Dialogue: 0,0:16:45.43,0:16:48.96,Bilingual,,0,0,0,,Night 1 还有一个结果，是一个被我们收回的结论\N{\fs30\fnInter\c&H00C9C9C9&\bord0}One more Night-1 result is a claim we took back.
+Dialogue: 0,0:16:48.96,0:16:52.70,Bilingual,,0,0,0,,我们曾怀疑强化学习会超出运气地放弃“难的”细胞核\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We suspected RL abandons hard nuclei beyond chance:
+Dialogue: 0,0:16:52.70,0:16:58.06,Bilingual,,0,0,0,,起点模型十六次尝试里只命中一到三次的那些，共有 66 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}ones the start's sixteen tries hit only one to three times. There are 66.
+Dialogue: 0,0:16:58.23,0:17:01.16,Bilingual,,0,0,0,,可是难的细胞核也可能因为运气而丢掉\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But hard nuclei can also be lost by chance.
+Dialogue: 0,0:17:01.48,0:17:03.84,Bilingual,,0,0,0,,给起点模型换个种子重新采样\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Re-sample the start with a new seed,
+Dialogue: 0,0:17:03.84,0:17:07.64,Bilingual,,0,0,0,,完全不训练，就有 28 个掉到零命中\N{\fs30\fnInter\c&H00C9C9C9&\bord0}with no training at all, and 28 of them drop to zero hits.
+Dialogue: 0,0:17:07.80,0:17:10.00,Bilingual,,0,0,0,,为什么只是重跑一次就会丢 28 个？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Why would a plain re-run lose 28?
+Dialogue: 0,0:17:10.32,0:17:12.43,Bilingual,,0,0,0,,因为当初找到它们本来就有一部分是运气\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Because finding them was partly luck.
+Dialogue: 0,0:17:12.66,0:17:18.19,Bilingual,,0,0,0,,一个简单的随机模型预测丢 14.9 个，实际重跑丢得更多\N{\fs30\fnInter\c&H00C9C9C9&\bord0}A simple model of chance predicted 14.9, and the real re-run lost even more.
+Dialogue: 0,0:17:18.51,0:17:20.31,Bilingual,,0,0,0,,所以门槛要以真实的重跑为准\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So the bar comes from the re-run.
+Dialogue: 0,0:17:20.47,0:17:23.80,Bilingual,,0,0,0,,所以在运行任何任务之前，我们就冻结了一条规则\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So before running any job, we froze a rule:
+Dialogue: 0,0:17:23.80,0:17:29.62,Bilingual,,0,0,0,,只有损失至少是重采样的 1.5 倍才算数，也就是 42 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}a loss counts only if it is at least 1.5 times the re-sample's. That is 42.
+Dialogue: 0,0:17:29.77,0:17:35.10,Bilingual,,0,0,0,,当时三次强化学习分别丢了 34、33、36 个，都不到 42\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The three RL runs had lost 34, 33 and 36. All under 42.
+Dialogue: 0,0:17:35.10,0:17:37.43,Bilingual,,0,0,0,,这个结论被收回了\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The claim was retracted.
+Dialogue: 0,0:17:37.60,0:17:41.64,Bilingual,,0,0,0,,后来的实验里，三次丢了 18 到 28 个，没到门槛\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The later runs: three lost 18 to 28, under the bar.
+Dialogue: 0,0:17:41.64,0:17:47.50,Bilingual,,0,0,0,,但最贵的价格 λ = 1.0 恰好丢了 42 个，达到了门槛\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But the most expensive price, lambda 1.0, lost exactly 42, which meets it.
+Dialogue: 0,0:17:47.67,0:17:50.98,Bilingual,,0,0,0,,剩下站得住的结论温和得多，而且只是探索性的\N{\fs30\fnInter\c&H00C9C9C9&\bord0}What survives is gentler, and exploratory.
+Dialogue: 0,0:17:50.98,0:17:55.87,Bilingual,,0,0,0,,在起点从未命中的 81 个细胞核里，单纯重跑找到了 24 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Of the 81 nuclei the start never hit, a plain re-run found 24.
+Dialogue: 0,0:17:55.87,0:17:58.87,Bilingual,,0,0,0,,那三次强化学习只找到 10 到 12 个\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The three RL runs found only 10 to 12.
+Dialogue: 0,0:17:59.03,0:18:01.70,Bilingual,,0,0,0,,这就是为什么我们要在看结果之前，先把规则写下来\N{\fs30\fnInter\c&H00C9C9C9&\bord0}This is why we write the rules down before we look.
+Dialogue: 0,0:18:06.00,0:18:10.93,Bilingual,,0,0,0,,Night 2 于 11 月 28 日启动，它的答案不在本片里\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Night 2 was launched on November 28, and its answers are not in this video.
+Dialogue: 0,0:18:11.25,0:18:14.11,Bilingual,,0,0,0,,这里只有问题，以及我们事先冻结的预测\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Only the questions, and the predictions we froze.
+Dialogue: 0,0:18:14.27,0:18:16.07,Bilingual,,0,0,0,,第一：原谅擦边\N{\fs30\fnInter\c&H00C9C9C9&\bord0}First: forgive near-misses.
+Dialogue: 0,0:18:16.27,0:18:21.36,Bilingual,,0,0,0,,如果奖励不再罚那些半压在未被认领的细胞核上的框\N{\fs30\fnInter\c&H00C9C9C9&\bord0}If the reward stops fining a box that half-covers an unclaimed nucleus,
+Dialogue: 0,0:18:21.36,0:18:25.38,Bilingual,,0,0,0,,两个种子的覆盖率能不能回到 0.76 以上？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}does coverage come back to at least 0.76, in both seeds?
+Dialogue: 0,0:18:25.53,0:18:28.03,Bilingual,,0,0,0,,第二：27B 的线索是真的吗？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Second: is the 27B hint real?
+Dialogue: 0,0:18:28.35,0:18:30.42,Bilingual,,0,0,0,,一对独立训练的模型会给出答案\N{\fs30\fnInter\c&H00C9C9C9&\bord0}An independently trained pair will tell.
+Dialogue: 0,0:18:30.74,0:18:34.11,Bilingual,,0,0,0,,我们的预测是：它落在离自己曲线 25 个命中以内\N{\fs30\fnInter\c&H00C9C9C9&\bord0}We predicted it lands within 25 hits of its curve.
+Dialogue: 0,0:18:34.27,0:18:36.76,Bilingual,,0,0,0,,第三：加一个种子，会不会改变任何结论？\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Third: does a third seed change any verdict?
+Dialogue: 0,0:18:36.93,0:18:41.49,Bilingual,,0,0,0,,还有那个密封的信封：官方测试集从未打开过\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And the sealed envelope. The official test set has never been opened.
+Dialogue: 0,0:18:41.49,0:18:46.90,Bilingual,,0,0,0,,它只会在 12 月 2 日分析冻结后运行一次，只跑事先列好的模型\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It runs once, after the analysis freeze on December 2, on models named in advance.
+Dialogue: 0,0:18:49.87,0:18:51.49,Bilingual,,0,0,0,,回到开头的谜题\N{\fs30\fnInter\c&H00C9C9C9&\bord0}So, back to the puzzle.
+Dialogue: 0,0:18:51.49,0:18:55.10,Bilingual,,0,0,0,,PQ 给一个回答打分，并且惩罚误报\N{\fs30\fnInter\c&H00C9C9C9&\bord0}PQ scores one answer, and it punishes false alarms.
+Dialogue: 0,0:18:55.10,0:18:58.57,Bilingual,,0,0,0,,覆盖率问的是十六次尝试里任何一次能找到什么\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Coverage asks what any of sixteen tries can find.
+Dialogue: 0,0:18:58.73,0:19:03.43,Bilingual,,0,0,0,,在我们的强起点上，强化学习主要像一个学出来的置信度阈值\N{\fs30\fnInter\c&H00C9C9C9&\bord0}At our strong start, RL acted mostly like a learned confidence threshold.
+Dialogue: 0,0:19:03.75,0:19:10.13,Bilingual,,0,0,0,,它去掉了误报，所以 PQ 从 0.450 最高升到 0.493\N{\fs30\fnInter\c&H00C9C9C9&\bord0}It dropped false alarms, so PQ rose from 0.450 to as high as 0.493,
+Dialogue: 0,0:19:10.13,0:19:14.22,Bilingual,,0,0,0,,六次里有四次超过噪声门槛\N{\fs30\fnInter\c&H00C9C9C9&\bord0}clearing the noise bar in four of six runs.
+Dialogue: 0,0:19:14.40,0:19:19.80,Bilingual,,0,0,0,,但它不再去探索：十六次尝试里能找到的细胞核变少了，所以覆盖率下降\N{\fs30\fnInter\c&H00C9C9C9&\bord0}But it stopped exploring: fewer nuclei turned up in any of sixteen tries, so coverage fell.
+Dialogue: 0,0:19:19.97,0:19:22.68,Bilingual,,0,0,0,,投票曲线能分辨“更严格”和“更聪明”\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The vote curve tells stricter from smarter.
+Dialogue: 0,0:19:22.68,0:19:26.15,Bilingual,,0,0,0,,落在曲线上是更挑剔，落在曲线上方才是真本事\N{\fs30\fnInter\c&H00C9C9C9&\bord0}On the curve is pickier. Above the curve is real skill,
+Dialogue: 0,0:19:26.15,0:19:28.48,Bilingual,,0,0,0,,在弱起点上，强化学习确实增加了一些真本事\N{\fs30\fnInter\c&H00C9C9C9&\bord0}and at a weak start, RL did add some.
+Dialogue: 0,0:19:28.63,0:19:32.09,Bilingual,,0,0,0,,而误报框的价格，决定了我们要拿多少覆盖率去换\N{\fs30\fnInter\c&H00C9C9C9&\bord0}And the false-box price sets how much coverage we trade away.
+Dialogue: 0,0:19:32.41,0:19:34.46,Bilingual,,0,0,0,,所有这些，都还有待确认\N{\fs30\fnInter\c&H00C9C9C9&\bord0}All of this is still to be confirmed.
+Dialogue: 0,0:19:34.63,0:19:40.48,Bilingual,,0,0,0,,图像来自 Kumar 等人发布的 MoNuSeg 数据集，按非商业许可共享\N{\fs30\fnInter\c&H00C9C9C9&\bord0}The images are from MoNuSeg, by Kumar and colleagues, shared under a non-commercial licence.
+Dialogue: 0,0:19:40.80,0:19:42.60,Bilingual,,0,0,0,,感谢观看\N{\fs30\fnInter\c&H00C9C9C9&\bord0}Thanks for watching.

@@ -1,0 +1,1266 @@
+1
+00:00:00,500 --> 00:00:03,316
+Here is a puzzle from a real research project.
+
+2
+00:00:03,636 --> 00:00:07,327
+We trained a model with reinforcement learning,
+and its score went up.
+
+3
+00:00:07,500 --> 00:00:12,108
+But on this patch, even given sixteen tries,
+it now finds fewer nuclei.
+
+4
+00:00:12,267 --> 00:00:16,092
+Before training,
+the model's answer drew four boxes.
+
+5
+00:00:16,092 --> 00:00:19,815
+Two land on real nuclei,
+and two are false alarms.
+
+6
+00:00:19,815 --> 00:00:22,272
+Its score on this patch is 0.280.
+
+7
+00:00:22,433 --> 00:00:24,972
+After training, one false alarm is gone.
+
+8
+00:00:25,292 --> 00:00:29,409
+Same two hits, and the score rises to 0.351.
+
+9
+00:00:29,567 --> 00:00:31,786
+Now let the model try sixteen times.
+
+10
+00:00:32,106 --> 00:00:36,585
+Before training, every one of the five nuclei
+was found by at least one try.
+
+11
+00:00:36,733 --> 00:00:41,064
+After training, the two pale nuclei
+are never found again, in any try.
+
+12
+00:00:41,384 --> 00:00:43,731
+Five of five has become three of five.
+
+13
+00:00:43,900 --> 00:00:48,325
+So pause here. How can a score go up
+while fewer nuclei are found?
+
+14
+00:00:48,325 --> 00:00:50,125
+Hold on to that question.
+
+15
+00:00:53,333 --> 00:00:55,133
+First, what are we looking at?
+
+16
+00:00:55,296 --> 00:01:00,693
+A thin slice of human tissue, stained
+and photographed at forty times magnification.
+
+17
+00:01:01,013 --> 00:01:02,813
+The stain is called H and E.
+
+18
+00:01:02,900 --> 00:01:06,113
+Hematoxylin stains the cell
+nuclei a dark purple.
+
+19
+00:01:06,113 --> 00:01:09,129
+Eosin stains most of what surrounds them pink.
+
+20
+00:01:09,300 --> 00:01:13,737
+A nucleus holds the cell's DNA,
+and here it shows up as a purple blob.
+
+21
+00:01:14,057 --> 00:01:17,662
+This patch has six,
+outlined by the dataset's annotators.
+
+22
+00:01:17,833 --> 00:01:22,505
+Our job: find every nucleus in a patch,
+and trace its exact outline.
+
+23
+00:01:22,666 --> 00:01:26,122
+The images come
+from a public dataset called MoNuSeg.
+
+24
+00:01:26,442 --> 00:01:30,453
+It has thirty official training images,
+and we used twenty-three of them.
+
+25
+00:01:30,600 --> 00:01:35,315
+We cut them into small square patches,
+128 pixels wide.
+
+26
+00:01:35,315 --> 00:01:39,773
+256 patches are for training,
+and 64 for validation.
+
+27
+00:01:39,933 --> 00:01:46,184
+The 64 validation patches hold 384 nuclei,
+from four patients never seen in training.
+
+28
+00:01:46,184 --> 00:01:50,198
+Unless we say otherwise,
+results are measured on them.
+
+29
+00:01:50,198 --> 00:01:53,096
+The official test set is never touched.
+
+30
+00:01:56,800 --> 00:01:58,600
+How does the model find them?
+
+31
+00:01:58,699 --> 00:02:00,417
+Two models work as a pair.
+
+32
+00:02:00,467 --> 00:02:05,096
+The pointer is a vision-language model, Qwen,
+with nine billion parameters.
+
+33
+00:02:05,416 --> 00:02:07,421
+It looks at the patch and writes text.
+
+34
+00:02:07,767 --> 00:02:13,804
+For each nucleus, it writes a box and a point,
+as numbers on a grid from zero to one thousand.
+
+35
+00:02:14,124 --> 00:02:16,001
+At most eight objects per answer.
+
+36
+00:02:16,167 --> 00:02:19,218
+The tracer is SAM, a segmentation model.
+
+37
+00:02:19,538 --> 00:02:22,396
+Give it a box and a point,
+and it traces an outline.
+
+38
+00:02:22,716 --> 00:02:27,047
+Here is one real box and point,
+and the outline SAM drew from them.
+
+39
+00:02:27,200 --> 00:02:29,677
+SAM is frozen. We never train it.
+
+40
+00:02:29,677 --> 00:02:35,456
+Only a small adapter on the pointer's language
+layers learns: a rank-16 LoRA.
+
+41
+00:02:35,633 --> 00:02:39,580
+So every improvement in this story
+is the pointer learning where to point.
+
+42
+00:02:39,733 --> 00:02:46,846
+A quick check. On the zero to one thousand grid,
+the model writes a box from 500 to 600.
+
+43
+00:02:46,846 --> 00:02:49,675
+Where is that on a 128-pixel patch?
+
+44
+00:02:50,833 --> 00:02:58,407
+Multiply by 128 over 1000.
+It runs from pixel 64 to pixel 76.8.
+
+45
+00:03:00,967 --> 00:03:02,844
+Now, how do we score an answer?
+
+46
+00:03:03,164 --> 00:03:05,874
+Everything starts with one idea: overlap.
+
+47
+00:03:06,034 --> 00:03:08,317
+Take the model's box and the true box.
+
+48
+00:03:08,637 --> 00:03:12,341
+The overlap score,
+called I-o-U, is the area they share,
+
+49
+00:03:12,341 --> 00:03:15,186
+divided by the area that either one covers.
+
+50
+00:03:15,334 --> 00:03:19,622
+Identical boxes score one.
+Boxes that don't touch score zero.
+
+51
+00:03:19,800 --> 00:03:24,195
+If a box's overlap with a nucleus
+is above one half, we call it a hit.
+
+52
+00:03:24,515 --> 00:03:27,310
+Each nucleus can be claimed by only one box.
+
+53
+00:03:27,467 --> 00:03:33,334
+A box that matches no nucleus is a false alarm.
+A nucleus that no box matched is a miss.
+
+54
+00:03:35,967 --> 00:03:39,850
+Here is a real answer,
+on a validation patch with three nuclei.
+
+55
+00:03:40,170 --> 00:03:41,970
+The model drew four boxes.
+
+56
+00:03:42,100 --> 00:03:47,071
+Two are hits, with overlaps of 0.69 and 0.65.
+
+57
+00:03:47,234 --> 00:03:51,059
+One box sits on a pale blob
+where no nucleus is marked.
+
+58
+00:03:51,059 --> 00:03:53,911
+Its overlap is zero: a plain false alarm.
+
+59
+00:03:54,067 --> 00:03:56,205
+And this one is interesting.
+
+60
+00:03:56,205 --> 00:04:00,558
+It partly covers a nucleus,
+but its overlap is only 0.41.
+
+61
+00:04:00,558 --> 00:04:03,880
+Not enough to count. We call it a near-miss.
+
+62
+00:04:04,034 --> 00:04:07,362
+Pause and think.
+How many times is a near-miss punished?
+
+63
+00:04:08,734 --> 00:04:10,932
+Twice. The box is a false alarm,
+
+64
+00:04:10,932 --> 00:04:14,366
+and the nucleus underneath
+still counts as missed.
+
+65
+00:04:14,534 --> 00:04:18,097
+So this answer has two hits,
+two false alarms and one miss.
+
+66
+00:04:18,417 --> 00:04:23,216
+Scored with SAM's outlines instead of boxes,
+the counts come out the same.
+
+67
+00:04:25,100 --> 00:04:28,742
+To turn hits,
+false alarms and misses into one number,
+
+68
+00:04:28,742 --> 00:04:31,372
+the field uses panoptic quality, or PQ.
+
+69
+00:04:31,692 --> 00:04:33,492
+That was the score in our puzzle.
+
+70
+00:04:33,567 --> 00:04:35,367
+It multiplies two parts.
+
+71
+00:04:35,444 --> 00:04:39,092
+Detection quality, DQ, asks:
+did you find the right things?
+
+72
+00:04:39,267 --> 00:04:44,771
+DQ is the hits, divided by the hits plus
+half the false alarms plus half the misses.
+
+73
+00:04:44,933 --> 00:04:49,456
+Segmentation quality, SQ, asks:
+for the hits, how good are the outlines?
+
+74
+00:04:49,776 --> 00:04:51,517
+It is their average overlap.
+
+75
+00:04:51,567 --> 00:04:55,082
+Let's run it on one whole validation image.
+
+76
+00:04:55,082 --> 00:04:59,220
+Working tile by tile,
+the model drew 313 outlines.
+
+77
+00:04:59,220 --> 00:05:01,785
+The reference marks 359 nuclei.
+
+78
+00:05:01,933 --> 00:05:06,754
+That is 283 hits, 30 false alarms and 76 misses.
+
+79
+00:05:07,074 --> 00:05:12,515
+DQ is 283 over 336: 0.842.
+
+80
+00:05:12,667 --> 00:05:16,870
+The hits overlap the truth by 0.732 on average.
+
+81
+00:05:17,190 --> 00:05:20,539
+Multiply, and PQ is 0.616.
+
+82
+00:05:20,700 --> 00:05:25,121
+From here on,
+PQ is averaged over the 64 validation patches,
+
+83
+00:05:25,121 --> 00:05:28,657
+with one greedy answer per patch: no randomness.
+
+84
+00:05:32,533 --> 00:05:34,368
+PQ judges one answer.
+
+85
+00:05:34,688 --> 00:05:38,314
+But we can ask a different question:
+what can the model find at all?
+
+86
+00:05:38,466 --> 00:05:41,858
+Sample the same patch sixteen times,
+at temperature one.
+
+87
+00:05:42,178 --> 00:05:44,077
+Each try comes out a little different.
+
+88
+00:05:44,233 --> 00:05:49,566
+On our puzzle patch, the five nuclei
+were hit 10, 15, 4, 1 and 1 times.
+
+89
+00:05:49,886 --> 00:05:51,785
+Even the rare ones were found once.
+
+90
+00:05:51,933 --> 00:05:55,730
+A nucleus counts as covered
+if any of the sixteen tries hits it.
+
+91
+00:05:56,050 --> 00:06:00,466
+Coverage is the share of all 384 nuclei
+that are covered.
+
+92
+00:06:00,633 --> 00:06:05,472
+Pause on this.
+One random try finds 42.8 percent of the nuclei.
+
+93
+00:06:05,472 --> 00:06:08,313
+What do you think sixteen tries find?
+
+94
+00:06:09,466 --> 00:06:20,560
+Two tries find 55.8 percent, eight find 73.1,
+and sixteen find 78.9 percent: 303 of the 384.
+
+95
+00:06:20,733 --> 00:06:25,085
+Keep the two apart.
+PQ: one answer, SAM's outlines.
+
+96
+00:06:25,085 --> 00:06:28,242
+Coverage: sixteen tries, box overlap.
+
+97
+00:06:30,767 --> 00:06:33,604
+With scoring in hand,
+let's walk through the project.
+
+98
+00:06:33,924 --> 00:06:36,058
+It began on September 27.
+
+99
+00:06:36,234 --> 00:06:39,646
+The first idea was the boldest:
+skip supervised training,
+
+100
+00:06:39,646 --> 00:06:43,658
+and learn with reinforcement learning
+straight from the base model.
+
+101
+00:06:43,834 --> 00:06:52,197
+On October 9, a pilot run of 50 steps
+moved PQ from 0.013 to 0.013.
+
+102
+00:06:52,517 --> 00:06:57,550
+Nothing.
+Overnight runs on October 16 did little better.
+
+103
+00:06:57,550 --> 00:07:04,996
+The best final model reached a PQ of 0.046,
+and matched at most 12 of the 384 nuclei.
+
+104
+00:07:05,167 --> 00:07:09,604
+The reason was simple.
+The models wrote about one object per patch,
+
+105
+00:07:09,604 --> 00:07:15,300
+when a patch holds six nuclei on average.
+RL cannot reward what the model never tries.
+
+106
+00:07:18,367 --> 00:07:21,046
+So the next step was supervised fine-tuning:
+
+107
+00:07:21,046 --> 00:07:25,066
+show the model the true boxes and points,
+and teach it the format.
+
+108
+00:07:25,234 --> 00:07:33,113
+On October 17, a newer nine-billion model
+went from 0.038 to 0.375.
+
+109
+00:07:33,113 --> 00:07:39,463
+A twenty-seven-billion model went
+from 0.158 to 0.429.
+
+110
+00:07:39,634 --> 00:07:41,184
+Next, resolution.
+
+111
+00:07:41,234 --> 00:07:47,564
+The 128-pixel patch is enlarged
+before the vision encoder sees it:
+
+112
+00:07:47,564 --> 00:07:53,799
+seven by seven tokens at 224 pixels,
+fourteen by fourteen at 448.
+
+113
+00:07:53,967 --> 00:08:00,196
+With the same recipe at 448 pixels,
+PQ rose to 0.450.
+
+114
+00:08:00,516 --> 00:08:03,140
+This is our strong start, where Night 1 begins.
+
+115
+00:08:03,300 --> 00:08:05,100
+And how far could this go?
+
+116
+00:08:05,177 --> 00:08:10,784
+Give the same frozen SAM
+the true boxes and points,
+
+117
+00:08:10,784 --> 00:08:16,612
+and PQ reaches 0.773,
+with 372 of 384 nuclei matched.
+
+118
+00:08:16,767 --> 00:08:18,488
+So the tracer is fine.
+
+119
+00:08:18,538 --> 00:08:24,639
+The gap between 0.450 and 0.773
+is in the pointing.
+
+120
+00:08:28,567 --> 00:08:31,639
+Now reinforcement learning
+has something to work with.
+
+121
+00:08:31,959 --> 00:08:33,794
+The method is called GRPO.
+
+122
+00:08:33,967 --> 00:08:37,999
+For each training patch,
+the model makes eight tries, at temperature one.
+
+123
+00:08:38,167 --> 00:08:43,479
+Each try earns a reward, computed
+by comparing SAM's outlines with the true ones.
+
+124
+00:08:43,634 --> 00:08:46,796
+Then each try is compared
+with its group's average.
+
+125
+00:08:46,796 --> 00:08:49,938
+Better than average:
+make that answer more likely.
+
+126
+00:08:49,938 --> 00:08:51,738
+Worse: make it less likely.
+
+127
+00:08:51,800 --> 00:08:55,128
+A small leash keeps the model
+close to its supervised start.
+
+128
+00:08:55,300 --> 00:08:56,679
+Here is the catch.
+
+129
+00:08:56,729 --> 00:08:57,750
+Pause and think:
+
+130
+00:08:57,750 --> 00:09:00,943
+if none of the eight tries
+ever hits some nucleus,
+
+131
+00:09:00,943 --> 00:09:02,767
+what can GRPO learn about it?
+
+132
+00:09:03,834 --> 00:09:08,996
+Nothing. Every try missed it in the same way,
+so there is no difference to learn from.
+
+133
+00:09:11,000 --> 00:09:12,742
+So what did RL do?
+
+134
+00:09:12,792 --> 00:09:16,340
+We compared it with a fair control
+we call matched SFT:
+
+135
+00:09:16,340 --> 00:09:20,984
+the same start, trained just as long,
+but with more supervised learning.
+
+136
+00:09:21,133 --> 00:09:27,164
+These first runs started
+from the 224-pixel model.
+
+137
+00:09:27,164 --> 00:09:35,607
+RL with the PQ reward reached
+PQ 0.470 and 0.479 at steps 200 and 400.
+
+138
+00:09:35,607 --> 00:09:39,949
+Matched SFT reached 0.406 and 0.419.
+
+139
+00:09:40,100 --> 00:09:47,551
+But look where the gain came from.
+At step 400: RL 209 hits, matched SFT 208.
+
+140
+00:09:47,551 --> 00:09:53,647
+False alarms: 62 against 135.
+Same hits, half the false alarms.
+
+141
+00:09:53,800 --> 00:09:58,880
+The twenty-seven-billion model told
+the same story in six matched pairs:
+
+142
+00:09:58,880 --> 00:10:01,421
+hits changed by minus 20 to plus 11,
+
+143
+00:10:01,421 --> 00:10:05,725
+with no consistent gain,
+and false alarms fell in every pair.
+
+144
+00:10:05,900 --> 00:10:10,802
+Why? Early in a twenty-seven-billion run
+on a three-dataset mix,
+
+145
+00:10:10,802 --> 00:10:15,763
+19.7 percent of nuclei were never hit
+by any of the eight tries.
+
+146
+00:10:15,763 --> 00:10:17,417
+They gave no signal.
+
+147
+00:10:17,467 --> 00:10:21,067
+And an extra box was a hit
+only 30 percent of the time,
+
+148
+00:10:21,067 --> 00:10:22,835
+and a false alarm the rest.
+
+149
+00:10:22,835 --> 00:10:25,098
+On average it earned about nothing.
+
+150
+00:10:25,098 --> 00:10:29,755
+So RL learned to place its boxes more carefully,
+not to find new nuclei.
+
+151
+00:10:29,933 --> 00:10:32,045
+That was our story by mid-November.
+
+152
+00:10:32,365 --> 00:10:34,456
+Night 1 put it to a sharper test.
+
+153
+00:10:39,067 --> 00:10:42,352
+Night 1 ran from November 26 to 27.
+
+154
+00:10:42,672 --> 00:10:47,430
+Its question: is RL adding real skill,
+or only making the model pickier?
+
+155
+00:10:47,600 --> 00:10:48,734
+To tell those apart,
+
+156
+00:10:48,734 --> 00:10:52,933
+we need a way to make the start model
+pickier without any training at all.
+
+157
+00:10:53,253 --> 00:10:54,517
+Voting does that.
+
+158
+00:10:54,567 --> 00:10:58,919
+Take the start model's sixteen tries on a patch,
+and pool all their boxes.
+
+159
+00:10:59,067 --> 00:11:03,334
+Boxes that overlap form a group,
+and its vote is how many tries drew it.
+
+160
+00:11:03,654 --> 00:11:07,814
+Here, this nucleus got 15 votes,
+and these pale ones only a few.
+
+161
+00:11:08,167 --> 00:11:12,264
+Now set a bar, m.
+Keep only groups with at least m votes.
+
+162
+00:11:12,264 --> 00:11:16,722
+A high bar keeps a few sure boxes.
+A low bar keeps everything.
+
+163
+00:11:16,900 --> 00:11:21,102
+Sweep the bar from sixteen down to one,
+over all 64 patches,
+
+164
+00:11:21,102 --> 00:11:24,324
+and count the hits and false alarms each time.
+
+165
+00:11:24,500 --> 00:11:29,381
+At m equals 16: 28 hits, 2 false alarms.
+
+166
+00:11:29,381 --> 00:11:38,047
+At 5: 226 hits, 82 false alarms.
+At 1: 282 hits, but 1749 false alarms.
+
+167
+00:11:38,200 --> 00:11:43,467
+That is the start's vote curve: the best
+it can do just by being stricter or looser.
+
+168
+00:11:43,467 --> 00:11:49,235
+A trained model's single answer is a point here:
+false alarms across, hits up. On the curve,
+
+169
+00:11:49,235 --> 00:11:51,075
+it is the start made pickier.
+
+170
+00:11:51,075 --> 00:11:54,691
+Above it, more hits at the same false alarms:
+real skill.
+
+171
+00:11:58,800 --> 00:12:00,318
+Pause, and make a guess.
+
+172
+00:12:00,318 --> 00:12:04,112
+Will the RL models land on the curve,
+above it, or below it?
+
+173
+00:12:05,267 --> 00:12:11,021
+First, the start's own single answer:
+231 hits and 127 false alarms.
+
+174
+00:12:11,021 --> 00:12:17,875
+On the curve. The RL models land here:
+fewer false alarms, sliding down along it.
+
+175
+00:12:18,033 --> 00:12:24,921
+Pooled over six earlier RL runs,
+the distance from the curve is minus 7.8 hits,
+
+176
+00:12:24,921 --> 00:12:29,716
+with a 95 percent interval
+from minus 20.2 to plus 3.7.
+
+177
+00:12:29,716 --> 00:12:33,116
+On the curve. Matched SFT is on it too.
+
+178
+00:12:33,267 --> 00:12:36,574
+One run sits slightly above, at plus 14.2.
+
+179
+00:12:36,894 --> 00:12:40,092
+Its repeat with another random seed
+is on the curve,
+
+180
+00:12:40,092 --> 00:12:43,229
+and the gap is inside the band we fixed
+in advance.
+
+181
+00:12:43,400 --> 00:12:46,502
+Each answer also behaves like some vote bar:
+
+182
+00:12:46,502 --> 00:12:50,380
+the bar whose kept nuclei
+best match the ones it found.
+
+183
+00:12:50,380 --> 00:12:54,963
+The start behaves like a bar of 4.
+Most RL runs, like a bar of 6.
+
+184
+00:12:55,133 --> 00:13:00,328
+So at this strong start, RL acts mostly
+like a learned confidence threshold.
+
+185
+00:13:00,328 --> 00:13:02,128
+Stricter, not smarter.
+
+186
+00:13:04,600 --> 00:13:08,583
+Our RL reward has a dial:
+the price of a false box, lambda.
+
+187
+00:13:08,583 --> 00:13:13,444
+The reward sums the hits' overlaps and subtracts
+lambda per false alarm.
+
+188
+00:13:13,444 --> 00:13:15,267
+A miss costs nothing extra.
+
+189
+00:13:15,433 --> 00:13:21,218
+Counting Night 1 and the two runs
+just before it, we have four prices,
+
+190
+00:13:21,218 --> 00:13:26,755
+from 0.08 to 1.0, with random seed 42,
+and some again with seed 43.
+
+191
+00:13:26,755 --> 00:13:31,135
+Pause.
+What happens to coverage as the price goes up?
+
+192
+00:13:32,100 --> 00:13:40,206
+It falls. From 0.753 and 0.789
+for the two seeds at the cheapest price,
+
+193
+00:13:40,206 --> 00:13:46,713
+down to 0.690 at the most expensive.
+The start had 0.789.
+
+194
+00:13:46,867 --> 00:13:53,775
+Meanwhile, PQ barely moves between prices:
+all between 0.464 and 0.493,
+
+195
+00:13:53,775 --> 00:14:00,392
+above the start's 0.450,
+four of the six by more than our noise bar.
+
+196
+00:14:00,712 --> 00:14:04,445
+So PQ rises over the start,
+but is flat across prices.
+
+197
+00:14:04,600 --> 00:14:10,240
+The dial is strong on training patches.
+On new patches it is lopsided:
+
+198
+00:14:10,240 --> 00:14:15,961
+compared with our usual price, 0.25, going
+cheaper adds 38 to 40 boxes,
+
+199
+00:14:15,961 --> 00:14:18,701
+but the top price removes only 11.
+
+200
+00:14:18,867 --> 00:14:22,088
+Our reading:
+the false-box price is a coverage dial.
+
+201
+00:14:25,633 --> 00:14:27,958
+So how much coverage does RL give up?
+
+202
+00:14:28,278 --> 00:14:29,850
+And is that just noise?
+
+203
+00:14:29,900 --> 00:14:33,722
+Noise first.
+Re-sample the start with a new seed,
+
+204
+00:14:33,722 --> 00:14:39,180
+and coverage drops by just 0.013,
+with an interval that includes zero.
+
+205
+00:14:39,333 --> 00:14:50,576
+RL at price 0.25 sits 0.076 and 0.044 below
+the start's coverage, in seeds 42 and 43.
+
+206
+00:14:50,896 --> 00:14:52,752
+Both intervals exclude zero.
+
+207
+00:14:52,900 --> 00:14:55,332
+The fair comparison is matched SFT.
+
+208
+00:14:55,652 --> 00:15:00,267
+It keeps 38 more nuclei
+findable than RL in seed 42,
+
+209
+00:15:00,267 --> 00:15:02,308
+and 14 more in seed 43.
+
+210
+00:15:02,500 --> 00:15:06,852
+We had pre-registered a bar:
+at least 16 more nuclei, in both seeds.
+
+211
+00:15:07,172 --> 00:15:09,945
+Seed 43 fell just short, at 14.
+
+212
+00:15:10,100 --> 00:15:14,520
+So in both seeds, RL leaves fewer
+nuclei findable than matched SFT,
+
+213
+00:15:14,520 --> 00:15:17,950
+though in one seed by less
+than we said would count.
+
+214
+00:15:21,333 --> 00:15:26,870
+So does RL never add skill? Here's the twist.
+Go back to the weaker start,
+
+215
+00:15:26,870 --> 00:15:32,256
+the 224-pixel model, where RL kept its hits
+and halved its false alarms.
+
+216
+00:15:32,433 --> 00:15:37,788
+Its PQ is 0.364, and its coverage 0.729.
+
+217
+00:15:38,108 --> 00:15:40,348
+Build its own vote curve, the same way.
+
+218
+00:15:40,500 --> 00:15:42,441
+Four RL runs trained from it.
+
+219
+00:15:42,761 --> 00:15:47,518
+Pooled, their answers
+land 15.7 hits above the curve,
+
+220
+00:15:47,518 --> 00:15:50,569
+with an interval from 5.1 to 28.3.
+
+221
+00:15:50,889 --> 00:15:52,050
+Above the curve.
+
+222
+00:15:52,100 --> 00:15:55,792
+Three runs sit more than 20 hits above.
+
+223
+00:15:55,792 --> 00:16:01,187
+One sits slightly below,
+and matched SFT is on the curve.
+
+224
+00:16:01,187 --> 00:16:06,713
+Those three also beat matched SFT on PQ,
+by 0.043 to 0.055.
+
+225
+00:16:06,866 --> 00:16:11,607
+We had predicted that at least 80 percent
+of their 16 measured points
+
+226
+00:16:11,607 --> 00:16:17,789
+would sit near the curve. Only 10 of 16 did.
+At a weak start, RL adds real discrimination.
+
+227
+00:16:17,966 --> 00:16:23,854
+One more hint, still unconfirmed,
+at twenty-seven billion parameters,
+
+228
+00:16:23,854 --> 00:16:30,681
+on a different validation set of 977 nuclei:
+RL lands 41.4 hits above its curve.
+
+229
+00:16:30,833 --> 00:16:35,694
+But the 27B start's own answer
+already sits 19.6 above its curve,
+
+230
+00:16:35,694 --> 00:16:38,086
+so the yardstick is loose there.
+
+231
+00:16:38,406 --> 00:16:40,966
+An independent replicate is still pending.
+
+232
+00:16:45,433 --> 00:16:48,958
+One more Night-1 result is a claim we took back.
+
+233
+00:16:48,958 --> 00:16:52,702
+We suspected RL abandons
+hard nuclei beyond chance:
+
+234
+00:16:52,702 --> 00:16:58,062
+ones the start's sixteen tries hit
+only one to three times. There are 66.
+
+235
+00:16:58,233 --> 00:17:01,156
+But hard nuclei can also be lost by chance.
+
+236
+00:17:01,476 --> 00:17:03,837
+Re-sample the start with a new seed,
+
+237
+00:17:03,837 --> 00:17:07,641
+with no training at all,
+and 28 of them drop to zero hits.
+
+238
+00:17:07,800 --> 00:17:09,997
+Why would a plain re-run lose 28?
+
+239
+00:17:10,317 --> 00:17:12,344
+Because finding them was partly luck.
+
+240
+00:17:12,664 --> 00:17:18,189
+A simple model of chance predicted 14.9,
+and the real re-run lost even more.
+
+241
+00:17:18,509 --> 00:17:20,309
+So the bar comes from the re-run.
+
+242
+00:17:20,466 --> 00:17:23,801
+So before running any job, we froze a rule:
+
+243
+00:17:23,801 --> 00:17:29,618
+a loss counts only if it is at least 1.5 times
+the re-sample's. That is 42.
+
+244
+00:17:29,766 --> 00:17:37,425
+The three RL runs had lost 34, 33 and 36.
+All under 42. The claim was retracted.
+
+245
+00:17:37,600 --> 00:17:41,639
+The later runs:
+three lost 18 to 28, under the bar.
+
+246
+00:17:41,639 --> 00:17:47,498
+But the most expensive price, lambda 1.0, lost
+exactly 42, which meets it.
+
+247
+00:17:47,666 --> 00:17:53,932
+What survives is gentler, and exploratory.
+Of the 81 nuclei the start never hit,
+
+248
+00:17:53,932 --> 00:17:58,866
+a plain re-run found 24.
+The three RL runs found only 10 to 12.
+
+249
+00:17:59,033 --> 00:18:01,678
+This is why we write the rules down
+before we look.
+
+250
+00:18:06,000 --> 00:18:10,928
+Night 2 was launched on November 28,
+and its answers are not in this video.
+
+251
+00:18:11,248 --> 00:18:14,107
+Only the questions,
+and the predictions we froze.
+
+252
+00:18:14,267 --> 00:18:16,067
+First: forgive near-misses.
+
+253
+00:18:16,272 --> 00:18:21,364
+If the reward stops fining a box
+that half-covers an unclaimed nucleus,
+
+254
+00:18:21,364 --> 00:18:25,381
+does coverage come back to at least 0.76,
+in both seeds?
+
+255
+00:18:25,533 --> 00:18:28,029
+Second: is the 27B hint real?
+
+256
+00:18:28,349 --> 00:18:30,418
+An independently trained pair will tell.
+
+257
+00:18:30,738 --> 00:18:34,109
+We predicted it lands
+within 25 hits of its curve.
+
+258
+00:18:34,267 --> 00:18:36,763
+Third: does a third seed change any verdict?
+
+259
+00:18:36,933 --> 00:18:41,486
+And the sealed envelope.
+The official test set has never been opened.
+
+260
+00:18:41,486 --> 00:18:45,093
+It runs once,
+after the analysis freeze on December 2,
+
+261
+00:18:45,093 --> 00:18:46,896
+on models named in advance.
+
+262
+00:18:49,867 --> 00:18:55,131
+So, back to the puzzle. PQ scores one answer,
+and it punishes false alarms.
+
+263
+00:18:55,131 --> 00:18:58,571
+Coverage asks
+what any of sixteen tries can find.
+
+264
+00:18:58,734 --> 00:19:03,427
+At our strong start, RL acted mostly
+like a learned confidence threshold.
+
+265
+00:19:03,747 --> 00:19:10,127
+It dropped false alarms,
+so PQ rose from 0.450 to as high as 0.493,
+
+266
+00:19:10,127 --> 00:19:14,222
+clearing the noise bar in four of six runs.
+
+267
+00:19:14,400 --> 00:19:15,899
+But it stopped exploring:
+
+268
+00:19:15,899 --> 00:19:19,798
+fewer nuclei turned up in any of sixteen tries,
+so coverage fell.
+
+269
+00:19:19,967 --> 00:19:24,223
+The vote curve tells stricter from smarter.
+On the curve is pickier.
+
+270
+00:19:24,223 --> 00:19:28,479
+Above the curve is real skill,
+and at a weak start, RL did add some.
+
+271
+00:19:28,634 --> 00:19:32,090
+And the false-box price sets
+how much coverage we trade away.
+
+272
+00:19:32,410 --> 00:19:34,458
+All of this is still to be confirmed.
+
+273
+00:19:34,634 --> 00:19:38,038
+The images are from MoNuSeg,
+by Kumar and colleagues,
+
+274
+00:19:38,038 --> 00:19:40,479
+shared under a non-commercial licence.
+
+275
+00:19:40,799 --> 00:19:42,599
+Thanks for watching.

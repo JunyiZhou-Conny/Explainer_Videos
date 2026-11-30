@@ -1,0 +1,19 @@
+00:00 Higher score, fewer nuclei
+00:52 What we are looking at
+01:56 A pointer and a tracer
+03:00 Everything starts with overlap
+03:35 Hits, false alarms, near-misses
+04:24 One number: PQ
+05:32 Sixteen tries: coverage
+06:30 RL from scratch
+07:17 SFT, resolution and the ceiling
+08:28 How GRPO learns
+09:10 Fewer false alarms, no more nuclei
+10:38 The 16-vote curve
+11:58 Where RL lands
+13:04 The price of a false box
+14:25 The coverage cost
+15:20 A weak start: real skill
+16:44 A claim we took back
+18:05 What's next
+18:49 Recap
