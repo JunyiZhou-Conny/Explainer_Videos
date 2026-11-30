@@ -197,8 +197,11 @@ def add_score(clean: Path, final: Path, rendered: list[tuple], music: dict, proj
     work = build_dir / "music"
     work.mkdir(parents=True, exist_ok=True)
     voice_wav = work / "voice.wav"
+    # Trim to the target: the clean AAC track can decode past its edit-list duration (each stitched
+    # scene clip carries encoder padding), and the mix takes its length from this voice track.
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(clean), "-vn",
-                    "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le", str(voice_wav)], check=True)
+                    "-af", f"atrim=end={target:.6f}", "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le",
+                    str(voice_wav)], check=True)
     result = fin.compose_music(project, {"music": music}, scenes, target, work, voice_wav=voice_wav)
     fin.mux(clean, result["mix"], final)
     return result["report"]
