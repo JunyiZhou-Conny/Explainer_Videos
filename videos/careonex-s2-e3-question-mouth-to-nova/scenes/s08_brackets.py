@@ -218,7 +218,8 @@ class EventBrackets(VoiceScene):
             h1 = sans("WE SEND", 20, WEB_C).move_to([-5.9, 2.78, 0], aligned_edge=LEFT)
             h2 = sans("NOVA SENDS", 20, NOVA_C).move_to([1.35, 2.78, 0], aligned_edge=LEFT)
             down = Arrow([6.45, 2.2, 0], [6.45, -2.9, 0], buff=0, color=S.GREY_DARK, stroke_width=2, tip_length=0.15)
-            self.play(FadeIn(h1), FadeIn(h2), GrowArrow(down), run_time=0.5)
+            self.play(FadeIn(h1), GrowArrow(down), run_time=0.5)   # NOVA SENDS waits for S08 beat 8 (QA: the JSON cards
+            # on the right are what WE send; under a NOVA SENDS header they read as Nova's)
             sess = Bracket(-6.45, 0.95, 2.35, -3.25, open_label="sessionStart")
             prm = Bracket(-6.2, 0.7, 1.7, -2.8, open_label="promptStart", uuid="<prompt-uuid>")
             sysb = Bracket(-5.95, 0.45, 1.05, 0.4, color=S.WHITE, width=2, open_label="SYSTEM · text",

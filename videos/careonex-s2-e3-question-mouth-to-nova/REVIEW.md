@@ -74,3 +74,46 @@ Kept as is (no padding).
   Nova column label and the status JSON card; S10 the "USER audio block · never closed" label passes over the
   speech bubble for about a second. The pause-and-ponder cards deliberately cover dimmed diagrams.
 - No live captures (A9 etc.): claims that need them stay tagged INFERRED on screen, as the brief asks.
+
+**The 720p draft sent on 2026-12-01 predates the fixes in this section and the two that follow** (the review
+fixes, `exercises.md`, the target-viewer QA fixes in S04, S05 and S08, and the zh subtitle clean-up). The files in
+`output/` are that draft. The released cut is rebuilt from source by CI, so it carries these fixes.
+
+## PR review findings (Codex, 2026-12-01)
+
+| Finding | Verdict | What was done |
+| --- | --- | --- |
+| P1 · record the AGENTS.md gate-5 full-draft target-viewer QA pass | real | Done: the section below, timestamped, with fixes at the source. |
+| P2 · the closing card says `answers: exercises.md` and the narration points to "the exercises", but no such file shipped | real | Wrote `exercises.md`: the eight S12 test-yourself questions with answers, the five ponders and eleven quick checks with answers, the brief's nine hands-on exercises with expected results and answers, and the teardown card. Answers derived from `script.md` and `BRIEF.md`; INFERRED points stay marked; no private data (placeholders for the SSO profile and the checks path). S10's "the exercises tell that story" now has its target (exercise 9). |
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+Viewer simulated: **Conny** — knows Python and RAG well, wrote large parts of this voice path, new to
+infrastructure, AWS and front-/back-end words. Method: scene by scene through `script.md` together with the timed
+subtitles of the full cut (`output/careonex-s2-e3-question-mouth-to-nova_720p30.srt`), and a 2×2 contact sheet of
+frames per scene from `output/careonex-s2-e3-question-mouth-to-nova_720p30.mp4` (each scene at 12 %, 37 %, 62 %,
+87 % of its length; 48 frames). Timestamps are those of the 720p draft.
+
+| Timestamp | Scene | Kind | Finding | Fix or decision |
+| --- | --- | --- | --- | --- |
+| 25:45 (card) · 22:41 (S10) | S12, S10 | wrong | The test-yourself card says `answers: exercises.md` and the narration sends the viewer to "the exercises" (S12, and S10 for the echo-gate story), but no `exercises.md` existed: a promise the viewer cannot follow. | Fixed: `exercises.md` written (see PR findings). |
+| 05:12 | S04 | confusing | "A microphone measures it thousands of times a second", then "usually 48,000 a second": the two figures jar for someone new to audio. | Fixed in `script.md` + zh: "tens of thousands of times a second". |
+| 08:32 | S05 | confusing | "the answer is 101" — a bare status code means nothing to a viewer new to HTTP; the screen's "101 Switching Protocols" is small. | Fixed in `script.md` + zh: "the answer is 101, switching protocols: the line is open." |
+| 10:29 | S05 | confusing | q4 "What does the page do with `knowledge_mode` from `ready`? Nothing." — but S03 (03:5x) showed the page writing "rag mode" on the provider line; it sounds like a contradiction. | Fixed: one sentence added to the answer ("The rag mode on the provider line came from the status letter.") and a grey on-screen line "the “rag mode” on the provider line came from /api/status (S03)"; zh line added. |
+| 16:38–17:40 | S08 | confusing | The `sessionStart`, `promptStart` and audio `contentStart` JSON cards sit in the right column under the header "NOVA SENDS", so they read as events Nova sent, the opposite of the beat. | Fixed in `s08_brackets.py`: the "NOVA SENDS" header now appears only with Nova's column (beat 8); the JSON cards stand beside the "WE SEND" dolls. |
+| 01:56 | S02 | polish | "A get request for slash" assumes HTTP verbs; E1 (a prerequisite) taught them. | Left; the screen shows `@app.get("/")`. |
+| 09:55 | S05 | polish | P2 says "the mock demo" / card says `just demo`; the `just` runner is assumed from E0. | Left; the narration says "mock demo", which is enough to answer. |
+| 21:21 | S10 | polish | The pink hop ① circle sits right under the tracker's `mic` chip and reads for a moment like a tracker mark. | Left (cosmetic; hops ②–④ make the numbering clear). |
+| 24:30 | S12 | polish | "Crates on a held line" is a compressed metaphor in a fast recap sentence. | Left; the picture shows the crates on the open WebSocket. |
+| 15:26 | S07 | polish | The line-count bars label `nova_sonic/session.py` while the voice says "the Nova file". | Left; same thing, the screen is exact. |
+| (known) | S05, S10 | polish | The two brief overlaps already listed under "Decisions and known limitations" (S05 chip touching the Nova label; S10 label passing over the bubble). | Left, as recorded above. |
+
+Counts: **1 wrong, 4 confusing, 6 polish.** The wrong item and all four confusing items were fixed at the source;
+polish items are noted and left.
+
+Re-checks after the fixes: `explainer.check` on `s04_mic`, `s05_open_line`, `s08_brackets` (OK, nothing left on
+screen at the end); each re-rendered at 480p (`--only … --render-only --jobs 1`) and inspected on frames around the
+changed beats; `script.md` 4,010 words (`explainer.script`). The zh subtitles stay sentence-aligned
+(`check_narration(…, 'zh')` prints `[]`): the bracketed glosses such as 采样率（sample rate） were rewritten without
+brackets (采样率，也就是 sample rate), four `stream_speech`-style names are written as the narration says them, and
+`i18n/zh/glossary.yaml` (subtitles only, no `terms:`) lists the Latin words the Chinese line keeps.

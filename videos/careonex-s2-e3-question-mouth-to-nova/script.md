@@ -161,7 +161,7 @@ SAY: Quick check: does loading the page cost anything on AWS? No. The status che
 SHOW: V-B upper belt, station 1. Tracker lights `mic`. A WHITE sound wave enters the mic glyph; a
 sampling comb drops GREEN dots; labels above "48 kHz" and below "Float32, −1.0 … +1.0". PURPLE tag
 "48 kHz on your Mac: INFERRED (settle: AudioContext.sampleRate, capture L2)".
-SAY: Now press Start. Sound is moving air pressure. A microphone measures it thousands of times a second, and that is the sample rate. The browser hands us those measurements as decimals between minus one and one, usually 48,000 a second.
+SAY: Now press Start. Sound is moving air pressure. A microphone measures it tens of thousands of times a second, and that is the sample rate. The browser hands us those measurements as decimals between minus one and one, usually 48,000 a second.
 
 SHOW: Code panel `app.js:117` (reformatted, GREY tag):
 `getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})`.
@@ -230,7 +230,7 @@ SAY: Next, the pill turns amber, Connecting, and the page opens the WebSocket to
 SHOW: Step ④ the handshake: an HTTP request carrying `Origin: http://localhost:8765`; the WHITE
 bouncer checks it; `101 Switching Protocols`; the PINK double line opens. A 5-second chip only:
 "a foreign page gets 403 at the handshake · see E1".
-SAY: A WebSocket starts life as an ordinary HTTP request that asks to switch protocols. The bouncer checks the Origin, as in episode 1, and the answer is 101: the line is open.
+SAY: A WebSocket starts life as an ordinary HTTP request that asks to switch protocols. The bouncer checks the Origin, as in episode 1, and the answer is 101, switching protocols: the line is open.
 
 SHOW: Step ⑤: the bridge builds the session, sends `status` ("Connecting to the voice agent…"),
 starts the provider (the Nova lane lights: chip "S08 opens this box"), then sends `ready`. Step ⑥:
@@ -268,7 +268,7 @@ SAY: Faster and higher. The fake sends 16,000 samples a second. Played at 24,000
 
 SHOW: Quick check q4: "What does the page do with `knowledge_mode` from `ready`?" → at "Nothing.":
 "Nothing: the `ready` handler reads only `provider` and `output_sample_rate` (`app.js:210`)."
-SAY: Quick check: what does the page do with knowledge mode from ready? Nothing. The ready handler only uses the provider name and the output rate.
+SAY: Quick check: what does the page do with knowledge mode from ready? Nothing. The ready handler only uses the provider name and the output rate. The rag mode on the provider line came from the status letter.
 
 ---
 

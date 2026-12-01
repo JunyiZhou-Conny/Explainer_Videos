@@ -481,5 +481,11 @@ class OpeningTheLine(VoiceScene):
                             width=9.0, size=28)
             a.next_to(q, DOWN, buff=0.4)
             self.play(FadeIn(a, shift=UP * 0.15), run_time=0.6)
+            vo.wait_until("The rag mode on")
+            fromst = serif("the “rag mode” on the provider line came from /api/status (S03)", 22, S.GREY)
+            fromst.next_to(a, DOWN, buff=0.3)
+            if fromst.width > 11.5:
+                fromst.scale_to_fit_width(11.5)
+            self.play(FadeIn(fromst), run_time=0.5)
         self.play(*[FadeOut(mo) for mo in self.mobjects], run_time=0.8)
         self.wait(0.2)
