@@ -2,6 +2,8 @@
 
 Conny's review is optional by default since 2026-10-22 (the waiver); decisions below were taken without asking.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Script stage (2026-12-01)
 - `script.md`: 12 scenes, 2 parts (S01–S06, S07–S12), **3,994 words** (`explainer.script`; brief budget ~4,300,
   −7 %, inside ±20 %). Part 1 ≈ 2,000 words, Part 2 ≈ 2,000.
