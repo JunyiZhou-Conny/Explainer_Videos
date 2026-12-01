@@ -196,6 +196,11 @@
       "bvid": "BV1X71qzsEQr",
       "title": "CareOneX 第二季 E9 · 上云（二）：200、401、367 毫秒，是谁说了不？一次 HTTPS 请求穿过 DNS、TLS、负载均衡与 VPC",
       "pubdate": 1796158756
+    },
+    "careonex-s2-e6-one-line-of-code": {
+      "bvid": "BV1kq1qzrEJ3",
+      "title": "CareOneX 第二季 E6 · 一行代码：src/ 里的一次修改如何变成你电脑上的容器，为什么一条命令只启动九个服务中的两个",
+      "pubdate": 1796159687
     }
   },
   "unmatched": [
