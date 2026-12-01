@@ -1,0 +1,31 @@
+# Chinese subtitle glossary for CareOneX S2 E7 (subtitles only, no voice).
+policy: Mandarin first; code names, file names, commands, AWS products and the team's working terms stay in English; first
+  use glossed as 中文（English）; numbers as digits; half-width space between Chinese and Latin/digits. Subtitles only (no Chinese
+  voice).
+terms:
+- {en: reranker, zh_subtitle: 重排器（reranker）}
+- {en: cross-encoder, zh_subtitle: cross-encoder（交叉编码器）}
+- {en: training run, zh_subtitle: 训练运行（training run）}
+- {en: training job, zh_subtitle: 训练任务（training job）}
+- {en: processing job, zh_subtitle: 处理任务（processing job）}
+- {en: channel, zh_subtitle: channel（通道）}
+- {en: epoch, zh_subtitle: epoch（轮）}
+- {en: validation, zh_subtitle: 验证集（validation）}
+- {en: execution role, zh_subtitle: 执行角色（execution role）}
+- {en: hyperparameter, zh_subtitle: 超参数（hyperparameter）}
+- {en: property reference, zh_subtitle: 属性引用（property reference）}
+- {en: model registry, zh_subtitle: 模型注册表（model registry）}
+- {en: guard rails, zh_subtitle: 护栏（guard rails）}
+- {en: script mode, zh_subtitle: script mode（脚本模式）}
+- {en: layer, zh_subtitle: 层（layer）}
+- {en: fallback, zh_subtitle: 降级（fallback）}
+- {en: execution, zh_subtitle: 执行（execution）}
+allowed_spoken_latin: [UTC, AWS, GPU, CPU, S3, Docker, pipeline, retrieve, Bedrock, Caroline, Marco, Nadir, Milestone, serverless,
+  Titan, embedding, vector, Bing, Nova, Pro, Sussex, County, Division, of, Social, Senior, Services, NDCG, Hit, positive, weight,
+  launcher, SageMaker, API, create, training, job, G4dn, xlarge, role, PyTorch, channel, GB, KB, MB, T4, tag, describe, confirm,
+  Dockerfile, Deep, Learning, Container, CUDA, script, mode, smoke, test, train, ENTRYPOINT, PassRole, opt, ml, model, output,
+  epoch, reranker, METRIC, CloudWatch, SDK, Weights, and, Biases, offline, wandb, sync, Job, bucket, hyperparameter, Deny, Allow,
+  dry, run, guard, rails, outside, policy, preprocess, evaluate, decide, approve, fail, Preprocess, Train, Evaluate, Approve,
+  Fail, property, reference, JSON, processing, execution, wiring, check, full, registry, approved, approval.json, name, health,
+  MLTSS, used, not, requested, just, up, serve-cross-encoder, agent, CI, ECR, ECS, Fargate, cross-encoder, validation,
+  layer, fallback, start, W, B, rows, dn]

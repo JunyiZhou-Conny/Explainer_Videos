@@ -1,0 +1,16 @@
+00:00 319 seconds, 44 of them learning
+01:07 Why train anything? Ranking is the gap
+02:30 A second reader
+04:11 The data, and keeping the exam clean
+06:51 One request rents a kitchen
+08:39 AWS's kitchen, our recipe
+10:00 The drawers and the meter
+12:21 A print becomes a graph; a key that never travels
+14:26 Two fences around a GPU
+16:51 A recipe with a gate
+18:30 The gate said no
+19:54 The rerun that rented nothing
+21:02 Approved is not registered
+22:06 From S3 to a Docker layer
+22:56 Inside one lookup, then the voice side
+24:58 Honest caveats, recap, and what M4 shows
