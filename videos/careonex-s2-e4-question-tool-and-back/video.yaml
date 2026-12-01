@@ -1,0 +1,43 @@
+id: careonex-s2-e4-question-tool-and-back
+title: "CareOneX S2 E4 · One question II: the tool call, retrieve and the way back. Who decides what you hear?"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, SEASON2.md)
+audience: "Conny first (knows RAG deeply, new to infra; has watched S2 E1 and E3), then any teammate who knows Python and RAG"
+source: "CareOneX milestone4 @ b75a300 (2026-11-28); measured numbers: the 2026-11-30 scratch run (checks/lookup_trace.py, checks/intake_gate.py, checks/policies.py: real retrieve and voice code, fake Bedrock), no AWS"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed that ducks under the voice; the English
+# build also burns the bilingual (Chinese over English) subtitles in (i18n/zh/narration/s2e4.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 4, volume_db: 0}
+scenes:
+  - {file: scenes/s01_sources_first.py,          cls: SourcesFirst,         title: "Sources before speech"}
+  - {file: scenes/s02_claim_tickets.py,          cls: ClaimTickets,         title: "\"Let me check\" is an event"}
+  - {file: scenes/s03_building_the_question.py,  cls: BuildingTheQuestion,  title: "Building the question"}
+  - {file: scenes/s04_the_request.py,            cls: TheRequest,           title: "The request, literally"}
+  - {file: scenes/s05_nine_stops.py,             cls: NineStops,            title: "Retrieve's nine stops"}
+  - {file: scenes/s06_our_rules.py,              cls: OurRules,             title: "Our rules, not Bedrock's"}
+  - {file: scenes/s07_answer_json.py,            cls: AnswerJSON,           title: "The answer JSON"}
+  - {file: scenes/s08_speakable.py,              cls: SpeakableSorter,      title: "Speakable, sorted, with a sticky note"}
+  - {file: scenes/s09_three_events.py,           cls: LetterInEnvelope,     title: "Three events back to Nova"}
+  - {file: scenes/s10_failures.py,               cls: AllRoadsToUnverified, title: "When things fail"}
+  - {file: scenes/s11_callback_gate.py,          cls: IntakeFunnel,         title: "The callback gate"}
+  - {file: scenes/s12_two_paths.py,              cls: TwoPaths,             title: "Two paths, one retrieve"}
+  - {file: scenes/s13_journey.py,                cls: JourneyStrip,         title: "One question, 19 stages"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E4, part 1: out to the library"
+    scenes: [s01_sources_first, s02_claim_tickets, s03_building_the_question, s04_the_request, s05_nine_stops, s06_our_rules]
+  - id: part2
+    title: "CareOneX S2 E4, part 2: back to the voice"
+    scenes: [s07_answer_json, s08_speakable, s09_three_events, s10_failures, s11_callback_gate, s12_two_paths, s13_journey]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E4 · 一个问题（下）：工具调用、检索与回程。谁决定你听到什么？"
+  description_zh: |
+    接着上一集：语音模型发起工具调用，检索服务（retrieve）查找资料并组织带出处的答案，再一路回到你的耳朵。
+    讲清楚答案的 JSON 结构、如何变成适合朗读的文本、失败时怎么处理，以及到底是谁决定了你最终听到的内容。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，想看 RAG 在真实应用里如何接入语音链路。
+    全片以我们的课程项目 CareOneX 为贯穿案例，数字来自本地实测（真实代码，模拟的 Bedrock）。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, RAG, 工具调用, 检索增强生成, 语音智能体, 系统架构, 哈佛]
+  tid: 231

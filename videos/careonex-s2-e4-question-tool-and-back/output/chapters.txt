@@ -1,0 +1,13 @@
+00:00 Sources before speech
+01:49 "Let me check" is an event
+04:40 Building the question
+06:29 The request, literally
+08:44 Retrieve's nine stops
+13:24 Our rules, not Bedrock's
+15:49 The answer JSON
+17:11 Speakable, sorted, with a sticky note
+19:51 Three events back to Nova
+21:05 When things fail
+22:55 The callback gate
+25:31 Two paths, one retrieve
+26:43 One question, 19 stages
