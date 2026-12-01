@@ -97,7 +97,7 @@ class Recap(VoiceScene):
                           sans("purple = INFERRED", 20, GUESS_C)).arrange(RIGHT, buff=0.2)
             mtag.move_to([-6.4 + mtag.width / 2, -2.45, 0])
             self.play(FadeIn(mtag), run_time=0.4)
-            vo.wait_until("The library pipeline")
+            vo.wait_until("Four of the library's five steps")
             show([0, 1], "10-04", [0, 1])
             vo.wait_until("Evaluation arrived")
             show([2], "10-16", [2])

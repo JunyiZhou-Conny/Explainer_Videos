@@ -5,8 +5,8 @@ below rests on its conflict table, its "Visual set pieces" and its SOURCES). Fac
 `milestone4` @ `b75a300` (2026-11-28), re-checked for the brief on 2026-11-30.
 
 Audience: Conny (Junyi) first: knows RAG deeply (chunks, embeddings, the Knowledge Base, top-k, RRF) and the AC215
-lectures; new to the infrastructure. She has seen E0 (four layers, three places, the treemap teaser) and E1 (process,
-port, request). Goal: after E2 she can read the inventory, sort the code into three jobs, say what the hot path is,
+lectures; new to the infrastructure. He has seen E0 (four layers, three places, the treemap teaser) and E1 (process,
+port, request). Goal: after E2 he can read the inventory, sort the code into three jobs, say what the hot path is,
 recognise a service folder's anatomy and its four exceptions, find everything outside `src/`, tell the timeline
 (two root commits, one merge, the day 10-19), and read who-built-what gently.
 
@@ -226,7 +226,7 @@ chip: "session and phone lines 1,307" (`voice_session.py` 309, `providers/`: `no
 `openai_realtime.py` 208, `elevenlabs.py` 182, `fake.py` 83) E3 · "what it asks the caller 526" (`intake/`) E4 · "how
 it looks things up 637" (`knowledge/` + `tools.py`) E4 · "what it says 276" (`prompt.py`, `language.py`,
 `counties.py`) E3 · "laptop and checks 657", drawn dim.
-SAY: Two more drawers deserve a look. Voice, the biggest folder on the call path, is five kinds of code. About thirteen hundred lines hold one call open with a model, through the session and the provider table. About five hundred decide what to ask the caller. About six hundred look facts up. About three hundred decide how to say them. And about six hundred fifty, dimmed here, are laptop tools and checks. Only the first four are live.
+SAY: Two more drawers deserve a look. Voice, the biggest folder on the call path, is five kinds of code. About thirteen hundred lines hold one call open with a model, through the session and the provider table. About five hundred decide what to ask the caller. About six hundred look facts up. About three hundred decide how to say them. And about six hundred fifty, dimmed here, are laptop tools and checks. Only the first four kinds can be live, and even the first carries providers we don't use today.
 
 SHOW: The `evaluation/` tile (5,912) splits into six tiles, each with a dashed arrow to the default it informed:
 retrieval benchmarks 2,587 → "baseline"; reranker dataset 2,173 → "the M3 reranker"; feedback grading 408 →
@@ -504,7 +504,7 @@ SHOW: V-B `BirthCertificates` (~25 s): one row per folder (born date ET, milesto
 "because"), filling top to bottom while the ribbon cursor runs 10-04 → 11-26 (rows from the BRIEF table: data,
 extract, chunk, kb-sync, retrieve, voice 10-04 · evaluation 10-16 · validate, web, tests.yml 10-19 · reranker 11-06 ·
 deploy 11-11 · fake.py, tests/integration, tests/system 11-23 · ci.yml 11-26). Tag MEASURED; READ IN CODE git.
-SAY: Every folder has a birth certificate. The library pipeline, retrieve and voice were born on October fourth, in the first surviving commit. Evaluation arrived on October sixteenth, with Marco's branch. Web was born on October nineteenth: a browser page instead of the laptop microphone. The reranker came on November sixth, because Milestone three asked for a trained model. And the CI workflow on November twenty-sixth, to lint, test and build on every push.
+SAY: Every folder has a birth certificate. Four of the library's five steps, retrieve and voice were born on October fourth, in the first surviving commit. Evaluation arrived on October sixteenth, with Marco's branch. Web was born on October nineteenth: a browser page instead of the laptop microphone. The reranker came on November sixth, because Milestone three asked for a trained model. And the CI workflow on November twenty-sixth, to lint, test and build on every push.
 
 SHOW: The treemap in job colours with the lit call path; the ribbon with three stairs; the two springs as a thumbnail.
 Recap lines tick in: 3 jobs (15 / 28 / 52 %) · ≈ 28 % on the path, ≈ 20 % runs · 1 anatomy, 4 exceptions · 2 springs,

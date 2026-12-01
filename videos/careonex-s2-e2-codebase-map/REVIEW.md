@@ -91,3 +91,39 @@ The parts and the full video were then re-stitched with `--no-render` (under the
 - Accepted ≈ 27.4 min instead of the brief's ≈ 31 min: the scenes ran shorter than the brief's
   × 1.3 estimate, nothing was cut.
 - Built from the 24 kHz music wrapper (memory), as the shared production guide requires.
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+Content gate 5 (AGENTS.md), kept separate from the technical checks above. Viewer simulated: Conny, who knows Python
+and RAG well and is new to infrastructure, AWS and front/back-end. Method: script.md read scene by scene against the
+timed subtitles of the full 720p draft (`output/careonex-s2-e2-codebase-map_720p30.srt`, 475 cues; none longer than
+9 s or 100 characters, none out of order) and a 2×2 contact sheet of frames at 15 / 38 / 62 / 85 % of every scene
+of `output/careonex-s2-e2-codebase-map_720p30.mp4`. Every on-screen number was re-added against the brief
+(15 / 28 / 52 / 5 %, 3,118 / 5,971 / 11,057, voice 3,403 = 1,307 + 526 + 637 + 276 + 657, tests 12,331, retrieve
+55 / 27 / 18 %, M4 +531 / +1,589 ≈ 1 : 3); all agree. Timestamps are the full-episode draft's.
+
+| Timestamp | Scene | Kind | Finding | Fix or decision |
+| --- | --- | --- | --- | --- |
+| 25:48 | S14 Recap | wrong | "The library pipeline, retrieve and voice were born on October fourth" while the birth-certificate table on screen (and S10) puts `src/validate`, one of the five library steps, on 10-19. | Narration now says "Four of the library's five steps, retrieve and voice were born on October fourth…"; zh line and the scene's `wait_until` anchor updated; s14 re-rendered at 480p and checked. |
+| 26:51 | S14 Recap | wrong | "The answers are in the exercises file" / on screen "answers: exercises.md", but the episode had no `exercises.md` (Codex finding on `s14_recap.py:194`). | Wrote `exercises.md`: answers to the six "Test yourself" questions, the four extra questions from the dropped ponders, and the brief's nine exercises with expected results. |
+| 10:50 | S05 Two drawers | confusing | "Only the first four are live", with a "live" brace over the first band, while S01 (00:49) said the providers we don't use today (OpenAI, ElevenLabs, fake: all in that first band) stay dark. A careful viewer sees a contradiction. | Narration now: "Only the first four kinds can be live, and even the first carries providers we don't use today."; zh line updated; s05 re-rendered at 480p and checked. |
+| 02:52 | S02 Three jobs | confusing | "it runs only when a teammate types just run" can be heard as plain English ("just run"); someone new to the tooling may miss that `just` is a command runner. | Left: E0 introduces `just` (`just ui-cloud`, `just demo`) and S07 shows `$ just run` in a terminal. Noted for the series glossary. |
+| 08:15 | S04 Switchboard | confusing | "It enters at post retrieve": "post" is HTTP jargon for a back-end newcomer. | Left: S01 (02:04) has already called it "one HTTP request to the retrieve container", and the pink track is labelled `POST /retrieve`. A re-voice for one word was not worth it. |
+| 00:54 | S01 One in four | polish | The "dark on a call · 1,174 lines" call-out covers the chunk/docs tiles and clips the "≈ 65 % lit" label for ~6 s. | Left as is; the call-out is the point of that moment. |
+| 09:27 | S04 Switchboard | polish | The yellow token sits on the "none" label of the reranker switch while the train passes. | Left. |
+| 17:14 | S09 Two springs | polish | The TEAL highlight outlines on the thumbnail treemap cross the small `voice` / `retrieve` labels (already listed under known limitations). | Left. |
+| 19:00 | S10 10-19 | polish | For ~0.5 s the validate box flying into the chunk → kb-sync chain passes over the fading "③ 20:13 the merge" line. | Left (transition only). |
+| 22:33 | S11 November | polish | "grew … by two thirds": 12,155 → 20,623 is +70 %. | Left; "about two thirds" is within rounding for the ear and the exact numbers are on screen. |
+| 23:42 | S12 M4 week | polish | The dashed "socket" outline around the `fake` ProviderSpec crosses its text lines. | Left. |
+| 15:26 / 17:17 | S08 / S09 | polish | Conny is addressed as "you" in S08 and S12 but as "Conny" in S09 ("two beads of Conny's"). | Left; both read naturally. Also fixed the script header's pronoun for Conny (not on screen). |
+
+Count: 2 wrong (both fixed), 3 confusing (1 fixed, 2 left with reasons), 7 polish (noted, left).
+
+After the narration changes: `explainer.check` OK for `s05_drawers.py TwoDrawers` and `s14_recap.py Recap` (empty
+stage at the end), both re-rendered at 480p and inspected at four frames each, and
+`check_narration(…, 'zh')` prints `[]`. To get there, the zh file also gained `say:` forms (bracket-free spoken
+text) for 17 lines whose display text glosses a term in （）; they are unused while E2 has no zh narrator and do
+not change any subtitle.
+
+**The 720p draft sent on 2026-12-01 predates these fixes** (S05 and S14 narration, `exercises.md`). The released
+cut is rebuilt from source by CI, so it carries them; the files in `output/` here are the old draft.

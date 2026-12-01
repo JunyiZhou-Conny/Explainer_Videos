@@ -1,6 +1,8 @@
 # Chinese subtitles for CareOneX S2 E2 (no narrator: these lines are only shown, never spoken),
 # sentence-aligned to script.md. Rules: ../GLOSSARY.md (series policy as in E6 and S2 E0).
 # Generated from a translation table; edit here directly if you fix a line.
+# `say:` (2026-12-01) gives a bracket-free spoken form where the display line glosses a term in （）;
+# unused while no zh narrator exists, it keeps explainer.i18n.check_narration clean.
 
 S01:
 - en: In episode zero, we said that about a quarter of our code is on the call path. Let's actually light it up.
@@ -20,12 +22,14 @@ S01:
   - 来电者对着浏览器页面说话。
   - 页面把音频交给 web，一个小小的桥接（bridge），把浏览器的连接转换成对语音库（library）的调用。
   - 整个方块都亮了。
+  say: [null, null, null, "页面把音频交给 web，一个小小的桥接，把浏览器的连接转换成对语音库的调用。", null]
 - en: 'Next, the voice agent. Only about two thirds of this tile lights. The rest stays dark: providers we don''t use today, a laptop client and its microphone code, a text evaluator, and a smoke test, a one-call check that the real Nova answers at all. The audio goes out to Nova two point five Sonic, and back.'
   zh:
   - 接下来是语音 agent。
   - 这个方块只亮了大约三分之二。
   - 其余部分保持暗着：今天没用的 provider、笔记本客户端和它的麦克风代码、一个文本评估器，还有一个冒烟测试（smoke test），也就是只打一次电话、确认真实的 Nova 能应答。
   - 音频发到 Nova 2.5 Sonic，再传回来。
+  say: [null, null, "其余部分保持暗着：今天没用的 provider、笔记本客户端和它的麦克风代码、一个文本评估器，还有一个冒烟测试，也就是只打一次电话、确认真实的 Nova 能应答。", null]
 - en: 'When the agent needs a fact, it calls retrieve. Only retrieve''s production slice lights, and even inside it, the cross encoder, mock mode and the experiment branches stay switched off. Out to the Knowledge Base, and back comes a passage: two thousand nine hundred eighty two dollars a month.'
   zh:
   - 当 agent 需要查一个事实时，它会调用 retrieve。
@@ -45,6 +49,7 @@ S01:
   - 在这个容器里，语音 agent 是一个库，不是一个独立的服务。
   - 它和 Nova 双向传输音频；需要查事实时，就向 retrieve 容器发一个 HTTP 请求。
   - 三段对话，各是一种不同的方式，就像第 1 集讲的那样。
+  say: [null, "这张树状图是代码的地图，不是进程的地图。", "把真正运行的程序画在上面：浏览器通过 WebSocket 和一个 web 容器对话。", null, null, null]
 - en: So what are the other three quarters for, and why did we write them? Part one answers what for. Part two answers when, why, and who.
   zh:
   - 那么另外四分之三是做什么用的，我们又为什么写它们？
@@ -66,6 +71,7 @@ S02:
   - kb-sync 则建立可搜索的索引。
   - 这个房间的时钟很特别：只有当队友输入 just run 时才会运行，一步一步来，遇到第一个失败就停。
   - 大约 3,000 行：15%。
+  say: [null, "data 连同它的第二条命令 ingest，找到 25 个资料来源，放进存储桶。", null, null, null, null, null, null]
 - en: 'The second room answers a caller: the web page and its bridge, the voice agent with its prompt, tools, intake questions and providers, and retrieve''s production slice, the librarian''s front desk. Its clock is the hardest one: someone is waiting. The code''s own comment sets a target of one second per turn, and admits that a single lookup already takes about one point two. This is the room that docker compose up, or just up, starts by default: retrieve and web, and nothing else. About six thousand lines: twenty-eight percent.'
   zh:
   - 第二个房间接听来电者：网页和它的桥接、带着 prompt、工具、问询问题和 provider 的语音 agent，还有 retrieve 的生产部分，也就是图书馆的前台。
@@ -84,6 +90,7 @@ S02:
   - 看看从它升起的箭头。
   - 团队正是靠这个房间选定了 chunker 6、选 baseline 检索而不是 feedback、选 Nova 2.5，以及在 Milestone 3 选了一个训练好的重排序器。
   - 大约 11,000 行：52%。
+  say: [null, "evaluation 里有 50 个模拟来电者的问题、检索基准测试，以及重排序器的训练数据。", null, null, null, null, null, null, null]
 - en: 'Add a saved web page in docs and a little root config, five percent, and that is everything. Half the code measures. That is normal for a machine learning product: the part a user touches is small, and most of the work is building the data and proving that a change is better.'
   zh:
   - 再加上 docs 里保存的一个网页和一点根目录配置，占 5%，这就是全部了。
@@ -106,6 +113,7 @@ S03:
   zh:
   - 第二，项目文件（pyproject）：这一步需要什么，这里只有一个库 boto3，以及它安装的命令。
   - 第三，锁文件（lock file），841 行长：大约 30 个包各自的精确版本，让每台机器装的都一样。
+  say: ["第二，项目文件：这一步需要什么，这里只有一个库 boto3，以及它安装的命令。", "第三，锁文件，841 行长：大约 30 个包各自的精确版本，让每台机器装的都一样。"]
 - en: 'Then a README, a tests folder, and the package itself: eleven files, three of them shaded, about five hundred fifty lines of chunk''s own experiment. The design document makes this a rule for every service. Each step is its own little project: it can be tested alone, built into its own small box, and changed without breaking the others.'
   zh:
   - 然后是 README、一个测试文件夹，以及包本身：11 个文件，其中 3 个打了阴影，大约 550 行，是 chunk 自己的实验。
@@ -118,6 +126,7 @@ S03:
   - web 没有包文件夹，只有一个服务器文件和一个静态页面；它从整个 source 文件夹构建，这样才能把语音库复制进去。
   - data 只有一个镜像，却有两个 Compose 服务：data 和 ingest。
   - voice 自己的镜像只跑冒烟测试：真正在线的 agent 是被 web 导入的。
+  say: [null, "reranker 没有 Dockerfile：它的训练在 SageMaker 上 AWS 的 PyTorch 镜像里运行，模型则随 retrieve 的镜像一起发布。", null, null, null]
 - en: Now compare the locks. K B sync pins sixteen packages, chunk about thirty, retrieve sixty-eight, and the reranker almost a hundred, because it carries PyTorch.
   zh:
   - 现在比较一下各个锁文件。
@@ -134,12 +143,14 @@ S03:
   - Compose 服务是 Compose 文件里一个有名字的位置，说明怎么运行一个容器。
   - profile 是一个标签，让某个服务不被普通的 docker compose up 启动。
   - 所以九个文件夹做出八个镜像，填进九个 Compose 服务，平常只有两个在运行。
+  say: ["镜像是 Dockerfile 构建出来的冻结盒子。", "容器是镜像的一个运行中的副本。", null, null, null]
 - en: 'And a folder is not a microservice either. A microservice is a program that runs on its own and answers requests through its own API. By that test we run two: retrieve, and web with the voice agent inside it. The rest are six one-shot pipeline jobs and a smoke test.'
   zh:
   - 文件夹也不是微服务（microservice）。
   - 微服务是一个独立运行、通过自己的 API 应答请求的程序。
   - 按这个标准，我们运行两个：retrieve，以及内含语音 agent 的 web。
   - 其余的是六个一次性的流水线任务，外加一个冒烟测试。
+  say: ["文件夹也不是微服务。", null, null, null]
 S04:
 - en: 'Retrieve is the clearest case of a pattern that runs all through the repository: experiment code that ships, switched off. Of its three thousand lines, about fifty-five percent is production, twenty-seven percent is past experiments, and eighteen percent is evaluation.'
   zh:
@@ -154,6 +165,7 @@ S04:
   - 第二个是重排序器：none、lexical、Titan，或者 Milestone 3 训练的 cross encoder。
   - 默认是 none。
   - 第三个是 parent context：默认关闭，而且除非请求发往 staging 知识库，否则会被拒绝。
+  say: [null, null, "第一个是 search mode：baseline；expanded；intent，会请 Nova Lite 改写问题；或者 feedback，会多跑最多两次检索，再用排名融合合并。", null, null, null, null]
 - en: 'Our question rides the lit track only. The voice agent asks for baseline on purpose: its comment says one call already takes about one point two seconds against a one second target, so switch the default only once the evaluation shows the accuracy is worth the wait. It was not always so. On October tenth, feedback was the voice agent''s default, and season one, episode six measured it. By October sixteenth, baseline had taken over: feedback lost on latency.'
   zh:
   - 我们的问题只走亮着的那条轨道。
@@ -176,7 +188,7 @@ S04:
   - 这是我们读导入关系得出的判断。
   - 开一个临时分支，跑一遍 just test-retrieve 和 just demo，就能确定。
 S05:
-- en: Two more drawers deserve a look. Voice, the biggest folder on the call path, is five kinds of code. About thirteen hundred lines hold one call open with a model, through the session and the provider table. About five hundred decide what to ask the caller. About six hundred look facts up. About three hundred decide how to say them. And about six hundred fifty, dimmed here, are laptop tools and checks. Only the first four are live.
+- en: Two more drawers deserve a look. Voice, the biggest folder on the call path, is five kinds of code. About thirteen hundred lines hold one call open with a model, through the session and the provider table. About five hundred decide what to ask the caller. About six hundred look facts up. About three hundred decide how to say them. And about six hundred fifty, dimmed here, are laptop tools and checks. Only the first four kinds can be live, and even the first carries providers we don't use today.
   zh:
   - 还有两个抽屉值得一看。
   - voice 是通话路径上最大的文件夹，里面有五类代码。
@@ -185,7 +197,7 @@ S05:
   - 大约 600 行负责查事实。
   - 大约 300 行决定怎么说出来。
   - 还有大约 650 行，这里画成暗色，是笔记本工具和检查。
-  - 只有前四类是在线的。
+  - 只有前四类可能在通话中运行，而且第一类里还有我们今天不用的 provider。
 - en: Evaluation, the biggest folder of all, is six kinds of measuring, and each one points at a default you can find in the code today. The retrieval benchmarks point at baseline search. The reranker dataset points at the Milestone three reranker. Feedback grading keeps feedback off. A parent context experiment keeps parent context off. A chunking benchmark chose chunker six. And the pipeline validation chose Nova two point five. That is what half the code measures means in practice.
   zh:
   - evaluation 是所有文件夹里最大的，里面是六类衡量，每一类都指向今天在代码里能找到的一个默认值。
@@ -215,11 +227,13 @@ S06:
   - 有一条条带超出了自己的方块。
   - kb-sync 有 618 行测试，而代码只有 330 行。
   - 它的覆盖率（coverage），也就是一次测试运行执行到的代码行比例，从 41% 升到了 100%，靠的是 11 月 26 日新写的测试。
+  say: [null, null, "它的覆盖率，也就是一次测试运行执行到的代码行比例，从 41% 升到了 100%，靠的是 11 月 26 日新写的测试。"]
 - en: Because every real run of K B sync creates billed AWS resources and starts an ingestion job. You cannot try it for free. Stubbed tests, which fake each AWS reply, are the only free rehearsal of every step.
   zh:
   - 因为 kb-sync 每真正运行一次，都会创建计费的 AWS 资源，并启动一个导入任务。
   - 你没法免费试。
   - 用桩（stub）伪造每个 AWS 回复的测试，是唯一能免费排练每一步的方法。
+  say: [null, null, "用桩伪造每个 AWS 回复的测试，是唯一能免费排练每一步的方法。"]
 - en: 'At the root sit the switches that start things: one just file with thirty-nine recipes, four Compose files, the lint rules, a six-line pointer to the data snapshot, and the CI workflow.'
   zh:
   - 根目录里放着启动各种东西的开关：一个有 39 条命令的 justfile、四个 Compose 文件、lint 规则、一个指向数据快照的 6 行指针文件，以及 CI 工作流。
@@ -228,6 +242,7 @@ S06:
   - deploy 是 Milestone 3 对云的记忆：retrieve 的镜像配方、服务申请、一份很长的部署手册（runbook），以及监控文件。
   - 服务本身已在 11 月 26 日删除。
   - docs 每个 milestone 一个证据文件夹，还有两份决策记录、一份 10 月 19 日的长篇验证报告，以及一个保存下来的州政府网页：docs 里唯一像代码的文件。
+  say: ["deploy 是 Milestone 3 对云的记忆：retrieve 的镜像配方、服务申请、一份很长的部署手册，以及监控文件。", null, null]
 - en: 'Here is why this map matters: the teaching fellow will read exactly this. Section eight of the design document lists each layer and its folders. And the README maps our names onto the course template: the API service is retrieve, the frontend app is web and voice, model training is the reranker, and model deploy is deploy retrieve.'
   zh:
   - 这张地图为什么重要：助教读的正是它。
@@ -292,6 +307,7 @@ S09:
   - 大多数历史只有一个起点。
   - 我们的有两个。
   - 向 git 询问根提交（root commit），也就是没有父提交的提交，它会打印出两个：一个在 10 月 4 日，一个在 10 月 19 日。
+  say: [null, null, "向 git 询问根提交，也就是没有父提交的提交，它会打印出两个：一个在 10 月 4 日，一个在 10 月 19 日。"]
 - en: 'Follow the first spring. On October tenth, the make file became a just file. On October sixteenth, Marco''s branch was moved onto the services layout, and this one commit deserves a slow look. Its message lists what it brought in: retrieve''s reranking, feedback expansion, rank fusion, parent context and evaluators; a section-safe chunker; a side-by-side table extractor; the voice agent''s intake confirmation, county names, language switching and text evaluation; and the evaluation fixtures. Watch the tiles light up. This is where the measure and improve code, and the voice intake, first arrived.'
   zh:
   - 先顺着第一条泉水走。
@@ -316,6 +332,7 @@ S09:
   - 它的两个父提交，一个是新 main 的最新提交，一个是 Conny 的语音分支。
   - 这是第一个两条泉水都在其过去里的提交，它的提交说明写着：main 的工具改动被重新应用到了语音 agent 的检索模块里。
   - 从这里开始，只有一条河。
+  say: ["当晚 8 点 13 分，Nadir 做了一个合并提交。", null, null, null]
 - en: If the words feel slippery, here they are. A parent is the commit you built on. A root has no parent. A merge has two. Why was main restarted at all? Nothing in the repository says. Our guess is a clean start before data versioning, and Nadir can settle it. The river flows on, past four branch flags we will light one by one.
   zh:
   - 如果这些词让你觉得滑溜，这里再说一遍。
@@ -326,6 +343,7 @@ S09:
   - 仓库里没有任何说明。
   - 我们的猜测是：在引入数据版本管理之前，干净地重新开始；Nadir 可以确认。
   - 河流继续向前，经过四面分支旗帜，我们会一面一面地点亮。
+  say: [null, "父提交就是你在其上构建的那个提交。", null, null, null, null, null, null]
 S10:
 - en: If one day explains this repository, it is October nineteenth. In New York time, fifty-seven commits landed in twenty-four hours. Five of them are landmarks.
   zh:
@@ -439,6 +457,7 @@ S13:
   zh:
   - main 也不是最新的代码：它落后 Milestone 4 七十一个提交。
   - 让它赶上来会是一次快进（fast-forward），只需把名字往前移，因为没有分叉。
+  say: [null, "让它赶上来会是一次快进，只需把名字往前移，因为没有分叉。"]
 - en: 'One habit is worth keeping before the deadline: when a document says something, check when that sentence was written. Git blame shows that the README line promising the service stays up until Milestone three is graded was written on November twelfth. The service was deleted on November twenty-sixth. A line written before the event it describes may be stale.'
   zh:
   - 在截止日期前，有一个值得保持的习惯：文档里说了什么，就去查查那句话是什么时候写的。
@@ -446,10 +465,10 @@ S13:
   - 而服务在 11 月 26 日就被删除了。
   - 一句话如果写在它所描述的事件之前，就可能已经过时。
 S14:
-- en: 'Every folder has a birth certificate. The library pipeline, retrieve and voice were born on October fourth, in the first surviving commit. Evaluation arrived on October sixteenth, with Marco''s branch. Web was born on October nineteenth: a browser page instead of the laptop microphone. The reranker came on November sixth, because Milestone three asked for a trained model. And the CI workflow on November twenty-sixth, to lint, test and build on every push.'
+- en: 'Every folder has a birth certificate. Four of the library''s five steps, retrieve and voice were born on October fourth, in the first surviving commit. Evaluation arrived on October sixteenth, with Marco''s branch. Web was born on October nineteenth: a browser page instead of the laptop microphone. The reranker came on November sixth, because Milestone three asked for a trained model. And the CI workflow on November twenty-sixth, to lint, test and build on every push.'
   zh:
   - 每个文件夹都有一张出生证明。
-  - 资料库流水线、retrieve 和 voice 生于 10 月 4 日，在第一个保留下来的提交里。
+  - 资料库五个步骤中的四个，以及 retrieve 和 voice，生于 10 月 4 日，在第一个保留下来的提交里。
   - evaluation 在 10 月 16 日随 Marco 的分支到来。
   - web 生于 10 月 19 日：用浏览器页面代替笔记本麦克风。
   - reranker 在 11 月 6 日到来，因为 Milestone 3 要求一个训练好的模型。
