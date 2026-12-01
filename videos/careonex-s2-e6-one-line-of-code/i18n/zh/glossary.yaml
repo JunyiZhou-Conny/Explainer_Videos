@@ -1,0 +1,172 @@
+# Chinese subtitle glossary for CareOneX S2 E6 (subtitles only, no voice).
+policy: Mandarin first; code names, file names, commands, AWS products and the team's working terms stay in English; first
+  use glossed as 中文（English）; numbers as digits; half-width space between Chinese and Latin/digits. Subtitles only (no Chinese
+  voice).
+terms:
+- en: container
+  zh_subtitle: 容器（container）
+- en: image
+  zh_subtitle: 镜像（image）
+- en: layer
+  zh_subtitle: 层（layer）
+- en: kernel
+  zh_subtitle: 内核（kernel）
+- en: process
+  zh_subtitle: 进程（process）
+- en: namespaces
+  zh_subtitle: 命名空间（namespaces）
+- en: cgroups
+  zh_subtitle: cgroups（控制组）
+- en: virtual machine
+  zh_subtitle: 虚拟机（VM）
+- en: tag
+  zh_subtitle: 标签（tag）
+- en: digest
+  zh_subtitle: 指纹（digest）
+- en: build context
+  zh_subtitle: 构建上下文（build context）
+- en: health check
+  zh_subtitle: 健康检查（health check）
+- en: publish rule
+  zh_subtitle: 发布规则（publish rule）
+- en: microservices
+  zh_subtitle: 微服务（microservices）
+- en: job
+  zh_subtitle: 一次性任务（job）
+- en: service
+  zh_subtitle: 服务（service）
+- en: profile
+  zh_subtitle: profile（开关）
+- en: wish list / receipt
+  zh_subtitle: 愿望清单（pyproject.toml）/ 收据（uv.lock）
+- en: override sheet
+  zh_subtitle: 胶片（override file）
+- en: mock mode
+  zh_subtitle: mock 模式
+- en: fake provider
+  zh_subtitle: 假的提供者（fake provider）
+- en: ingestion
+  zh_subtitle: 导入（ingestion）
+- en: defence in depth
+  zh_subtitle: 纵深防御
+allowed_spoken_latin:
+- about
+- agent
+- Amazon
+- app
+- app.py
+- AWS
+- b
+- boto
+- bridge
+- bucket
+- bug
+- build
+- BuildKit
+- cached
+- careonex-data
+- careonex-team
+- cgroups
+- check
+- chunk
+- chunker
+- CI
+- CMD
+- command
+- Compose
+- compose
+- container
+- context
+- data
+- demo
+- depends
+- Desktop
+- digest
+- docker
+- Docker
+- Dockerfile
+- dockerignore
+- embedding
+- ensure-buckets
+- ENTRYPOINT
+- env
+- ENV
+- extra
+- extract
+- fake
+- 'false'
+- Fargate
+- frozen
+- GB
+- health
+- healthy
+- home
+- HTML
+- HTTP
+- http
+- image
+- ingest
+- ingestion
+- intake
+- job
+- just
+- justfile
+- kb-sync
+- kernel
+- layer
+- Linux
+- localhost
+- Mac
+- MB
+- microservices
+- Milestone
+- MLTSS
+- mock
+- Nadir
+- namespaces
+- no-deps
+- Nova
+- 'on'
+- PDF
+- pipeline
+- process
+- profile
+- provider
+- publish
+- pull
+- pyproject
+- pyproject.toml
+- Python
+- question.wav
+- race
+- README
+- request
+- reranker
+- retrieve
+- role
+- root
+- rule
+- run
+- service
+- shell
+- smoke
+- Sonic
+- src
+- status
+- sync
+- tag
+- task
+- token
+- torch
+- touch
+- up
+- uv
+- uv.lock
+- uvicorn
+- validate
+- VM
+- voice
+- voice-smoke
+- wait
+- web
+- x
