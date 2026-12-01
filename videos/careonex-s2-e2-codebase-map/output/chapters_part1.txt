@@ -1,0 +1,7 @@
+00:00 One in four
+02:21 Three jobs of the code
+05:03 One folder per job
+07:54 Inside retrieve: 55 / 27 / 18
+10:24 Two more drawers: voice and evaluation
+11:23 Where tests, docs and deploy live
+13:45 The pipeline at a glance
