@@ -1892,6 +1892,51 @@
       "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/rlvr-nuclei-story-v1/rlvr-nuclei-story.mp4",
       "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
       "human_review": "listening-waiver-recorded-in-REVIEW.md"
+    },
+    {
+      "episode": "careonex-s2-e0-map",
+      "title": "CareOneX S2 E0 · Which milestone is which? The map of CareOneX",
+      "variant": "English narration / clean",
+      "source_commit": "f3f3ca813fc48183ed0382cbf783a499869a8322",
+      "path": "videos/careonex-s2-e0-map/output/careonex-s2-e0-map.mp4",
+      "bytes": 65523341,
+      "sha256": "881f3525cf3b36d87622b0c9ffbdfe1aeb2fbc7754fa851b50e94b3203d01174",
+      "duration_seconds": 1070.656,
+      "availability": "release-asset",
+      "release_tag": "episode/careonex-s2-e0-map-v1",
+      "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/careonex-s2-e0-map-v1/careonex-s2-e0-map.mp4",
+      "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
+      "human_review": "listening-sign-off-recorded-in-REVIEW.md"
+    },
+    {
+      "episode": "careonex-s2-e0-map",
+      "title": "CareOneX S2 E0 · Which milestone is which? The map of CareOneX",
+      "variant": "English narration / clean / no music",
+      "source_commit": "f3f3ca813fc48183ed0382cbf783a499869a8322",
+      "path": "videos/careonex-s2-e0-map/output/careonex-s2-e0-map.nomusic.mp4",
+      "bytes": 54194046,
+      "sha256": "6fa0ae5dcd54e1f60d72ce725762b9148f94d3574901ed0a54e712fd4c6fc3fc",
+      "duration_seconds": 1070.554,
+      "availability": "release-asset",
+      "release_tag": "episode/careonex-s2-e0-map-v1",
+      "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/careonex-s2-e0-map-v1/careonex-s2-e0-map.nomusic.mp4",
+      "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
+      "human_review": "listening-sign-off-recorded-in-REVIEW.md"
+    },
+    {
+      "episode": "careonex-s2-e0-map",
+      "title": "CareOneX S2 E0 · Which milestone is which? The map of CareOneX",
+      "variant": "English narration / bilingual captions (burned)",
+      "source_commit": "f3f3ca813fc48183ed0382cbf783a499869a8322",
+      "path": "videos/careonex-s2-e0-map/output/careonex-s2-e0-map.zh-en.mp4",
+      "bytes": 77506018,
+      "sha256": "5fd8cbe8e8713ab2fb1675ceeff491fb30ebadad56e8cb091331a181f02c2386",
+      "duration_seconds": 1070.656,
+      "availability": "release-asset",
+      "release_tag": "episode/careonex-s2-e0-map-v1",
+      "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/careonex-s2-e0-map-v1/careonex-s2-e0-map.zh-en.mp4",
+      "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
+      "human_review": "listening-sign-off-recorded-in-REVIEW.md"
     }
   ],
   "unfinished": [
