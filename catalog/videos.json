@@ -1877,6 +1877,21 @@
       "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/portal-e6-backend-v1/portal-e6-backend.nomusic.mp4",
       "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
       "human_review": "listening-waiver-recorded-in-REVIEW.md"
+    },
+    {
+      "episode": "rlvr-nuclei-story",
+      "title": "Pickier or smarter? What RL really did to a nucleus finder",
+      "variant": "English narration / bilingual captions (burned)",
+      "source_commit": "990a0a572fcfdad61dd1510d6cdbf2f2fefee0c0",
+      "path": "videos/rlvr-nuclei-story/output/rlvr-nuclei-story.mp4",
+      "bytes": 80293947,
+      "sha256": "febd851451d18bf1798baaaed214056d88800567356d09679238731ef408e9d2",
+      "duration_seconds": 1185.033,
+      "availability": "release-asset",
+      "release_tag": "episode/rlvr-nuclei-story-v1",
+      "download_url": "https://github.com/JunyiZhou-Conny/Explainer_Videos/releases/download/episode/rlvr-nuclei-story-v1/rlvr-nuclei-story.mp4",
+      "technical_review": "measured-at-release (duration, loudness, cues, committed-subtitle match)",
+      "human_review": "listening-waiver-recorded-in-REVIEW.md"
     }
   ],
   "unfinished": [
