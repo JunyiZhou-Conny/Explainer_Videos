@@ -1,0 +1,375 @@
+# Chinese subtitles for CareOneX S2 E0 (no narrator: these lines are only shown, never spoken),
+# sentence-aligned to script.md. Rules: ../GLOSSARY.md (series policy as in E6).
+
+S01:
+- en: "Our team's README still tells a teaching fellow how to call our API in the cloud. It gives a base address, hidden here as service URL, and one promise: the service stays up until Milestone three is graded. Follow that address, and you find an empty space where a server used to be."
+  zh:
+  - "我们团队的 README 至今还在告诉助教，怎样调用我们在云上的 API。"
+  - "它给出一个基础地址（这里隐藏为 service URL），外加一个承诺：服务会一直开着，直到 Milestone 3 评分结束。"
+  - "顺着这个地址找过去，只看到一块空地，那里曾经有一台服务器。"
+
+- en: "Try the recipe that points our page at that service: just U I cloud. It stops before it starts, because the API key is not in the shell. And even with the key, the README itself says what comes next: the team deletes the service after Milestone three, and from then on, requests fail to connect."
+  zh:
+  - "试试让页面指向那个服务的命令：just ui-cloud。"
+  - "它还没启动就停了，因为 shell 里没有 API key。"
+  - "就算有了 key，README 自己也写明了接下来的事：Milestone 3 之后团队会删掉这个服务，从那以后，请求都会连接失败。"
+
+- en: "The cloud is simply someone else's computer, rented by the hour. We rented one from November eleventh to November twenty-sixth, at about six dollars a day, to run one of our services, called retrieve. Then we gave it back, so the link goes nowhere."
+  zh:
+  - "所谓云，就是别人的电脑，按小时租。"
+  - "我们从 11 月 11 日到 11 月 26 日租了一台，大约每天 6 美元，用来跑我们的一个服务，叫 retrieve。"
+  - "后来我们把它还了回去，所以这个链接哪儿也连不上。"
+
+- en: "And yet, on a laptop that has never seen AWS, clone the repository and type just demo. Two containers, retrieve and web, report healthy, and a browser page opens with a working voice agent and a small badge: Mock mode, no AWS. The first run takes a few minutes to build; after that, seconds."
+  zh:
+  - "可是，在一台从没碰过 AWS 的笔记本上，克隆仓库，输入 just demo。"
+  - "两个容器（container）retrieve 和 web 报告 healthy，浏览器打开一个能用的语音 agent 页面，上面有个小徽章：Mock mode，no AWS。"
+  - "第一次运行要花几分钟构建；之后只要几秒。"
+
+- en: "One note before we go on: the labels on every claim. Read in code, team notes, measured, inferred for our own guesses, and captured live for real outputs with the ids masked. The repository is public, so the old address, the knowledge base and the account number always appear as placeholders."
+  zh:
+  - "继续之前先说一句：每条说法上都有标签。"
+  - "READ IN CODE（读自代码）、TEAM NOTES（团队笔记）、MEASURED（实测）、INFERRED（我们自己的推断），以及 CAPTURED LIVE（真实输出，ID 已遮盖）。"
+  - "仓库是公开的，所以旧地址、知识库和账号号码一律用占位符（placeholder）表示。"
+
+- en: "So the thing we call the app cannot simply be the thing in the cloud. What exactly is the app, and where does it run? In this episode, we draw the map."
+  zh:
+  - "所以，我们说的“应用”不可能只是“云上的那个东西”。"
+  - "“应用”到底是什么，它又在哪里运行？"
+  - "这一集，我们来画这张地图。"
+
+- en: "It replaces the two pieces of Amazon we call: the voice model, and the search over our library. A scripted caller and fourteen bundled passages stand in for them, behind the same doors. The page and the two containers are the real ones."
+  zh:
+  - "它替换掉了我们调用的两块 Amazon 服务：语音模型，以及对我们资料库的检索。"
+  - "一个写好剧本的来电者和 14 段打包好的段落顶替了它们，站在同样的端口后面。"
+  - "页面和两个容器都是真的。"
+
+S02:
+- en: "Here is a puzzle. The same kind of question has been answered by three different apps, at three points in time. Each answer came back in the same kind of envelope: a small piece of JSON."
+  zh:
+  - "来一个谜题。"
+  - "同一类问题，在三个时间点，被三个不同的“应用”回答过。"
+  - "每次回答都装在同一种信封里：一小段 JSON。"
+
+- en: "October twentieth, the evening Milestone two was handed in. A laptop asked the real library directly, through a command line tool: no server, no HTTP. To be honest, that day's test asked about the JACC program, not MLTSS. It got three passages back in about twelve hundred milliseconds. Notice what is missing: there are no rerank fields at all, because nobody had built the reranker yet. And three of these October fields will later be retired."
+  zh:
+  - "10 月 20 日，Milestone 2 提交的那个晚上。"
+  - "一台笔记本通过命令行工具直接查询真实的资料库：没有服务器，也没有 HTTP。"
+  - "老实说，那天测试问的是 JACC 项目，而不是 MLTSS。"
+  - "它在大约 1200 毫秒里拿回了 3 段。"
+  - "注意缺了什么：完全没有 rerank 字段，因为那时还没人做出重排序器（reranker）。"
+  - "而且这里有三个十月的字段，后来会被淘汰。"
+
+- en: "November eleventh, Milestone three. Now the question is the one this episode follows: what is the income limit for MLTSS in New Jersey? It travels over HTTPS to a rented machine in AWS, with a secret key in the header. The answer carries new fields: rerank status, used, and five hundred and forty-five milliseconds of reranking. A small model we trained has re-ordered the passages."
+  zh:
+  - "11 月 11 日，Milestone 3。"
+  - "现在问的是这一集要跟踪的问题：新泽西州 MLTSS 的收入上限是多少？"
+  - "它通过 HTTPS 发到 AWS 里一台租来的机器，请求头里带着一把密钥。"
+  - "回答多了新字段：rerank status 为 used，重排序用了 545 毫秒。"
+  - "我们训练的一个小模型重新排了这些段落的顺序。"
+
+- en: "Today, Milestone four. After just demo, the same body goes to retrieve on the laptop. The knowledge base id reads mock, and the answer comes from fourteen passages in one JSON file. The top passage still says two thousand, nine hundred and eighty-two dollars a month for a single applicant. The code explains why this is fair: the response is a real retrieval result, with exactly the fields of a Bedrock answer; only the ranking differs."
+  zh:
+  - "今天，Milestone 4。"
+  - "运行 just demo 之后，同样的请求体发给笔记本上的 retrieve。"
+  - "知识库 ID 写着 mock，回答来自一个 JSON 文件里的 14 段。"
+  - "排第一的段落依然写着：单人申请者每月 2,982 美元。"
+  - "代码解释了为什么这样是公平的：响应是一个真正的 retrieval result，字段和 Bedrock 的回答完全一样；只有排序不同。"
+
+- en: "Do not read the three latency numbers as a race. They time the search alone, reranking is counted separately, and the mock's zero means no network at all."
+  zh:
+  - "别把这三个延迟数字当成比赛。"
+  - "它们只计检索本身，重排序另算，而 mock 的 0 表示根本没有走网络。"
+
+- en: "Line the three envelopes up, and the shared fields form a band: query, top k, latency, passages. That band is the contract. All three writers hand back the same kind of Python result, turned into a dictionary. The command line, the HTTPS route and the mock are just three ways in. What changed most is not the envelope, but who writes it, and where."
+  zh:
+  - "把三个信封排在一起，共同的字段连成一条带子：query、top k、latency、passages。"
+  - "这条带子就是契约（contract）。"
+  - "三个写信人交回的都是同一种 Python 结果，再转成字典。"
+  - "命令行、HTTPS 路由和 mock，只是三个入口。"
+  - "变化最大的不是信封，而是谁来写它、在哪里写。"
+
+- en: "Two fields give it away. Rerank status goes from missing, to used, to not requested. And the knowledge base id is either the real one, hidden here, or the word mock. A latency of zero is a bonus clue."
+  zh:
+  - "有两个字段会泄露答案。"
+  - "rerank status 从没有，到 used，再到 not requested。"
+  - "知识库 ID 要么是真实的那个（这里已隐藏），要么就是 mock 这个词。"
+  - "延迟为 0 是个额外线索。"
+
+S03:
+- en: "Why does any of this exist? It is nine in the evening, and a family realises that Mom needs help at home. The offices are closed until morning. Our agent answers that call now, from approved documents only, and takes a request for a call back."
+  zh:
+  - "这一切为什么存在？"
+  - "晚上九点，一个家庭意识到妈妈需要居家照护。"
+  - "办公室要到早上才开门。"
+  - "我们的 agent 现在就接起这个电话，只依据经过核准的文件回答，并登记回电请求。"
+
+- en: "Season one drew the system in two halves. One builds the library: six pipeline steps turn a list of twenty-five public documents into a searchable knowledge base. The other answers a caller: the browser, the voice agent, Amazon's Nova voice model, and a lookup in retrieve."
+  zh:
+  - "第一季把系统画成两半。"
+  - "一半负责建资料库：六个 pipeline 步骤把一份 25 个公开文件的清单变成可检索的知识库。"
+  - "另一半负责接听来电者：浏览器、语音 agent、Amazon 的 Nova 语音模型，以及在 retrieve 里的一次查询。"
+
+- en: "Later, a third half grew beneath them: measure and improve, with the evaluation sets and the reranker. One warning about a word. The data pipeline is those six containers that build the library. SageMaker Pipelines, in Milestone three, is something else: a training recipe on AWS. Now let us stack all of this in time."
+  zh:
+  - "后来，在它们下面又长出了第三半：衡量与改进，包括评估集和重排序器。"
+  - "关于一个词，提醒一下。"
+  - "数据 pipeline 指的是建资料库的那六个容器。"
+  - "SageMaker Pipelines 是 Milestone 3 里的另一回事：AWS 上的训练流程。"
+  - "现在，我们把这些按时间叠起来。"
+
+S04:
+- en: "Start with the account. One AWS account holds two tenants behind a glass wall: Nadir's real production on one side, and on the other our course project, whose names start with ac215. One rulebook, the permission set, says what our logins may touch."
+  zh:
+  - "从账号说起。"
+  - "一个 AWS 账号里，玻璃墙两边住着两个租户：一边是 Nadir 真正的生产环境，另一边是我们的课程项目，名字都以 ac215 开头。"
+  - "一本规则手册，也就是权限集（permission set），规定了我们的登录可以碰什么。"
+
+- en: "Layer one, September twenty-ninth: the account side is done. Our sign-in door, the rulebook, and permission to call exactly one model, Nova two Sonic. This layer is still there today."
+  zh:
+  - "第一层，9 月 29 日：账号这边准备好了。"
+  - "我们的登录入口、规则手册，以及只调用一个模型的权限：Nova 2 Sonic。"
+  - "这一层今天还在。"
+
+- en: "Layer two is the library and the app, built in October for Milestone two. On October third, the rulebook widened to S3, S3 Vectors and the knowledge base. The first commit lands on October fourth, and on October nineteenth the repository gets its shape: the source folder, the browser page, and a first CI file. Milestone two is a layer of code."
+  zh:
+  - "第二层是资料库和应用，十月为 Milestone 2 搭建。"
+  - "10 月 3 日，规则手册放宽到 S3、S3 Vectors 和知识库。"
+  - "第一个提交（commit）出现在 10 月 4 日；10 月 19 日，仓库成形：源代码目录、浏览器页面，以及第一个 CI 文件。"
+  - "Milestone 2 是一层代码。"
+
+- en: "Layer three is cloud training and compute, for Milestone three, in November. Each new kind of AWS thing needed a new key, so the rulebook climbs like a staircase: SageMaker and the image shelf on November fourth, then the service, logs, alarms and secrets on November eleventh. Once, a bigger key was asked for and declined, because it would have reached production next door. Milestone three is a layer of rented machines, planned under your objective; as far as we can tell, its deploy runbook was written in agent sessions."
+  zh:
+  - "第三层是云上训练与计算，属于 Milestone 3，在十一月。"
+  - "每种新的 AWS 资源都需要一把新钥匙，所以规则手册像楼梯一样往上爬：11 月 4 日加了 SageMaker 和镜像货架，11 月 11 日又加了服务、日志、告警和密钥。"
+  - "有一次，有人申请了一把更大的钥匙，被拒绝了，因为它会碰到隔壁的生产环境。"
+  - "Milestone 3 是一层租来的机器，在你的目标下规划；据我们判断，它的部署手册（runbook）是在 agent 会话里写的。"
+
+- en: "On November twenty-sixth, its serving part was given back. The shelf, the locker and the alarms are still there, for a dollar or two a month."
+  zh:
+  - "11 月 26 日，它负责对外服务的部分被还了回去。"
+  - "货架、密钥柜和告警都还在，每月花一两美元。"
+
+- en: "Layer four, Milestone four, is packaging and proof. Compose profiles, one command to start, mock mode, continuous integration, three levels of tests, and a design document, with no new AWS at all. Now look at whose name git records on the profiles, the local-only ports, mock mode and the CI file. You shipped this, and this is the map of it."
+  zh:
+  - "第四层，Milestone 4，是打包与证明。"
+  - "Compose profiles、一条命令启动、mock 模式、持续集成、三个层级的测试，以及一份设计文档，而且完全没有新增 AWS。"
+  - "再看看 git 在 profiles、仅限本机的端口、mock 模式和 CI 文件上记录的是谁的名字。"
+  - "这是你交付的，这就是它的地图。"
+
+- en: "Above it waits a ghost layer: Milestone five, the whole app in the cloud, deployed on every merge."
+  zh:
+  - "上面还等着一层幽灵层：Milestone 5，整个应用上云，每次合并都自动部署。"
+
+S05:
+- en: "So where does code run in Milestone four? In three places. First, the laptop. Our own code runs there as two containers, retrieve and web, each behind a door that only the laptop itself can reach: port eighty-seven sixty-five for the page, port eighty eighty for retrieve. The voice agent is not a separate service. It is a library inside web."
+  zh:
+  - "那么在 Milestone 4 里，代码在哪里运行？"
+  - "在三个地方。"
+  - "第一，笔记本。"
+  - "我们自己的代码在这里以两个容器运行：retrieve 和 web，各自守在一扇只有本机能访问的门后：8765 端口给页面，8080 端口给 retrieve。"
+  - "语音 agent 不是一个单独的服务。"
+  - "它是 web 里面的一个库（library）。"
+
+- en: "Two arrows join them. The browser keeps a WebSocket open to web, a phone line where audio goes up, and audio and notes come down. When the caller asks about a program, the voice agent sends a plain HTTP request to retrieve, inside the laptop. The page in your browser is the frontend. Web, with the voice library inside, and retrieve, are the backend."
+  zh:
+  - "两支箭头把它们连起来。"
+  - "浏览器和 web 之间保持一条 WebSocket，像一条电话线：音频上行，音频和文字说明下行。"
+  - "来电者问到某个项目时，语音 agent 在笔记本内部向 retrieve 发一个普通的 HTTP 请求。"
+  - "你浏览器里的页面就是前端（frontend）。"
+  - "web（里面装着语音库）和 retrieve，是后端（backend）。"
+
+- en: "Those two are our microservices. Six more containers, the pipeline jobs, run once, by hand, to build the library, and a smoke test makes nine in all. A container is a sealed lunch box of a program; episode six opens it."
+  zh:
+  - "这两个就是我们的微服务（microservices）。"
+  - "另外六个容器是 pipeline 任务，手动运行一次，用来建资料库，再加一个冒烟测试，一共九个。"
+  - "容器就是把程序密封起来的饭盒；第六集会打开它。"
+
+- en: "Second place: AWS. Here runs Amazon's code, not ours, and we pay per call. Web holds a phone line to Nova two point five Sonic, the voice that listens and speaks. Retrieve asks the knowledge base to search, and reads from S3 which knowledge base to use. And STS, the who am I desk, checks who we are."
+  zh:
+  - "第二个地方：AWS。"
+  - "这里跑的是 Amazon 的代码，不是我们的，我们按调用付费。"
+  - "web 和 Nova 2.5 Sonic 之间保持一条电话线，这是负责听和说的声音。"
+  - "retrieve 请知识库去检索，并从 S3 读取该用哪个知识库。"
+  - "还有 STS，“我是谁”服务台，核对我们的身份。"
+
+- en: "Every one was just labelled. Bedrock, for the Nova voice and for the knowledge base search, which embeds the question with Titan. S3, for the name of the knowledge base. And STS, for who am I. Just demo calls none of them."
+  zh:
+  - "刚才每一个都标出来了。"
+  - "Bedrock：负责 Nova 语音，也负责知识库检索，后者用 Titan 把问题变成 embedding。"
+  - "S3：存着知识库的名字。"
+  - "还有 STS：回答“我是谁”。"
+  - "just demo 一个都不调用。"
+
+- en: "Switch to just demo, and every arrow out of the laptop goes dark. Fakes take the place of Nova and the knowledge base, behind the same doors, so a stranger or a robot can run the app with no account."
+  zh:
+  - "切到 just demo，所有从笔记本出去的箭头都暗了。"
+  - "替身顶替了 Nova 和知识库，站在同样的门后，这样陌生人或机器人不需要账号也能运行这个应用。"
+
+- en: "Now rewind to mid November. For fifteen days, retrieve also ran inside AWS: one copy, on a rented computer with four virtual CPUs, behind a padlocked address. That is the only service of ours that ever lived there; the voice agent never left the web container. Our training code visited a handful of times, for minutes each, and one graded training job cost about seven cents. Then, on November twenty-sixth, the service was deleted."
+  zh:
+  - "现在倒回到十一月中旬。"
+  - "有 15 天，retrieve 也在 AWS 里运行：一个副本，跑在一台有 4 个虚拟 CPU 的租来的电脑上，躲在一个带锁的地址后面。"
+  - "这是我们唯一一个在那里住过的服务；语音 agent 从没离开过 web 容器。"
+  - "我们的训练代码去过几次，每次几分钟，其中一次正式训练任务花了大约 7 美分。"
+  - "然后在 11 月 26 日，这个服务被删除了。"
+
+- en: "Third place: GitHub's machines. Every push borrows a fresh computer that checks the style, runs the unit tests, measures coverage, tests retrieve over real HTTP with a fake Bedrock, builds all eight images, and clicks through the mock page in a real browser. No job has AWS credentials. When it finishes, the machine is thrown away."
+  zh:
+  - "第三个地方：GitHub 的机器。"
+  - "每次 push 都会借一台全新的电脑：检查代码风格、跑单元测试、测覆盖率、用假的 Bedrock 通过真实 HTTP 测试 retrieve、构建全部 8 个镜像，再用真实浏览器点一遍 mock 页面。"
+  - "没有任何一个 job 有 AWS 凭证。"
+  - "跑完之后，这台机器就被扔掉。"
+
+- en: "So our code runs for real on the laptop, Amazon's code runs per call in AWS, and our code runs again on GitHub, only to check it. Which means the container half of your episode one is partly Milestone four."
+  zh:
+  - "所以：我们的代码在笔记本上真正运行，Amazon 的代码在 AWS 里按调用运行，我们的代码在 GitHub 上再跑一次，只是为了检查。"
+  - "这意味着你的第一集里关于容器的那一半，有一部分属于 Milestone 4。"
+
+S06:
+- en: "How much code is all this? Count every Python, JavaScript, HTML and CSS file in the repository, with the tests set aside: twenty-one thousand, one hundred and fifty-four lines. Each tile here is one folder, sized by its lines."
+  zh:
+  - "这些代码一共有多少？"
+  - "数一数仓库里所有的 Python、JavaScript、HTML 和 CSS 文件，先不算测试：21,154 行。"
+  - "这里每一块是一个文件夹，面积按行数来定。"
+
+- en: "Now colour them by job. Blue tiles run during a call: the page, the voice agent and retrieve. Green tiles build the library. Grey blue tiles measure and improve it: evaluation, the biggest folder of all, and the reranker's training folder. Two small grey tiles are a saved web page and some config."
+  zh:
+  - "现在按职责给它们上色。"
+  - "蓝色块在通话中运行：页面、语音 agent 和 retrieve。"
+  - "绿色块负责建资料库。"
+  - "灰蓝色块负责衡量和改进：evaluation，最大的文件夹，以及重排序器的训练文件夹。"
+  - "两块灰色小块是一个保存下来的网页和一些配置。"
+
+- en: "Follow one question through the code: from the page, over the WebSocket into web, through the voice agent, out to Nova and back, then into retrieve. Add up those tiles and you get about six thousand lines, roughly twenty-eight percent. That is an upper bound, and our own estimate: not every line in the voice folder runs on a call."
+  zh:
+  - "跟着一个问题走一遍代码：从页面出发，经 WebSocket 进入 web，穿过语音 agent，去 Nova 再回来，然后进入 retrieve。"
+  - "把这些块加起来，大约 6,000 行，约占 28%。"
+  - "这是一个上限，也是我们自己的估计：语音文件夹里并不是每一行都会在通话中运行。"
+
+- en: "Beside each tile, the hatched strip is its tests. There are twelve thousand, three hundred and thirty-one lines of them, more than half as much as the code. The small sync step even has more test lines than code."
+  zh:
+  - "每一块旁边的斜线条，就是它的测试。"
+  - "测试一共有 12,331 行，超过代码量的一半。"
+  - "小小的同步步骤（kb-sync），测试行数甚至比代码还多。"
+
+- en: "So most of our code never talks to a caller. It builds the library once, or it measures and improves it. That is normal for a machine learning system. Whenever a later episode opens a file, place it on this map first; episode two walks every folder."
+  zh:
+  - "所以，我们的大部分代码从不和来电者打交道。"
+  - "它们要么一次性建好资料库，要么衡量并改进它。"
+  - "对机器学习系统来说，这很正常。"
+  - "以后哪一集打开一个文件，先把它放到这张地图上；第二集会走遍每个文件夹。"
+
+S07:
+- en: "Season one described this project on October tenth, and it was right about its day. Since then, three facts have changed how the app runs, and each one is a single commit."
+  zh:
+  - "第一季在 10 月 10 日描述了这个项目，就那一天而言，它是对的。"
+  - "从那以后，有三件事改变了应用的运行方式，每一件都是一个提交。"
+
+- en: "On October nineteenth, the laptop microphone gave way to the browser's, with everything running in containers."
+  zh:
+  - "10 月 19 日，笔记本麦克风让位给了浏览器的麦克风，所有东西都在容器里运行。"
+
+- en: "On October twentieth, the default voice model moved from Nova two Sonic to Nova two point five."
+  zh:
+  - "10 月 20 日，默认语音模型从 Nova 2 Sonic 换成了 Nova 2.5。"
+
+- en: "And on November twenty-third, retrieve stopped listening on every network, and now answers only the laptop itself. When you see a placeholder like team account id, that is deliberate, because the repository is public."
+  zh:
+  - "11 月 23 日，retrieve 不再在所有网络上监听，现在只回应本机。"
+  - "你看到 team account id 这样的占位符，是有意为之，因为仓库是公开的。"
+
+- en: "Inside the web container, as a library. The microphone is the browser's, and the sound travels over a WebSocket. It is still on the laptop, and never on AWS."
+  zh:
+  - "在 web 容器里面，作为一个库。"
+  - "麦克风是浏览器的，声音通过 WebSocket 传过去。"
+  - "它仍然在笔记本上，从来不在 AWS 上。"
+
+S08:
+- en: "Now your own guess: episode one, the cloud infrastructure, seems to be Milestone three, and episode two, how the app runs, seems to be Milestone two. Let us grade it, topic by topic."
+  zh:
+  - "现在看你自己的猜测：第一集，云基础设施，似乎是 Milestone 3；第二集，应用怎么运行，似乎是 Milestone 2。"
+  - "我们逐个话题打分。"
+
+- en: "The rented machinery, the image shelf, the service, the load balancer, the secrets and SageMaker: right, all Milestone three. The pipeline, retrieve, the voice agent and the page: right, Milestone two. The account and the Bedrock pieces: partly, because they are older than Milestone two. Docker, continuous integration and the tests: partly, because they were born early but finished in Milestone four. And Kubernetes: no milestone at all."
+  zh:
+  - "租来的机器、镜像货架、服务、负载均衡器、密钥和 SageMaker：对，都是 Milestone 3。"
+  - "pipeline、retrieve、语音 agent 和页面：对，是 Milestone 2。"
+  - "账号和 Bedrock 相关部分：部分对，因为它们比 Milestone 2 更早。"
+  - "Docker、持续集成和测试：部分对，因为它们出生得早，但在 Milestone 4 才完成。"
+  - "至于 Kubernetes：不属于任何 milestone。"
+
+- en: "So you were mostly right, with four corrections. One: only the cloud compute is Milestone three; the AWS foundations came first. Two: CI and testing are Milestone four, and they are not cloud, because they run on GitHub's machines with no AWS keys. Three: how the app runs is Milestone two at its core, with stamps from three and four. Four: some of your topics belong to no milestone at all."
+  zh:
+  - "所以你大体是对的，有四处修正。"
+  - "第一：只有云上的计算属于 Milestone 3；AWS 的地基更早就有了。"
+  - "第二：CI 和测试属于 Milestone 4，而且它们不是云，因为它们跑在 GitHub 的机器上，没有 AWS 密钥。"
+  - "第三：应用怎么运行，核心是 Milestone 2，加上 3 和 4 的印记。"
+  - "第四：你的一些话题不属于任何 milestone。"
+
+- en: "A search for Kubernetes across the whole repository finds nothing. In Milestone three, ECS Express kept one copy running instead. We wrote no infrastructure as code: the deploy was the AWS command line and one JSON file. And there is no continuous deployment."
+  zh:
+  - "在整个仓库里搜索 Kubernetes，什么都找不到。"
+  - "在 Milestone 3 里，是 ECS Express 让一个副本一直运行。"
+  - "我们没有写基础设施即代码（infrastructure as code）：部署靠的是 AWS 命令行和一个 JSON 文件。"
+  - "也没有持续部署（CD）。"
+
+- en: "What your two episodes left out is Milestone four itself. It changes how the app is started, checked and explained, not what it does: the whole application on a laptop, started with one command, checked by CI on every push, with tests and a design document."
+  zh:
+  - "你的两集设想漏掉的，是 Milestone 4 本身。"
+  - "它改变的是应用怎么启动、怎么检查、怎么解释，而不是它做什么：整个应用跑在笔记本上，一条命令启动，每次 push 都由 CI 检查，配有测试和一份设计文档。"
+
+- en: "It hands in five things. The design document. The frontend wired to the API, with one command to start it. CI. Tests, with at least half the code covered. And the test documentation. One team extra is still open: a short recording of a real voice call. Much of this layer carries your name."
+  zh:
+  - "它要交五样东西。"
+  - "设计文档。"
+  - "接上 API 的前端，以及启动它的一条命令。"
+  - "CI。"
+  - "测试，至少覆盖一半代码。"
+  - "以及测试文档。"
+  - "还有一项团队额外任务没完成：一段真实语音通话的短录音。"
+  - "这一层的很多内容署着你的名字。"
+
+- en: "Only CI. The build job builds the images but never pushes them, and nothing deploys on merge. That would need AWS credentials in CI, and it is planned for Milestone five."
+  zh:
+  - "只有 CI。"
+  - "build job 构建镜像，但从不推送，合并时也不会部署任何东西。"
+  - "那需要在 CI 里放 AWS 凭证，计划放在 Milestone 5。"
+
+S09:
+- en: "Here is where your two episodes went. Your episode two became arc A, how the app runs: the addresses and requests, a map of every folder, and one spoken question followed in two parts."
+  zh:
+  - "你的两集设想去了哪里，看这里。"
+  - "你的第二集变成了 A 线，应用怎么运行：地址和请求、每个文件夹的地图，以及分两部分跟踪的一个口头问题。"
+
+- en: "Your episode one became arc B, the cloud and the machinery: the sign-in badge, one line of code into a container, the training run, the shelf and the rented computer, HTTPS and the key, and finally what was watched and what was billed."
+  zh:
+  - "你的第一集变成了 B 线，云和机器：登录徽章、一行代码装进容器、训练运行、镜像货架和租来的电脑、HTTPS 和密钥，最后是监控了什么、计费了什么。"
+
+- en: "Its testing half peeled off into arc C, for Milestone four: one push through CI, and Milestone four decoded. The second part of episode six, about running the containers, sits on both lines."
+  zh:
+  - "它关于测试的那一半分出去成了 C 线，属于 Milestone 4：一次 push 走过 CI，以及 Milestone 4 解读。"
+  - "第六集的第二部分讲怎么运行这些容器，同时在两条线上。"
+
+- en: "Pick a track by the question you have right now. For Milestone four, take the fast track: this episode, then episode six part two, three, eleven and twelve, a little over two hours. To understand how the app runs, ride arc A. To understand the cloud, ride arc B."
+  zh:
+  - "按你现在手上的问题选一条路线。"
+  - "为了 Milestone 4，走快线：这一集，然后第六集第二部分、第三集、第十一集和第十二集，两个多小时。"
+  - "想弄懂应用怎么运行，走 A 线。"
+  - "想弄懂云，走 B 线。"
+
+S10:
+- en: "To recap. Four layers: the account, the library and the app, cloud training and compute, then packaging and proof. Three places code runs: the laptop, AWS, and GitHub's machines. At most about twenty-eight percent of the code runs on a call, and probably less. Your guess, with four corrections. Five things to hand in, and three arcs to choose from."
+  zh:
+  - "回顾一下。"
+  - "四层：账号；资料库和应用；云上训练与计算；以及打包与证明。"
+  - "代码运行的三个地方：笔记本、AWS 和 GitHub 的机器。"
+  - "最多大约百分之二十八的代码在通话中运行，实际可能更少。"
+  - "你的猜测，有四处修正。"
+  - "要交五样东西，有三条线可选。"
+
+- en: "Before the next episode, test yourself. Pause on each question, and answer it out loud. If one of them stops you, the route map tells you which episode answers it."
+  zh:
+  - "下一集之前，先考考自己。"
+  - "在每个问题上暂停，大声说出答案。"
+  - "如果哪一题卡住了你，路线图会告诉你哪一集能回答它。"
