@@ -1,0 +1,659 @@
+# Chinese subtitles for CareOneX S2 E12 (subtitles only, no Chinese voice),
+# sentence-aligned to script.md (one zh sentence per English sentence).
+
+S01:
+- en: "A teaching fellow opens a terminal on a laptop with no AWS account. All they have installed is Docker Desktop and a small tool called just. They type the three lines our README prints: clone the repo, change into the folder, and just demo."
+  zh:
+  - "一位助教（TF）在一台没有 AWS 账号的笔记本上打开终端。"
+  - "他只装了 Docker Desktop 和一个叫 just 的小工具。"
+  - "他输入 README 里印着的三行：克隆仓库，进入文件夹，然后 just demo。"
+
+- en: "The first time, Docker has to build two images, so the prompt comes back a few minutes later. Every run after that takes about fifteen seconds. Two boxes turn healthy, and the terminal prints one address: localhost, port eighty-seven sixty-five."
+  zh:
+  - "第一次运行时，Docker 要构建两个镜像（image），所以要过几分钟提示符才回来。"
+  - "之后每次只要大约 15 秒。"
+  - "两个容器（container）变成 healthy，终端打印出一个地址：localhost，端口 8765。"
+
+- en: "They open it. The browser asks for the microphone, and the corner of the page says: Mock mode, no AWS. Even the fake needs half a second of sound. It counts bytes, and it never listens."
+  zh:
+  - "他打开这个地址。"
+  - "浏览器请求麦克风权限，页面一角写着：Mock mode，no AWS。"
+  - "就连假的语音也需要半秒钟的声音。"
+  - "它只数字节，从来不听内容。"
+
+- en: "Then a scripted caller asks: What is the income limit for MLTSS in New Jersey? A lookup indicator turns, one real request travels to our retrieve service, and five source cards slide in. The page and our two programs are real. The voice and the library are fakes."
+  zh:
+  - "接着，一个预先写好的来电者问：新泽西州 MLTSS 的收入上限是多少？"
+  - "查询指示器转起来，一个真实的请求发往我们的 retrieve 服务，五张来源卡片滑了进来。"
+  - "页面和我们的两个程序是真的。"
+  - "语音和资料库是替身。"
+
+- en: "Every one of those minutes is graded, and much of it is work you shipped yourself."
+  zh:
+  - "这几分钟里的每一分钟都要被打分，而其中很多是你自己交付的工作。"
+
+- en: "Now the teaching fellow scrolls the README to Call the API, and pastes the base address it prints. Nothing answers. That service was deleted on November twenty-sixth. Yet in the snapshot of November twenty-eighth, the same section still promises: The service stays up until Milestone 3 is graded."
+  zh:
+  - "然后助教把 README 翻到 Call the API 一节，粘贴它给出的基础地址。"
+  - "没有任何响应。"
+  - "那个服务在 11 月 26 日已经删除了。"
+  - "可是在 11 月 28 日的快照里，同一节还在承诺：服务会一直运行到 Milestone 3 评分结束。"
+
+- en: "So what else in our hand-in tells a story that is no longer true? By the end of this video you will know every piece of what we hand in, what was missing before, where its proof lives, and how to read any file a teaching fellow points at."
+  zh:
+  - "那么，我们提交的东西里，还有什么讲的是一个已经不再成立的故事？"
+  - "看完这期，你会知道我们提交的每一部分、之前缺什么、证据在哪个文件，以及怎么读懂助教指到的任何一个文件。"
+
+S02:
+- en: "First, Milestone 4 in one sentence. Milestone 2 made the app work. Milestone 3 put pieces of it in the cloud. Milestone 4 makes it something a stranger can start, use, and trust."
+  zh:
+  - "先用一句话说清 Milestone 4。"
+  - "Milestone 2 让应用能跑起来。"
+  - "Milestone 3 把其中一部分搬上了云。"
+  - "Milestone 4 让它变成一个陌生人也能启动、使用、信任的东西。"
+
+- en: "Here is the sentence, slowly. A stranger can start the app with one command, use it through a finished page, and trust it because a robot checks every change. All of it is explained in one design document and a fifteen-minute talk."
+  zh:
+  - "这句话，慢慢说一遍。"
+  - "陌生人用一条命令就能启动应用，通过一个完成的页面使用它，并且可以信任它，因为有个机器人检查每一次改动。"
+  - "这一切都写在一份设计文档里，再加一场 15 分钟的汇报。"
+
+- en: "Said plainly: Milestone 4 added no new AI and no new cloud. It added what a stranger needs. A typed way in, visible states, a no-AWS mode, one command, a robot, and a document. The whole app in the cloud, deployed on every merge, waits for Milestone 5."
+  zh:
+  - "说白了：Milestone 4 没有新增 AI，也没有新增云服务。"
+  - "它补上的是陌生人需要的东西。"
+  - "一个打字提问的入口、看得见的状态、一个不需要 AWS 的模式、一条命令、一个机器人，还有一份文档。"
+  - "整个应用上云、每次合并自动部署，要等到 Milestone 5。"
+
+- en: "The best single picture of Milestone 4 is not a new box. It is boxes disappearing. Before November twenty-third, plain docker compose up started nine containers."
+  zh:
+  - "Milestone 4 最好的一张图，不是多了一个新方块。"
+  - "而是方块消失了。"
+  - "11 月 23 日之前，直接运行 docker compose up 会启动九个容器。"
+
+- en: "Five of them touched S3 the moment they started. Two started billed AWS work: kb-sync ran a Knowledge Base ingestion job, and the voice container made a Nova Sonic smoke call."
+  zh:
+  - "其中五个一启动就访问 S3。"
+  - "还有两个会启动要计费的 AWS 工作：kb-sync 会跑一次 Knowledge Base 导入任务（ingestion job），voice 容器会调用一次 Nova Sonic 冒烟测试。"
+
+- en: "After the change, the same command starts two: retrieve and web. Six pipeline jobs sit behind a profile called pipeline. The voice container was renamed voice-smoke and sits behind a profile called smoke. A profile is a tag that keeps a container out of plain compose up until you ask for it. The two that remain touch AWS only when someone asks a question."
+  zh:
+  - "改动之后，同一条命令只启动两个：retrieve 和 web。"
+  - "六个 pipeline 任务藏在一个叫 pipeline 的 profile 后面。"
+  - "voice 容器改名为 voice-smoke，藏在一个叫 smoke 的 profile 后面。"
+  - "profile 是一个标签，让容器不随普通的 compose up 启动，直到你主动要求。"
+  - "剩下的这两个，只有在有人提问时才会访问 AWS。"
+
+- en: "To be fair to October: a recipe called just ui already started only those two. But the most natural command started all nine."
+  zh:
+  - "对十月公平一点：当时有个叫 just ui 的命令，已经只启动这两个了。"
+  - "但最自然的那条命令，会把九个全部启动。"
+
+- en: "Something to ponder. Milestone 2 already had containers. So is Milestone 4 containerized at all?"
+  zh:
+  - "来想一想。"
+  - "Milestone 2 就已经有容器了。"
+  - "那 Milestone 4 到底算不算“容器化”？"
+
+- en: "It is, but the containers are not new. Milestone 4 made plain compose up start only two, and made them run with no AWS. It made the wait flag mean usable, through a health check on web. And it closed retrieve to the laptop."
+  zh:
+  - "算，但容器本身不是新的。"
+  - "Milestone 4 让普通的 compose up 只启动两个，并让它们不需要 AWS 也能运行。"
+  - "它通过 web 上的健康检查（health check），让 wait 参数真正意味着“可以用了”。"
+  - "它还把 retrieve 关在了本机上。"
+
+S03:
+- en: "The course asks for five things, plus a talk. On November nineteenth the team wrote down, for each ask, what we had and what was missing. Milestone 4 is closing those gaps. So we check each card the way a teaching fellow would: what was asked, what was missing, what we built, where the file is, and which episode explains it."
+  zh:
+  - "课程要求交五样东西，外加一场汇报。"
+  - "11 月 19 日，团队针对每一项写下了：我们有什么、缺什么。"
+  - "Milestone 4 就是在补这些缺口。"
+  - "所以我们像助教那样逐张检查卡片：要求了什么、缺了什么、我们做了什么、文件在哪里、哪一集讲它。"
+
+- en: "Card one, the design document. The course asks for wireframes, user flows, architecture, data flow, a sequence diagram, an API contract, and the code layout. On the nineteenth, there was no design document and no sequence diagram, and the WebSocket messages were written down nowhere."
+  zh:
+  - "第一张卡片，设计文档。"
+  - "课程要求线框图、用户流程、架构、数据流、时序图、API 契约，以及代码结构。"
+  - "19 日那天，没有设计文档，没有时序图，WebSocket 消息也没有任何地方写下来。"
+
+- en: "Now there is design dot m d, in the milestone 4 docs. Seven hundred seventy-seven lines, fourteen sections, four diagrams, and every message the page and the bridge exchange. It is the spine of the hand-in, and later in this video we walk it section by section."
+  zh:
+  - "现在有了 milestone 4 文档里的 design.md。"
+  - "777 行，14 个章节，4 张图，页面和 bridge 之间交换的每一条消息都在里面。"
+  - "它是这次提交的主干，这期后面我们会一节一节地走一遍。"
+
+- en: "Card two a, the frontend wired to the API. The course asks for loading indicators, error and empty states, and a screenshot or demo of it working end to end. On the nineteenth, the page had no looking-it-up indicator and no typed input, so nobody could try it without a microphone and AWS."
+  zh:
+  - "第二张卡片 a，接上 API 的前端。"
+  - "课程要求加载指示、错误和空状态，以及一张截图或一段演示，展示端到端能用。"
+  - "19 日那天，页面没有“正在查询”的指示，也没有打字输入，所以没有麦克风和 AWS 就没人能试。"
+
+- en: "Now the page has a voice call with a live transcript, a lookup indicator, source cards, an Ask in writing box, loading, error and empty states, and the mock badge. The proof is the web folder, and nine screenshots in the demo folder, four of them from a real Nova call."
+  zh:
+  - "现在页面有带实时字幕的语音通话、查询指示器、来源卡片、Ask in writing 输入框、加载、错误和空状态，还有 mock 标记。"
+  - "证据是 web 文件夹，以及 demo 文件夹里的 9 张截图，其中 4 张来自真实的 Nova 通话。"
+
+- en: "Look at the little name tags pinned on the page. There are eighteen test I D labels. A robot test finds a button by its name, not by its look, so a redesign does not break the tests. Episode eleven shows the robot."
+  zh:
+  - "看看页面上钉着的这些小名牌。"
+  - "一共有 18 个 test ID 标签。"
+  - "机器人测试按名字找按钮，而不是按外观，所以改版不会弄坏测试。"
+  - "第 11 集会展示这个机器人。"
+
+- en: "One honest note. The course asks for a screenshot or demo, and the screenshots meet it. The team also planned a sixty to ninety second recording of a real call. That is an extra, and at the snapshot it was still open: it needs a person speaking, and a few cents of Nova."
+  zh:
+  - "说一句实话。"
+  - "课程要求的是截图或演示，截图已经满足了。"
+  - "团队还计划录一段 60 到 90 秒的真实通话录屏。"
+  - "那是额外的，在这个快照里还没完成：它需要有人说话，还要花几美分的 Nova 费用。"
+
+- en: "Quick check. Which proof was planned but not committed yet? The recording. The course's own ask is already met."
+  zh:
+  - "快速检查。"
+  - "哪份证据计划了但还没提交？"
+  - "录屏。"
+  - "课程本身的要求已经满足了。"
+
+S04:
+- en: "Card two b: containerized, with one command. On the nineteenth, plain compose up started seven extra containers, and nothing ran without AWS, not even CI. Now there are profiles, health checks, and retrieve bound to the laptop only. Just up runs the real app, and just demo runs it with no AWS. This is your workstream, Conny, told in full in episode six."
+  zh:
+  - "第二张卡片 b：容器化，一条命令。"
+  - "19 日那天，普通的 compose up 会多启动七个容器，而且没有 AWS 什么都跑不起来，连 CI 也不行。"
+  - "现在有了 profile、健康检查，retrieve 也只绑定在本机上。"
+  - "just up 运行真实的应用，just demo 不用 AWS 就能运行。"
+  - "这是你的工作线，Conny，第 6 集会完整讲它。"
+
+- en: "Card three, continuous integration. On the nineteenth there was no lint, no image builds, no coverage, and no integration or system tests. Now one workflow file, ci dot yml, runs fourteen checks on every pull request, with no AWS credentials. The first recorded run took three minutes and twenty seconds."
+  zh:
+  - "第三张卡片，持续集成（CI）。"
+  - "19 日那天，没有 lint，没有镜像构建，没有覆盖率，也没有集成测试或系统测试。"
+  - "现在一个工作流文件 ci.yml，在每个 pull request 上运行 14 项检查，而且不带 AWS 凭证。"
+  - "第一次有记录的运行用了 3 分 20 秒。"
+
+- en: "The fourteen add up like this. One lint, nine unit suites, one coverage gate, one integration job, one build job, and one system job. Nine unit suites, but only eight images: reranker is the training package, so it has tests but no image, and ingest reuses the data image."
+  zh:
+  - "这 14 项是这样加起来的。"
+  - "1 个 lint，9 个单元测试套件，1 个覆盖率关卡，1 个集成测试任务，1 个构建任务，1 个系统测试任务。"
+  - "9 个单元测试套件，却只有 8 个镜像：reranker 是训练用的包，有测试但没有镜像，ingest 则复用 data 的镜像。"
+
+- en: "Card four, tests with at least fifty percent coverage. On the nineteenth there were about five hundred sixty unit tests, no integration or system tests, and coverage had never been measured. Now there are six hundred fifty-three unit tests collected, six hundred fifty-four reported by CI, ten integration tests, and eleven system tests where a real browser drives the mock app. Coverage is sixty-six to a hundred percent per service, and eighty-six on retrieve, our API."
+  zh:
+  - "第四张卡片，覆盖率至少 50% 的测试。"
+  - "19 日那天，大约有 560 个单元测试，没有集成测试或系统测试，覆盖率也从没测过。"
+  - "现在收集到 653 个单元测试，CI 报告 654 个，另有 10 个集成测试，以及 11 个由真实浏览器驱动 mock 应用的系统测试。"
+  - "每个服务的覆盖率在 66% 到 100% 之间，我们的 API retrieve 是 86%。"
+
+- en: "Two honest details. Six fifty-three versus six fifty-four is one skipped module that the CI report counts. And the CI evidence in the repo is the first run, with seven system tests. Today there are eleven, and no newer run is on file."
+  zh:
+  - "两个实话细节。"
+  - "653 对 654，差的是一个被跳过的模块，CI 报告把它也算了进去。"
+  - "而且仓库里的 CI 证据是第一次运行，那时只有 7 个系统测试。"
+  - "现在有 11 个，但没有记录更新的运行。"
+
+- en: "Card five, test documentation. There was none. Now testing dot m d has the pyramid with counts, the fakes, how to run each level, and what is not covered. The talk card stays grey: fifteen minutes, anyone may be asked anything, and the slides are not in the repo."
+  zh:
+  - "第五张卡片，测试文档。"
+  - "原来没有。"
+  - "现在 testing.md 里有带数量的测试金字塔、用到的替身、每一层怎么运行，以及哪些没有覆盖。"
+  - "汇报这张卡片保持灰色：15 分钟，任何人都可能被问到任何问题，而幻灯片不在仓库里。"
+
+- en: "Now the most important sentence for the talk. Follow one question through eight hops: microphone, page, bridge, Nova, tool call, retrieve, Bedrock, and back. At every test level, and in just demo itself, Nova and Bedrock stay dashed. They are always faked."
+  zh:
+  - "接下来是汇报里最重要的一句话。"
+  - "跟着一个问题走过八跳：麦克风、页面、bridge、Nova、工具调用、retrieve、Bedrock，再回来。"
+  - "在每一个测试层级，包括 just demo 本身，Nova 和 Bedrock 都是虚线。"
+  - "它们一直是假的。"
+
+- en: "So mock mode proves that the page, the bridge, the tool call and the API work together. It does not prove the AI answers well. Nova's ears and Bedrock's ranking are checked elsewhere: in the validation runs, and in the real-call screenshots."
+  zh:
+  - "所以 mock 模式证明的是：页面、bridge、工具调用和 API 能协同工作。"
+  - "它并不证明 AI 回答得好。"
+  - "Nova 的听力和 Bedrock 的排序在别处检查：在验证运行里，以及真实通话的截图里。"
+
+- en: "Make it concrete. A typo in the retrieve JSON shape? Every level catches it. A wrong Nova model I D, or an expired login? No test level sees it. Only a real just up does, and it checks your login first. A Knowledge Base that ranks the wrong passage first? Only the fifty-case validation run catches that."
+  zh:
+  - "说具体点。"
+  - "retrieve 的 JSON 结构里有个拼写错误？"
+  - "每一层都能抓到。"
+  - "Nova 模型 ID 写错，或者登录过期了？"
+  - "没有任何测试层级看得见。"
+  - "只有真正的 just up 能发现，而且它会先检查你的登录。"
+  - "Knowledge Base 把错误的段落排在第一？"
+  - "只有 50 个用例的验证运行能抓到。"
+
+- en: "Your turn. Name one bug that just demo could never catch."
+  zh:
+  - "轮到你了。"
+  - "说出一个 just demo 永远抓不到的 bug。"
+
+- en: "An expired login, a wrong model I D, or a bad ranking. Mock mode never calls AWS, so it cannot see AWS being wrong."
+  zh:
+  - "登录过期、模型 ID 写错，或者排序不对。"
+  - "mock 模式从不调用 AWS，所以它看不到 AWS 出错。"
+
+S05:
+- en: "Now, who built what. Start with you, Conny. The just demo recipe, the mock override file, the web health check, retrieve's local-only port, the fake slot in the provider registry, and the mock badge. Those first minutes of the grader's path are commits you made."
+  zh:
+  - "现在来看谁做了什么。"
+  - "先从你开始，Conny。"
+  - "just demo 命令、mock 覆盖文件、web 的健康检查、retrieve 只对本机开放的端口、provider 注册表里的 fake 槽位，还有 mock 标记。"
+  - "评分者路径上最开始的那几分钟，是你提交的 commit。"
+
+- en: "Then a general lesson, without names. On a real team, three questions can have three different answers. Who did the plan make responsible? Who does the README name as owner? Whose account committed the file? People pair, take over, merge for others, and use tools."
+  zh:
+  - "然后是一个普遍的教训，不点名。"
+  - "在真实的团队里，三个问题可能有三个不同的答案。"
+  - "计划让谁负责？"
+  - "README 写的负责人是谁？"
+  - "文件是用谁的账号提交的？"
+  - "大家会结对、接手、替别人合并，也会用工具。"
+
+- en: "Where the columns differ, it is not a bug, so the outline is amber, never red. But a teaching fellow who reads the git log may notice, and the course rule is that anyone can be asked about any part of the repo."
+  zh:
+  - "这几列不一致的地方不是 bug，所以框线是琥珀色，绝不是红色。"
+  - "但读 git log 的助教可能会注意到，而课程的规则是：任何人都可能被问到仓库里的任何部分。"
+
+- en: "The plan already had the cure: a rehearsal where everyone presents a workstream they did not build, and its owner only corrects. So the goal is simple. The named owner can explain it, and the person who wrote it can too."
+  zh:
+  - "计划里其实早有对策：一次排练，每个人讲一条不是自己做的工作线，负责人只负责纠正。"
+  - "所以目标很简单。"
+  - "被写成负责人的人能讲清楚，写代码的人也能讲清楚。"
+
+S06:
+- en: "The design document is the teaching fellow's map, and it is also this season's table of contents. If you can say which episode explains each section, you can defend it. Its fourteen sections fall into three groups."
+  zh:
+  - "设计文档是助教的地图，也是这一季的目录。"
+  - "如果你能说出每一节由哪一集讲解，你就能为它辩护。"
+  - "它的 14 个章节分成三组。"
+
+- en: "What it is: sections one to three. Section one says what the app does, and the difference between just demo and just up. Section two shows the users and their flows: the wireframes, the page, the voice, typed and mock flows, and the page states. Section three is the architecture: the boxes, what runs where, and the deleted cloud service."
+  zh:
+  - "它是什么：第 1 到 3 节。"
+  - "第 1 节讲应用做什么，以及 just demo 和 just up 的区别。"
+  - "第 2 节讲用户和他们的流程：线框图、页面、语音、打字和 mock 流程，以及页面状态。"
+  - "第 3 节是架构：各个方块、什么在哪里运行，以及已经删除的云服务。"
+
+- en: "How it works: sections four to eight. Section four names the technologies and patterns: the provider registry, the adapter, the fallback, and one container per pipeline step. Section five is the data flow through the pipeline. Section six holds the sequence diagrams for voice, mock and typed questions, the nineteen stages of episodes three and four. Section seven is the API contract: every request, every message, every error body. Section eight is the folder layout from episode two."
+  zh:
+  - "它怎么工作：第 4 到 8 节。"
+  - "第 4 节列出技术和设计模式：provider 注册表、适配器、回退，以及每个 pipeline 步骤一个容器。"
+  - "第 5 节是穿过 pipeline 的数据流。"
+  - "第 6 节是语音、mock 和打字提问的时序图，也就是第 3、4 集的 19 个阶段。"
+  - "第 7 节是 API 契约：每个请求、每条消息、每个错误响应体。"
+  - "第 8 节是第 2 集讲过的文件夹结构。"
+
+- en: "How we run, test and decide: sections nine to fourteen. Running it, from episode six. Testing and CI, from episode eleven. Security and privacy, from episodes one, five and nine: the local-only ports, the origin check, the API key. Decisions and known limits, like what mock mode cannot prove. Then the Milestone 5 plan, and one open question: the recording."
+  zh:
+  - "我们怎么运行、测试和做决定：第 9 到 14 节。"
+  - "运行它，见第 6 集。"
+  - "测试和 CI，见第 11 集。"
+  - "安全与隐私，见第 1、5、9 集：只对本机开放的端口、origin 检查、API key。"
+  - "决定和已知局限，比如 mock 模式证明不了什么。"
+  - "然后是 Milestone 5 的计划，以及一个未决问题：录屏。"
+
+- en: "The document is unusually precise. Sections six and seven name the function behind every arrow, and checked row by row, they match the code. Except for four sentences. Know them before the teaching fellow does."
+  zh:
+  - "这份文档异常精确。"
+  - "第 6、7 节写出了每一个箭头背后的函数，逐行对照，它们和代码一致。"
+  - "除了四句话。"
+  - "要在助教之前知道它们。"
+
+- en: "One. Section four point two says depends on keeps the pipeline in order. But just run passes the no deps flag to every step. The order is simply the line order in the justfile."
+  zh:
+  - "第一句。"
+  - "第 4.2 节说 depends on 保证了 pipeline 的顺序。"
+  - "但 just run 给每一步都传了 no deps 参数。"
+  - "顺序其实就是 justfile 里的行序。"
+
+- en: "Two. Section six point one says the real app runs with the reranker on. Locally it is off. The reranker ran only in the Milestone 3 deployment, and the document itself says so, three hundred lines later."
+  zh:
+  - "第二句。"
+  - "第 6.1 节说真实应用运行时 reranker 是开着的。"
+  - "在本地它是关着的。"
+  - "reranker 只在 Milestone 3 的部署里运行过，文档自己在三百行之后也是这么说的。"
+
+- en: "Three. Section seven point three says a WebSocket from a foreign page is closed with code ten-oh-eight. In fact the server refuses before accepting, so the handshake fails with HTTP four-oh-three, and no WebSocket ever opens."
+  zh:
+  - "第三句。"
+  - "第 7.3 节说来自外部页面的 WebSocket 会以代码 1008 关闭。"
+  - "实际上服务器在接受连接之前就拒绝了，所以握手以 HTTP 403 失败，根本没有打开任何 WebSocket。"
+
+- en: "Four. The same section says the page holds audio frames back while more than five hundred thousand bytes are unsent. The page drops them. A frame that fails the test is simply not sent, and never queued."
+  zh:
+  - "第四句。"
+  - "同一节说，当未发送的数据超过 50 万字节时，页面会暂缓发送音频帧。"
+  - "页面其实是丢弃它们。"
+  - "没通过检查的帧就是不发送，也从不排队。"
+
+- en: "Each one is a one-line fix, or a one-line spoken correction. Quick check: the teaching fellow asks why audio sometimes goes missing on a slow connection. Which section do you open? Section seven point three, and you say: the page drops frames, it does not hold them."
+  zh:
+  - "每一处都是一行就能改好，或者口头一句话就能更正。"
+  - "快速检查：助教问，为什么网速慢的时候音频有时会丢。"
+  - "你翻到哪一节？"
+  - "第 7.3 节，然后你说：页面会丢帧，不会暂存。"
+
+- en: "Sections six and seven match the code, row by row, except for these four sentences. Now the teaching fellow starts asking."
+  zh:
+  - "第 6、7 节和代码逐行一致，只有这四句话例外。"
+  - "现在，助教开始提问了。"
+
+S07:
+- en: "The TF drill. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does."
+  zh:
+  - "助教问答演练。"
+  - "十个问题，每个 30 秒。"
+  - "规则是：一口气、一张图，加上一个你能指出来的文件。"
+  - "试着在卡片揭晓之前先说出答案。"
+
+- en: "Question one. What runs on just demo? Two containers, retrieve and web, in mock mode with no AWS. A scripted fake caller makes one real HTTP lookup, against fourteen bundled passages."
+  zh:
+  - "第一题。"
+  - "just demo 运行了什么？"
+  - "两个容器，retrieve 和 web，处于 mock 模式，不用 AWS。"
+  - "一个预先写好的假来电者，发起一次真实的 HTTP 查询，查的是 14 段内置的段落。"
+
+- en: "If they push further: mock mode is a flight simulator. The cockpit is real, our page and our two programs, but the weather and the other planes, Nova and the Knowledge Base, are played by a script. The switch is one environment variable, set only in the mock override file."
+  zh:
+  - "如果他们继续追问：mock 模式就是飞行模拟器。"
+  - "驾驶舱是真的，也就是我们的页面和两个程序，但天气和其他飞机，也就是 Nova 和 Knowledge Base，由脚本扮演。"
+  - "开关是一个环境变量，只在 mock 覆盖文件里设置。"
+
+- en: "Question two. Where is the voice agent? It is a Python library inside the web container: the server imports the voice package. It was never its own service, and never ran on AWS. The bridge is the small web server in front of it, a switchboard operator between the page and the agent."
+  zh:
+  - "第二题。"
+  - "语音 agent 在哪里？"
+  - "它是 web 容器里的一个 Python 库：服务器导入了 voice 包。"
+  - "它从来不是独立的服务，也从没在 AWS 上运行过。"
+  - "bridge 是它前面的小型 web 服务器，就像页面和 agent 之间的总机接线员。"
+
+- en: "Question three. How does the page talk to it? Over one WebSocket, slash w s slash voice. Audio frames of one thousand twenty-four bytes go up. Audio, plus small JSON notes like status, transcript and tool, come down. A typed question uses an ordinary POST to slash api slash ask."
+  zh:
+  - "第三题。"
+  - "页面怎么和它通信？"
+  - "通过一个 WebSocket，路径是 /ws/voice。"
+  - "1024 字节的音频帧往上发。"
+  - "音频，再加上 status、transcript、tool 这样的小 JSON 消息，往下发。"
+  - "打字的问题走普通的 POST，发到 /api/ask。"
+
+- en: "A WebSocket is a phone line held open, so both sides can talk at any time. An ordinary request is a letter with one reply. Speech needs the phone line, and a typed question is a letter."
+  zh:
+  - "WebSocket 就像一条一直接通的电话线，双方随时都能说话。"
+  - "普通的请求像一封信，只有一封回信。"
+  - "说话需要电话线，打字的问题就是一封信。"
+
+- en: "Question four. How does it get facts? Nova asks for the lookup tool. Our code posts the question to retrieve, on port eighty-eighty. Retrieve asks Bedrock for ten candidates, plus a curated search when a program is named, applies our rules, and returns five."
+  zh:
+  - "第四题。"
+  - "它怎么拿到事实？"
+  - "Nova 请求调用查询工具。"
+  - "我们的代码把问题 POST 给 retrieve，端口 8080。"
+  - "retrieve 向 Bedrock 要 10 个候选，点名某个项目时再加一次精选搜索，应用我们的规则，返回 5 个。"
+
+- en: "If they push further: the curated search is a second, narrower search inside our hand-picked program pages, run in parallel. So a named program costs two Bedrock searches, each a fraction of a cent. Our rules drop table rows, hold back outdated figures, pin a curated passage, and cut to five."
+  zh:
+  - "如果他们继续追问：精选搜索是在我们手工挑选的项目页面里做的第二次、范围更窄的搜索，和主搜索并行。"
+  - "所以点名一个项目要做两次 Bedrock 搜索，每次不到一美分。"
+  - "我们的规则会去掉表格行、扣下过时的数字、固定一段精选段落，再截到 5 个。"
+
+- en: "Question five. Why can't strangers use it? Both ports are published on the laptop's own address only. Web's since Milestone 2, because the bridge has no sign-in. Retrieve's since Milestone 4, because locally it has no API key, and anyone on café Wi-Fi could have spent our Bedrock money. The bridge also accepts only the two local origins, so a foreign page gets a four-oh-three. And the cloud retrieve in Milestone 3 required an API key from Secrets Manager."
+  zh:
+  - "第五题。"
+  - "为什么陌生人用不了？"
+  - "两个端口都只发布在本机自己的地址上。"
+  - "web 从 Milestone 2 就这样，因为 bridge 没有登录。"
+  - "retrieve 从 Milestone 4 开始，因为在本地它没有 API key，咖啡馆 Wi-Fi 上的任何人都可能花掉我们的 Bedrock 费用。"
+  - "bridge 还只接受两个本地 origin，所以外部页面会得到 403。"
+  - "而 Milestone 3 的云端 retrieve 需要一个来自 Secrets Manager 的 API key。"
+
+- en: "If they push further: one twenty-seven dot zero dot zero dot one is a door that opens only from inside the house. Zero dot zero dot zero dot zero is a door onto the street. The origin is the return address the browser writes on every request, and a page cannot forge it."
+  zh:
+  - "如果他们继续追问：127.0.0.1 是一扇只能从屋里打开的门。"
+  - "0.0.0.0 是一扇朝街开的门。"
+  - "origin 是浏览器在每个请求上写的回信地址，页面无法伪造它。"
+
+- en: "Notice that every answer names a file."
+  zh:
+  - "注意，每个答案都点出了一个文件。"
+
+S08:
+- en: "Question six. What does CI prove? That our code paths work together, with AWS faked everywhere: lint, unit suites with coverage, real HTTP between our services, eight images that build, and a real browser driving the mock app. It does not prove that Nova hears, or that Bedrock ranks well. Each of the fourteen jobs leaves one check run on the commit: one green or red light."
+  zh:
+  - "第六题。"
+  - "CI 证明了什么？"
+  - "证明我们的代码路径能协同工作，而 AWS 处处是假的：lint、带覆盖率的单元测试、我们服务之间真实的 HTTP、能构建成功的 8 个镜像，以及由真实浏览器驱动的 mock 应用。"
+  - "它不能证明 Nova 听得清，也不能证明 Bedrock 排序得好。"
+  - "14 个任务中的每一个都会在 commit 上留下一个 check run：一盏绿灯或红灯。"
+
+- en: "Before question seven, ponder this. With just up, which AWS services does one spoken question touch, and which one bills for every second of talk?"
+  zh:
+  - "在第七题之前，先想一想。"
+  - "用 just up 的时候，一个口头问题会碰到哪些 AWS 服务，哪一个按说话的每一秒计费？"
+
+- en: "Nova Sonic for the voice, and the Bedrock Knowledge Base for the lookup, two searches for a fraction of a cent. Nova bills by the amount of audio, silence included, so it runs like a taxi meter. And just demo touches none of them."
+  zh:
+  - "语音用 Nova Sonic，查询用 Bedrock Knowledge Base，两次搜索，不到一美分。"
+  - "Nova 按音频量计费，静音也算，所以它像出租车计价器一样一直在跳。"
+  - "而 just demo 一个都不碰。"
+
+- en: "Question seven. Where is your cloud deployment? In Milestone 3, retrieve ran on ECS Express Mode: one Fargate task with four virtual CPUs and eight gigabytes, behind a load balancer with an HTTPS address, and its image in ECR with the model baked in. It cost about six dollars a day. It was deleted on November twenty-sixth, after grading, and Milestone 5 recreates it from the runbook."
+  zh:
+  - "第七题。"
+  - "你们的云端部署在哪里？"
+  - "在 Milestone 3，retrieve 运行在 ECS Express Mode 上：一个 4 vCPU、8 GB 的 Fargate 任务，挂在带 HTTPS 地址的负载均衡器后面，镜像放在 ECR 里，模型已经打包进去。"
+  - "它每天大约花 6 美元。"
+  - "它在评分之后于 11 月 26 日删除，Milestone 5 会按 runbook 重新创建它。"
+
+- en: "If they push further. ECR is a private shelf for our images. Fargate rents us a computer just big enough for one container. ECS Express Mode means: here is an image, give me an HTTPS address. And a load balancer is the receptionist who sends each visitor to a running copy."
+  zh:
+  - "如果他们继续追问。"
+  - "ECR 是放我们镜像的私人货架。"
+  - "Fargate 给我们租一台刚好够跑一个容器的电脑。"
+  - "ECS Express Mode 的意思是：给你一个镜像，还我一个 HTTPS 地址。"
+  - "负载均衡器则是前台接待，把每位访客转给一个正在运行的副本。"
+
+- en: "Question eight. Why no Kubernetes? One stateless service, and no permissions for EKS. ECS Express gave us what we needed without running Kubernetes, and Kubernetes appears nowhere in the repo."
+  zh:
+  - "第八题。"
+  - "为什么不用 Kubernetes？"
+  - "只有一个无状态服务，而且没有 EKS 权限。"
+  - "ECS Express 不用跑 Kubernetes 就给了我们所需要的，仓库里也完全没有出现 Kubernetes。"
+
+- en: "If they push further. Desired count means always keep one copy running. A rolling deploy starts the new copy, waits until it is healthy, then stops the old one, so the address never goes dark. And the control plane is the manager servers Kubernetes needs before any app starts. With ECS, that manager is AWS's problem."
+  zh:
+  - "如果他们继续追问。"
+  - "desired count 的意思是：始终保持一个副本在运行。"
+  - "滚动部署先启动新副本，等它健康后再停掉旧的，所以地址永远不会断。"
+  - "control plane 是 Kubernetes 在任何应用启动之前就需要的那组管理服务器。"
+  - "用 ECS 的话，这个管理者是 AWS 的事。"
+
+- en: "Question nine. Is coverage a hundred percent? No. The floor is fifty percent per service, and we are at sixty-six to a hundred, with eighty-six on retrieve. And coverage counts lines that ran, not behaviour that was checked. It is a highlighter over the code while the tests play."
+  zh:
+  - "第九题。"
+  - "覆盖率是 100% 吗？"
+  - "不是。"
+  - "底线是每个服务 50%，我们在 66% 到 100% 之间，retrieve 是 86%。"
+  - "而且覆盖率统计的是执行过的代码行，不是被检查过的行为。"
+  - "它就像测试运行时在代码上划过的荧光笔。"
+
+- en: "Question ten. Is there CD? No. The build job builds eight images and never pushes, and there are no secrets in ci dot yml. Deploy on merge needs AWS credentials in CI. That is an IAM change we don't make ourselves, so it waits for Milestone 5."
+  zh:
+  - "第十题。"
+  - "有 CD 吗？"
+  - "没有。"
+  - "构建任务构建 8 个镜像，从不推送，ci.yml 里也没有任何 secret。"
+  - "合并即部署需要在 CI 里放 AWS 凭证。"
+  - "那是一项 IAM 变更，我们不自己做，所以要等到 Milestone 5。"
+
+- en: "If they push further: the likely mechanism is called OIDC. GitHub shows AWS a signed ID card that lasts minutes instead of a stored password, and AWS lends the runner a role. Creating that role is the IAM change."
+  zh:
+  - "如果他们继续追问：可能的机制叫 OIDC。"
+  - "GitHub 给 AWS 出示一张只管几分钟的签名身份证，而不是存着的密码，AWS 再借给 runner 一个角色。"
+  - "创建这个角色，就是那项 IAM 变更。"
+
+- en: "Here are all ten on one page. Print this frame: it is the Q and A of the talk."
+  zh:
+  - "十个问题都在这一页上了。"
+  - "把这一帧打印出来：它就是汇报的问答环节。"
+
+- en: "One more to ponder. A teaching fellow points at the mock compose file and asks: what does volumes, reset, empty list do, and why?"
+  zh:
+  - "再想一个。"
+  - "助教指着 mock 的 compose 文件问：volumes 后面跟 reset 和空列表，是干什么的，为什么？"
+
+- en: "An override file normally adds to the base file's lists, so mock mode would inherit the mount of your AWS folder. The reset tag empties that list for retrieve and web, so no AWS credentials ever enter a mock container. It needs Compose two point twenty-four point four or newer."
+  zh:
+  - "覆盖文件通常会往基础文件的列表里追加，所以 mock 模式会继承挂载你 AWS 文件夹的那一项。"
+  - "reset 标签把 retrieve 和 web 的这个列表清空，所以 AWS 凭证永远不会进入 mock 容器。"
+  - "它需要 Compose 2.24.4 或更新版本。"
+
+- en: "The course rule is that anyone can be asked about any file. So the last skill is not an answer, but a method. Four questions, in this order, work on any file in the repo."
+  zh:
+  - "课程的规则是：任何人都可能被问到任何文件。"
+  - "所以最后一项本领不是某个答案，而是一种方法。"
+  - "四个问题，按这个顺序，适用于仓库里的任何文件。"
+
+- en: "Try it on a file you did not write: corpus dot py. Step one: which folder is it in? The retrieve folder, so it runs in the retrieve container. Step two: read its top docstring. It says: the extracted document set, read straight from the knowledge bucket, for GET slash corpus."
+  zh:
+  - "拿一个不是你写的文件试试：corpus.py。"
+  - "第一步：它在哪个文件夹？"
+  - "retrieve 文件夹，所以它运行在 retrieve 容器里。"
+  - "第二步：读它顶部的 docstring。"
+  - "上面写着：提取出的文档集，直接从知识库 bucket 读取，供 GET /corpus 使用。"
+
+- en: "Step three: find its test, test corpus endpoint dot py. Step four: find its row in the design document. Section seven point one, GET slash corpus: it reads from S3, and in mock mode it always answers five-oh-three."
+  zh:
+  - "第三步：找到它的测试，test_corpus_endpoint.py。"
+  - "第四步：在设计文档里找到它那一行。"
+  - "第 7.1 节，GET /corpus：它从 S3 读取，在 mock 模式下总是返回 503。"
+
+- en: "Now say it in twenty seconds. It serves the whole document set for the agent's full-context mode. It reads S3, so in mock mode it answers five-oh-three on purpose. Its test is test corpus endpoint, and its contract is in section seven point one."
+  zh:
+  - "现在用 20 秒说出来。"
+  - "它为 agent 的全文上下文模式提供整个文档集。"
+  - "它读取 S3，所以在 mock 模式下故意返回 503。"
+  - "它的测试是 test_corpus_endpoint，契约写在第 7.1 节。"
+
+S09:
+- en: "How was the submission checked? Here is the habit, worth repeating at Milestone 5. On December first, work stopped at six in the evening: the freeze. After that, nobody pushed. Then the full forty-character commit hash went onto Canvas before ten."
+  zh:
+  - "这次提交是怎么检查的？"
+  - "这是一个值得在 Milestone 5 重复的习惯。"
+  - "12 月 1 日晚上 6 点停止工作：这叫冻结。"
+  - "之后没有人再推送。"
+  - "然后在 10 点之前，把完整的 40 位 commit hash 提交到 Canvas。"
+
+- en: "Two ideas matter. First, the final hash, not the badge. The badge shows the latest run on the branch, which may not be the commit you hand in. So you look up the check runs on that exact hash, and expect fourteen green rows."
+  zh:
+  - "有两个要点。"
+  - "第一，看最终的 hash，不看徽章。"
+  - "徽章显示的是分支上最新的一次运行，那可能不是你提交的那个 commit。"
+  - "所以你要查那个确切 hash 上的 check run，期望看到 14 行绿色。"
+
+- en: "Second, build must be a required check. The system job needs build. If build fails, system is skipped, and GitHub counts a skipped required check as passing. Without build on the list, a Dockerfile that doesn't build could merge."
+  zh:
+  - "第二，build 必须是必需检查（required check）。"
+  - "system 任务依赖 build。"
+  - "如果 build 失败，system 会被跳过，而 GitHub 把被跳过的必需检查算作通过。"
+  - "如果 build 不在列表里，一个构建不了的 Dockerfile 也可能被合并。"
+
+- en: "Now the talk. The team's plan has seven segments in fifteen minutes. What changed since Milestone 3, one minute. Architecture and one call, three minutes. A live demo, three. Containers and mock mode, two. The CI run page, two. The test pyramid and coverage, two. And what comes next, two."
+  zh:
+  - "接下来是汇报。"
+  - "团队的计划在 15 分钟里有七个部分。"
+  - "自 Milestone 3 以来改了什么，1 分钟。"
+  - "架构和一次调用，3 分钟。"
+  - "现场演示，3 分钟。"
+  - "容器和 mock 模式，2 分钟。"
+  - "CI 运行页面，2 分钟。"
+  - "测试金字塔和覆盖率，2 分钟。"
+  - "还有接下来做什么，2 分钟。"
+
+- en: "Two segments hide prerequisites. The live demo of a real question needs just up, an SSO login, and a few cents of Nova. And the CI run page is private, so it needs a screenshot, which the repo does not have yet."
+  zh:
+  - "有两个部分藏着前提条件。"
+  - "现场演示一个真实问题需要 just up、一次 SSO 登录，以及几美分的 Nova 费用。"
+  - "而 CI 运行页面是私有的，所以需要一张截图，仓库里目前还没有。"
+
+- en: "To show an error state on purpose, for free, type two spaces into Ask in writing and press send. The page sends nothing and says: Type a question of 2 to 1000 characters. A system test does exactly this."
+  zh:
+  - "想免费、故意展示一个错误状态：在 Ask in writing 里输入两个空格，然后点发送。"
+  - "页面什么都不发送，并提示：请输入 2 到 1000 个字符的问题。"
+  - "有一个系统测试做的正是这件事。"
+
+S10:
+- en: "Milestone 5 is where the Milestone 3 cloud and the Milestone 4 laptop meet. It is a sixth layer, still dashed."
+  zh:
+  - "Milestone 5 是 Milestone 3 的云和 Milestone 4 的笔记本会合的地方。"
+  - "它是第六层，现在还是虚线。"
+
+- en: "Three things land on it. First, the whole app in the cloud, web and retrieve, with sign-in on the web app. Second, deploy on merge: the robot that today only checks will also ship. Third, enforcing ruff format, deferred because it would rewrite most files and conflict with every open branch."
+  zh:
+  - "有三件事会落在这一层上。"
+  - "第一，整个应用上云，web 和 retrieve，web 应用带登录。"
+  - "第二，合并即部署：今天只负责检查的机器人，也要负责发布。"
+  - "第三，强制 ruff format，之所以推迟，是因为它会改写大部分文件，并和每个未合并的分支冲突。"
+
+- en: "That second arrow needs the one thing CI deliberately does not have: AWS credentials. Most likely that means an IAM role that GitHub borrows for minutes, and only the account owner can create it."
+  zh:
+  - "第二个箭头需要的，正是 CI 故意没有的那样东西：AWS 凭证。"
+  - "最可能的做法是一个让 GitHub 借用几分钟的 IAM 角色，而只有账号所有者能创建它。"
+
+- en: "So Milestone 5 inherits five items. Recreate retrieve from the runbook, and expect a new address, so the cloud compose file and the README change too. Deploy the whole app with authentication. Today the bridge has none, which is why it lives only on the laptop. Deploy on merge from CI. Enforce ruff format. And decide about monitoring: re-arm the dashboard and alarms for the new service, or delete them."
+  zh:
+  - "所以 Milestone 5 继承了五件事。"
+  - "按 runbook 重建 retrieve，并且要预期地址会变，所以云端 compose 文件和 README 也要跟着改。"
+  - "带身份验证地部署整个应用。"
+  - "今天 bridge 没有身份验证，这就是它只待在笔记本上的原因。"
+  - "从 CI 合并即部署。"
+  - "强制 ruff format。"
+  - "还要决定监控怎么办：为新服务重新启用仪表盘和告警，或者把它们删掉。"
+
+- en: "Ponder this. Why couldn't we just add deploy on merge to ci dot yml?"
+  zh:
+  - "想一想。"
+  - "为什么我们不能直接在 ci.yml 里加上合并即部署？"
+
+- en: "It needs AWS credentials in CI, which means a new IAM user or role. The team rule forbids us to make IAM changes ourselves. Only the account owner can."
+  zh:
+  - "它需要在 CI 里放 AWS 凭证，也就是一个新的 IAM 用户或角色。"
+  - "团队规则禁止我们自己做 IAM 变更。"
+  - "只有账号所有者可以。"
+
+S11:
+- en: "Let's light the whole thing. Follow the question one last time through all nineteen stages. Milestone 2 built every one of them. Milestone 3 added the API key on the cloud address, and the reranker, in the deployment only. Milestone 4 stamped four stages: the page states and mock badge, the origin check, the lookup indicator, and the source cards with their test I D tags. Every dashed outline is a stage that mock mode can fake."
+  zh:
+  - "让我们把整件事点亮。"
+  - "最后一次跟着这个问题走完全部 19 个阶段。"
+  - "Milestone 2 搭起了每一个阶段。"
+  - "Milestone 3 在云端地址上加了 API key，还有只在部署里使用的 reranker。"
+  - "Milestone 4 在四个阶段上盖了章：页面状态和 mock 标记、origin 检查、查询指示器，以及带 test ID 标签的来源卡片。"
+  - "每一个虚线框，都是 mock 模式可以替换的阶段。"
+
+- en: "The same kind of answer, three ways of asking. In October, a command line on a laptop: three passages in about twelve hundred milliseconds. In November, a cloud address with an API key, and the reranker used. Now, a laptop address in mock mode, with fourteen bundled passages."
+  zh:
+  - "同一种答案，三种提问方式。"
+  - "十月，笔记本上的一行命令：3 段结果，大约 1200 毫秒。"
+  - "十一月，一个带 API key 的云端地址，用上了 reranker。"
+  - "现在，mock 模式下的一个本机地址，配 14 段内置段落。"
+
+- en: "And the whole season, one layer at a time. The account and its badge, episode five. The library and the app, episodes two, three, four and six. The cloud that came and went, episodes seven to ten. The packaging and the robot, episodes six and eleven. And the stranger's path that ties them together, this episode."
+  zh:
+  - "再把整季按层过一遍。"
+  - "账号和它的权限，第 5 集。"
+  - "资料库和应用，第 2、3、4、6 集。"
+  - "来了又走的云，第 7 到 10 集。"
+  - "打包和机器人，第 6 集和第 11 集。"
+  - "还有把它们串起来的陌生人路径，就是这一集。"
+
+- en: "Remember the guess from the start of the season, about which episode was which milestone? Milestone 4 turned out to be its own thing. Not a new technology, but how a stranger starts, checks and understands the app."
+  zh:
+  - "还记得这一季开头那个猜测吗，哪一集对应哪个 milestone？"
+  - "Milestone 4 原来是一件独立的事。"
+  - "不是一项新技术，而是陌生人怎么启动、检查和理解这个应用。"
+
+- en: "So, one last time. A stranger can start it with one command, use it through a finished page, and trust it because a robot checks every change. All of it is explained in one document and one talk. Test yourself with the questions on screen, and take these answers into the room."
+  zh:
+  - "最后再说一次。"
+  - "陌生人用一条命令就能启动它，通过一个完成的页面使用它，并且可以信任它，因为有个机器人检查每一次改动。"
+  - "这一切都写在一份文档和一场汇报里。"
+  - "用屏幕上的问题考考自己，然后把这些答案带进汇报现场。"

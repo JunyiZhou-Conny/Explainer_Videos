@@ -1,0 +1,41 @@
+id: careonex-s2-e12-milestone4-decoded
+title: "CareOneX S2 E12 · Milestone 4 decoded: what a stranger sees between git clone and a working page"
+papers: []                     # not a paper: an explainer of the team's own hand-in (series: videos/careonex-series)
+audience: "Conny (knows RAG, new to infrastructure), then any teammate before the M4 talk, then a public viewer who knows Python and RAG"
+source: "<owner>/AC215_CareOneX milestone4@b75a300 (2026-11-28); facts and tags: BRIEF.md SOURCES; measurements: checks/e12_facts.sh"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed; the English build also burns the
+# bilingual (Chinese over English) subtitles in (i18n/zh/narration/e12.yaml, subtitles only).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 12, volume_db: 0}
+scenes:
+  - {file: scenes/s01_first_minutes.py,    cls: FirstMinutes,  title: "The graded first minutes"}
+  - {file: scenes/s02_one_sentence.py,     cls: OneSentence,   title: "Milestone 4 in one sentence"}
+  - {file: scenes/s03_cards_doc_page.py,   cls: CardsDocPage,  title: "Five asks I: the document and the page"}
+  - {file: scenes/s04_cards_ci_tests.py,   cls: CardsCiTests,  title: "Five asks II: one command, a robot, three sizes of tests"}
+  - {file: scenes/s05_who_can_explain.py,  cls: WhoCanExplain, title: "Who built what, and who can explain it"}
+  - {file: scenes/s06_doc_map.py,          cls: DocMap,        title: "The design document as a map of the season"}
+  - {file: scenes/s07_tf_drill_1.py,       cls: TFDrillOne,    title: "The TF drill I: how the app runs"}
+  - {file: scenes/s08_tf_drill_2.py,       cls: TFDrillTwo,    title: "The TF drill II: cloud, CI, and explain this file"}
+  - {file: scenes/s09_how_checked.py,      cls: HowChecked,    title: "How a submission is checked, and the talk"}
+  - {file: scenes/s10_milestone5.py,       cls: MilestoneFive, title: "Milestone 5: the sixth layer"}
+  - {file: scenes/s11_recap.py,            cls: Recap,         title: "Season recap: the whole thing lit"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E12, part 1: the stranger's path"
+    scenes: [s01_first_minutes, s02_one_sentence, s03_cards_doc_page, s04_cards_ci_tests, s05_who_can_explain, s06_doc_map]
+  - id: part2
+    title: "CareOneX S2 E12, part 2: the TF drill and what comes next"
+    scenes: [s07_tf_drill_1, s08_tf_drill_2, s09_how_checked, s10_milestone5, s11_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E12 · 解读 Milestone 4：从 git clone 到页面跑起来，一个陌生人看到了什么"
+  description_zh: |
+    站在第一次接触项目的陌生人的角度，走一遍从 git clone 到打开可用页面的完整路径，
+    对照 Milestone 4 的各项交付要求，再做一次 Terraform 演练，并展望接下来的工作。
+    面向 AC215 MLOps 课程的队友和学习者。
+    这一集以 CareOneX 项目为贯穿全片的实例。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，与课程组无关。
+  tags_zh: [AC215, MLOps, CareOneX, Milestone 4, Terraform, 项目交付, 文档, 开源实践, 教程]
+  tid: 231
