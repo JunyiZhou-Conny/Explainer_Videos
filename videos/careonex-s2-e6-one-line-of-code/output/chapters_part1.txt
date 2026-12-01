@@ -1,0 +1,8 @@
+00:00 One file, one command
+01:33 Houses and apartments
+03:09 The hidden VM
+04:23 A Dockerfile, line by line
+05:58 Who runs, as whom
+06:53 Layers and the cache
+08:35 Wish list and receipt
+10:03 Same files, two images
