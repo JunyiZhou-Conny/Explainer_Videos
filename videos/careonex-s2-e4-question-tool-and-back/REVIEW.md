@@ -3,6 +3,8 @@
 Waiver: **Conny's review is optional by default since 2026-10-22.** Every decision below was taken
 without asking.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (2026-12-01, assembly agent; 720p30, Kokoro af_heart 0.95, music bed seed 4)
 
 | File (`output/`) | Duration | Streams |
