@@ -52,10 +52,11 @@ S02:
   - 在它的容器里，它是第一个进程，所以号码应该是 1。
   - 它启动 uvicorn，这个 web 服务器守着门、说 HTTP。
   - uvicorn 里面是 FastAPI，它把我们的 Python 函数变成路由（route），比如 /health 和 /retrieve。
-- en: 'Here is a bare run on a laptop, without Docker, in mock mode. It prints its process number, says the key check is off, says lookups come from the mock file, and ends with: Uvicorn running on zero dot zero dot zero dot zero, port eighty-eighty. To serve means to sit by that door and wait for knocks, forever.'
+- en: 'Here is a bare run on a laptop, without Docker, in mock mode. It prints its process number, says the key check is off, says lookups come from the mock file, and ends with: Uvicorn running on zero dot zero dot zero dot zero, port eighty-eighty. We decode that odd address in a few minutes. To serve means to sit by that door and wait for knocks, forever.'
   zh:
   - 这是在笔记本上直接运行（bare run）的样子：没有 Docker，mock mode。
   - 它打印自己的进程号，说 key 检查已关闭，说查询来自 mock 文件，最后一行是：Uvicorn running on 0.0.0.0，端口 8080。
+  - 这个奇怪的地址是什么意思，几分钟后我们会拆开讲。
   - 所谓 serve，就是守在那扇门边，永远等着有人敲门。
 - en: 'Notice what start-up does not do: it makes no AWS call. The Bedrock client is created only on the first lookup, and slash health never touches AWS. That is why a health check can knock every five seconds for free.'
   zh:
@@ -98,11 +99,11 @@ S03:
   zh:
   - 小测验：为什么云上的地址里没有 443？
   - 因为它是 HTTPS 的默认门，curl 和浏览器会替你补上。
-- en: 'Season one called a port a numbered door, and that is still true. It also explains a common error. Start a second program on eighty-eighty while retrieve holds it, and Docker says: port is already allocated. One door, one listener.'
+- en: 'Season one called a port a numbered door, and that is still true. It also explains a common error. Start a second container on eighty-eighty while retrieve holds it, and Docker says: port is already allocated. One door, one listener.'
   zh:
   - 第一季把端口叫作编号的门，这个说法现在依然成立。
   - 它还能解释一个常见错误。
-  - retrieve 占着 8080 时，再启动第二个程序用 8080，Docker 会说：port is already allocated（端口已被占用）。
+  - retrieve 占着 8080 时，再启动第二个容器用 8080，Docker 会说：port is already allocated（端口已被占用）。
   - 一扇门，一个监听者。
 - en: 'The fifth word lives between two doors, so it belongs here too. Before any letter moves, the two sides open a connection: a phone call between two doors, called TCP. HTTP letters travel on that call. A request can ask to hang up after one reply, and a WebSocket, later, is a call that stays open.'
   zh:
@@ -123,12 +124,12 @@ S04:
   - 服务器启动时，会选择把门开在哪几面墙上。
   - 监听 loopback，门只开在里面那面墙上。
   - 监听 0.0.0.0 的意思是：在我所有的墙上都开这扇门。
-- en: 'A container gets its own network room inside the laptop, with its own walls: its own loopback and its own network card. It is not a separate computer; episode six shows what it shares. Uvicorn listens on all interfaces inside the container, and it must. Docker''s porter arrives at the container''s network card, not at its loopback, so a loopback-only door would be out of its reach.'
+- en: 'A container gets its own network room inside the laptop, with its own walls: its own loopback and its own network card. It is not a separate computer; episode six shows what it shares. Uvicorn listens on all interfaces inside the container, and it must. Docker''s porter, the helper that carries knocks in from the laptop, arrives at the container''s network card, not at its loopback, so a loopback-only door would be out of its reach.'
   zh:
   - 容器在笔记本里有自己的网络房间，有自己的墙：自己的 loopback，自己的网卡。
   - 它不是一台独立的电脑；第 6 集会讲它和笔记本共享了什么。
   - uvicorn 在容器里监听所有网卡（all interfaces），而且必须这样。
-  - Docker 的门房（porter）是从容器的网卡进来的，不是从它的 loopback 进来，所以只开在 loopback 上的门，门房够不着。
+  - Docker 的门房（porter），也就是把笔记本上的敲门转送进来的帮手，是从容器的网卡进来的，不是从它的 loopback 进来，所以只开在 loopback 上的门，门房够不着。
 - en: Here is the porter at work. Your curl calls the laptop's door eighty-eighty. The porter picks up, opens a second connection to the container's door eighty-eighty, and moves the bytes across, without opening the envelope. Docker moves bytes; it does not read HTTP.
   zh:
   - 来看门房怎么工作。
@@ -226,10 +227,10 @@ S06:
   - 2：成功了。
   - 4：你发的东西有错。
   - 5：我们，或者我们身后的某个服务，出错了。
-- en: 'Two hundred comes from our code. Four oh one and four oh three come from our guards: retrieve''s key reader, and the bridge''s origin check. Four twenty-two comes from FastAPI''s form. And five oh two is our code saying: the service I depend on failed.'
+- en: 'Two hundred comes from our code. Four oh one and four oh three come from our guards: retrieve''s key reader, and the bridge''s origin check, which part two explains. Four twenty-two comes from FastAPI''s form. And five oh two is our code saying: the service I depend on failed.'
   zh:
   - 200 来自我们的代码。
-  - 401 和 403 来自我们的守卫：retrieve 的 key 检查，以及 bridge 的 Origin 检查。
+  - 401 和 403 来自我们的守卫：retrieve 的 key 检查，以及 bridge 的 Origin 检查，第二部分会讲到它。
   - 422 来自 FastAPI 的表格检查。
   - 502 是我们的代码在说：我依赖的服务失败了。
 - en: 'Our own errors always carry two fields: a stable code a program can switch on, and a fixed sentence a person can read. We never forward Amazon''s error text. It can contain resource names, called A R Ns, and an A R N contains the team''s account number. The full error stays in the server log.'
@@ -393,9 +394,9 @@ S09:
   - 小测验：一个恶意标签页能够到 localhost。
   - 哪道围栏能拦住它？
   - 第二道围栏：Origin 检查。
-- en: 'Browsers write an Origin header on every request a page makes, naming the site that made it, and the page''s own code cannot change it. The bridge accepts exactly two origins: its own page at localhost, and at one two seven dot zero dot zero dot one, port eighty-seven sixty-five. It checks them on the two doors that cost money: slash W S slash voice, and slash API slash ask.'
+- en: 'Browsers write an Origin header on a page''s POST requests and WebSocket openings, naming the site that made them, and the page''s own code cannot change it. The bridge accepts exactly two origins: its own page at localhost, and at one two seven dot zero dot zero dot one, port eighty-seven sixty-five. It checks them on the two doors that cost money: slash W S slash voice, and slash API slash ask.'
   zh:
-  - 浏览器会在页面发出的每个请求上写一个 Origin header，写明是哪个网站发的，页面自己的代码改不了它。
+  - 浏览器会在页面发出的 POST 请求和 WebSocket 握手上写一个 Origin header，写明是哪个网站发的，页面自己的代码改不了它。
   - bridge 只接受两个 Origin：它自己在 localhost 上的页面，以及在 127.0.0.1、端口 8765 上的页面。
   - 它在两扇花钱的门上检查：/ws/voice 和 /api/ask。
 - en: 'Here is what a foreign origin gets. A typed question from evil dot example: four oh three, forbidden origin. A WebSocket from the same site: four oh three at the handshake, and no WebSocket ever opens. The code asks to close with code ten oh eight, but before the line is accepted, uvicorn turns that into a plain four oh three.'

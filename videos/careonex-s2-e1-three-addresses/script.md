@@ -104,7 +104,7 @@ SHOW: A separate GREY terminal titled **"bare run on the laptop, no Docker"** (M
 `CAREONEX_MOCK=1: /retrieve answers from mock_corpus.json; no AWS calls` · `INFO:     Uvicorn running
 on http://0.0.0.0:8080 (Press CTRL+C to quit)`. On the last line the PINK door 8080 on the container
 edge lights up.
-SAY: Here is a bare run on a laptop, without Docker, in mock mode. It prints its process number, says the key check is off, says lookups come from the mock file, and ends with: Uvicorn running on zero dot zero dot zero dot zero, port eighty-eighty. To serve means to sit by that door and wait for knocks, forever.
+SAY: Here is a bare run on a laptop, without Docker, in mock mode. It prints its process number, says the key check is off, says lookups come from the mock file, and ends with: Uvicorn running on zero dot zero dot zero dot zero, port eighty-eighty. We decode that odd address in a few minutes. To serve means to sit by that door and wait for knocks, forever.
 
 SHOW: Code panel `app.py:58-62` (the Bedrock client created on first use) and `app.py:91-99`
 (`@app.get("/health")` → `{"ok": true, "mock": …}`); a GREEN "no AWS" check beside `/health`; a small
@@ -152,7 +152,7 @@ SHOW: Season 1 E0 S09's door picture in a small frame with a GREEN "still true" 
 process glyph tries door 8080 while retrieve holds it: RED terminal line
 `Bind for 127.0.0.1:8080 failed: port is already allocated`; under it a GREY TEAM NOTES chip with
 the fix `lsof -nP -iTCP:8080 -sTCP:LISTEN`.
-SAY: Season one called a port a numbered door, and that is still true. It also explains a common error. Start a second program on eighty-eighty while retrieve holds it, and Docker says: port is already allocated. One door, one listener.
+SAY: Season one called a port a numbered door, and that is still true. It also explains a common error. Start a second container on eighty-eighty while retrieve holds it, and Docker says: port is already allocated. One door, one listener.
 
 SHOW: Two doors (the terminal's side and retrieve's 8080) joined by a PINK phone line labelled
 "connection (TCP)"; small WHITE envelopes ride along it. Glossary chip "connection: a phone call between
@@ -177,7 +177,7 @@ network room with its own two walls, labelled "network namespace (own walls), sa
 "see E6" chip. uvicorn's door appears in the container's outer wall ("listen 0.0.0.0, inside the
 container"). PURPLE INFERRED tag on the porter's arrival: "porter arrives on the container's network
 card · settle: `/proc/net/tcp` check, team doc :40".
-SAY: A container gets its own network room inside the laptop, with its own walls: its own loopback and its own network card. It is not a separate computer; episode six shows what it shares. Uvicorn listens on all interfaces inside the container, and it must. Docker's porter arrives at the container's network card, not at its loopback, so a loopback-only door would be out of its reach.
+SAY: A container gets its own network room inside the laptop, with its own walls: its own loopback and its own network card. It is not a separate computer; episode six shows what it shares. Uvicorn listens on all interfaces inside the container, and it must. Docker's porter, the helper that carries knocks in from the laptop, arrives at the container's network card, not at its loopback, so a loopback-only door would be out of its reach.
 
 SHOW: Trip A, hops ① and ②: the YELLOW token leaves the terminal, hits the laptop's door 8080 on the
 inner wall ("connection A"); a small GREY porter at the door picks up and opens a second PINK line to
@@ -286,7 +286,7 @@ SHOW: The "who answered" picture, five rows, each a stamped reply envelope with 
 `200` (BLUE our code) · `401 / 403` (our guards: key reader, bouncer) · `422` (FastAPI's form) ·
 `502` (our code: "the one I depend on failed") · `503 · HTML` (ORANGE load balancer, "not us"). No line
 numbers on screen; footer "full table: exercises.md".
-SAY: Two hundred comes from our code. Four oh one and four oh three come from our guards: retrieve's key reader, and the bridge's origin check. Four twenty-two comes from FastAPI's form. And five oh two is our code saying: the service I depend on failed.
+SAY: Two hundred comes from our code. Four oh one and four oh three come from our guards: retrieve's key reader, and the bridge's origin check, which part two explains. Four twenty-two comes from FastAPI's form. And five oh two is our code saying: the service I depend on failed.
 
 SHOW: V-E1d's tear-off: behind retrieve an ORANGE AWS box throws a long error scroll with a line
 `arn:aws:…:<TEAM_ACCOUNT_ID>:…`; our code tears it off; the scroll slides into a GREY "server log"
@@ -456,11 +456,11 @@ answer card "Fence two: the `Origin` check, not the `127.0.0.1` bind."
 SAY: Quick check: a malicious tab can reach localhost. Which fence stops it? Fence two, the origin check.
 
 SHOW: Ring 2: a WHITE bouncer at the two guarded doors reads one sticker, `Origin`. The browser itself
-writes it on every envelope (a browser hand stamps it; the page's JavaScript reaches for it and
+writes it on every POST and WebSocket opening (a browser hand stamps it; the page's JavaScript reaches for it and
 cannot peel it off; PURPLE INFERRED "standard browser behaviour · MDN Origin"). Code chip
 `server.py:33-34` `ALLOWED_ORIGINS = frozenset({"http://127.0.0.1:8765", "http://localhost:8765"})`.
 Our page's envelope `Origin: http://localhost:8765` walks in.
-SAY: Browsers write an Origin header on every request a page makes, naming the site that made it, and the page's own code cannot change it. The bridge accepts exactly two origins: its own page at localhost, and at one two seven dot zero dot zero dot one, port eighty-seven sixty-five. It checks them on the two doors that cost money: slash W S slash voice, and slash API slash ask.
+SAY: Browsers write an Origin header on a page's POST requests and WebSocket openings, naming the site that made them, and the page's own code cannot change it. The bridge accepts exactly two origins: its own page at localhost, and at one two seven dot zero dot zero dot one, port eighty-seven sixty-five. It checks them on the two doors that cost money: slash W S slash voice, and slash API slash ask.
 
 SHOW: Two MEASURED exchanges side by side: `POST /api/ask` with `Origin: https://evil.example` →
 `HTTP/1.1 403 Forbidden` `{"error":"forbidden_origin","message":"Open the application at
