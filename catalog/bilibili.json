@@ -206,6 +206,11 @@
       "bvid": "BV12h1qz1ENT",
       "title": "CareOneX 第二季 E5 · 一张工牌：为什么你能看到生产环境的名字，却读不了其中一行？",
       "pubdate": 1796160614
+    },
+    "careonex-s2-e8-ecr-ecs-fargate": {
+      "bvid": "BV1Ug16zoEss",
+      "title": "CareOneX 第二季 E8 · 上云（一）：改一个字符串，中间建起了什么？ECR、ECS Express、Fargate 与没用上的 Kubernetes",
+      "pubdate": 1796162664
     }
   },
   "unmatched": [
