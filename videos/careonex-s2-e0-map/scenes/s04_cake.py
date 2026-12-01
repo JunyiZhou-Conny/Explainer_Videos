@@ -224,7 +224,7 @@ class LayerCake(VoiceScene):
                   card("SageMaker Pipelines", "the training recipe,\nstep by step"),
                   card("ECR", "shelf for our images"),
                   card("ECS Express · Fargate", "rented computer that\nran retrieve"),
-                  card("Load balancer + HTTPS", "receptionist with a\npadlocked address"),
+                  card("Load balancer", "HTTPS receptionist with\na padlocked address"),
                   card("Secrets Manager", "locker for the API key"),
                   card("CloudWatch + SNS", "diary, alarm, e-mail")]
             grid(c3, 3)
@@ -243,7 +243,7 @@ class LayerCake(VoiceScene):
                       Indicate(rb.flag["11-11"], color=AWS_C, scale_factor=1.6),
                       LaggedStart(*[FadeIn(c3[i], shift=DOWN * 0.2) for i in (3, 4, 5, 6)], lag_ratio=0.25),
                       run_time=1.6)
-            vo.wait_until("Once, a bigger key")
+            vo.wait_until("Once, a much wider")
             r6 = rung(5, "4 × FullAccess", BAD_C)
             self.play(Create(r6.line), FadeIn(r6.text), key.animate.move_to(r6.line.get_center()), run_time=0.9)
             vo.wait_until("declined")

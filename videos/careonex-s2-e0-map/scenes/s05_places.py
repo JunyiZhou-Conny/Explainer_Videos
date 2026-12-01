@@ -298,7 +298,7 @@ class ThreePlaces(VoiceScene):
             outs = VGroup(a_nova, phone, a_kb, a_s3, a_sts1, a_sts2)
             self.wait(max(0.1, vo.remaining() - 0.1))
 
-        card_p = pause_and_ponder(self, "The cloud service is gone.\nWhich AWS services does just up\nstill call?",
+        card_p = pause_and_ponder(self, "The cloud service is gone.\nIn the normal start, just up,\nwhich AWS services are still called?",
                                   seconds=8)
         self.play(FadeOut(card_p), run_time=0.5)
 
@@ -496,8 +496,8 @@ class ThreePlaces(VoiceScene):
             self.play(FadeIn(c_aws, shift=UP * 0.1), run_time=0.6)
             vo.wait_until("and our code runs again")
             self.play(Create(ghost), FadeIn(c_gh), run_time=0.7)
-            vo.wait_until("Which means")
-            ep1 = VGroup(serif("your episode 1's container half", 22, QUERY_C), mono("≈ partly M4", 22, QUERY_C)
+            vo.wait_until("So the containers")
+            ep1 = VGroup(serif("your cloud-episode containers", 22, QUERY_C), mono("≈ partly M4", 22, QUERY_C)
                          ).arrange(RIGHT, buff=0.2).move_to([-2.9, 3.25, 0])
             self.play(FadeIn(ep1, shift=DOWN * 0.1), Indicate(VGroup(web, ret), color=QUERY_C, scale_factor=1.02),
                       run_time=0.9)

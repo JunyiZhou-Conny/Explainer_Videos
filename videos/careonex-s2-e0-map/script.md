@@ -172,7 +172,7 @@ padlocked address", Secrets Manager "locker for the API key", CloudWatch + SNS "
 FullAccess (account-wide)" draws and is struck through in RED: "declined: would reach production" (quote
 `TEAM_SETUP.md:54-56`). Stamp M3. PURPLE INFERRED tag: "deploy runbook written in agent sessions". GREY course tag:
 "Course version: AC215 L1 (the VM)". TEAM NOTES.
-SAY: Layer three is cloud training and compute, for Milestone three, in November. Each new kind of AWS thing needed a new key, so the rulebook climbs like a staircase: SageMaker and the image shelf on November fourth, then the service, logs, alarms and secrets on November eleventh. Once, a bigger key was asked for and declined, because it would have reached production next door. Milestone three is a layer of rented machines, planned under your objective; as far as we can tell, its deploy runbook was written in agent sessions.
+SAY: Layer three is cloud training and compute, for Milestone three, in November. Each new kind of AWS thing needed a new permission, so the rulebook climbs like a staircase: SageMaker and the image shelf on November fourth, then the service, logs, alarms and secrets on November eleventh. Once, a much wider permission was asked for and declined, because it would have reached production next door. Milestone three is a layer of rented machines, planned under your objective; as far as we can tell, its deploy runbook was written in agent sessions.
 
 SHOW: Cursor jumps to 11-26: only the ECS Express service, its Fargate task and the load balancer turn dashed with a
 RED stamp "deleted 11-26"; ECR, Secrets Manager and CloudWatch/SNS stay solid but grey, with a GOLD tag "still here,
@@ -218,11 +218,11 @@ SHOW: PINK arrows outward, each labelled with the file that makes the call: `web
 voice that listens and speaks", Knowledge Base "search desk over the library", S3 "folders for our documents", STS
 "the who-am-I desk". READ IN CODE.
 SAY: Second place: AWS. Here runs Amazon's code, not ours, and we pay per call. Web holds a phone line to Nova two point five Sonic, the voice that listens and speaks. Retrieve asks the knowledge base to search, and reads from S3 which knowledge base to use. And STS, the who am I desk, checks who we are.
-PONDER(8 s, "The cloud service is gone.\nWhich AWS services does just up\nstill call?")
+PONDER(8 s, "The cloud service is gone.\nIn the normal start, just up,\nwhich AWS services are still called?")
 
 SHOW: The four ORANGE boxes pulse in turn as named: Nova + Knowledge Base under one "Bedrock" bracket (Titan inside
 the KB), S3, STS. A small line: "`just demo` calls none of them."
-SAY: Every one was just labelled. Bedrock, for the Nova voice and for the knowledge base search, which embeds the question with Titan. S3, for the name of the knowledge base. And STS, for who am I. Just demo calls none of them.
+SAY: You have already met all four. Bedrock, for the Nova voice and for the knowledge base search, which embeds the question with Titan. S3, for the name of the knowledge base. And STS, for who am I. Just demo calls none of them.
 
 SHOW: Toggle 1, `just demo`: every outward arrow fades; `retrieve` and `web` get dashed FAKE twins ("14-passage JSON",
 "scripted caller"); the account building dims entirely. Badge "Mock mode · no AWS".
@@ -248,7 +248,7 @@ SAY: Third place: GitHub's machines. Every push borrows a fresh computer that ch
 
 SHOW: The three places side by side with one caption each: laptop "our code, for real" · AWS "Amazon's code, per
 call" · GitHub "our code, only to check it". Ribbon cursor 11-30.
-SAY: So our code runs for real on the laptop, Amazon's code runs per call in AWS, and our code runs again on GitHub, only to check it. Which means the container half of your episode one is partly Milestone four.
+SAY: So our code runs for real on the laptop, Amazon's code runs per call in AWS, and our code runs again on GitHub, only to check it. So the containers, which your guess filed under the cloud episode, are partly Milestone four.
 
 ---
 
@@ -378,7 +378,8 @@ SAY: Pick a track by the question you have right now. For Milestone four, take t
 ## S10 · Recap — `s10_recap.py` · `Recap`
 
 SHOW: The cake shrinks to the title-card ribbon it will be in every later episode; beside it the three-places map in
-miniature, and the treemap as a thumbnail. Six short lines tick in: 4 layers · 3 places · ≤ 28 % on the call · 4
+miniature, and the treemap as a thumbnail (lit on "≤ 28 %": web, voice and only the production slice of retrieve, as in
+S06; retrieve's experiment and evaluation slices stay dim). Six short lines tick in: 4 layers · 3 places · ≤ 28 % on the call · 4
 corrections · 5 hand-ins · 3 arcs.
 SAY: To recap. Four layers: the account, the library and the app, cloud training and compute, then packaging and proof. Three places code runs: the laptop, AWS, and GitHub's machines. At most about twenty-eight percent of the code runs on a call, and probably less. Your guess, with four corrections. Five things to hand in, and three arcs to choose from.
 

@@ -153,6 +153,11 @@ class DeadLink(VoiceScene):
             term.move_to([-2.6, 1.45, 0])
             self.play(FadeIn(term.bar), FadeIn(term[1]), FadeIn(term.body.bg), FadeIn(term[2]), run_time=0.5)
             self.play(AddTextLetterByLetter(term.rows[0], time_per_char=0.03), run_time=1.2)
+            # for a viewer new to the tooling: what "just" and a "recipe" are
+            jcap = VGroup(mono("just", 20, S.WHITE), serif("the repo's command runner;", 20, S.GREY),
+                          serif("ui-cloud is one recipe in its justfile", 20, S.GREY)
+                          ).arrange(DOWN, aligned_edge=LEFT, buff=0.06).next_to([1.65, -2.2, 0], RIGHT, buff=0)
+            self.play(FadeIn(jcap), run_time=0.4)
             vo.wait_until("It stops before")
             self.play(FadeIn(term.rows[2]), FadeIn(term.rows[3]), run_time=0.6)
             st = stamp("stopped", STALE_C, size=28).next_to(term.body.bg, DOWN, buff=0.05).align_to(term.body.bg, RIGHT)
@@ -177,7 +182,7 @@ class DeadLink(VoiceScene):
 
         # 3 ------------------------------------------------------------ rented by the hour: the taxi meter
         with self.voiceover(SAY[2]) as vo:
-            self.play(FadeOut(VGroup(term, st, qbg, q, qhead, qtag, ul)), FadeOut(arrow), FadeOut(url),
+            self.play(FadeOut(VGroup(term, st, qbg, q, qhead, qtag, ul, jcap)), FadeOut(arrow), FadeOut(url),
                       FadeOut(nothing), run_time=0.5)
             big = serif("the cloud = someone else's computer, rented by the hour", 30).move_to([0, 1.75, 0])
             self.play(lot.animate.set_opacity(1).move_to([-2.2, -0.3, 0]), FadeIn(big, shift=DOWN * 0.1),

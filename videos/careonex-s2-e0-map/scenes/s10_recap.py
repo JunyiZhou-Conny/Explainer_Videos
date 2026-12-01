@@ -13,8 +13,8 @@ from manim import *
 from explainer import style as S
 from explainer.scene import VoiceScene
 
-from common import (AWS_C, CODE_C, DATA_C, JOB_C, MEASURE_C, NARRATION, OK_C, QUERY_C, RUNNER_C, TREEMAP,
-                    milestone_chip, mono, ribbon, sans, serif)
+from common import (AWS_C, CODE_C, DATA_C, JOB_C, MEASURE_C, NARRATION, OK_C, QUERY_C, RETRIEVE_SPLIT, RUNNER_C,
+                    TREEMAP, milestone_chip, mono, ribbon, sans, serif)
 
 SAY = NARRATION["S10"]
 
@@ -97,7 +97,12 @@ def mini_places() -> VGroup:
 
 
 def mini_treemap(w: float = 6.0, h: float = 2.2) -> VGroup:
-    """Three columns (measure | live | build + other), tile area ∝ code lines. .tiles[name], .live (VGroup)."""
+    """Three columns (measure | live | build + other), tile area ∝ code lines. .tiles[name], .live (VGroup).
+
+    src/retrieve is cut like S06: only its production slice (RETRIEVE_SPLIT[0], ≈1,733 lines) joins .live, so the
+    lit area is web + voice + retrieve production = 5,971 of 21,154 lines (≈28 %), the number the recap shows.
+    Its experiments + evaluation slices (the rest) stay with the dimmed tiles.
+    """
     cols = [["evaluation", "src/reranker"], ["src/voice", "src/retrieve", "src/web"],
             ["src/chunk", "docs", "src/data", "src/extract", "src/validate", "src/kb-sync", "root"]]
     lines = {n: c for n, c, _ in TREEMAP}
@@ -111,6 +116,18 @@ def mini_treemap(w: float = 6.0, h: float = 2.2) -> VGroup:
         y = h / 2
         for n in col:
             th = h * lines[n] / cs
+            if n == "src/retrieve":
+                pw = cw * RETRIEVE_SPLIT[0]
+                prod = Rectangle(width=pw, height=th, stroke_color=S.BG, stroke_width=1.5).set_fill(
+                    JOB_C["live"], 0.55).move_to([x + pw / 2, y - th / 2, 0])
+                rest = Rectangle(width=cw - pw, height=th, stroke_color=S.BG, stroke_width=1.5).set_fill(
+                    JOB_C["live"], 0.2).move_to([x + pw + (cw - pw) / 2, y - th / 2, 0])
+                g.add(prod, rest)
+                tiles[n] = prod
+                tiles[n + " (experiments + evaluation)"] = rest
+                live.add(prod)
+                y -= th
+                continue
             r = Rectangle(width=cw, height=max(th, 0.01), stroke_color=S.BG, stroke_width=1.5).set_fill(
                 JOB_C[job[n]], 0.55).move_to([x + cw / 2, y - th / 2, 0])
             g.add(r)
@@ -137,13 +154,15 @@ class Recap(VoiceScene):
             self.play(LaggedStart(*[GrowFromEdge(b, RIGHT) for b in big.bars], lag_ratio=0.25), run_time=1.2)
 
             # the title-card strip it becomes in every later episode
-            strip = cake(-1.8, 6.2, 2.05, 0.15, 0.03, labels=False, size=22)
+            strip = cake(-1.5, 6.0, 2.05, 0.15, 0.03, labels=False, size=22)
             card_t = VGroup(mono("E0", 22, QUERY_C), sans("The map of CareOneX", 22, S.WHITE)).arrange(
                 RIGHT, buff=0.2).move_to([-4.6, 2.95, 0])
             card_sub = sans("every later episode opens on this", 20, S.GREY).next_to(card_t, DOWN, buff=0.1
                                                                                   ).align_to(card_t, LEFT)
-            frame = RoundedRectangle(width=12.9, height=2.1, corner_radius=0.12, stroke_color=S.GREY_DARK,
+            frame = RoundedRectangle(width=13.1, height=2.1, corner_radius=0.12, stroke_color=S.GREY_DARK,
                                      stroke_width=1.5).move_to([0, 2.5, 0])
+            card_t.align_to(np.array([-6.3, 0, 0]), LEFT)
+            card_sub.align_to(card_t, LEFT)
             self.wait(1.5)
             texts = VGroup(*[m for m in big.get_family() if isinstance(m, Text)])
             self.play(FadeOut(texts), run_time=0.4)
@@ -202,7 +221,7 @@ class Recap(VoiceScene):
             others = VGroup(*[t for n, t in tm.tiles.items() if t not in tm.live])
             self.play(FadeIn(rows[2], shift=RIGHT * 0.2), others.animate.set_fill(opacity=0.12),
                       tm.live.animate.set_fill(CODE_C, 0.95), run_time=0.8)
-            live_lab = sans("live call", 20, S.WHITE).move_to(tm.live)
+            live_lab = sans("live call", 20, S.WHITE).move_to(tm.tiles["src/voice"])
             self.play(FadeIn(live_lab), run_time=0.3)
 
             vo.wait_until("Your guess")
