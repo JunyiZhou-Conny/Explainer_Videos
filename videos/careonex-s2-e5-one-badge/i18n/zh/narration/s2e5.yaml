@@ -1,0 +1,578 @@
+# Chinese subtitles for CareOneX S2 E5 (no narrator: these lines are only shown, never spoken),
+# sentence-aligned to script.md. Policy: code names, AWS products and the team's working terms stay in
+# English, first use glossed, e.g. 角色（role）; numbers as digits; half-width space between Chinese and Latin.
+
+S01:
+- en: Three lines, one laptop, one afternoon. In the first, you ask Amazon who you are, and it answers. You are signed in.
+  zh:
+  - 三行命令，一台笔记本，一个下午。
+  - 第一行，你问 Amazon 你是谁，它回答了。
+  - 你已经登录。
+- en: In the second, you list the log groups and load balancers in our account. Between our own names sit names you never made, starting with CareOneX. You try to read one line from one of them. Access
+    denied.
+  zh:
+  - 第二行，你列出我们账号（account）里的日志组（log group）和负载均衡器（load balancer）。
+  - 在我们自己的名字之间，夹着一些你从没建过的名字，以 CareOneX 开头。
+  - 你试着从其中一个里读一行。
+  - 访问被拒绝（Access denied）。
+- en: In the third, you start the voice client from the command line, and it tells you to set your AWS credentials first. As if you were not signed in at all.
+  zh:
+  - 第三行，你在命令行里启动语音客户端，它却叫你先设置 AWS 凭证（credentials）。
+  - 就好像你根本没登录一样。
+- en: Signed in. Able to see their names, unable to read them. And your own app says you are not signed in. Whose building is this? By the end of this episode you will be able to explain all three lines.
+    You will also know every AWS service our project touches, which ones cost money right now, and which ones we never used.
+  zh:
+  - 已经登录。
+  - 看得见它们的名字，却读不了内容。
+  - 而你自己的应用还说你没登录。
+  - 这到底是谁的楼？
+  - 看完这一集，你就能解释这三行。
+  - 你还会知道我们项目碰到的每一个 AWS 服务，哪些现在正在花钱，哪些我们从来没用过。
+S02:
+- en: 'Start with three words. An AWS account is a walled building with one bill: everything inside is paid for together. A region is the city where the rooms are, and ours are in Northern Virginia, U S
+    East one. And IAM, identity and access management, is the security desk''s rulebook: who may do which action to which thing.'
+  zh:
+  - 先说三个词。
+  - 一个 AWS 账号（account）就是一栋有围墙的楼，只有一张账单：楼里的一切一起付钱。
+  - 区域（region）是这些房间所在的城市，我们的都在北弗吉尼亚，也就是 us-east-1。
+  - IAM，身份与访问管理（identity and access management），是保安台的规则手册：谁可以对哪样东西做哪种操作。
+- en: Now the surprise. This building is not ours. It is Nadir's production account, and behind a glass wall run the rooms of the real CareOneX business. We are visitors. In September, Nadir switched on
+    the reception desk and made one kind of visitor badge, called AC215, for the four teammates. He keeps a second, stronger key for himself.
+  zh:
+  - 接下来是意外。
+  - 这栋楼不是我们的。
+  - 它是 Nadir 的生产账号，玻璃墙后面运行着真正的 CareOneX 业务的房间。
+  - 我们是访客。
+  - 9 月，Nadir 开通了前台，并为四位队友做了一种访客证，叫 AC215。
+  - 他自己还留着第二把权限更大的钥匙。
+- en: What keeps visitors out of production is a naming rule. Everything the course creates is called ac215 dash something. Everything production owns is called CareOneX dash something. Our rulebook only
+    ever names the first.
+  zh:
+  - 把访客挡在生产环境之外的，是一条命名规则。
+  - 课程创建的一切都叫 ac215-某某。
+  - 生产环境拥有的一切都叫 careonex-某某。
+  - 我们的规则手册只提到前者。
+- en: Why not a separate account? The team's notes call this acceptable for a course team working on synthetic data, and say to move if the team grows or real calls arrive.
+  zh:
+  - 为什么不另开一个账号？
+  - 团队文档说，对一个使用合成数据的课程团队来说这样可以接受，并写明如果团队扩大或者有真实来电，就要搬出去。
+- en: 'Quick check: a new bucket is called CareOneX dash test. Can your badge touch it? No. The rulebook never names it, and silence means no.'
+  zh:
+  - 小测验：有个新 bucket 叫 careonex-test。
+  - 你的访客证能碰它吗？
+  - 不能。
+  - 规则手册从没提到它，而没提到就等于不行。
+S03:
+- en: 'How does a person become a badge? Follow the ten stations on the strip at the top. Station one is an invitation e-mail: open it the same day, because the link expires. Station two is a command you
+    run once, AWS configure SSO. It asks for a session name, the portal address and the region, then offers the only account and the only role you have, AC215, and saves a profile called careonex-team.
+    Look at what it writes into your dot AWS folder: names and an address. No keys.'
+  zh:
+  - 一个人是怎样变成一张访客证的？
+  - 跟着顶部那条线上的十个站点走。
+  - 第 1 站是一封邀请邮件：当天就打开，因为链接会过期。
+  - 第 2 站是一条只需运行一次的命令：aws configure sso。
+  - 它会问会话名、门户地址和区域，然后列出你唯一能用的账号和唯一的角色 AC215，并保存一个叫 careonex-team 的 profile（配置）。
+  - 看看它往你的 .aws 文件夹里写了什么：只有名字和一个地址。
+  - 没有密钥。
+- en: Station three is AWS SSO login. A browser opens, and you prove who you are with your password and a second factor on your phone. That is the only step where a person is checked.
+  zh:
+  - 第 3 站是 aws sso login。
+  - 浏览器打开，你用密码加手机上的第二重验证（MFA）证明自己是谁。
+  - 整个过程里，只有这一步在核查一个人。
+- en: 'Station four: the reception desk, called IAM Identity Center, remembers that sign-in as a token in a cache file on your disk, with a clock of its own.'
+  zh:
+  - 第 4 站：前台，也就是 IAM Identity Center，把这次登录记成一个令牌（token），存在你硬盘上的缓存文件里，它自带一个时钟。
+- en: 'Station five: whenever a tool needs to act, it carries that token to STS, the badge printer. STS prints temporary keys, an access key, a secret and a session token, stamped AC215 and good for eight
+    hours.'
+  zh:
+  - 第 5 站：每当某个工具要干活，它就把这个令牌拿到 STS，也就是制证机。
+  - STS 打印出临时密钥：一个 access key、一个 secret 和一个 session token，盖着 AC215 的章，有效期 8 小时。
+- en: 'Station six: get caller identity holds the badge up to a mirror. The answer is an address with three parts: the building, which is our account number, hidden here; a role whose name starts with AWS
+    Reserved SSO, then AC215; and your session.'
+  zh:
+  - 第 6 站：get-caller-identity 就是把访客证举到镜子前。
+  - 回答是一个由三部分组成的地址：楼，也就是我们的账号号码，这里遮住了；一个名字以 AWSReservedSSO 开头、接着是 AC215 的角色（role）；还有你的会话。
+- en: Three words that sound alike are worth separating. The permission set, AC215, is the template Nadir edits in one place. The role is what that template becomes inside the account. The profile, careonex-team,
+    is your laptop's nickname for this account plus this role.
+  zh:
+  - 有三个听起来很像的词，值得分清。
+  - 权限集（permission set）AC215，是 Nadir 在一个地方编辑的模板。
+  - 角色（role）是这个模板在账号里变成的东西。
+  - profile careonex-team，是你的笔记本给“这个账号加这个角色”起的昵称。
+- en: 'Notice what is missing. Nobody on the team has an IAM user, a permanent badge with a key that lives on disk forever, like the one in the course''s lecture fifteen. That is a choice: temporary keys,
+    a second factor, and one place to revoke.'
+  zh:
+  - 注意少了什么。
+  - 团队里没有人有 IAM 用户（IAM user），也就是一张永久证件，加上一把永远躺在硬盘上的密钥，就像课程第 15 讲里那样。
+  - 这是有意的选择：临时密钥、第二重验证，以及一个统一吊销的地方。
+S04:
+- en: 'Now watch one day. You sign in at nine, and the badge signs every call you make: nine, eleven, two o''clock. At half past five, the next call bounces back: expired token.'
+  zh:
+  - 现在看一整天。
+  - 你九点登录，访客证为你发出的每一次调用签名：九点、十一点、两点。
+  - 到了五点半，下一次调用被弹了回来：令牌过期（expired token）。
+- en: There are really two clocks. The role keys on the badge last eight hours, but the command line quietly prints fresh ones while your sign-in is still alive. The second clock is the sign-in itself,
+    the token in the cache, and when that one runs out, nothing can print new keys. That is our reading of how AWS sign-in works; how long the second clock runs is a setting only Nadir can see.
+  zh:
+  - 其实这里有两个时钟。
+  - 访客证上的角色密钥有效 8 小时，但只要你的登录还活着，命令行就会悄悄印出新的。
+  - 第二个时钟是登录本身，也就是缓存里的令牌，它一旦走完，就没有东西能再印新密钥了。
+  - 这是我们对 AWS 登录机制的理解；第二个时钟能走多久，是只有 Nadir 才看得到的设置。
+- en: 'The fix is the one you already know. AWS SSO login runs stations three to five again, and a new badge comes out. And the clock is a feature, not a nuisance: a lost laptop, or a teammate who leaves,
+    stops working by itself within eight hours.'
+  zh:
+  - 解决办法你已经知道了。
+  - aws sso login 把第 3 到第 5 站再走一遍，一张新的访客证就出来了。
+  - 而且这个时钟是功能，不是麻烦：丢了的笔记本、离开的队友，最多 8 小时就自动失效。
+- en: Station seven is a gate. Before just up starts anything, it asks STS whose badge this is. If there is no answer, it prints sign in first, with the exact login command, and stops before Docker builds
+    a single container. Why check so early? Because a container that starts without a badge fails much later, deep inside a voice call, with a far less helpful message. That gate is one line in the justfile,
+    and you wrote it on November twenty-third.
+  zh:
+  - 第 7 站是一道闸门。
+  - just up 启动任何东西之前，先问 STS 这是谁的访客证。
+  - 如果没有回答，它就打印 Sign in first，附上准确的登录命令，在 Docker 构建任何一个容器之前就停下。
+  - 为什么这么早检查？
+  - 因为没有访客证就启动的容器会晚很多才失败，深埋在一次语音通话里，报错也难懂得多。
+  - 这道闸门是 justfile 里的一行，是你在 11 月 23 日写的。
+S05:
+- en: 'Station eight. Our code does not run on your laptop directly; it runs in containers. A container is a sealed box with its own folders, started from an image, and Compose is the file that says which
+    boxes just up starts and what each one sees. Episode six builds them. One warning about words: an AWS profile picks which badge, while a Compose profile picks which group of boxes.'
+  zh:
+  - 第 8 站。
+  - 我们的代码不是直接在你的笔记本上跑的，而是跑在容器（container）里。
+  - 容器是一个密封的盒子，有自己的文件夹，从镜像（image）启动；Compose 则是一个文件，写明 just up 启动哪些盒子、每个盒子能看到什么。
+  - 第 6 集会讲怎么构建它们。
+  - 提醒一下用词：AWS profile 选的是哪张访客证，而 Compose profile 选的是哪一组盒子。
+- en: 'Your badge lives in your dot AWS folder on the laptop, and the box cannot see your laptop. So Compose opens a tunnel: that folder appears inside the box, and three sticky notes tell the AWS library
+    which profile and which region to use. The file''s own comment says it plainly: nothing is baked into images. If an image were pushed anywhere, no key would travel with it.'
+  zh:
+  - 你的访客证住在笔记本上的 .aws 文件夹里，而盒子看不到你的笔记本。
+  - 所以 Compose 打通一条隧道：那个文件夹出现在盒子里，再贴三张便签，告诉 AWS 库用哪个 profile、哪个区域。
+  - 文件里自己的注释写得很直白：镜像里什么都没烤进去。
+  - 就算镜像被推到任何地方，也不会带走一把密钥。
+- en: 'Inside retrieve, the AWS library for Python climbs a fixed ladder: keys in the environment first, then your profile, then other places, and on AWS, a role attached to the machine. It finds your SSO
+    profile and reads the token through the tunnel.'
+  zh:
+  - 在 retrieve 里，Python 的 AWS 库（botocore）按固定顺序爬一架梯子：先找环境变量里的密钥，再找你的 profile，然后是别的地方，在 AWS 上则是挂在机器上的角色。
+  - 它找到你的 SSO profile，并穿过隧道读到令牌。
+- en: Now a question for you. Why is that tunnel two-way? Why may the box write into your folder, not only read it?
+  zh:
+  - 现在问你一个问题。
+  - 这条隧道为什么是双向的？
+  - 为什么盒子不只能读，还能往你的文件夹里写？
+- en: Because the library does not only read your cached sign-in, it rewrites it when it refreshes. With a read-only tunnel, retrieve could not refresh its keys.
+  zh:
+  - 因为这个库不只是读你缓存的登录，刷新时还会把它改写。
+  - 如果隧道是只读的，retrieve 就没法刷新自己的密钥。
+- en: Our second box, web, behaves differently. Inside it, the voice library copies the badge's three slots into environment variables the first time it runs. On every later call it finds them already set,
+    and never looks through the tunnel again. That is our reading of the code; nobody has tested it past an expiry yet.
+  zh:
+  - 我们的第二个盒子 web，表现不一样。
+  - 在它里面，语音库在第一次运行时把访客证上的三个格子抄进环境变量。
+  - 之后每次调用，它都发现变量已经设好了，就再也不看隧道一眼。
+  - 这是我们读代码得出的理解；还没有人在过期之后实际测试过。
+- en: So, at five thirty-one you log in again. Does the browser call work without restarting anything?
+  zh:
+  - 那么，五点三十一分你重新登录。
+  - 浏览器里的调用不重启任何东西就能用吗？
+- en: 'The search part does: retrieve prints fresh keys from the refreshed cache. The voice part probably not, because web is still holding the morning''s keys. Log in again, and if a call still fails,
+    run just down, then just up.'
+  zh:
+  - 检索那部分可以：retrieve 会从刷新后的缓存印出新密钥。
+  - 语音那部分大概不行，因为 web 还攥着早上的密钥。
+  - 重新登录，如果调用还是失败，就先 just down，再 just up。
+S06:
+- en: 'Three switches change that tunnel. The first is mock mode. Just demo starts the same two boxes with an empty list of folders, so the tunnel is bricked up and a fake Bedrock answers inside. No badge,
+    and no bill. You wrote that empty list too, on November twenty-third. And that is where Milestone four is graded: on a grader''s laptop and on the CI runner, and neither has an AWS account.'
+  zh:
+  - 有三个开关会改变这条隧道。
+  - 第一个是 mock 模式（模拟模式）。
+  - just demo 启动同样两个盒子，但文件夹列表是空的，于是隧道被砌死，盒子里由一个假的 Bedrock 来回答。
+  - 没有访客证，也没有账单。
+  - 这个空列表也是你在 11 月 23 日写的。
+  - 而 Milestone 4 正是在这里评分的：在助教的笔记本上和 CI runner 上，两者都没有 AWS 账号。
+- en: 'The second is Windows. The tunnel starts from your home folder, and if the home variable is blank, it points at an empty folder at the root of the disk. The one-line fix from season one is still
+    true: set home to your home folder in PowerShell.'
+  zh:
+  - 第二个是 Windows。
+  - 隧道从你的 home 文件夹出发，如果 home 变量是空的，它就指向磁盘根目录下一个空文件夹。
+  - 第一季里那一行修复依然有效：在 PowerShell 里把 HOME 设成你的 home 文件夹。
+- en: The third is the cloud. On ECS there is no laptop and no profile at all. The container gets a badge of its own, a hat, and hats are part two.
+  zh:
+  - 第三个是云端。
+  - 在 ECS 上，没有笔记本，也根本没有 profile。
+  - 容器拿到一张自己的证件，一顶帽子，帽子是第二部分的内容。
+- en: 'Now follow the season''s question through retrieve, signed by your badge. To find its library, retrieve first asks STS which account it is in, and builds the bucket name from that number. It reads
+    a small config file from that bucket to learn the knowledge base''s I D, and only then calls Bedrock''s retrieve. Ask a second question, and only Bedrock lights up: the account and the I D are remembered
+    for the life of the process.'
+  zh:
+  - 现在跟着本季的那个问题走一遍 retrieve，一路由你的访客证签名。
+  - 为了找到它的资料库，retrieve 先问 STS 自己在哪个账号里，再用这个号码拼出 bucket 名。
+  - 它从那个 bucket 里读一个小配置文件，得到知识库（knowledge base）的 ID，然后才调用 Bedrock 的 retrieve。
+  - 再问第二个问题，就只有 Bedrock 亮起：账号和 ID 在进程的整个生命周期里都被记住了。
+- en: 'Open one of those envelopes. It is an ordinary HTTPS post to a regional address. The secret key never travels: it stays in the box and computes a signature, which goes into a header with the key''s
+    I D, a timestamp and the session token. AWS recomputes the signature, checks the clock, and only then opens the rulebook.'
+  zh:
+  - 打开其中一个信封。
+  - 它就是一个普通的 HTTPS POST 请求，发往一个区域地址。
+  - secret key 从不出门：它留在盒子里计算出一个签名（signature），签名和密钥的 ID、时间戳以及 session token 一起放进请求头。
+  - AWS 重新计算签名，检查时钟，然后才翻开规则手册。
+S07:
+- en: 'Back to the hook''s third line. In front of the Nova stream stand two gates. Gate B is our resolver: it tries keys in the environment, then a credentials file, then your SSO profile. Your badge would
+    pass its third lane.'
+  zh:
+  - 回到开头的第三行。
+  - Nova 语音流前面立着两道闸门。
+  - 闸门 B 是我们的凭证解析器（resolver）：它先试环境变量里的密钥，再试 credentials 文件，最后试你的 SSO profile。
+  - 你的访客证能从它的第三条通道通过。
+- en: But gate A, the preflight, stands in front of it, and it only looks for keys in the environment or a file called credentials in your dot AWS folder. SSO never creates that file, so gate A turns you
+    away with that five-line message.
+  zh:
+  - 但闸门 A，也就是预检（preflight），挡在它前面，它只找环境变量里的密钥，或者你 .aws 文件夹里一个叫 credentials 的文件。
+  - SSO 从来不会创建这个文件，所以闸门 A 用那段五行的提示把你挡了回去。
+- en: The team's fix is to touch that file, which creates it empty. Gate A sees that the file exists and opens. Gate B finds nothing inside, skips it, and still uses your SSO lane.
+  zh:
+  - 团队的解决办法是 touch 一下这个文件，创建一个空文件。
+  - 闸门 A 看到文件存在，就放行了。
+  - 闸门 B 发现里面什么都没有，跳过它，照样走你的 SSO 通道。
+- en: The browser page never meets gate A. The web bridge skips the preflight on purpose, because it rejects valid SSO profiles, so only the command-line client and just smoke trip on it. The check dates
+    from the very first commit, and in October you moved it into the provider registry. It is a usability bug, with a one-line fix waiting.
+  zh:
+  - 浏览器页面根本碰不到闸门 A。
+  - web bridge 故意跳过了预检，因为它会拒绝有效的 SSO profile，所以只有命令行客户端和 just smoke 会被它绊倒。
+  - 这个检查从第一个提交（commit）就有了，10 月你把它挪进了 provider 注册表。
+  - 这是一个易用性 bug，一行就能修好，正等着人修。
+- en: 'Quick check: does the browser page need the empty file? No. The web bridge never calls the preflight.'
+  zh:
+  - 小测验：浏览器页面需要那个空文件吗？
+  - 不需要。
+  - web bridge 从来不调用预检。
+S08:
+- en: 'Every call your badge signs is checked against one rulebook, the policy inside the AC215 permission set. It is a list of thirty-one sentences, called statements. Here is one, course buckets: allow
+    these eighteen S3 actions, from creating a bucket to deleting an object, on every bucket whose name starts with ac215 dash, and on everything inside it. Who? Whoever wears the badge. Doing what? The
+    actions. To which things? The resources.'
+  zh:
+  - 你的访客证签名的每一次调用，都要对照同一本规则手册检查，也就是 AC215 权限集里的策略（policy）。
+  - 它是一份 31 句话的清单，每句叫一条声明（statement）。
+  - 这是其中一条 CourseBuckets：允许这 18 个 S3 操作，从创建 bucket 到删除对象，作用于名字以 ac215- 开头的每一个 bucket，以及其中的所有内容。
+  - 谁？
+  - 戴着这张证的人。
+  - 做什么？
+  - 这些操作（actions）。
+  - 对哪些东西？
+  - 这些资源（resources）。
+- en: 'Each resource is written as an ARN, a postal address: service, region, account, thing. Quick check: our bucket address has no region and no account in it. So how does AWS know whose bucket it is?
+    S3 bucket names are global across all of AWS, so the name alone must be unique. That is why ours ends in the account number, and why we never show it.'
+  zh:
+  - 每个资源都写成一个 ARN，就像邮政地址：服务、区域、账号、东西。
+  - 小测验：我们的 bucket 地址里既没有区域，也没有账号。
+  - 那 AWS 怎么知道这是谁的 bucket？
+  - S3 bucket 名在整个 AWS 里是全局的，所以光名字就必须唯一。
+  - 这就是为什么我们的 bucket 名以账号号码结尾，也是为什么我们从不展示它。
+- en: 'Now a Deny, the SageMaker instance guard. It denies the seven actions that create SageMaker jobs, on anything, if any requested machine type is not on a list of seven. It is not about production
+    at all. It is a money guard: no renting a giant GPU machine, even under our own names.'
+  zh:
+  - 再看一条 Deny：SageMaker 实例护栏（instance guard）。
+  - 它拒绝创建 SageMaker 作业的 7 个操作，作用于任何东西，只要请求的机器类型有一个不在那份 7 种的名单上。
+  - 它跟生产环境完全无关。
+  - 它是一道省钱护栏：哪怕用我们自己的名字，也不许租一台巨型 GPU 机器。
+- en: 'AWS reads the rulebook the same way for every request. First, does any Deny match? Then the answer is no, whatever else says yes. Next, does any Allow match? Then yes. Otherwise, no. Run one writes
+    a chunk into our bucket: no Deny, and course buckets allows it, so yes. Run two starts a training job on a huge GPU machine: an Allow matches, but the guard''s Deny catches it first, so it is an explicit
+    deny.'
+  zh:
+  - AWS 对每个请求都用同一种方式读规则手册。
+  - 第一，有没有 Deny 匹配？
+  - 有的话答案就是不行，不管别的规则怎么说可以。
+  - 第二，有没有 Allow 匹配？
+  - 有就可以。
+  - 否则，不行。
+  - 第一次运行往我们的 bucket 写一个 chunk：没有 Deny，CourseBuckets 允许，所以可以。
+  - 第二次运行在一台巨型 GPU 机器上启动训练作业：有一条 Allow 匹配，但护栏的 Deny 先把它拦住了，所以这是显式拒绝（explicit deny）。
+- en: 'Quick check: reading an object from a production bucket. Deny, Allow, or neither? Neither. No statement mentions it, so the answer is an implicit deny. That silence is what protects production.'
+  zh:
+  - 小测验：从一个生产 bucket 读一个对象。
+  - Deny、Allow，还是都不是？
+  - 都不是。
+  - 没有任何声明提到它，所以答案是隐式拒绝（implicit deny）。
+  - 正是这种沉默在保护生产环境。
+- en: One number to remember. The rulebook may hold ten thousand two hundred and forty characters, and ours uses about nine thousand, close to ninety percent. There is room for about one more widening,
+    so if Milestone five needs a new door, ask Nadir early.
+  zh:
+  - 记住一个数字。
+  - 规则手册最多能放 10,240 个字符，我们用了大约 9,000 个，接近 90%。
+  - 大概还能再放宽一次，所以如果 Milestone 5 需要一扇新门，要早点找 Nadir。
+S09:
+- en: 'The rulebook did not arrive at once. It grew like a staircase, one step for each thing the team needed. September twenty-ninth, Milestone one: the badge and one door, the voice. October third, Milestone
+    two: the library, with S3, the vector store, the knowledge base and Titan. October twentieth: more models, to compare. November fourth, Milestone three: training on SageMaker, and a shelf for images.
+    November eleventh: a deployment, with its logs, alarms, dashboards and a secret, plus the two money guards.'
+  zh:
+  - 规则手册不是一次写成的。
+  - 它像楼梯一样往上长，团队每需要一样东西，就加一级。
+  - 9 月 29 日，Milestone 1：访客证和一扇门，也就是语音。
+  - 10 月 3 日，Milestone 2：资料库，包括 S3、向量存储（vector store）、知识库和 Titan。
+  - 10 月 20 日：更多模型，用来比较。
+  - 11 月 4 日，Milestone 3：在 SageMaker 上训练，外加一个放镜像的架子。
+  - 11 月 11 日：一次部署，连同它的日志、告警、仪表盘和一个 secret，再加上两道省钱护栏。
+- en: 'At that last step the team first asked for the easy version: four of AWS''s ready-made full access policies. Nadir said no. Think about why.'
+  zh:
+  - 在最后那一级，团队一开始要的是省事的版本：AWS 现成的四个 FullAccess（完全访问）策略。
+  - Nadir 拒绝了。
+  - 想想为什么。
+- en: Full access means everything for that service, everywhere in the account, and the account includes production. A teammate could have deleted production's stacks, run their own container as the production
+    API, read every production log, changed its network, or replaced its images. The naming rule is the fence, and full access erases it.
+  zh:
+  - FullAccess 意味着这个服务的一切，在整个账号的任何地方，而这个账号包括生产环境。
+  - 一个队友本可以删掉生产环境的 stack、把自己的容器当作生产 API 来运行、读遍所有生产日志、改动它的网络，或者替换它的镜像。
+  - 命名规则就是那道围栏，而 FullAccess 会把它抹掉。
+- en: 'Then the proof that the narrow version works. Nadir asked the policy simulator fifty-one test questions: twenty-four should be allowed and twenty-seven refused, and every answer came back as expected.
+    Of the twenty-seven refusals, twenty-five are silence, and only two are the money guards. Live checks on five production resources were refused too. The shortest proof is two lines: create an empty
+    SageMaker experiment called ac215 smoke, and it works; call it CareOneX smoke, and access is denied.'
+  zh:
+  - 接着是证明，窄的版本确实管用。
+  - Nadir 向策略模拟器（policy simulator）提了 51 个测试问题：24 个应当允许，27 个应当拒绝，每个答案都和预期一致。
+  - 27 次拒绝里，25 次是沉默，只有 2 次是那两道省钱护栏。
+  - 对五个生产资源的实测也都被拒绝了。
+  - 最短的证明只有两行：创建一个叫 ac215-smoke 的空 SageMaker experiment，成功；换成 careonex-smoke，访问被拒绝。
+- en: 'Along the way, three of those steps added something else: hats. One on October third, one on November fourth, and four on November eleventh. By November eleventh there are six hats. Who wears a hat,
+    if not you?'
+  zh:
+  - 一路上，其中三级还多加了一样东西：帽子。
+  - 10 月 3 日一顶，11 月 4 日一顶，11 月 11 日四顶。
+  - 到 11 月 11 日，一共有六顶帽子。
+  - 如果不是你，谁来戴帽子？
+S10:
+- en: 'Part two: the doors. Start with a confession about your badge. It is a hat too: a role, worn for a while, and its tag says who may wear it, people who passed SSO and a second factor.'
+  zh:
+  - 第二部分：门。
+  - 先坦白一件关于你访客证的事。
+  - 它也是一顶帽子：一个角色（role），戴上一段时间，它的标签写着谁可以戴，也就是通过了 SSO 和第二重验证的人。
+- en: 'A role is a hat with permissions. Nobody owns it; whoever is allowed puts it on, and STS prints the same three-slot card for a machine as it does for you. Every hat carries two tags. Inside the brim,
+    who may wear it: the trust policy. On the crown, what it lets the wearer do: the permission policy. Take the knowledge base hat. Its brim says only Bedrock, and only for our account. Its crown says
+    read the knowledge bucket, use the vector store, and call Titan.'
+  zh:
+  - 角色就是一顶带权限的帽子。
+  - 没有人拥有它，被允许的人就能戴上，而 STS 给机器印出的三格卡片和给你的一模一样。
+  - 每顶帽子有两张标签。
+  - 帽檐里面写谁可以戴：这是信任策略（trust policy）。
+  - 帽顶上写它让戴的人做什么：这是权限策略（permission policy）。
+  - 以知识库的帽子为例。
+  - 它的帽檐写着：只有 Bedrock，而且只限我们的账号。
+  - 它的帽顶写着：读取知识 bucket、使用向量存储、调用 Titan。
+- en: A person proves who they are with a password and a phone. A training job has no face, so its hat names the AWS service that may wear it. The knowledge base hat went to Bedrock's ingestion in October.
+    The SageMaker hat went to the training bench on November fourth. The scheduler hat may only start ac215 pipelines, but nobody ever set that clock.
+  zh:
+  - 人用密码和手机证明自己是谁。
+  - 训练作业没有脸，所以它的帽子写明哪个 AWS 服务可以戴。
+  - 知识库的帽子在 10 月给了 Bedrock 的导入（ingestion）。
+  - SageMaker 的帽子在 11 月 4 日给了训练台。
+  - 调度器（scheduler）的帽子只能启动 ac215 的 pipeline，但从来没有人设过那个闹钟。
+- en: The last three belong to one container in the cloud, and episode nine opens them. AWS also makes hats for itself, called service-linked roles. But all six of ours were made by Nadir, each for exactly
+    one kind of machine.
+  zh:
+  - 最后三顶属于云端的同一个容器，第 9 集会打开它们。
+  - AWS 也会给自己做帽子，叫服务关联角色（service-linked role）。
+  - 但我们的六顶都是 Nadir 做的，每顶只给一种机器。
+- en: 'Quick check: who may wear the knowledge base hat, and who may not? Only Bedrock, and only for our account. Not you, and not a container.'
+  zh:
+  - 小测验：谁可以戴知识库的帽子，谁不可以？
+  - 只有 Bedrock，而且只限我们的账号。
+  - 不是你，也不是容器。
+S11:
+- en: 'You cannot wear a machine''s hat, and you cannot edit one. But you can hand one to a machine, and that is called pass role. It is powerful: hand a strong hat to a machine you control, and you have
+    borrowed its powers. So our rule names both sides: which hats, only those named ac215 dash something, and to which services, a list of five.'
+  zh:
+  - 你不能戴机器的帽子，也不能修改它。
+  - 但你可以把一顶帽子递给一台机器，这叫 PassRole（传递角色）。
+  - 这个权力很大：把一顶强大的帽子递给你控制的机器，你就借到了它的权力。
+  - 所以我们的规则把两头都写明了：哪些帽子，只限名字是 ac215-某某的；递给哪些服务，一份五个的名单。
+- en: 'Hand the ECS task hat to ECS: allowed, and the team proved it live by registering a test task. Hand the same hat to Lambda: refused, because Lambda is not on the list. Hand a production task hat
+    to ECS: refused, because its name is not ours.'
+  zh:
+  - 把 ECS task 帽子递给 ECS：允许，团队还注册了一个测试 task，实测证明过。
+  - 把同一顶帽子递给 Lambda：拒绝，因为 Lambda 不在名单上。
+  - 把一顶生产环境的 task 帽子递给 ECS：拒绝，因为它的名字不是我们的。
+- en: 'The trust side has its own lock. AWS services are shared by every customer, so a trust policy that only said ECS could let another customer''s ECS borrow our hat. That trick has a name: the confused
+    deputy. So our hats also name our account, either directly, as the source account, or inside the address of the job allowed to wear the hat. The SageMaker hat does it the second way.'
+  zh:
+  - 信任那一侧有它自己的锁。
+  - AWS 服务由所有客户共享，所以如果信任策略只写了 ECS，别的客户的 ECS 就可能借走我们的帽子。
+  - 这种把戏有个名字：混淆代理（confused deputy）。
+  - 所以我们的帽子还写明了我们的账号，要么直接写成来源账号（source account），要么写进允许戴这顶帽子的作业的地址里。
+  - SageMaker 的帽子用的是第二种方式。
+- en: Our hats say ECS, and also only for our account. Why is ECS alone not enough?
+  zh:
+  - 我们的帽子写着 ECS，还写着只限我们的账号。
+  - 为什么只写 ECS 不够？
+- en: Because ECS serves every AWS customer. The account condition stops another customer's job from borrowing our hat.
+  zh:
+  - 因为 ECS 为每一个 AWS 客户服务。
+  - 账号条件能阻止别的客户的作业借走我们的帽子。
+S12:
+- en: 'Now the map of every door: the service atlas. It has five columns, people, data, models, compute and operations, and a grey shelf below for things we never used. Money runs on four meters: a coin
+    slot that charges per call, a stopwatch that charges while something runs, a taxi meter that charges every hour something exists, and shelf rent for storage.'
+  zh:
+  - 现在来看每一扇门的地图：服务图谱（service atlas）。
+  - 它有五列，人员、数据、模型、计算和运维，下面还有一个灰色架子，放我们从没用过的东西。
+  - 钱按四种计价器走：按次收费的投币口、运行时计费的秒表、东西存在就每小时计费的出租车计价器，还有存储的货架租金。
+- en: 'First, one spoken question lights only the doors it uses on every call: Nova Sonic, Titan, the knowledge base, the vector store, STS, and S3.'
+  zh:
+  - 先让一个语音问题只点亮它每次调用都要用的门：Nova Sonic、Titan、知识库、向量存储、STS 和 S3。
+- en: 'The people doors are free: the reception desk, the rulebook, the badge printer, and the policy checker Nadir used for his fifty-one tests.'
+  zh:
+  - 人员这一列的门是免费的：前台、规则手册、制证机，还有 Nadir 做那 51 个测试时用的策略检查器。
+- en: The data doors cost a little every month just by existing, because storage is rented by the gigabyte-month. The knowledge bucket holds the library's shelves, its snapshots and the reranker's data,
+    with versioning, so old copies stay. A second bucket holds SageMaker's output. The vector store is the shelf the knowledge base searches, chosen because it costs cents a month instead of about a hundred
+    and seventy-five dollars. The knowledge base itself charges when asked, not when idle. And ECR is a private shelf for our Docker images, about five cents a month for the retrieve image.
+  zh:
+  - 数据这一列的门光是存在每月就要花一点钱，因为存储按 GB·月 出租。
+  - 知识 bucket 存着资料库的货架、它的快照和 reranker 的数据，开了版本控制（versioning），所以旧副本会留着。
+  - 第二个 bucket 存放 SageMaker 的输出。
+  - 向量存储是知识库检索的那个货架，选它是因为每月只要几美分，而不是大约 175 美元。
+  - 知识库本身被问到时才收费，闲着时不收。
+  - 还有 ECR，是放我们 Docker 镜像的私有货架，retrieve 镜像每月大约 5 美分。
+- en: You know what the knowledge base does from season one. Here, it is just a door.
+  zh:
+  - 你从第一季就知道知识库是做什么的。
+  - 在这里，它只是一扇门。
+S13:
+- en: Bedrock is a menu of hosted models you call by name. You pay per use, and nothing while idle. Two models carry the product. Nova two point five Sonic hears and speaks, and its older sibling, Nova
+    two Sonic, is one setting away. Titan text embeddings turns text into vectors, for the chunks and for every question.
+  zh:
+  - Bedrock 是一份托管模型的菜单，你按名字调用。
+  - 按用量付费，闲着不花钱。
+  - 撑起产品的是两个模型。
+  - Nova 2.5 Sonic 负责听和说，它的老版本 Nova 2 Sonic 只差一个设置。
+  - Titan 文本嵌入模型把文字变成向量，既用于 chunk，也用于每一个问题。
+- en: A second band was let in on October twentieth so the team could compare. Nova Pro writes answers and Nova two Lite judges them, in the offline evaluation. Cohere Rerank competes with our own reranker.
+    And Nova Lite plans extra searches in one optional search mode of retrieve, which is off by default.
+  zh:
+  - 第二组模型是 10 月 20 日放进来的，好让团队做比较。
+  - 在离线评估里，Nova Pro 写答案，Nova 2 Lite 当评委。
+  - Cohere Rerank 和我们自己的 reranker 比试。
+  - Nova Lite 则在 retrieve 的一个可选检索模式里规划额外的检索，这个模式默认关闭。
+- en: 'Some of these model names start with U S dot. That marks a cross-region profile: AWS may serve the call from any U S region, but the bill and the rulebook still go through our account.'
+  zh:
+  - 其中有些模型名以 us. 开头。
+  - 这表示一个跨区域的推理配置（cross-region profile）：AWS 可能从美国任一区域提供这次调用，但账单和规则手册仍然走我们的账号。
+- en: 'The third band is allowed but never called: Nova Micro, two embedding models, Voxtral, Polly, and two Claude models that AWS had not even enabled for the account in October. They appear only in the
+    permission documents, never in our code. An allowed door you never open costs nothing.'
+  zh:
+  - 第三组允许使用但从没被调用过：Nova Micro、两个嵌入模型、Voxtral、Polly，还有两个 Claude 模型，10 月时 AWS 甚至还没给这个账号开通。
+  - 它们只出现在权限文档里，从没出现在我们的代码里。
+  - 一扇允许却从不打开的门，不花一分钱。
+- en: 'Quick check: which model bills even while nobody speaks? Nova Sonic. The microphone streams the whole session, so silence is billed as input too. Close the call when you are done.'
+  zh:
+  - 小测验：哪个模型在没人说话时也照样计费？
+  - Nova Sonic。
+  - 麦克风会把整个会话都推流上去，所以静音也按输入计费。
+  - 用完就挂断。
+S14:
+- en: Compute is where money moves fastest. A SageMaker training job rents a GPU by the second and hands it back, and the graded run cost about seven cents. The pipeline that strings the steps together
+    is only a definition, and that is free.
+  zh:
+  - 计算是钱流得最快的地方。
+  - SageMaker 训练作业按秒租一块 GPU，用完就还，评分那一次运行大约花了 7 美分。
+  - 把各步骤串起来的 pipeline 只是一份定义，是免费的。
+- en: 'The Milestone three deployment was different. It rented a computer, a receptionist called a load balancer and a public address, all by the hour, used or not: about six dollars a day. So it was switched
+    off on November twenty-sixth, after grading. The private street, its door lists and the autoscaler pinned at one were free.'
+  zh:
+  - Milestone 3 的部署就不一样了。
+  - 它按小时租了一台计算机、一个叫负载均衡器（load balancer）的前台和一个公网地址，用不用都计费：大约每天 6 美元。
+  - 所以评分结束后，11 月 26 日就把它关掉了。
+  - 私有街道、它的门禁名单，以及固定为 1 的自动扩缩器（autoscaler）都是免费的。
+- en: 'Operations is the building''s diary, alarms and locks: logs, three alarms, a dashboard, an alert topic, the secret that holds our API key at about forty cents a month, and two budgets, thirty dollars
+    for Bedrock and forty for SageMaker. A budget is a smoke alarm. It e-mails Nadir, and it stops nothing.'
+  zh:
+  - 运维是这栋楼的日记、告警和门锁：日志、三个告警、一个仪表盘、一个告警主题（topic）、保存我们 API key 的 secret，每月大约 40 美分，还有两个预算：Bedrock 30 美元，SageMaker 40 美元。
+  - 预算就像烟雾报警器。
+  - 它给 Nadir 发邮件，但什么都不会停。
+- en: 'And the grey shelf: things you might have expected, which we never used. There is no Kubernetes anywhere; ECS played that part, in Milestone three only. No Lambda, no App Runner, no Step Functions.
+    CloudFormation is how production is built, not us. There is no model registry and no SageMaker endpoint. And Cost Explorer, the itemised bill, opens for the owner only.'
+  zh:
+  - 还有那个灰色架子：你可能以为我们用过、其实从没用过的东西。
+  - 任何地方都没有 Kubernetes；那个角色由 ECS 扮演，而且只在 Milestone 3。
+  - 没有 Lambda，没有 App Runner，没有 Step Functions。
+  - CloudFormation 是生产环境的搭建方式，不是我们的。
+  - 没有模型注册表（model registry），也没有 SageMaker endpoint。
+  - 至于 Cost Explorer，也就是逐项账单，只对所有者开放。
+- en: Look at the whole atlas once more. Nobody is using anything right now. Which meters are still running?
+  zh:
+  - 再看一眼整张图谱。
+  - 现在没有人在用任何东西。
+  - 哪些计价器还在走？
+- en: 'Only shelf rent, plus maybe three alarms: the images, the secret, the logs, two buckets and the vector store. No coin drops without a call, no stopwatch runs without a job, and the taxi meter stopped
+    on November twenty-sixth. Our estimate is one or two dollars a month, and episode ten does the bill.'
+  zh:
+  - 只有货架租金，可能再加三个告警：镜像、secret、日志、两个 bucket 和向量存储。
+  - 没有调用就不会投币，没有作业秒表就不走，而出租车计价器在 11 月 26 日已经停了。
+  - 我们估计每月一到两美元，第 10 集会算这笔账。
+S15:
+- en: 'Back to the hook''s second line. IAM can only fence what it can name, and some list everything actions cannot be limited to a prefix. Listing log groups, load balancers, ECS services, image shelves
+    and metrics works across the whole account. So through the glass you see production''s names, but never their contents: its log lines, its secret, its bucket or its database.'
+  zh:
+  - 回到开头的第二行。
+  - IAM 只能把它能叫出名字的东西围起来，而有些“列出全部”的操作没法限定在一个前缀上。
+  - 列出日志组、负载均衡器、ECS 服务、镜像货架和指标，作用于整个账号。
+  - 所以隔着玻璃，你能看到生产环境的名字，却永远看不到内容：它的日志行、它的 secret、它的 bucket 或它的数据库。
+- en: 'Two lists were withheld on purpose: all secrets, and all alert topics. Their names alone would say too much about production.'
+  zh:
+  - 有两份清单被有意扣下了：所有 secret，以及所有告警主题。
+  - 光是它们的名字，就会透露太多生产环境的信息。
+- en: Your view of money ends at two course budgets. Cost Explorer is closed to you, and the account's overall budget is probably closed too.
+  zh:
+  - 你对钱的视野止于两个课程预算。
+  - Cost Explorer 对你关闭，账号的总预算大概也对你关闭。
+- en: Now the strongest door your badge opens. Describe secret, on the secret that holds our API key, returns a name and a date, and nothing more. Get secret value would open the padlock, because the rulebook
+    allows it on every ac215 secret. The team rule is never to let a value print, because it would land in your terminal, its history and any screen recording. The runbook captures it straight into a variable,
+    so nothing is printed.
+  zh:
+  - 现在看你的访客证能打开的最强的一扇门。
+  - 对保存我们 API key 的那个 secret 运行 describe-secret，只返回名字和日期，别的什么都没有。
+  - get-secret-value 能打开这把挂锁，因为规则手册允许对每一个 ac215 secret 这么做。
+  - 团队的规矩是永远不让值被打印出来，因为它会落进你的终端、终端历史和任何屏幕录像里。
+  - 运行手册（runbook）把它直接捕获进一个变量，所以什么都不会打印。
+- en: 'Quick check: your badge may read those secret values, so why don''t we, plainly? Because the value would print. Capture it in a variable, or don''t run it.'
+  zh:
+  - 小测验：你的访客证可以读这些 secret 的值，那我们为什么不读，说白了是为什么？
+  - 因为值会被打印出来。
+  - 要么捕获进变量，要么就别运行。
+- en: Last, why do we blur a harmless-looking bucket name? S3 names are global, so ours carries the account number, and that number is the one thing this public video never shows. A bucket name is an account
+    number in disguise.
+  zh:
+  - 最后，为什么连一个看似无害的 bucket 名我们也要打码？
+  - S3 名字是全局的，所以我们的 bucket 名带着账号号码，而这个号码正是这个公开视频永远不展示的东西。
+  - bucket 名就是伪装起来的账号号码。
+S16:
+- en: One building, one badge, one rulebook, six hats, and five shelves of doors.
+  zh:
+  - 一栋楼、一张访客证、一本规则手册、六顶帽子，以及五个货架的门。
+- en: The badge and its first door came in Milestone one, the library doors in Milestone two, and compute and operations in Milestone three. Milestone four added no AWS at all.
+  zh:
+  - 访客证和它的第一扇门来自 Milestone 1，资料库的门来自 Milestone 2，计算和运维来自 Milestone 3。
+  - Milestone 4 完全没有新增 AWS。
+- en: Now the three lines from the start. You were signed in, because SSO gave you an eight-hour badge. You could see production's names, because some lists cannot be fenced by name. You could not read
+    them, because no rule says yes, and silence means no. And the voice client complained because its preflight is stricter than the lock it guards.
+  zh:
+  - 现在回到开头的三行。
+  - 你已经登录，因为 SSO 给了你一张 8 小时的访客证。
+  - 你能看到生产环境的名字，因为有些清单没法按名字围起来。
+  - 你读不了它们，因为没有任何规则说可以，而沉默就是不行。
+  - 语音客户端之所以抱怨，是因为它的预检比它守护的那把锁还要严格。
+- en: Our code runs in three places. On your laptop, with your badge through the tunnel. In the Milestone three cloud, under a hat, deleted on November twenty-sixth. And on a grader's laptop or a CI runner,
+    with no badge at all, in mock mode. Milestone four is graded entirely in the third place.
+  zh:
+  - 我们的代码在三个地方运行。
+  - 在你的笔记本上，你的访客证穿过隧道。
+  - 在 Milestone 3 的云端，戴着帽子，已于 11 月 26 日删除。
+  - 以及在助教的笔记本或 CI runner 上，根本没有访客证，用的是 mock 模式。
+  - Milestone 4 完全是在第三个地方评分的。
+- en: 'Quick check: what did Milestone four add to AWS, a role, a bucket, a service, or nothing? Nothing. It deleted the one thing that billed by the hour.'
+  zh:
+  - 小测验：Milestone 4 给 AWS 新增了什么，一个角色、一个 bucket、一个服务，还是什么都没有？
+  - 什么都没有。
+  - 它还删掉了唯一一个按小时计费的东西。
+- en: Pause here and try the seven questions on the card. Next, episode six follows one line of code into a container, episode seven puts the SageMaker hat to work, episodes eight and nine open the ECS
+    hats, and episode ten counts the coins.
+  zh:
+  - 在这里暂停，试试卡片上的七个问题。
+  - 接下来，第 6 集跟着一行代码走进容器，第 7 集让 SageMaker 的帽子开工，第 8、9 集打开 ECS 的帽子，第 10 集来数硬币。

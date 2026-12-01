@@ -1,0 +1,192 @@
+# Chinese subtitle glossary for CareOneX S2 E5 (subtitles only, no voice).
+policy: Subtitles only (no Chinese voice). Mandarin first; code names, file names, commands, AWS products and the team's working
+  terms stay in English, first use glossed as 中文（English）; numbers as digits; half-width space between Chinese and Latin/digits.
+terms:
+- en: account
+  zh_subtitle: 账号（account）
+- en: region
+  zh_subtitle: 区域（region）
+- en: role
+  zh_subtitle: 角色（role）
+- en: permission set
+  zh_subtitle: 权限集（permission set）
+- en: profile
+  zh_subtitle: profile（配置）
+- en: token
+  zh_subtitle: 令牌（token）
+- en: trust policy
+  zh_subtitle: 信任策略（trust policy）
+- en: permission policy
+  zh_subtitle: 权限策略（permission policy）
+- en: implicit deny
+  zh_subtitle: 隐式拒绝（implicit deny）
+- en: explicit deny
+  zh_subtitle: 显式拒绝（explicit deny）
+- en: confused deputy
+  zh_subtitle: 混淆代理（confused deputy）
+- en: preflight
+  zh_subtitle: 预检（preflight）
+- en: container
+  zh_subtitle: 容器（container）
+- en: service atlas
+  zh_subtitle: 服务图谱（service atlas）
+allowed_spoken_latin:
+- A
+- AC
+- API
+- ARN
+- AWS
+- AWSReservedSSO
+- Access
+- Allow
+- Amazon
+- App
+- B
+- Bedrock
+- CI
+- CareOneX
+- Center
+- Claude
+- CloudFormation
+- Cohere
+- Compose
+- Cost
+- CourseBuckets
+- Deny
+- Docker
+- ECR
+- ECS
+- Explorer
+- FullAccess
+- Functions
+- GB
+- GPU
+- HOME
+- HTTPS
+- IAM
+- ID
+- Identity
+- Kubernetes
+- Lambda
+- Lite
+- MFA
+- Micro
+- Milestone
+- Nadir
+- Nova
+- POST
+- PassRole
+- Polly
+- PowerShell
+- Pro
+- Python
+- Rerank
+- Runner
+- S
+- SSO
+- STS
+- SageMaker
+- Sign
+- Sonic
+- Step
+- Titan
+- Voxtral
+- Windows
+- ac
+- access
+- account
+- actions
+- and
+- atlas
+- autoscaler
+- aws
+- balancer
+- base
+- botocore
+- bridge
+- bucket
+- bug
+- careonex-
+- careonex-smoke
+- careonex-team
+- careonex-test
+- chunk
+- commit
+- configure
+- confused
+- container
+- credentials
+- cross-region
+- demo
+- denied
+- deny
+- deputy
+- describe-secret
+- down
+- endpoint
+- experiment
+- expired
+- explicit
+- first
+- get-caller-identity
+- get-secret-value
+- group
+- guard
+- home
+- identity
+- image
+- implicit
+- in
+- ingestion
+- instance
+- just
+- justfile
+- key
+- knowledge
+- load
+- log
+- login
+- management
+- mock
+- model
+- permission
+- pipeline
+- policy
+- preflight
+- profile
+- provider
+- region
+- registry
+- reranker
+- resolver
+- resources
+- retrieve
+- role
+- runbook
+- runner
+- scheduler
+- secret
+- service
+- service-linked
+- session
+- set
+- signature
+- simulator
+- smoke
+- source
+- sso
+- stack
+- statement
+- store
+- task
+- token
+- topic
+- touch
+- trust
+- up
+- us-east-
+- us.
+- user
+- vector
+- versioning
+- web
