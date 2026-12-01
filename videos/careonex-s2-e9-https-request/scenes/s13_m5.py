@@ -268,7 +268,7 @@ class RunbookFreshShell(VoiceScene):
             card = VGroup(frame, body).move_to([0, 0.3, 0])
             body.move_to(frame)
             self.play(Create(frame), FadeIn(head), run_time=0.6)
-            anchors = ["Define the secret ARN", "Add the key", "Make the page's status", "And while the service"]
+            anchors = ["Define the secret ARN", "Add the key", "Make the web page's status", "And while the service"]
             for r, a in zip(rows, anchors):
                 vo.wait_until(a)
                 self.play(FadeIn(r, shift=RIGHT * 0.1), run_time=0.5)

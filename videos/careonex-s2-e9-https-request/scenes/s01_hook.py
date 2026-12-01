@@ -118,7 +118,7 @@ class ThreeCallsOneURL(VoiceScene):
             arr = Arrow(lap.get_right(), acct_r.get_left(), buff=0.08, color=PORT_C, stroke_width=5,
                         max_tip_length_to_length_ratio=0.1)
             sign = street_sign(f"https://{SERVICE_URL}", size=20).next_to(arr, UP, buff=0.1)
-            notes = evidence_tag("notes", "deploy/retrieve/README.md").move_to([-3.7, -1.6, 0])
+            notes = evidence_tag("notes", "deploy/retrieve/README.md").move_to([-3.4, -1.6, 0])
             self.play(Create(lap), FadeIn(lap_t), FadeIn(web), run_time=0.7)
             self.play(Create(acct), FadeIn(acct_t), FadeIn(retr), run_time=0.8)
             self.play(GrowArrow(arr), FadeIn(sign, shift=DOWN * 0.1), run_time=0.8)
@@ -203,8 +203,8 @@ class ThreeCallsOneURL(VoiceScene):
             self.play(Transform(r5b.copy(), sl_t), GrowFromEdge(sl, LEFT), run_time=0.8)
             self.add(sl_t)
 
-            vo.wait_until("The server's own log")
-            agree = chip("the same two lookups, seen from inside: the server's own log agrees (367, 388)",
+            vo.wait_until("The team made that keyed call")
+            agree = chip("two keyed calls that night: the server's own log agrees (367, 388)",
                          S.GREY, size=22, mono_font=False, fill=0.06).move_to([0, -2.9, 0])
             self.play(FadeIn(agree, shift=UP * 0.15), FadeOut(notes), run_time=0.7)
 

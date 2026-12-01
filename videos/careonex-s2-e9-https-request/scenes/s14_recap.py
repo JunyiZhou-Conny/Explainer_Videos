@@ -176,7 +176,7 @@ class RecapAndTest(VoiceScene):
 
         # 4 ---------------------------------------------------------------- the README fix for tonight
         with self.voiceover(SAY[3]) as vo:
-            fix = chip("the README lines still advertising the deleted URL: an M4 fix today, not only M5", ERR_C,
+            fix = chip("the README lines still advertising the deleted URL: an M4 fix, not only M5", ERR_C,
                        size=22, mono_font=False, fill=0.1)
             if fix.width > 12.4:
                 fix.scale_to_fit_width(12.4)

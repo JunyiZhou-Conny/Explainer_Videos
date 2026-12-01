@@ -83,9 +83,9 @@ ms` (WHITE). Tag TEAM NOTES (`deploy/retrieve/README.md:366-374`).
 SAY: Once that deploy had settled, three calls went to the same address. Slash health answered two hundred: alive, model loaded. Slash retrieve, with no key, answered four oh one. No. Slash retrieve with the key answered two hundred, reranked in three hundred sixty-seven milliseconds.
 
 SHOW: The 367 is circled; a label slides under it: `rerank_latency_ms` = the reranker's time. A thin bar "whole trip
-≈ 1,060 ms" appears beside it with the 367 as a slice. A chip: "the same two lookups, seen from inside: the server's
+≈ 1,060 ms" appears beside it with the 367 as a slice. A chip: "two keyed calls that night: the server's
 own log agrees (367, 388)" (`monitoring.md:237`; no p50/p95, n = 2).
-SAY: Careful with that number. Three hundred sixty-seven milliseconds is how long the reranker took, not the whole trip. A whole trip at this size took about a second. The server's own log saw the same two lookups, at three sixty-seven and three eighty-eight, so the client and the server agree. By the end of this episode, you'll be able to account for every millisecond.
+SAY: Careful with that number. Three hundred sixty-seven milliseconds is how long the reranker took, not the whole trip. A whole trip at this task size took about a second. The team made that keyed call twice, and the server's own log saw both lookups, at three sixty-seven and three eighty-eight, so the client and the server agree. By the end of this episode, you'll be able to account for every millisecond.
 
 SHOW: `RequestTrace` short form: seven vertical lanes (laptop `web` · phone book · load balancer, door 443 · task /
 uvicorn, door 8080 · key reader, a small WHITE gate · Bedrock · reranker LIBRARY). Three traces drop down: the
@@ -283,7 +283,7 @@ addresses` → "2–6 desk nodes + 1 task" (MEASURED arithmetic on `README.md:67
 SAY: Every public address costs half a cent an hour, used or not. The runbook's own estimate works out to three to seven addresses: two to six for the desk's nodes, and one for the task.
 
 SHOW: A RED stranger's arrow appears outside the wall, aimed at the task's public coin, door 8080. Freeze.
-SAY: So here is a puzzle. The task had a public address of its own.
+SAY: So here is a puzzle. The task had a public address of its own. Could a stranger skip the receptionist, and knock on eighty eighty directly?
 PONDER(8 s, "The task had a public address.\nCould a stranger skip the receptionist\nand knock on 8080 directly?")
 
 SHOW: Tracker lights "door list A", then "door list B". Two door lists on the route: list A clipped to the desk's card
@@ -347,7 +347,7 @@ SAY: Look at the brims. The builder hat trusts ECS itself. The other two trust t
 SHOW: Footnote card on the task hat's crown: "also allowed: reading ac215/* secrets, the Nova Sonic stream — never used
 by retrieve" (MEASURED: `grep -rn secretsmanager src/retrieve` → nothing). Course tag "AC215 L14 · 15:13 who may call
 it, and who it runs as": two labels, "the key: who may call" and "the task hat: what the service may do".
-SAY: One footnote. The task hat is also allowed to read our secrets, but our Python never does, because the execution hat already delivered the key. This is lecture fourteen's distinction, in AWS words. The key decides who may call the service. The task hat decides what the service may do.
+SAY: One footnote. The task hat is also allowed to read our secrets, but our Python never does, because the execution hat already delivered the key. This is lecture fourteen's distinction, in AWS words. The key decides who may call the service. The task hat decides what the service may do. Now a puzzle. Suppose the execution hat lost its permission to open the locker, and we redeployed. When would it fail, and what would a caller see?
 PONDER(8 s, "Remove InjectCourseSecrets from the execution role\nand redeploy. When does it fail, and\nwhat does a caller see?")
 
 SHOW: Answer: the timeline replays beat 2; the agent reaches the locker and is refused (RED); the new container never
@@ -515,7 +515,7 @@ SHOW: Checklist card (each line a mini errata card): 1 · define `SECRET_ARN` (t
 (`server.py:61`, `urlparse(...).port or 80` → 80, MEASURED; PURPLE "port 80 may not exist on the desk · settle:
 describe-listeners") → use 443 for https; 4 · while it exists, settle the PURPLE tags: `curl -sv`, `describe-listeners`,
 `describe-rules`, `describe-security-groups`, `dig`. Chip "the stale host defaults: see E8's errata".
-SAY: So here is the to-do list. Define the secret ARN before step four. Add the key to step six's test. Make the page's status light knock on port four forty-three for an HTTPS address, not port eighty, which may not even exist on the desk. And while the service exists, run the few read-only commands that settle every purple tag. None of this is hard, and all of it is cheaper before the meter starts.
+SAY: So here is the to-do list. Define the secret ARN before step four. Add the key to step six's test. Make the web page's status light for retrieve knock on port four forty-three for an HTTPS address, not port eighty, which may not even exist on the desk. And while the service exists, run the few read-only commands that settle every purple tag. None of this is hard, and all of it is cheaper before the meter starts.
 
 ---
 
@@ -535,8 +535,8 @@ at /retrieve stops them; the key came from Secrets Manager at task start." and "
 behind an ALB in M3, deleted 11-26, recreated in M5."
 SAY: If a teaching fellow asks why strangers can't use the service, that's your answer: the load balancer lets everyone in, our key check stops them, and the key came from Secrets Manager at task start. If they ask where the cloud deployment is: one ECS Express task behind a load balancer in Milestone 3, deleted on November twenty-sixth, to be recreated in Milestone 5.
 
-SHOW: Chip: "the README lines still advertising the deleted URL are an M4 fix today, not only M5".
-SAY: Milestone 4 runs on the laptop, and the README lines that still advertise the deleted address are worth fixing before tonight's deadline.
+SHOW: Chip: "the README lines still advertising the deleted URL : an M4 fix, not only M5".
+SAY: Milestone 4 runs on the laptop, and the README lines that still advertise the deleted address are worth fixing before the Milestone 4 deadline, on December first.
 
 SHOW: "Test yourself" card, eight questions (BRIEF "Recap"): 1 order the hops and nickname each · 2 two 503s, who sent
 each · 3 where the padlock breaks, and the evidence · 4 the three hats, their wearers, one thing each did on 11-12 ·

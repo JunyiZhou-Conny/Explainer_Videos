@@ -16,12 +16,12 @@ S01:
   - 不带密钥的 slash retrieve 回答 401。
   - 拒绝。
   - 带着密钥的 slash retrieve 回答 200，重排（rerank）用了 367 毫秒。
-- en: Careful with that number. Three hundred sixty-seven milliseconds is how long the reranker took, not the whole trip. A whole trip at this size took about a second. The server's own log saw the same two lookups, at three sixty-seven and three eighty-eight, so the client and the server agree. By the end of this episode, you'll be able to account for every millisecond.
+- en: Careful with that number. Three hundred sixty-seven milliseconds is how long the reranker took, not the whole trip. A whole trip at this task size took about a second. The team made that keyed call twice, and the server's own log saw both lookups, at three sixty-seven and three eighty-eight, so the client and the server agree. By the end of this episode, you'll be able to account for every millisecond.
   zh:
   - 这个数字要小心。
   - 367 毫秒是重排器（reranker）花的时间，不是整趟往返。
-  - 这个规格下，一整趟大约一秒。
-  - 服务器自己的日志也看到了同样的两次查询，分别是 367 和 388 毫秒，所以客户端和服务器的说法一致。
+  - 在这个任务规格下，一整趟大约一秒。
+  - 团队带着密钥调用了两次，服务器自己的日志也看到了这两次查询，分别是 367 和 388 毫秒，所以客户端和服务器的说法一致。
   - 看完这一集，你就能把每一毫秒都算清楚。
 - en: Here are the three calls as traces through the pieces they pass. The health call stops at our server and never meets the key reader. The keyless call bounces off the key reader. The third passes, visits Bedrock and the reranker, and comes back. Quick check. Which of the three calls never touched Bedrock?
   zh:
@@ -215,10 +215,11 @@ S07:
   zh:
   - 每个公网地址每小时收半美分，用不用都收。
   - 按运行手册自己的估算，一共是三到七个地址：前台节点占两到六个，任务占一个。
-- en: So here is a puzzle. The task had a public address of its own.
+- en: So here is a puzzle. The task had a public address of its own. Could a stranger skip the receptionist, and knock on eighty eighty directly?
   zh:
   - 那么，出个谜题。
   - 任务有一个属于自己的公网地址。
+  - 陌生人能不能绕过前台，直接敲 8080 的门？
 - en: 'Not if the door lists do their job. There are two on our route. The load balancer''s list is checked the moment you dial four forty-three, before any envelope is sealed, and it most likely says: anyone may. The task''s list is checked at eighty eighty, and most likely says: only the load balancer may. So a stranger aiming straight at the task is turned away before a handshake even starts. And even then, slash retrieve would still want the key.'
   zh:
   - 只要门禁名单尽职，就不行。
@@ -282,13 +283,16 @@ S08:
   - 而且每条信任都写明了我们的账号，所以别人的 ECS 戴不上我们的帽子。
   - 那么，最初是谁有权把这些帽子交给 ECS？
   - 那就是第 5 集讲的 PassRole。
-- en: One footnote. The task hat is also allowed to read our secrets, but our Python never does, because the execution hat already delivered the key. This is lecture fourteen's distinction, in AWS words. The key decides who may call the service. The task hat decides what the service may do.
+- en: One footnote. The task hat is also allowed to read our secrets, but our Python never does, because the execution hat already delivered the key. This is lecture fourteen's distinction, in AWS words. The key decides who may call the service. The task hat decides what the service may do. Now a puzzle. Suppose the execution hat lost its permission to open the locker, and we redeployed. When would it fail, and what would a caller see?
   zh:
   - 一个脚注。
   - 任务帽也被允许读取我们的密钥，但我们的 Python 从来不读，因为执行帽已经把密钥送到了。
   - 这就是第 14 讲的区分，换成 AWS 的说法。
   - 密钥决定谁可以调用这个服务。
   - 任务帽决定这个服务可以做什么。
+  - 现在出个谜题。
+  - 假设执行帽失去了打开储物柜的权限，然后我们重新部署。
+  - 它会在什么时候失败，调用方又会看到什么？
 - en: It fails at task start, before our code runs. The agent can't redeem the secret, so the new task never starts. With no new healthy worker, the deploy gives up and the old task keeps serving, as in episode eight. With no old task, callers would get the desk's HTML five oh three. Our Python never sees it. The failure belongs to the execution hat.
   zh:
   - 它在任务启动时失败，早于我们的代码运行。
@@ -447,12 +451,12 @@ S13:
   zh:
   - 第 6 步还有第二个意外。
   - 它的测试循环不带密钥，所以一旦密钥存在，每次调用都是 401，那个打印重排状态的小检查就会崩溃。
-- en: So here is the to-do list. Define the secret ARN before step four. Add the key to step six's test. Make the page's status light knock on port four forty-three for an HTTPS address, not port eighty, which may not even exist on the desk. And while the service exists, run the few read-only commands that settle every purple tag. None of this is hard, and all of it is cheaper before the meter starts.
+- en: So here is the to-do list. Define the secret ARN before step four. Add the key to step six's test. Make the web page's status light for retrieve knock on port four forty-three for an HTTPS address, not port eighty, which may not even exist on the desk. And while the service exists, run the few read-only commands that settle every purple tag. None of this is hard, and all of it is cheaper before the meter starts.
   zh:
   - 所以，待办清单是这样的。
   - 在第 4 步之前定义 SECRET_ARN。
   - 给第 6 步的测试加上密钥。
-  - 让页面的状态灯对 HTTPS 地址敲 443 端口，而不是 80 端口，前台上可能根本没有 80 端口。
+  - 让网页上 retrieve 的状态灯对 HTTPS 地址敲 443 端口，而不是 80 端口，前台上可能根本没有 80 端口。
   - 还有，趁服务存在的时候，运行那几条只读命令，把每个紫色标签都确认下来。
   - 这些都不难，而且都是在计价表开始走之前修更便宜。
 S14:
@@ -475,9 +479,9 @@ S14:
   zh:
   - 如果助教问为什么陌生人用不了这个服务，这就是你的答案：负载均衡器放所有人进来，我们的密钥检查挡住他们，而密钥是在任务启动时从 Secrets Manager 取来的。
   - 如果他们问云端部署在哪里：Milestone 3 里在一个负载均衡器后面跑着一个 ECS Express 任务，11 月 26 日已删除，将在 Milestone 5 重建。
-- en: Milestone 4 runs on the laptop, and the README lines that still advertise the deleted address are worth fixing before tonight's deadline.
+- en: Milestone 4 runs on the laptop, and the README lines that still advertise the deleted address are worth fixing before the Milestone 4 deadline, on December first.
   zh:
-  - Milestone 4 跑在笔记本上，README 里那些还在宣传已删除地址的行，值得在今晚截止之前修掉。
+  - Milestone 4 跑在笔记本上，README 里那些还在宣传已删除地址的行，值得在 12 月 1 日 Milestone 4 截止之前修掉。
 - en: Pause here, and try these eight questions on your own.
   zh:
   - 在这里暂停一下，自己试试这八个问题。
