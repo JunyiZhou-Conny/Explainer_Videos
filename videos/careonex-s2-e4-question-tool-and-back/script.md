@@ -70,7 +70,7 @@ the beep crates ~65 ms before `tool finished` (MEASURED, E3), label "mock · `ju
 ribbon: 10-04 · Nadir · lookup tool, record first (`c7aa75f`); 10-08 · Caroline · record found by
 `toolUseId` (`fbdeb53`). Quote chip `design.md:491-492` "the sources often appear on the page before
 the caller hears anything" (TEAM NOTES).
-SAY: Written down first, said out loud second. And here is the proof that this is a race, not a promise. In mock mode, episode 3 measured the beep arriving about 65 milliseconds before the cards, because the fake has no model to wait for. Same code, different winner.
+SAY: Written down first, said out loud second. And here is the proof that this is a race, not a promise. In mock mode, episode 3 measured the fake voice's beep arriving about 65 milliseconds before the cards, because the fake has no model to wait for. Same code, different winner.
 
 SHOW: V-A, the E4 layout: GREY laptop (browser, BLUE `web` with the LIBRARY box `careonex_voice`,
 BLUE `retrieve` with PINK door 8080, now lit) and the dashed ORANGE AWS side (Nova 2.5 Sonic on the
@@ -423,10 +423,10 @@ SAY: Move one: clean. Blank cards and duplicates are binned, and at most six are
 
 SHOW: Move 2 "speakable" (`voice/knowledge/passages.py:57-82`): one card flips to its Markdown (`##`
 heading, `**bold**`, a bullet, `<br>`, a link, a table) and goes through a press; out come plain
-sentences; the table row becomes "JACC; Age: 60+; Income limit 2026: $4,855/mo." (MEASURED). A
+sentences; the unit test's toy table row becomes "JACC; Age: 60+; Income limit 2026: $4,855/mo." (MEASURED; a test input, not the real JACC limit). A
 title loses its publisher ("was spoken as the office that decides", `retrieval.py:189-198`). Stamp
 "10-08 · Caroline · speakable passages".
-SAY: Move two: make it speakable. Markdown is stripped, so Nova doesn't say asterisk asterisk. A table becomes one sentence per row, with each value labelled by its column: JACC, age 60 plus, income limit 2026, 4,855 dollars a month. And publisher names are dropped from titles, because Nova once announced the agency as the one who decides.
+SAY: Move two: make it speakable. Markdown is stripped, so Nova doesn't say asterisk asterisk. A table becomes one sentence per row, with each value labelled by its column, as in this toy row from a unit test: JACC, age 60 plus, income limit 2026, 4,855 dollars a month. And publisher names are dropped from titles, because Nova once announced the agency as the one who decides.
 
 SHOW: Move 3 "sort" (`retrieval.py:57-67`): a date ruler, newest on the left. "County Offices on Aging
 · 2026-08-11" jumps over "MLTSS Application Guidance · 2026-04-10" (the $2,982 passage). Ghost row
@@ -574,7 +574,7 @@ SAY: Now the save. Called too early, it is refused: missing field, relationship.
 SHOW: The phone gate (`intake/confirmation.py`, docstring "Fail-closed"): a ten-slot digit display.
 A last-four readback + "Yes." lights only four slots → refused. An earlier unrelated "yes" → refused
 (`test_unrelated_yes_does_not_confirm_old_phone`). Chip "11 + 6 tests on the gate".
-SAY: The phone gate is fail closed. The assistant's last turn must contain all ten digits in a row, and ask whether they're correct. The caller's very next turn must be a plain yes. A readback of the last four digits isn't enough. And an unrelated yes to an earlier question doesn't count.
+SAY: The phone gate is fail closed: when in doubt, it stays shut. The assistant's last turn must contain all ten digits in a row, and ask whether they're correct. The caller's very next turn must be a plain yes. A readback of the last four digits isn't enough. And an unrelated yes to an earlier question doesn't count.
 
 SHOW: The full readback in the scroll: "two zero one, five five five, zero one four seven. Is that
 callback number correct?" → "Yes, that's correct." All ten slots fill, the green lamp lights. Course
@@ -610,7 +610,7 @@ SHOW: The bridge: origin bouncer first (a foreign origin → `403 forbidden_orig
 1–10), then `forward_to_retrieve` (`server.py:132-156`, "Reusing it keeps the typed path and the voice
 path on one client") → `{"query": …, "top_k": 5}` to retrieve (MEASURED). Left: the spoken path in
 miniature with `program`, the glued facts and `search_mode`.
-SAY: The bridge checks the origin first, then a small form, and forwards with the very same HTTP client as the voice tool. But the body is plain: the question, and top K five. No program, no caller facts.
+SAY: The bridge checks the origin first, the web page the request came from, then a small form, and forwards with the very same HTTP client as the voice tool. But the body is plain: the question, and top K five. No program, no caller facts.
 
 SHOW: The typed answer, trimmed (`title, program, source_url, effective_date, heading_path, text,
 score, rerank_score, preferred` + `rerank_status` + a bridge-measured `latency_ms`) → cards under the
@@ -679,9 +679,9 @@ cent" (`API.md:57`). Chip "the real bill: E10".
 SAY: Some rough numbers, from the team's notes, written for the previous Nova. An open line costs about half a cent a minute, and a minute of Nova speaking about two cents. So a two minute call costs one or two cents. Each lookup's two searches, a fraction of a cent. Episode 10 checks the real bill.
 
 SHOW: The three-column scorecard: *Nova decides* — look up or not, the arguments, the wording ·
-*Bedrock decides* — which chunks are near · *our code decides* — everything else (stages 11, 14, 15,
+*Bedrock decides* — which chunks are near · *our code decides* — everything else (stages 12, 14, 15: filter, rules, voice shaping;
 the intake gate). Footnote "`just smoke --expect-tool` exists because a lookup is not guaranteed".
-SAY: So, who decides what you hear? Nova decides whether to look anything up, with which arguments, and the wording. Bedrock decides which chunks are near. Our code decides everything else: the stages that decide what is true, eleven, fourteen and fifteen, and the callback gate. And because a lookup is not guaranteed, the smoke test checks that one happened.
+SAY: So, who decides what you hear? Nova decides whether to look anything up, with which arguments, and the wording. Bedrock decides which chunks are near. Our code decides everything else: the stages that decide what is true, twelve, fourteen and fifteen, and the callback gate. And because a lookup is not guaranteed, the smoke test checks that one happened.
 
 SHOW: Milestone ribbon under the strip: M2 "built this path" · M3 "a key and a reranker on stops 11 and
 14" · M4 "runnable without AWS". The mock switch flips: the AWS cells (3, 6–8, 13, 17–18) turn dashed

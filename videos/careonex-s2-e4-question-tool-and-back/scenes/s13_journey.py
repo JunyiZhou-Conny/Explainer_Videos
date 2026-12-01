@@ -332,7 +332,7 @@ class JourneyStrip(VoiceScene):
 
             c1 = column("Nova decides", ["look up or not", "the arguments", "the wording"], NOVA_C, -4.2)
             c2 = column("Bedrock decides", ["which chunks are near"], NOVA_C, 0.0)
-            c3 = column("our code decides", ["everything else:", "stages 11, 14, 15", "+ the callback gate"],
+            c3 = column("our code decides", ["everything else:", "stages 12, 14, 15", "+ the callback gate"],
                         WEB_C, 4.2)
             vo.wait_until("Nova decides")
             self.play(FadeIn(c1), *[Indicate(self.cells[n - 1], color=NOVA_C) for n in (7, 8, 18)], run_time=0.9)
@@ -340,9 +340,9 @@ class JourneyStrip(VoiceScene):
             self.play(FadeIn(c2), Indicate(self.cells[12], color=NOVA_C), run_time=0.8)
             vo.wait_until("Our code decides")
             self.play(FadeIn(c3), run_time=0.6)
-            vo.wait_until("eleven, fourteen")
+            vo.wait_until("twelve, fourteen")
             hl = VGroup(*[SurroundingRectangle(self.cells[n - 1], color=QUESTION_C, buff=0.06, stroke_width=3)
-                          for n in (11, 14, 15)])
+                          for n in (12, 14, 15)])
             self.play(Create(hl), run_time=0.7)
             vo.wait_until("And because a lookup")
             foot = mono("just smoke --expect-tool: a lookup is not guaranteed", 20, S.GREY).move_to([0, -3.32, 0])

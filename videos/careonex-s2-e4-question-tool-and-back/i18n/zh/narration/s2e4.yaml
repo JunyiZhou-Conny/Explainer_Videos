@@ -11,6 +11,14 @@ S01:
   - 第二张讲的是另一个项目：JACC。
   - 先记住这一点。
   - 直到卡片都放好之后，语音才开始说话。
+  say:
+  - null
+  - "一个小转圈提示：Checking program information。"
+  - "接着，五张来源卡片滑进页面。"
+  - null
+  - null
+  - null
+  - null
 - en: The page shows the evidence before the speaker says it. Is the page reading the future?
   zh:
   - 页面先展示证据，说话的人后开口。
@@ -25,12 +33,26 @@ S01:
   - 与此同时，Nova 还得读完大约 8 KB 的段落（passage），再生成语音。
   - 不是页面太早。
   - 是 Nova 在忙。
-- en: Written down first, said out loud second. And here is the proof that this is a race, not a promise. In mock mode, episode 3 measured the beep arriving about 65 milliseconds before the cards, because the fake has no model to wait for. Same code, different winner.
+  say:
+  - null
+  - null
+  - "工具的答案回来时，我们的代码先把它写进调用记录。"
+  - null
+  - null
+  - "与此同时，Nova 还得读完大约 8 KB 的段落，再生成语音。"
+  - null
+  - null
+- en: 'Written down first, said out loud second. And here is the proof that this is a race, not a promise. In mock mode, episode 3 measured the fake voice''s beep arriving about 65 milliseconds before the cards, because the fake has no model to wait for. Same code, different winner.'
   zh:
   - 先写下来，后说出口。
   - 这里还有证据说明这是一场赛跑，而不是一个保证。
-  - 在 mock 模式下，第 3 集测到提示音比卡片早到约 65 毫秒，因为假的 provider 没有模型需要等。
+  - 在 mock 模式下，第 3 集测到假语音的提示音（beep）比卡片早到约 65 毫秒，因为假的 provider 没有模型需要等。
   - 同样的代码，不同的赢家。
+  say:
+  - null
+  - null
+  - "在 mock 模式下，第 3 集测到假语音的提示音比卡片早到约 65 毫秒，因为假的 provider 没有模型需要等。"
+  - null
 - en: 'In this episode we follow the moment Nova says: let me check. Out of the stream, across one HTTP request, through nine stops in retrieve and two searches in AWS, and back. Along the way we meet the rules our code refuses to leave to the model. At the end, the whole journey fits on one strip of nineteen stages, and only a few of them cost money.'
   zh:
   - 这一集，我们跟着 Nova 说出“让我查一下”的那一刻。
@@ -48,6 +70,10 @@ S02:
   - 先看 Nova 拿到了什么。
   - 线路一打开，我们的代码就递给 Nova 一份有四个工具（tool）的菜单：lookup program info、intake next question、save intake，以及 set conversation language。
   - system prompt 里还有一条叫 RAG on demand 的规则：遇到完整、具体的事实问题才调用查询，打招呼时不要调用。
+  say:
+  - null
+  - "线路一打开，我们的代码就递给 Nova 一份有四个工具的菜单：lookup program info、intake next question、save intake，以及 set conversation language。"
+  - null
 - en: 'Notice what is missing. No line of our code forces a lookup. Whether Nova looks something up, and with which arguments, is Nova''s choice, steered only by the prompt and the tool''s description. That is why the smoke test has a flag called expect tool: it checks afterwards that a lookup really happened.'
   zh:
   - 注意少了什么。
@@ -59,12 +85,21 @@ S02:
   - 现在 Nova 想要一个事实。
   - 先预测一下：谁打开网络连接？
   - Nova、AWS，还是我们的 web 容器（container）？
+  say:
+  - null
+  - null
+  - "Nova、AWS，还是我们的 web 容器？"
 - en: 'Our web container. Nova doesn''t call anything. It asks, by name, on the line we opened: a tool use event with the tool''s name, a ticket number called the tool use I D, and its arguments as a JSON string. Nova never learns that there is a retrieve service, a port, or an HTTP request.'
   zh:
   - 我们的 web 容器。
   - Nova 什么都不调用。
   - 它是在我们打开的那条线上按名字“请求”：一个 tool use event，里面有工具名、一个叫 tool use ID 的取件号，以及写成 JSON 字符串的参数。
   - Nova 根本不知道有 retrieve 服务、端口（port）或 HTTP 请求。
+  say:
+  - null
+  - null
+  - null
+  - "Nova 根本不知道有 retrieve 服务、端口或 HTTP 请求。"
 - en: 'Our session writes the request down. A record card goes on a board: the tool''s name, the ticket, the input, the time, and result sent, false. Then it starts a separate asyncio task for the job, so audio keeps flowing both ways while the lookup runs.'
   zh:
   - 我们的 session 把这个请求记下来。
@@ -77,6 +112,12 @@ S02:
   - 还记得第 3 集里那位唯一的厨师吗？
   - 如果他亲自去打电话，音频传送带会停大约一秒，Nova 听到的就是一片寂静。
   - 所以厨师把电话交给跑腿的，自己继续搅锅。
+  say:
+  - "这个 task 把慢的、阻塞的那部分，也就是 HTTP 调用，交给一个辅助线程。"
+  - null
+  - null
+  - null
+  - null
 - en: 'Quick check: while the lookup runs, does your microphone audio still reach Nova? Yes. The tool has its own task, and the stream never waits.'
   zh:
   - 小测验：查询进行时，你麦克风的音频还能到达 Nova 吗？
@@ -93,6 +134,11 @@ S02:
   - 在那之前，每个答案都写到最新的那张记录卡上。
   - 两个查询重叠时，慢的答案覆盖了快的那张卡，而慢的那次调用什么也没显示，页面上和 smoke 报告里都没有。
   - 现在每个答案都写到按取件号找到的那张卡上，还有一个测试把它钉住：overlapping tool calls keep their own outputs（重叠的工具调用各自保留输出）。
+  say:
+  - null
+  - null
+  - null
+  - "现在每个答案都写到按取件号找到的那张卡上，还有一个测试把它钉住：overlapping tool calls keep their own outputs。"
 - en: 'Last, the bridge''s lighthouse sweeps the board. It sees a record with no output yet, and sends: tool, running. The page shows the spinner: Checking program information.'
   zh:
   - 最后，bridge 的灯塔扫过这块板子。
@@ -109,6 +155,10 @@ S03:
   - 一个叫 build lookup query 的函数把年龄和县粘到问题后面，作为括号里的一小段尾巴：person aged 74, Monmouth County。
   - 项目放进它自己的槽位。
   - 它会在 retrieve 里变成一个过滤器（filter）。
+  say:
+  - null
+  - null
+  - "它会在 retrieve 里变成一个过滤器。"
 - en: 'Quick check: why is the age glued into the text, instead of sent as a filter? Because there is no age label on the shelves. S3 Vectors filters only match exact labels, but text can still steer the search.'
   zh:
   - 小测验：为什么年龄是粘进文本，而不是作为过滤器发送？
@@ -126,17 +176,29 @@ S03:
   zh:
   - 这不是罕见情况。
   - 我们自己 smoke test 的固定问题里就写着：My mother lives in New Jersey（我母亲住在新泽西）。
+  say:
+  - null
+  - "我们自己 smoke test 的固定问题里就写着：My mother lives in New Jersey。"
 - en: 'Counties also turn up on the intake side, misheard. The caller says something that sounds like mom mouth. A helper suggests Monmouth, but the answer is a question: Did you mean Monmouth County? A phonetic guess is never an accepted county until the caller confirms it.'
   zh:
   - 县名在 intake 这一侧也会出现，而且会被听错。
   - 来电者说的话听起来像 mom mouth。
   - 一个辅助函数推测是 Monmouth，但给出的是一个问题：Did you mean Monmouth County?（您是说 Monmouth 县吗？）
   - 按发音猜出来的县，在来电者确认之前，绝不会被当作已接受的县。
+  say:
+  - null
+  - null
+  - "一个辅助函数推测是 Monmouth，但给出的是一个问题：Did you mean Monmouth County?"
+  - null
 - en: One more detail. Build lookup query was pulled out into its own function on November 6, so that the evaluation code sends exactly the same query as the voice tool. Test queries are production queries.
   zh:
   - 还有一个细节。
   - build lookup query 在 11 月 6 日被抽成独立函数，这样评估（evaluation）代码发出的查询和 voice 工具完全一样。
   - 测试查询就是生产查询。
+  say:
+  - null
+  - "build lookup query 在 11 月 6 日被抽成独立函数，这样评估代码发出的查询和 voice 工具完全一样。"
+  - null
 S04:
 - en: 'The tool itself is one function, lookup program info sync, running on that helper thread. It builds a small JSON body: the glued question, five passages wanted, the search mode, baseline, and the program, if Nova named one.'
   zh:
@@ -183,6 +245,15 @@ S04:
   - 第二，retrieve 带着 AWS 的库和 reranker（重排序模型），web 就不用带。
   - 第三，在 Milestone 3，只有 retrieve 搬到了云上，voice 留在笔记本上。
   - 同样的请求，不同的地址。
+  say:
+  - null
+  - "第 3 集里我们发现，voice agent 是 web 里面的一个库。"
+  - null
+  - null
+  - null
+  - "第二，retrieve 带着 AWS 的库和 reranker，web 就不用带。"
+  - null
+  - null
 - en: The evaluation scripts don't even use the door. They import the same retrieve code as a library.
   zh:
   - 评估脚本甚至不走这扇门。
@@ -196,6 +267,13 @@ S05:
   - /retrieve 负责检索。
   - /rerank 给你交来的段落重新排序；reranking 关闭时回答 503，just up 里就是关闭的。
   - /corpus 列出 S3 里的文档。
+  say:
+  - null
+  - "先看门后的柜台。"
+  - null
+  - null
+  - null
+  - null
 - en: 'Three of them need the key: retrieve, rerank and corpus. Two of them can cost money, because they call AWS: retrieve asks Bedrock, and corpus reads S3.'
   zh:
   - 其中三个需要 key：retrieve、rerank 和 corpus。
@@ -207,6 +285,12 @@ S05:
   - 第一站是 key，写成一个 FastAPI dependency（依赖）：门口的保安。
   - 没有设置 key 时，比如在你的笔记本上，他让所有人通过，启动日志也会这么说。
   - 设置了 key 时，header 错了就得到 401，Bedrock 计数器保持为零。
+  say:
+  - null
+  - null
+  - "第一站是 key，写成一个 FastAPI dependency：门口的保安。"
+  - null
+  - null
 - en: 'Stop two is the form. The body must fit a typed model: a query of 2 to 1,000 characters, top K from 1 to 20, and one of four search modes. A query of one letter bounces with Fast API''s own 422. Both refusals happen before anything costs money.'
   zh:
   - 第二站是表单。
@@ -222,6 +306,14 @@ S05:
   - 这只在第一次查询时发生一次，之后就记住了。
   - 所以代码里没有任何 ID。
   - 两条路都不通的话，retrieve 回答 503。
+  say:
+  - null
+  - "retrieve 从一个环境变量读取知识库 ID。"
+  - null
+  - null
+  - null
+  - null
+  - null
 - en: 'In mock mode, this is where the request is diverted. You shipped that switch in November: a fake box with fourteen passages answers, and every stop after this one is skipped.'
   zh:
   - 在 mock 模式下，请求就在这里被转走。
@@ -232,6 +324,11 @@ S05:
   - S3 Vectors 只能精确匹配标签，所以通俗的名字要经过一张别名表（alias table）。
   - MLTSS 变成两个精确标签：项目本身，以及 All DoAS programs，也就是通用的项目指南。
   - 不认识的名字意味着不加过滤器，而绝不是没有结果。
+  say:
+  - null
+  - "S3 Vectors 只能精确匹配标签，所以通俗的名字要经过一张别名表。"
+  - null
+  - null
 - en: Stop four asks Bedrock. Not for five passages, but for ten. Shortlist ten, keep five, because the next stops may remove some. Bedrock embeds the question and finds the nearest chunks. You know that part from season 1, so we won't teach it again.
   zh:
   - 第四站去问 Bedrock。
@@ -250,6 +347,11 @@ S05:
   - 来认识一下 curated summary（团队审校摘要）：团队自己写的文档，2026 年各项目的上限，逐行核对过。
   - Nadir 在 10 月 4 日加入了它，其中的数字在 10 月 19 日审校过。
   - 其中 MLTSS 那一行写着：2026 年收入上限，单身申请人每月 2,982 美元。
+  say:
+  - null
+  - "来认识一下 curated summary：团队自己写的文档，2026 年各项目的上限，逐行核对过。"
+  - null
+  - null
 - en: 'Since October 19 it gets a search of its own. Similarity alone had once ranked its JACC section below the JACC web page, which carried a different figure: 1,156 dollars, against the reviewed figure of up to about 1,090. So whenever the program, or the question itself, names a program with a reviewed section, retrieve runs a curated search in parallel.'
   zh:
   - 从 10 月 19 日起，它有了自己专属的一次检索。
@@ -270,6 +372,9 @@ S05:
   zh:
   - 让这笔隐藏开销变成一个看得见的数字的，是你在 11 月 26 日写的集成测试（integration test）。
   - 它断言恰好有两次 Bedrock 调用。
+  say:
+  - "让这笔隐藏开销变成一个看得见的数字的，是你在 11 月 26 日写的集成测试。"
+  - null
 - en: 'Quick check: which of the five counters call AWS? Slash retrieve and slash corpus. The first time, each also asks STS who we are, to find the team''s bucket. The other three never do. And stops five to nine are ours alone.'
   zh:
   - 小测验：五个柜台里哪些调用 AWS？
@@ -297,6 +402,11 @@ S06:
   - 写有美元数字的卡片按项目分组。
   - 在 MLTSS 里，2026 年的数字定下标准，2025 年的数字滑进一个叫 superseded（已被取代）的托盘。
   - 是扣下，而不是删除：它仍在索引里，答案也会把它列出来，让你看到隐藏了什么。
+  say:
+  - null
+  - null
+  - "在 MLTSS 里，2026 年的数字定下标准，2025 年的数字滑进一个叫 superseded 的托盘。"
+  - null
 - en: Only cards with figures compete. A line like apply at your county office on aging has no dollar sign, so it is never withheld, whatever its date.
   zh:
   - 只有带数字的卡片参与比较。
@@ -321,6 +431,14 @@ S06:
   - 因为 voice 工具把 Monmouth County 粘到了问题上，而 county 这个词本身就是一个 curated 别名。
   - 于是 JACC 段落也被置顶了。
   - 这是否是有意为之，是留给团队的一个开放问题。
+  say:
+  - "第八站：置顶。"
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
 - en: 'Stop nine: the cut. Exactly five go through.'
   zh:
   - 第九站：截断。
@@ -338,6 +456,12 @@ S07:
   - 展开它，这就是完整的答案，无论走哪条路都是同样的结构。
   - query、filter、top K、passages（每段有文本、分数、标题、项目和日期），最后还有几项诊断信息。
   - API 文档的 compatibility（兼容性）一节列出了 voice 一侧依赖的字段。
+  say:
+  - null
+  - null
+  - null
+  - "query、filter、top K、passages，最后还有几项诊断信息。"
+  - "API 文档的 compatibility 一节列出了 voice 一侧依赖的字段。"
 - en: One field names our knowledge base. It must never be shown, so every real capture deletes it first.
   zh:
   - 有一个字段写着我们知识库的名字。
@@ -348,6 +472,11 @@ S07:
   - 那是第 10 集的内容。
   - 记住：第一个只计主检索的时间。
   - 它的计时器在 curated 检索结果被收回之前就停了，所以可能低估整个请求的耗时。
+  say:
+  - "有两个延迟数字，因为检索和 rerank 分开计时，这样仪表盘就能看出哪个慢。"
+  - null
+  - null
+  - null
 - en: 'Here is an answer the deployed service gave in Milestone 3. The reranker ran: the 2,982 dollar passage has a rerank score of 3.9. The curated passage above it has none.'
   zh:
   - 这是部署后的服务在 Milestone 3 给出的一个答案。
@@ -372,12 +501,17 @@ S08:
   - 第一步：清理。
   - 空白卡片和重复卡片被扔掉，最多保留六张。
   - 比我们要的多一张，没有坏处。
-- en: 'Move two: make it speakable. Markdown is stripped, so Nova doesn''t say asterisk asterisk. A table becomes one sentence per row, with each value labelled by its column: JACC, age 60 plus, income limit 2026, 4,855 dollars a month. And publisher names are dropped from titles, because Nova once announced the agency as the one who decides.'
+- en: 'Move two: make it speakable. Markdown is stripped, so Nova doesn''t say asterisk asterisk. A table becomes one sentence per row, with each value labelled by its column, as in this toy row from a unit test: JACC, age 60 plus, income limit 2026, 4,855 dollars a month. And publisher names are dropped from titles, because Nova once announced the agency as the one who decides.'
   zh:
   - 第二步：变成能念的。
   - Markdown 被去掉，这样 Nova 不会念出“星号星号”。
-  - 一张表格变成每行一句话，每个值都标上它所在的列：JACC，年龄 60 岁以上，2026 年收入上限每月 4,855 美元。
+  - 一张表格变成每行一句话，每个值都标上它所在的列，比如单元测试里的这一行玩具数据（toy row）：JACC，年龄 60 岁以上，2026 年收入上限每月 4,855 美元。
   - 标题里的发布机构名也被去掉，因为 Nova 曾经把这个机构说成了做决定的一方。
+  say:
+  - null
+  - null
+  - "一张表格变成每行一句话，每个值都标上它所在的列，比如单元测试里的这一行玩具数据：JACC，年龄 60 岁以上，2026 年收入上限每月 4,855 美元。"
+  - null
 - en: 'Move three is the surprise: sort. With the reranker off, the voice side re-sorts the cards by effective date, newest first. Bedrock''s relevance order is replaced. Watch: the County Offices on Aging page, dated August, jumps over the MLTSS guidance from April, the passage that holds the 2,982 dollar figure.'
   zh:
   - 第三步是个意外：排序。
@@ -410,10 +544,19 @@ S08:
   - 控制在一两句短句以内。
   - 使用标记为 preferred 的段落，否则用最新的年份，并说出年份。
   - 绝不要说“不符合资格”：要说由谁决定，并提供回电。
+  say:
+  - "最后，一张便签夹在最上面：guidance，大约 2,400 个字符。"
+  - null
+  - null
+  - null
+  - null
 - en: 'The note rides with the evidence, because the system prompt is far away, and this note arrives exactly when the answer is composed. Its last line is added by code: caller facts to check against, person aged 74, Monmouth County.'
   zh:
   - 这张便签和证据一起送达，因为 system prompt 离得很远，而这张便签正好在组织回答的那一刻到来。
   - 它的最后一行由代码追加：caller facts to check against（需核对的来电者信息）：person aged 74, Monmouth County。
+  say:
+  - null
+  - "它的最后一行由代码追加：caller facts to check against：person aged 74, Monmouth County。"
 - en: 'Quick check: if the reranker were on, would the County Offices card still jump ahead? No. When the rerank was used, the voice side keeps its order, and only lifts the reviewed summary to the front.'
   zh:
   - 小测验：如果 reranker 打开了，County Offices 卡片还会跳到前面吗？
@@ -455,6 +598,10 @@ S10:
   - 如果出了故障呢？
   - 六种常见故障都通向同一句诚实的话：I could not verify that right now（我现在无法核实）。
   - 绝不凭记忆报数字。
+  say:
+  - null
+  - "六种常见故障都通向同一句诚实的话：I could not verify that right now。"
+  - null
 - en: 'No retrieve address configured. Retrieve not running, so the connection is refused. Too slow, so it times out after twelve seconds. A wrong key, a 401. AWS refusing, a 502. Or simply nothing found: a 200 with zero passages.'
   zh:
   - 没有配置 retrieve 地址。
@@ -479,6 +626,11 @@ S10:
   - 如果 retrieve 已经开始回答后连接断开，voice 这条路径不会捕获它。
   - 不会发出 tool result，页面上的转圈一直停在 running。
   - 这是我们读代码得出的，没有实际跑过，所以标为推断（inferred）。
+  say:
+  - null
+  - null
+  - null
+  - "这是我们读代码得出的，没有实际跑过，所以标为推断。"
 - en: 'Now follow one failure all the way. Bedrock says: too many requests. Its error message contains an ARN, AWS''s full address for a resource, and that address contains our twelve digit account number.'
   zh:
   - 现在跟着一次故障走到底。
@@ -513,6 +665,9 @@ S11:
   zh:
   - 有三项信息必须出自来电者自己的话才算数：关系、开始时间和姓名。
   - 看模型传入 relationship 为 daughter（女儿），而来电者只说过：my mom（我妈妈）。
+  say:
+  - null
+  - "看模型传入 relationship 为 daughter，而来电者只说过：my mom。"
 - en: Pause and think. Why is it dropped?
   zh:
   - 停下来想一想。
@@ -523,6 +678,11 @@ S11:
   - my mom 说明的是谁需要照顾，而不是谁在打电话。
   - 模型的参数不是证据。
   - 只有当对话记录里出现 I'm her daughter（我是她女儿）这句话时，关卡才接受它。
+  say:
+  - null
+  - null
+  - null
+  - "只有当对话记录里出现 I'm her daughter 这句话时，关卡才接受它。"
 - en: The other fields, county, kind of help, age, hours, payer, language and notes, are taken from the model as given.
   zh:
   - 其他字段，县、需要哪种帮助、年龄、时长、付款方、语言和备注，都按模型给的原样接收。
@@ -531,13 +691,23 @@ S11:
   - 现在保存。
   - 调用得太早，会被拒绝：missing field，relationship。
   - 所有答案都齐了，还会再被拒绝一次：confirmation required（需要确认）。
-- en: The phone gate is fail closed. The assistant's last turn must contain all ten digits in a row, and ask whether they're correct. The caller's very next turn must be a plain yes. A readback of the last four digits isn't enough. And an unrelated yes to an earlier question doesn't count.
+  say:
+  - null
+  - null
+  - "所有答案都齐了，还会再被拒绝一次：confirmation required。"
+- en: 'The phone gate is fail closed: when in doubt, it stays shut. The assistant''s last turn must contain all ten digits in a row, and ask whether they''re correct. The caller''s very next turn must be a plain yes. A readback of the last four digits isn''t enough. And an unrelated yes to an earlier question doesn''t count.'
   zh:
-  - 电话关卡是 fail closed（不确定就拒绝）的。
+  - 电话关卡是 fail closed（不确定就拒绝）的：拿不准，就一直关着。
   - 助手的上一轮必须连续包含全部十位数字，并询问是否正确。
   - 来电者紧接着的下一轮必须是一个干脆的“是”。
   - 只复述后四位不够。
   - 对之前另一个问题的“是”也不算数。
+  say:
+  - "电话关卡是 fail closed 的：拿不准，就一直关着。"
+  - null
+  - null
+  - null
+  - null
 - en: Two oh one, five five five, oh one four seven. Is that callback number correct? Yes, that's correct. Now the gate opens.
   zh:
   - 二零一，五五五，零一四七。
@@ -564,9 +734,9 @@ S12:
   zh:
   - retrieve 还有第二位顾客。
   - Marco 在 11 月 23 日加的文字提问框，用 POST 把同一个问题发到 /api/ask。
-- en: 'The bridge checks the origin first, then a small form, and forwards with the very same HTTP client as the voice tool. But the body is plain: the question, and top K five. No program, no caller facts.'
+- en: 'The bridge checks the origin first, the web page the request came from, then a small form, and forwards with the very same HTTP client as the voice tool. But the body is plain: the question, and top K five. No program, no caller facts.'
   zh:
-  - bridge 先检查 origin，再检查一张小表单，然后用和 voice 工具完全相同的 HTTP 客户端转发。
+  - bridge 先检查 origin，也就是请求来自哪个网页，再检查一张小表单，然后用和 voice 工具完全相同的 HTTP 客户端转发。
   - 但 body 很简单：问题，加上 top K 为 5。
   - 没有项目，也没有来电者信息。
 - en: 'And it builds a different product. There is no model, so there is no answer. The page shows passages to read yourself, under a banner: these are passages from the knowledge base, not an answer. There is no re-sort, the passage shape is smaller, and errors become the page''s own sentences: retrieve''s 401 becomes the bridge''s 502, and a timeout its 504.'
@@ -606,6 +776,13 @@ S13:
   - 十：问题构造好，POST 给 retrieve。
   - 十一：key，然后是表单。
   - 十二：找到知识库（只一次），并构造过滤器。
+  say:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - "十二：找到知识库，并构造过滤器。"
 - en: 'Thirteen: two Bedrock searches in parallel. Fourteen: our rules, the pin, and the cut to five. Fifteen: voice shaping, and the guidance note. Sixteen: the output is recorded, and the next poll shows the cards. Seventeen: three events back to Nova. Eighteen: Nova speaks. Nineteen: stop, wait up to four seconds for tools, and close the stream.'
   zh:
   - 十三：两次 Bedrock 检索并行。
@@ -637,12 +814,12 @@ S13:
   - 所以一通两分钟的电话花一到两美分。
   - 每次查询的两次检索，不到一美分。
   - 第 10 集会核对真实账单。
-- en: 'So, who decides what you hear? Nova decides whether to look anything up, with which arguments, and the wording. Bedrock decides which chunks are near. Our code decides everything else: the stages that decide what is true, eleven, fourteen and fifteen, and the callback gate. And because a lookup is not guaranteed, the smoke test checks that one happened.'
+- en: 'So, who decides what you hear? Nova decides whether to look anything up, with which arguments, and the wording. Bedrock decides which chunks are near. Our code decides everything else: the stages that decide what is true, twelve, fourteen and fifteen, and the callback gate. And because a lookup is not guaranteed, the smoke test checks that one happened.'
   zh:
   - 那么，到底是谁决定你听到什么？
   - Nova 决定查不查、带什么参数，以及怎么措辞。
   - Bedrock 决定哪些 chunk 离得近。
-  - 其余的都由我们的代码决定：决定什么是真的那几个阶段，十一、十四和十五，还有回电关卡。
+  - 其余的都由我们的代码决定：决定什么是真的那几个阶段，十二、十四和十五，还有回电关卡。
   - 而正因为查询没有保证，smoke test 才会检查是否真的查过一次。
 - en: 'Milestone 2 built this path. Milestone 3 put a key and a reranker on it. Milestone 4 made the whole strip runnable without AWS: the AWS stages are played by fakes, so a robot can test it. That''s episode 11.'
   zh:

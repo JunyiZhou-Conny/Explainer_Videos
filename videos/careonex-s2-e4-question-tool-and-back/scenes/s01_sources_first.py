@@ -235,6 +235,7 @@ class SourcesFirst(VoiceScene):
             self.play(Transform(nbar, nbar_full), FadeIn(nlab), run_time=2.0, rate_func=linear)
             first = crate(side=0.3).next_to(nbar_full, RIGHT, buff=0.12)
             first_lab = mono("audioOutput", 20, CARD_C).next_to(first, UP, buff=0.08)
+            first_lab.align_to(first, RIGHT)
             self.play(FadeIn(first, scale=1.5), FadeIn(first_lab), run_time=0.5)
 
             vo.wait_until("The page isn't early")

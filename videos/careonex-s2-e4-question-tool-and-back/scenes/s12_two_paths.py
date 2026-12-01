@@ -142,7 +142,7 @@ class TwoPaths(VoiceScene):
                             ).arrange(DOWN, buff=0.06)
             if client.width > 12.4:
                 client.scale_to_fit_width(12.4)
-            client.move_to([0, 1.05, 0])
+            client.move_to([0, -0.5, 0])
             # both arrows pulse
             self.play(Indicate(la, color=WEB_C), Indicate(ra2, color=WEB_C), FadeIn(client), run_time=0.8)
             vo.wait_until("But the body is plain")
