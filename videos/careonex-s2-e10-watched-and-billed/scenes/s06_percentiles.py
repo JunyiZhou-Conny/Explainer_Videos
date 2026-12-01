@@ -148,7 +148,7 @@ class HundredDots(VoiceScene):
             vo.wait_until("doesn't budge")
             still = serif("still 3,000", 26, S.WHITE).next_to(p95[0], LEFT, buff=0.2).shift(DOWN * 0.6)
             self.play(Indicate(p95[0], color=S.WHITE, scale_factor=1.0), FadeIn(still), run_time=0.8)
-            vo.wait_until("Then one more step")
+            vo.wait_until("Then two more dots")
             n_slow, avg_ms, p = DOT_STEPS[5]
             two = [slow.pop(), slow.pop()]
             anims = []

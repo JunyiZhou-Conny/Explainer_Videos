@@ -1,8 +1,8 @@
 # Exercises · CareOneX S2 E10 — Watched and billed
 
-The "Test yourself" card at the end of the video points here. Taken from the brief (`BRIEF.md`). All commands are read-only.
+The "Test yourself" card at the end of the video points here. Questions and exercises are taken from the brief (`BRIEF.md`); the answers follow the questions. All commands are read-only.
 
-## Recap: "Test yourself" (S17; answers in `exercises.md`)
+## Recap: "Test yourself" (S17)
 
 1. Name the five words (log, metric, alarm, notification, dashboard) and our object for each.
 2. One lookup prints two lines. Which door (stdout or stderr) does each leave by, which one becomes metrics, and why is
@@ -21,9 +21,66 @@ The "Test yourself" card at the end of the video points here. Taken from the bri
 13. Two read-only cost checks you can run yourself; one thing only Nadir can see; one command your role allows that you
     must never run.
 
+
+### Answers
+
+1. **Log**: a diary line with a time, kept in the retrieve log group `/aws/ecs/default/ac215-retrieve-<suffix>` for 30 days.
+   **Metric**: a named number over time, e.g. `RerankLatency` in the namespace `CareOneX/Retrieve` (kept 15 months, rolled up).
+   **Alarm**: a rule on a metric with three states (`OK`, `ALARM`, `INSUFFICIENT_DATA`), e.g. `ac215-retrieve-rerank-fallbacks`.
+   **Notification**: what the alarm does: the SNS topic `ac215-alerts`, which e-mails the team.
+   **Dashboard**: one saved page of graphs, `AC215-CareOneX`.
+2. The human line comes from Python `logging` and leaves by **standard error**. The machine line (EMF JSON) comes from a plain
+   `print` and leaves by **standard output**; only the machine line becomes metrics. (The web server's access line also goes to
+   standard output, but it is not JSON, so it stays a log line.) It is `print` because a logger puts a prefix such as `INFO` in
+   front, and then the line is no longer pure JSON, so CloudWatch would not extract it.
+3. Metrics: `SearchLatency`, `RerankLatency`, `RerankFallback`, `Lookups`. Namespace `CareOneX/Retrieve`. Dimension
+   `RerankMode` (for example `cross_encoder`). The three fields that ride along without being metrics: `RerankStatus`,
+   `RerankError`, `Passages`. They stay searchable in the log at no metric cost.
+4. Any three of: a lookup that **failed** (Bedrock raised, the caller got a 502 `upstream_unavailable`); a call to
+   **`POST /rerank`**; a lookup in **mock mode**; anything on a **laptop** with the switch off (`CAREONEX_EMF` is set to `1`
+   only in the cloud service definition, `express-service.json`). Also: the switch set to anything other than exactly `1`
+   (for example `true`) prints nothing.
+5. Two reasons: a question can carry personal data (age, county, income), and every distinct value of a dimension becomes its
+   own billed metric, so there would be no limit on the bill. Part of it does end up in CloudWatch: the **first 80 characters**
+   are in the **human line** (standard error) in the retrieve log group, kept **30 days**. A test keeps it out of the EMF line.
+6. Top row (our EMF metrics: lookups, rerank latency, fallbacks, Bedrock search latency): **answered well?** Middle row (load
+   balancer 5xx and response time, container CPU and memory): **answered?** Bottom row (the SageMaker training job):
+   **trained well?** The **middle row** comes from AWS for free, with no code of ours.
+7. 95 × 300 ms + 5 × 3 s: the **average is 435 ms**, although one caller in twenty waited 3 s. Exactly 5 slow in 100 is the
+   knife edge for p95: with nearest rank the 95th value is 300 ms; NumPy's default (linear) method gives 435 ms. That is why the
+   video starts from 90 / 10 instead: average 570, p95 3,000. Moving slow lookups back one at a time, the average **slides**
+   (543, 516, 489, 462 at 94 / 6) while p95 stays at 3,000. p95 changes only when the slow share stops being "more than 1 in
+   20": with nearest rank at 95 / 5, and clearly at 96 / 4 (average 408), where it drops straight to 300.
+8. `ac215-retrieve-5xx`: `HTTPCode_Target_5XX_Count`, Sum ≥ 1 in one 5-minute period. `ac215-retrieve-rerank-fallbacks`:
+   `RerankFallback`, Sum ≥ 3 in one 5-minute period. `ac215-retrieve-rerank-latency-p95`: `RerankLatency` p95 **>** 800 ms
+   for three 5-minute periods in a row (15 minutes). **800 ms** is the early warning before the 1,000 ms deadline where
+   retrieve abandons the model (medians: 165 ms on a MacBook, 559 ms at 4 vCPU, 976 ms at 2 vCPU, where 4 of 20 fell back).
+   **`notBreaching`**: missing data counts as fine (a quiet night is not a fire). A **missing model** is caught only by the
+   **fallback alarm**, and only if 3 callers hit it within 5 minutes; rerank latency is near 0, so p95 stays quiet.
+9. Any four of: the voice side (voice agent and web bridge log only to a laptop terminal); speech quality and answer
+   correctness (offline evaluation); 4xx client errors such as a bad key; the load balancer's own 503s
+   (`HTTPCode_ELB_5XX_Count`, not watched); very low traffic, where the fallback alarm can never count to 3; money. Since
+   11-26 the dashboard draws nothing new because the service was **deleted** after grading (it bills by the hour), so
+   nothing publishes metrics any more.
+10. Nova call: **coin slot** (per token). Bedrock Knowledge Base search: **coin slot** (per search). Training job:
+    **stopwatch** (per second while it runs). ECS service: **taxi meter** (per hour while it exists). ECR image:
+    **piggy bank** (rent per GB-month). API-key secret: **piggy bank** (rent, $0.40 a month flat).
+11. They describe different sizes and receipts. "$50/month" matches the 1 vCPU plan with task + load balancer: $1.70/day
+    × 30 = $51 (our reading; the documents do not say). "$5.6–6.1/day" is what actually ran: 4 vCPU / 8 GB plus the load
+    balancer plus public IPv4, $0.235–0.255 per hour from the runbook. Both are honest arithmetic, for different services.
+12. Nothing stops: a budget **alerts** at its marks (50 %, 80 %, 100 % actual, 100 % forecast for the two `AC215-*`
+    budgets); calls keep working and the bill keeps growing. The e-mail goes to the **account owner**. The **taxi meter**
+    (Fargate and the load balancer) had no course budget of its own; only the $200 all-services catch-all covered it.
+13. Read-only checks you can run: `aws budgets describe-budget` on `AC215-Bedrock-Monthly` / `AC215-SageMaker-Monthly`
+    (limit, actual, forecast); `aws ecs list-services --cluster default` (expect none) or
+    `aws sagemaker list-training-jobs --status-equals InProgress` (expect 0). Only the owner (Nadir) can see: Cost Explorer
+    by service (the itemised bill), the $200 budget, or the account-wide `AWS/Billing EstimatedCharges`. Never run, even
+    though your role allows it: `aws cloudwatch set-alarm-state` (it e-mails the team), or `delete-alarms`, or
+    `secretsmanager get-secret-value`.
+
 ---
 
-## Exercises (for `exercises.md`; on her laptop, exact commands)
+## Exercises (on your laptop, exact commands)
 
 Run from the root of a clone of `milestone4`. **Exercises 1–3 and 6 need no AWS and are free.** **Exercise 4 calls real
 Bedrock: two Knowledge Base searches, a fraction of a cent.** **Exercises 5 and 7 are read-only AWS and free** (Logs

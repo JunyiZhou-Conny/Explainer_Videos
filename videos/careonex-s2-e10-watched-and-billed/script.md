@@ -255,10 +255,10 @@ WHITE p95 line ("95 of 100 are at or below this") at **3,000**.
 SAY: Think of p ninety-five as a yes or no question: are more than one in twenty callers slow? Start with ten slow lookups out of a hundred. The average is five hundred seventy, and p ninety-five sits at three thousand.
 
 SHOW: Dots walk back from the slow bar one at a time; the average needle drifts 570 → 543 → 516 → 489 → 462; the p95
-line does **not** move (still 3,000 at 94 / 6). One more step, to **96 / 4** (average 408): the p95 line drops to
+line does **not** move (still 3,000 at 94 / 6). Two more dots, to **96 / 4** (average 408): the p95 line drops to
 **300** in one jump. Caption: "the average slides; p95 flips when the slow share crosses 1 in 20". Tag MEASURED
 (arithmetic, nearest-rank).
-SAY: Now move slow dots back, one at a time. The average slides a little each time: five forty-three, five sixteen, four eighty-nine, four sixty-two. P ninety-five doesn't budge. Then one more step, to four slow in a hundred, and it flips straight down to three hundred. The average slides; p ninety-five flips exactly when the slow share crosses one in twenty. That's the line you want an alarm to watch.
+SAY: Now move slow dots back, one at a time. The average slides a little each time: five forty-three, five sixteen, four eighty-nine, four sixty-two. P ninety-five doesn't budge. Then two more dots come back, to four slow in a hundred, and it flips straight down to three hundred. The average slides; p ninety-five flips exactly when the slow share crosses one in twenty. That's the line you want an alarm to watch.
 
 SHOW: Coda: the grid shrinks to three dots, the 11-12 03:15 bin: a small GREY dot "≈ 571" (`deploy/retrieve/README.md:356`),
 "590", "612". Quick-check card q2: "Three lookups in a bucket: 571, 590, 612 ms.\nWhat is p95?"
@@ -354,7 +354,7 @@ SAY: In the dark: the whole voice side. The voice agent and the web bridge run o
 
 SHOW: More scrim: the ALB's 4xx door; a small "503 from the load balancer itself" balloon (PURPLE INFERRED); a tiny
 traffic gauge "2 lookups" next to the fallback alarm ("can't reach 3"); a GOLD coin labelled "cost".
-SAY: Also dark: four hundred errors, like a bad key. The load balancer's own five oh threes. Very low traffic, where an alarm that needs three fallbacks can never count to three. And money.
+SAY: Also dark: client errors, the four hundreds, like a bad key. The load balancer's own five oh threes. Very low traffic, where an alarm that needs three fallbacks can never count to three. And money.
 
 SHOW: The whole lit side gets the RED dashed stamp **"deleted 11-26"**; the spotlight dims to a stub. PURPLE tag on the
 dashboard and alarms: "may still exist, watching nothing (A11)". Quote chip: "torn down on 2026-11-26 after M3

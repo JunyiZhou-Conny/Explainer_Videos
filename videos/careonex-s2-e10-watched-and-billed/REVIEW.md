@@ -96,3 +96,36 @@ here so it can be revisited.
 - **Final build path.** Scenes were rendered at 720p outside the lock, then the 24 kHz wrapper ran `--no-render` under the lock. This kept the lock free while scenes rendered.
 - **S01 fix.** The empty stretch was fixed with ghosted labels rather than by changing the narration. `script.md` and the zh yaml were not touched during assembly.
 - **`exercises.md`.** It was written verbatim from the brief rather than rewritten, because the brief is the fact-checked source.
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+Viewer simulated: Conny (knows Python and RAG well; new to infrastructure, AWS and front/back-end). Method: every scene of
+`script.md` read against the timed subtitles (`output/*_720p30.srt`), with 3 frames per scene (51 frames, at 30 %, 55 % and
+80 % of each chapter) pulled from `output/careonex-s2-e10-watched-and-billed_720p30.mp4`, plus full-size frames at the dense
+moments (S09 map, S14 ponder). The GitHub Codex findings file for this PR was empty, so there was nothing else to triage.
+
+Result: **1 wrong, 3 confusing, 6 polish.** The wrong item and all three confusing items were fixed at the source.
+
+| timestamp | scene | kind | finding | fix or decision |
+| --- | --- | --- | --- | --- |
+| 25:20 | S17 Recap | wrong | The narration says "the answers are in this episode's notes" and the card says "answers: exercises.md", but `exercises.md` held only the 13 questions, with no answers. | **Fixed.** Added an "Answers" section to `exercises.md`, checked against `BRIEF.md` and `SOURCES.md`. Also removed the brief's leftover headings ("answers in `exercises.md`", "on her laptop"). No private data. |
+| 09:51 | S06 percentiles | confusing | "Then one more step, to four slow in a hundred", but the count goes from 6 to 4 and two dots move on screen. A careful viewer counts the dots and the words don't match. | **Fixed.** SAY now reads "Then two more dots come back, to four slow in a hundred…". zh line updated (再移回两个点…), anchor in `s06_percentiles.py` renamed, SHOW note updated. The 95 / 5 knife edge is still skipped on purpose (brief, exercise 6a). |
+| 14:13 | S09 light/dark | confusing | "four hundred errors, like a bad key" sounds like a count of 400 errors, not the 4xx status class. | **Fixed.** SAY now reads "client errors, the four hundreds, like a bad key". The zh line now reads 客户端错误，也就是 4xx. |
+| 24:50 | S17 Recap card | confusing | Card question 7 ("95 at 300 ms, 5 at 3 s: average? p95?") asks for p95 at exactly the knife edge the video avoided. | **Fixed in `exercises.md`.** Answer 7 explains it: nearest rank gives 300 and NumPy's linear method gives 435. The card itself was left unchanged, because it matches the brief's question. |
+| 19:16 | S13 reconcile | polish | "about a third of its real cost": $50/month is 27–29 % of $170–185 per 30 days. "Under a third" would be more exact. | Left as is: it is a fair spoken rounding. |
+| 21:25 | S14 ponder | polish | The ponder card says "The taxi ran 11-12 → 11-26", but S13 starts the meter on 11-11 at 23:04 UTC. | Left as is: under an hour's difference, and the card is about 11-20. |
+| 06:40 | S04 dimension | polish | The step from "one line per value" to "that's why every alarm names the value it watches" is quick for an infra newcomer. | Left as is: the `--dimensions` card on screen makes the link. |
+| 14:00 | S09 map | polish | The "SearchLatency" label under Bedrock KB touches the right edge of the dashed AWS-account box. | Left as is: legible. |
+| 16:58 | S12 stopwatch | polish | The dial numbers (0 / 500 / 1000 seconds) are sparse and unusual for a stopwatch. | Left as is: the readout "319 s · $0.065" carries the point. |
+| 13:06, 21:25 | S08, S14 ponders | polish | The ponder card is nearly opaque, but labels behind it faintly show through (already listed under Known limitations). | Left as is. |
+
+Checks after the fixes:
+- `explainer.check` reports OK for S06 (`HundredDots`) and S09 (`LightAndDark`). Both end with 0 visible mobjects.
+- Both scenes were re-rendered at 480p. Frames at 40 s, 46 s and 52 s (S06) and at 30 s, 36 s and the end (S09) are clean: two dots move, the counter reads 4 / 100, p95 flips to 300, and the 4xx door is on the map.
+- `check_narration(..., 'zh')` now prints `[]`. Before, it printed 262 spoken-form lints, all about a Chinese *voice* this episode does not use; none was an alignment problem. To clear them:
+  - added `i18n/zh/glossary.yaml`, which holds only `allowed_spoken_latin` and no `terms:`, so other episodes' subtitle line breaking is unchanged;
+  - added `say:` spoken forms without the （gloss） brackets to 26 lines.
+  
+  The displayed subtitles are unchanged.
+
+**The 720p draft sent on 2026-12-01 predates these fixes.** The files in `output/` (built 2026-12-01 16:06–16:22) still say "one more step" and "four hundred errors". They also come before the answers in `exercises.md`. The released 1080p cut is rebuilt by CI from the committed sources, so it carries the fixes. The 720p files were not rebuilt here.
