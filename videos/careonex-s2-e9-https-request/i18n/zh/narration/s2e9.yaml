@@ -1,0 +1,490 @@
+# Chinese subtitles for CareOneX S2 E9 (no Chinese narrator: these lines are only shown),
+# sentence-aligned to script.md. Technical terms stay in English with a Chinese gloss on first use:
+# DNS / resolver / TTL, TLS / HTTPS / certificate, load balancer, listener, target group, security group,
+# VPC, subnet, Availability Zone, internet gateway, NAT gateway, role (hat), task, task definition, ARN.
+# Season names: 电话簿 (DNS), 前台接待 (ALB), 写字板 (target group), 门禁名单 (security group), 验钥人 (key reader).
+S01:
+- en: 'This is Milestone 3, the night of November eleventh into the twelfth. Our retrieve program is running in AWS, behind a public HTTPS address. A few minutes before four in the morning, UTC, the team shipped one more change: an API key.'
+  zh:
+  - 这是 Milestone 3，11 月 11 日到 12 日的那个夜里。
+  - 我们的 retrieve 程序在 AWS 上运行，挂在一个公开的 HTTPS 地址后面。
+  - UTC 时间凌晨四点前几分钟，团队又上线了一个改动：一把 API 密钥（API key）。
+- en: 'Once that deploy had settled, three calls went to the same address. Slash health answered two hundred: alive, model loaded. Slash retrieve, with no key, answered four oh one. No. Slash retrieve with the key answered two hundred, reranked in three hundred sixty-seven milliseconds.'
+  zh:
+  - 那次部署稳定之后，三次调用发往了同一个地址。
+  - slash health 回答 200：活着，模型已加载。
+  - 不带密钥的 slash retrieve 回答 401。
+  - 拒绝。
+  - 带着密钥的 slash retrieve 回答 200，重排（rerank）用了 367 毫秒。
+- en: Careful with that number. Three hundred sixty-seven milliseconds is how long the reranker took, not the whole trip. A whole trip at this task size took about a second. The team made that keyed call twice, and the server's own log saw both lookups, at three sixty-seven and three eighty-eight, so the client and the server agree. By the end of this episode, you'll be able to account for every millisecond.
+  zh:
+  - 这个数字要小心。
+  - 367 毫秒是重排器（reranker）花的时间，不是整趟往返。
+  - 在这个任务规格下，一整趟大约一秒。
+  - 团队带着密钥调用了两次，服务器自己的日志也看到了这两次查询，分别是 367 和 388 毫秒，所以客户端和服务器的说法一致。
+  - 看完这一集，你就能把每一毫秒都算清楚。
+- en: Here are the three calls as traces through the pieces they pass. The health call stops at our server and never meets the key reader. The keyless call bounces off the key reader. The third passes, visits Bedrock and the reranker, and comes back. Quick check. Which of the three calls never touched Bedrock?
+  zh:
+  - 这是三次调用经过各个部件的轨迹。
+  - health 调用停在我们的服务器，根本碰不到验钥人（key reader）。
+  - 没带密钥的调用被验钥人弹了回来。
+  - 第三次通过了，去了 Bedrock 和重排器，又回来了。
+  - 小测验。
+  - 三次调用里，哪次从没碰过 Bedrock？
+- en: Two of them. Slash health never calls AWS at all, and the four oh one stopped before any search began.
+  zh:
+  - 两次。
+  - slash health 根本不调用 AWS，而那次 401 在任何检索开始之前就被挡下了。
+- en: 'So, two questions for this episode. Same address, three answers: who said no? And how did a password reach a computer nobody ever logged into, without anyone typing it? To answer them, we''ll follow one request out of the laptop, across the internet, past a receptionist and a door list, to the one line of our Python that said no.'
+  zh:
+  - 所以，这一集有两个问题。
+  - 同一个地址，三种回答：是谁说了不？
+  - 还有，一个密码是怎么到达一台从来没人登录过的电脑的，而且没有人手动输入？
+  - 为了回答它们，我们跟着一个请求走出笔记本，穿过互联网，经过一位前台接待和一张门禁名单，一直到我们 Python 里说「不」的那一行。
+S02:
+- en: 'First stop: the phone book. The voice tool knows a name, but computers connect to numbers. In episode one, inside Compose, Docker kept a tiny phone book: the name retrieve pointed at one container. Out on the internet the idea is the same, but the book is much bigger.'
+  zh:
+  - 第一站：电话簿。
+  - 语音工具知道的是一个名字，但电脑连接的是数字。
+  - 第 1 集里，在 Compose 内部，Docker 维护着一本小电话簿：名字 retrieve 指向一个容器（container）。
+  - 到了互联网上，道理一样，只是这本电话簿大得多。
+- en: 'Our address looks like this: a name we were given, then E C S dot us-east-1 dot on dot AWS. Before a single byte of our request leaves the laptop, the operating system asks a helper called the resolver: who is this? The resolver reads the name from right to left. One desk knows who runs dot AWS. That desk points to the one for on dot AWS. And the last desk, run by AWS, knows our name.'
+  zh:
+  - 我们的地址长这样：一个分配给我们的名字，后面跟着 ecs.us-east-1.on.aws。
+  - 在请求的第一个字节离开笔记本之前，操作系统会先问一个叫解析器（resolver）的帮手：这是谁？
+  - 解析器从右往左读这个名字。
+  - 一张服务台知道谁负责 .aws。
+  - 它再指向负责 on.aws 的那张。
+  - 最后一张服务台由 AWS 运营，它认识我们的名字。
+- en: It answers with a handful of addresses, not just one. Each most likely belongs to one node of the load balancer, standing in a different building of the region. We'll meet those buildings later. Each answer also has a shelf life, called the TTL. Until it runs out, the resolver answers from memory, so most lookups visit no desk at all.
+  zh:
+  - 它回答的是几个地址，而不只一个。
+  - 每个地址很可能属于负载均衡器（load balancer）的一个节点，分别站在这个区域的不同楼里。
+  - 这些楼我们稍后会见到。
+  - 每个回答还有一个保质期，叫 TTL。
+  - 在它过期之前，解析器凭记忆直接回答，所以大多数查询根本不用去任何服务台。
+- en: Notice that we never bought a domain. Express Mode handed us a name under AWS's own, the moment it set up the load balancer, just after eleven at night on November eleventh. The runbook's step five simply asked AWS for that name, and put HTTPS in front of it.
+  zh:
+  - 注意，我们从来没买过域名。
+  - Express Mode 在搭好负载均衡器的那一刻，就在 AWS 自己的名下分给了我们一个名字，那是 11 月 11 日晚上十一点刚过。
+  - 运行手册（runbook）的第 5 步只是向 AWS 要来这个名字，再在前面加上 HTTPS。
+- en: Quick check. Does the phone book give out our container's address?
+  zh:
+  - 小测验。
+  - 电话簿会给出我们容器的地址吗？
+- en: No. It gives out the receptionist's addresses. Our container's own address is never published. It stays behind the desk. And since November twenty-sixth, when the service was deleted, the name most likely doesn't answer at all.
+  zh:
+  - 不会。
+  - 它给出的是前台接待的地址。
+  - 我们容器自己的地址从不公开。
+  - 它待在前台后面。
+  - 而且自从 11 月 26 日服务被删除以后，这个名字很可能已经完全没有应答了。
+S03:
+- en: With an address in hand, the laptop dials door four forty-three on the load balancer, the standard door for HTTPS. That dial is called a connection, and it has to exist before any letter can travel.
+  zh:
+  - 拿到地址后，笔记本拨通负载均衡器上的 443 号门，这是 HTTPS 的标准门。
+  - 这次拨号叫做连接（connection），任何信件能出发之前，它必须先存在。
+- en: 'But between the laptop and AWS, the letter passes through machines we don''t own: the café Wi-Fi, the internet provider, routers in between. So it travels sealed. HTTPS is just HTTP inside an envelope called TLS. Sealing it takes four steps.'
+  zh:
+  - 但在笔记本和 AWS 之间，这封信要经过一些不属于我们的机器：咖啡馆的 Wi-Fi、网络运营商，以及中间的路由器。
+  - 所以它要密封着走。
+  - HTTPS 就是装在一个叫 TLS 的信封里的 HTTP。
+  - 封好它需要四步。
+- en: One. The laptop says hello, and writes the name of the site it wants on the outside.
+  zh:
+  - 第一步。
+  - 笔记本打招呼，并把想访问的网站名字写在信封外面。
+- en: 'Two. The server shows a certificate: a card that says, I really am a name under E C S dot us-east-1 dot on dot AWS, stamped by an authority the laptop already trusts. Our runbook has no certificate step at all, so this card was most likely AWS''s own.'
+  zh:
+  - 第二步。
+  - 服务器出示一张证书（certificate）：一张卡片，上面写着「我真的是 ecs.us-east-1.on.aws 下面的一个名字」，盖着笔记本早已信任的机构的印章。
+  - 我们的运行手册里根本没有证书这一步，所以这张卡很可能是 AWS 自己的。
+- en: Three. The two sides agree on a secret without ever sending it, like two painters mixing the same colour from different ingredients.
+  zh:
+  - 第三步。
+  - 双方在不发送密钥本身的情况下约定出同一个秘密，就像两个画家用不同的原料调出同一种颜色。
+- en: Four. The letter goes in, and the envelope is sealed. From now on, the path, the headers, our key and the question are all hidden. Strangers can see that a letter went to that address, and roughly how big it was, but not what it says.
+  zh:
+  - 第四步。
+  - 信放进去，信封封好。
+  - 从这时起，路径、请求头（header）、我们的密钥和问题都被藏起来了。
+  - 陌生人能看到有一封信寄往那个地址，也能看出它大概多大，但看不到里面写了什么。
+- en: 'And this happens again for every lookup, because our client hangs up after each answer. At home on the laptop there is no envelope at all: timing a local call shows zero seconds spent on TLS.'
+  zh:
+  - 而且每次查询都会重来一遍，因为我们的客户端每收到一个回答就挂断。
+  - 在家里，在笔记本上，根本没有信封：给一次本地调用计时，花在 TLS 上的时间是零秒。
+S04:
+- en: 'So where does the envelope get opened? Not in our code. Our server is started with a host and a port, and nothing else: no certificate, no key file, no TLS at all. Nowhere in our source is there a certificate.'
+  zh:
+  - 那么，信封是在哪里被拆开的？
+  - 不是在我们的代码里。
+  - 我们的服务器启动时只给了主机和端口，别的什么都没有：没有证书，没有密钥文件，完全没有 TLS。
+  - 我们的源代码里找不到任何证书。
+- en: The best explanation, and the team's own sketch draws it this way, is that the load balancer opens the envelope, reads the letter, and hands it on unsealed, inside AWS's network, to door eighty eighty. The sketch labels only the first hop as HTTPS.
+  zh:
+  - 最合理的解释，也是团队自己的草图画的样子，是负载均衡器拆开信封、读了信，然后在 AWS 的网络内部把它不加密地转交给 8080 号门。
+  - 草图只在第一跳上标了 HTTPS。
+- en: Which means the load balancer can read everything in the letter, our key included. Is that a problem?
+  zh:
+  - 这意味着负载均衡器能读到信里的一切，包括我们的密钥。
+  - 这是问题吗？
+- en: It is AWS's own machine, the plain hop never leaves our private network, and the task's door list most likely admits only the load balancer. If that weren't enough, you would seal the last hop too, with a certificate inside the container, and then you would have to look after that certificate.
+  zh:
+  - 它是 AWS 自己的机器，这段明文的路程从不离开我们的私有网络，而且任务（task）的门禁名单很可能只放行负载均衡器。
+  - 如果这还不够，你就要把最后一跳也封上，在容器里放一张证书，然后你还得负责维护这张证书。
+S05:
+- en: 'Episode eight built this desk. Now we walk through it. Behind door four forty-three sits a listener, the rule book for that door. The rule we infer is simple: letters addressed to our name go to our clipboard, the target group, which lists our one worker at port eighty eighty.'
+  zh:
+  - 第 8 集建好了这张前台。
+  - 现在我们从中穿过。
+  - 443 号门后面坐着一个监听器（listener），也就是这扇门的规则手册。
+  - 我们推断的规则很简单：写给我们名字的信，交给我们的写字板，也就是目标组（target group），上面列着我们唯一的一个工作者，端口 8080。
+- en: The receptionist reads where a letter is going. It never checks who sent it.
+  zh:
+  - 前台接待看的是信要去哪里。
+  - 它从不检查是谁寄的。
+- en: And the clipboard isn't fixed. During the key deploy it held two workers for about eight minutes. The new one checks the key. The old one was built from code with no key check at all. For three minutes, five percent of visitors went to the new one. Then the old row drained, and at three fifty-five it was removed.
+  zh:
+  - 而且写字板上的内容不是固定的。
+  - 在部署密钥的过程中，它上面有两个工作者，持续了大约八分钟。
+  - 新的那个会检查密钥。
+  - 旧的那个是用完全没有密钥检查的代码构建的。
+  - 有三分钟，百分之五的访客被送到新的那个。
+  - 然后旧的那一行开始排空（draining），在 3 点 55 分被移除。
+- en: Quick check. At three fifty, a keyless call to slash retrieve came back two hundred. Is that a bug?
+  zh:
+  - 小测验。
+  - 3 点 50 分，一次没带密钥的 slash retrieve 调用回答了 200。
+  - 这是 bug 吗？
+- en: No. The receptionist most likely picked the old worker, whose code had no key check. That's why the team tested only after steady state, and why one address can give different answers, depending on the moment.
+  zh:
+  - 不是。
+  - 前台接待很可能选中了旧的工作者，而它的代码没有密钥检查。
+  - 所以团队只在稳定状态之后才测试，也所以同一个地址会因时刻不同给出不同的回答。
+S06:
+- en: 'How does the receptionist know a worker is healthy? It knocks, on the path we gave it: slash health. Each knock our server answers becomes one line in its log.'
+  zh:
+  - 前台接待怎么知道一个工作者是健康的？
+  - 它敲门，敲的是我们给它的路径：slash health。
+  - 我们服务器每应答一次敲门，日志里就多一行。
+- en: The team's log search found about fourteen and a half thousand lines in the eighteen hours the service had existed, against just eight real lookups. That's about thirteen lines a minute. Most of them are probably knocks, and each node of the load balancer likely knocks on its own.
+  zh:
+  - 团队的日志搜索在服务存在的十八个小时里找到了大约一万四千五百行，而真正的查询只有八次。
+  - 大约每分钟十三行。
+  - 其中大多数很可能是敲门，而且负载均衡器的每个节点很可能各敲各的。
+- en: 'Right after the first deploy, the team saw thirty seconds of the desk''s own HTML page: five oh three, service temporarily unavailable. The worker was fine. The desk''s route to our name was still settling. Rule of thumb from episode one: an HTML five oh three comes from the desk, and a JSON five oh three comes from us.'
+  zh:
+  - 第一次部署刚结束时，团队看到了三十秒前台自己的 HTML 页面：503，服务暂时不可用。
+  - 工作者本身没问题。
+  - 是前台通往我们名字的路由还在稳定下来。
+  - 第 1 集的经验法则：HTML 的 503 来自前台，JSON 的 503 来自我们。
+- en: And our slash health is deliberately humble. It never calls AWS, and it stays OK even without the model. The reranker's loaded flag tells the difference.
+  zh:
+  - 而我们的 slash health 是故意做得很谦逊的。
+  - 它从不调用 AWS，即使没有模型也保持 OK。
+  - 要分辨两者，看重排器的 loaded 标志。
+- en: Thirteen knocks a minute would bill Bedrock all day, lookups or not. And when Bedrock has a bad minute, the knocks fail, the desk marks a perfectly good worker unhealthy, visitors get the HTML five oh three, and ECS replaces a healthy box. A health check should test this box, not the things it depends on.
+  zh:
+  - 每分钟十三次敲门，会让 Bedrock 全天计费，不管有没有查询。
+  - 而当 Bedrock 状态不好的那一分钟，敲门失败，前台把一个完全正常的工作者标成不健康，访客收到 HTML 的 503，ECS 还会替换掉一个健康的盒子。
+  - 健康检查应该检查这个盒子本身，而不是它依赖的东西。
+S07:
+- en: Where do the desk and the worker actually live? AWS's region, us-east-1, is like a city of separate buildings, called Availability Zones. Each has its own power and network, so a failure in one shouldn't take down another.
+  zh:
+  - 前台和工作者到底住在哪里？
+  - AWS 的区域（region）us-east-1 就像一座由许多独立大楼组成的城市，这些楼叫可用区（Availability Zone）。
+  - 每栋楼有自己的电力和网络，所以一栋出故障不应该拖垮另一栋。
+- en: 'Every AWS account gets a default VPC there: a private, walled town. Ours had six public subnets, most likely one street per building. Public means the street has a road to the internet gateway, the town''s gate to the outside. The team left the network section out of the request on purpose, so Express used exactly this town.'
+  zh:
+  - 每个 AWS 账号在那里都有一个默认 VPC：一座私有的、有城墙的小镇。
+  - 我们的有六个公有子网（public subnet），很可能每栋楼一条街。
+  - 公有的意思是这条街有一条通往互联网网关（internet gateway）的路，那是小镇通向外界的大门。
+  - 团队故意在请求里省略了网络部分，所以 Express 用的正是这座小镇。
+- en: The load balancer stands in several buildings at once. Those are the handful of addresses the phone book returned. Our worker, the task, stands in one street.
+  zh:
+  - 负载均衡器同时站在好几栋楼里。
+  - 这就是电话簿返回的那几个地址。
+  - 我们的工作者，也就是任务，只站在一条街上。
+- en: 'On the laptop, Docker''s porter forwarded a port into the container. Here there is no porter. Fargate plugs a network card for the task into its street. Three things hang on that card: the private address the clipboard lists, a public address, and a security group, which is a door list.'
+  zh:
+  - 在笔记本上，Docker 的门房把一个端口转发进容器。
+  - 这里没有门房。
+  - Fargate 给任务插上一张网卡（network card），接到它所在的街上。
+  - 这张卡上挂着三样东西：写字板上列出的私有地址、一个公网地址，以及一个安全组（security group），也就是一张门禁名单。
+- en: 'Every public address costs half a cent an hour, used or not. The runbook''s own estimate works out to three to seven addresses: two to six for the desk''s nodes, and one for the task.'
+  zh:
+  - 每个公网地址每小时收半美分，用不用都收。
+  - 按运行手册自己的估算，一共是三到七个地址：前台节点占两到六个，任务占一个。
+- en: So here is a puzzle. The task had a public address of its own. Could a stranger skip the receptionist, and knock on eighty eighty directly?
+  zh:
+  - 那么，出个谜题。
+  - 任务有一个属于自己的公网地址。
+  - 陌生人能不能绕过前台，直接敲 8080 的门？
+- en: 'Not if the door lists do their job. There are two on our route. The load balancer''s list is checked the moment you dial four forty-three, before any envelope is sealed, and it most likely says: anyone may. The task''s list is checked at eighty eighty, and most likely says: only the load balancer may. So a stranger aiming straight at the task is turned away before a handshake even starts. And even then, slash retrieve would still want the key.'
+  zh:
+  - 只要门禁名单尽职，就不行。
+  - 我们的路线上有两张。
+  - 负载均衡器的名单在你拨 443 的那一刻就检查，早于任何信封被封上，它很可能写着：谁都可以。
+  - 任务的名单在 8080 检查，很可能写着：只有负载均衡器可以。
+  - 所以一个直接瞄准任务的陌生人，在握手开始之前就被拒之门外。
+  - 即便进去了，slash retrieve 也还要密钥。
+- en: 'The course''s lecture sixteen shows a stricter layout: the task in a private street with no public address, its road out through a NAT gateway. Safer, and one more hourly meter. For one course service with a key at the door, public streets were the pragmatic choice. And the unsealed last hop runs between two door lists, inside our own town.'
+  zh:
+  - 课程第 16 讲展示了更严格的布局：任务放在没有公网地址的私有街道上，出去的路要经过一个 NAT 网关（NAT gateway）。
+  - 更安全，也多一个按小时计费的表。
+  - 对于一个门口有密钥的课程服务来说，公有街道是务实的选择。
+  - 而那段不加密的最后一跳，走在两张门禁名单之间，在我们自己的小镇里。
+- en: Here is the whole route so far. The phone book, door list A, the seal, the receptionist, the clipboard, door list B, door eighty eighty. Every one of them let the request through. The no came from inside the box, and so did a key nobody typed.
+  zh:
+  - 这就是到目前为止的整条路线。
+  - 电话簿、门禁名单 A、封印、前台接待、写字板、门禁名单 B、8080 号门。
+  - 它们每一个都放这个请求过去了。
+  - 那个「不」来自盒子内部，那把没人输入过的密钥也是。
+S08:
+- en: 'Part two: who is allowed, and as whom. Our express service JSON names three roles, and now we can see why there are three. Each role is a hat that a machine, not a person, puts on. And each is worn by a different machine, at a different moment.'
+  zh:
+  - 第二部分：谁被允许，又以谁的身份。
+  - 我们的 express-service.json 写了三个角色（role），现在我们能看清为什么是三个。
+  - 每个角色都是一顶帽子，由一台机器而不是一个人戴上。
+  - 而且每顶帽子由不同的机器、在不同的时刻戴上。
+- en: The first is the infrastructure hat. ECS itself wears it whenever the service is created or changed. On November eleventh, just after eleven at night, it built the load balancer, the target group, the door lists, the scaling rule and the rollback alarm.
+  zh:
+  - 第一顶是基础设施帽（infrastructure role）。
+  - 每当服务被创建或修改，ECS 自己就戴上它。
+  - 11 月 11 日晚上十一点刚过，它建好了负载均衡器、目标组、门禁名单、扩缩规则和回滚警报。
+- en: 'The second is the execution hat. The ECS agent that starts our box wears it. At three forty-seven, for the key deploy, the agent used it four times: it logged in to the image shelf, pulled our image, fetched the secret from its locker, and connected our printed output to the log book. All of that happens before our code runs.'
+  zh:
+  - 第二顶是执行帽（execution role）。
+  - 启动我们这个盒子的 ECS 代理（agent）戴着它。
+  - 在 3 点 47 分部署密钥时，代理用它做了四件事：登录镜像货架，拉取我们的镜像，从储物柜里取出密钥，再把我们打印的输出接到日志本上。
+  - 这一切都发生在我们的代码运行之前。
+- en: Only then does our Python start. On the first night, loading the reranker model took about four and a half seconds, and then the knocks were answered.
+  zh:
+  - 然后我们的 Python 才启动。
+  - 第一个晚上，加载重排模型用了大约四秒半，之后敲门才有了应答。
+- en: 'The third is the task hat, worn by our running Python. Whenever retrieve calls AWS, the call is signed with this hat''s temporary keys. On the first lookup that''s three calls: S T S, to ask which account this is. S3, to read the knowledge base pointer. And Bedrock, to search. After that, only Bedrock, because the first two answers are remembered.'
+  zh:
+  - 第三顶是任务帽（task role），由正在运行的 Python 戴着。
+  - 每当 retrieve 调用 AWS，这次调用都用这顶帽子的临时密钥签名。
+  - 第一次查询时有三次调用：STS，问这是哪个账号。
+  - S3，读取知识库的指针。
+  - 还有 Bedrock，用来检索。
+  - 之后就只剩 Bedrock，因为前两个答案被记住了。
+- en: On the laptop, that same code used your SSO badge, through the mounted AWS folder. In AWS there is no laptop and no profile, and the code doesn't change. Boto3 looks for keys in a fixed order, and inside the task it most likely finds the hat's keys at a private credentials address.
+  zh:
+  - 在笔记本上，同样的代码通过挂载的 AWS 文件夹使用你的 SSO 工牌。
+  - 在 AWS 里没有笔记本，也没有 profile，代码却不用改。
+  - boto3 按固定顺序寻找密钥，在任务里它很可能是在一个私有的凭证地址上找到这顶帽子的密钥。
+- en: Look at the brims. The builder hat trusts ECS itself. The other two trust the part of ECS that runs tasks. And every trust names our account, so nobody else's ECS can wear our hats. Who may hand these hats to ECS in the first place? That was PassRole, in episode five.
+  zh:
+  - 看看帽檐。
+  - 建造者的帽子信任 ECS 本身。
+  - 另外两顶信任 ECS 中负责运行任务的那部分。
+  - 而且每条信任都写明了我们的账号，所以别人的 ECS 戴不上我们的帽子。
+  - 那么，最初是谁有权把这些帽子交给 ECS？
+  - 那就是第 5 集讲的 PassRole。
+- en: One footnote. The task hat is also allowed to read our secrets, but our Python never does, because the execution hat already delivered the key. This is lecture fourteen's distinction, in AWS words. The key decides who may call the service. The task hat decides what the service may do. Now a puzzle. Suppose the execution hat lost its permission to open the locker, and we redeployed. When would it fail, and what would a caller see?
+  zh:
+  - 一个脚注。
+  - 任务帽也被允许读取我们的密钥，但我们的 Python 从来不读，因为执行帽已经把密钥送到了。
+  - 这就是第 14 讲的区分，换成 AWS 的说法。
+  - 密钥决定谁可以调用这个服务。
+  - 任务帽决定这个服务可以做什么。
+  - 现在出个谜题。
+  - 假设执行帽失去了打开储物柜的权限，然后我们重新部署。
+  - 它会在什么时候失败，调用方又会看到什么？
+- en: It fails at task start, before our code runs. The agent can't redeem the secret, so the new task never starts. With no new healthy worker, the deploy gives up and the old task keeps serving, as in episode eight. With no old task, callers would get the desk's HTML five oh three. Our Python never sees it. The failure belongs to the execution hat.
+  zh:
+  - 它在任务启动时失败，早于我们的代码运行。
+  - 代理兑换不了密钥，所以新任务根本启动不起来。
+  - 没有新的健康工作者，部署就会放弃，旧任务继续服务，和第 8 集一样。
+  - 如果没有旧任务，调用者会收到前台的 HTML 503。
+  - 我们的 Python 永远看不到这个错误。
+  - 这次失败属于执行帽。
+S09:
+- en: So how did the key get into the box? It was never typed, pasted or committed. At two in the morning, UTC, one command rolled twenty-four random bytes, forty-eight characters, and wrote them straight into Secrets Manager, a locker AWS keeps. It did that inside a nested command, so the value never even reached the screen.
+  zh:
+  - 那么，密钥是怎么进到盒子里的？
+  - 它从未被输入、粘贴或提交过。
+  - UTC 凌晨两点，一条命令随机生成了二十四个字节，也就是四十八个字符，直接写进了 Secrets Manager，那是 AWS 保管的一个储物柜。
+  - 它是在一个嵌套命令里完成的，所以这个值甚至从没出现在屏幕上。
+- en: 'What came back was a claim ticket: the secret''s ARN, its full address, with a random tail that AWS adds. A ticket can be written anywhere, because it isn''t the secret.'
+  zh:
+  - 拿回来的是一张取物凭证：这个密钥的 ARN，也就是它的完整地址，末尾带着 AWS 加上的一段随机字符。
+  - 凭证可以写在任何地方，因为它不是密钥本身。
+- en: The ticket, not the key, went into our JSON, under secrets. So the task definition holds a ticket too. Anyone reading our repository, our image or the task definition finds only a ticket.
+  zh:
+  - 放进我们 JSON 的是凭证而不是密钥，就在 secrets 下面。
+  - 所以任务定义（task definition）里存的也是一张凭证。
+  - 任何人读我们的仓库、镜像或任务定义，都只能找到一张凭证。
+- en: Only when a task starts does the execution hat walk to the locker, redeem the ticket, and hang the key inside the box, as an environment variable called CareOneX API key.
+  zh:
+  - 只有在任务启动时，执行帽才会走到储物柜前，兑换凭证，把密钥挂进盒子里，成为一个叫 CAREONEX_API_KEY 的环境变量。
+- en: Quick check. Where is the key written in our repository?
+  zh:
+  - 小测验。
+  - 我们的仓库里，哪里写着这把密钥？
+- en: 'Nowhere. Only a placeholder for the ticket. Redeeming the ticket takes an identity in our account that may open A C two fifteen lockers: the two ECS hats, SageMaker''s hat, and every teammate''s SSO badge, including yours. That''s why episode five says never to print it. One more consequence, most likely: change the secret, and nothing happens until a new task starts. The locker costs about forty cents a month while it exists.'
+  zh:
+  - 哪里都没有。
+  - 只有一个凭证的占位符。
+  - 兑换凭证需要我们账号里一个有权打开 ac215 储物柜的身份：两顶 ECS 帽子、SageMaker 的帽子，以及每位队友的 SSO 工牌，包括你的。
+  - 这就是为什么第 5 集说绝不要把它打印出来。
+  - 还有一个推论，很可能成立：更换密钥后，在新任务启动之前什么都不会变。
+  - 这个储物柜只要存在，每月大约四十美分。
+S10:
+- en: Here is the no from the hook. It came from a seven-line function of our own Python, called require API key. The plan you wrote asked for it, and the objective five commit built it.
+  zh:
+  - 这就是开头那个「不」。
+  - 它来自我们自己 Python 里一个七行的函数，叫 require_api_key。
+  - 你写的计划要求了它，objective 5 的那次提交实现了它。
+- en: FastAPI lets us hang a check in front of any route. Slash retrieve, slash rerank and slash corpus each have one. Slash health, the home page and the docs pages don't, and none of those touches AWS.
+  zh:
+  - FastAPI 允许我们在任何路由（route）前面挂一道检查。
+  - slash retrieve、slash rerank 和 slash corpus 各有一道。
+  - slash health、首页和文档页面没有，而且它们都不碰 AWS。
+- en: The check reads the x API key header, reads the environment variable, and compares them with compare digest. Why not a plain equals? A plain comparison stops at the first wrong character, so it answers slightly faster the more wrong a guess is. Over many tries, that leaks how close you are. Compare digest always reads to the end.
+  zh:
+  - 这道检查读取 x-api-key 请求头，读取环境变量，然后用 compare_digest 比较两者。
+  - 为什么不直接用等号？
+  - 普通比较在第一个错字符处就停下，所以猜得越错，回答得越快一点点。
+  - 试的次数多了，这就泄露了你猜得有多接近。
+  - compare_digest 总是读到最后。
+- en: 'And the key reader stands before the form checker. Re-enacted on a laptop with a practice key, no key and a broken body gets four oh one, not four twenty-two. Only with the right key do you learn that the body is wrong. The form itself is no secret, though: the docs page publishes it.'
+  zh:
+  - 而且验钥人站在表单检查员（form checker）前面。
+  - 在笔记本上用练习密钥复现：不带密钥、请求体也坏掉，得到的是 401，而不是 422。
+  - 只有带着正确的密钥，你才会得知请求体有错。
+  - 不过表单本身并不是秘密：文档页面就公开了它。
+- en: Now the other side. The voice client reads a different variable, CareOneX retrieve API key, and writes it on the envelope. One name is compared, one is sent, and the same value must sit in both.
+  zh:
+  - 再看另一边。
+  - 语音客户端读取的是另一个变量，CAREONEX_RETRIEVE_API_KEY，并把它写在信封上。
+  - 一个名字用来比较，一个用来发送，两边必须放着同一个值。
+- en: They live in different programs on different machines. One holds the value to compare, the other the value to send, and nothing forces their names to match. Each side's unit tests fake the other side, so only a test that runs both ends together would notice if one name drifted. That's the integration test in episode eleven.
+  zh:
+  - 它们在不同机器上的不同程序里。
+  - 一个保存用来比较的值，另一个保存用来发送的值，没有任何东西强迫它们的名字一致。
+  - 每一边的单元测试都伪造了另一边，所以只有同时运行两端的测试，才会发现某个名字改了。
+  - 那就是第 11 集的集成测试（integration test）。
+- en: One honest footnote. With no key configured, the check is simply off. That's how just up runs on your laptop, and why its port is fenced to one two seven dot zero dot zero dot one.
+  zh:
+  - 一个诚实的脚注。
+  - 如果没有配置密钥，这道检查就直接关闭。
+  - 这就是 just up 在你笔记本上的运行方式，也是它的端口被围在 127.0.0.1 上的原因。
+S11:
+- en: Now the whole trip, timed, with the team's own measurements at four vee CPUs. The laptop sends. The phone book usually answers from memory. Door list A lets the dial through. Connect and seal, again for every lookup. Then the receptionist, the clipboard, door list B, door eighty eighty, and the key reader.
+  zh:
+  - 现在给整趟旅程计时，用团队自己在四个 vCPU 下的测量数据。
+  - 笔记本发出请求。
+  - 电话簿通常凭记忆回答。
+  - 门禁名单 A 放行拨号。
+  - 连接和封印，每次查询都重来。
+  - 然后是前台接待、写字板、门禁名单 B、8080 号门，以及验钥人。
+- en: Then the handler. For our MLTSS question it runs two Bedrock searches at once, the main one and the curated summary. The searching took about three hundred fifty-four milliseconds. Then the reranker sorts ten candidates and keeps the best five, in about five hundred fifty-nine.
+  zh:
+  - 然后是处理函数（handler）。
+  - 对于我们这个 MLTSS 问题，它同时运行两次 Bedrock 检索，主检索和精选摘要检索。
+  - 检索用了大约 354 毫秒。
+  - 接着重排器给十个候选排序，保留最好的五个，大约用了 559 毫秒。
+- en: Together that's about nine hundred thirteen. The client measured about one thousand and sixty from end to end. So everything we drew in part one, the phone book, the connection, the seal, the receptionist and the trip back, costs roughly a hundred and fifty milliseconds. That's a rough budget, arithmetic on medians, and it also holds the handler, the JSON, and the wait for the slower of the two searches.
+  zh:
+  - 两者加起来大约 913 毫秒。
+  - 客户端测得端到端大约 1060 毫秒。
+  - 所以我们在第一部分画的所有东西，电话簿、连接、封印、前台接待和回程，总共大约一百五十毫秒。
+  - 这是一个粗略的预算，是对中位数做的算术，里面还包括处理函数、JSON，以及等待两次检索中较慢那次的时间。
+- en: 'Quick check. At two vee CPUs, the whole trip took about one and a half seconds. Network or CPU: which one made it too slow?'
+  zh:
+  - 小测验。
+  - 在两个 vCPU 下，整趟大约一秒半。
+  - 网络还是 CPU：是哪个让它太慢了？
+- en: 'CPU. The leftover was about a hundred and fifty milliseconds both times. What clearly changed is the rerank column: nine hundred seventy-six milliseconds down to five hundred fifty-nine, and fallbacks from four in twenty to none. At two vee CPUs, the reranker sat right on its one-second deadline. That''s why the team doubled the task size, instead of hunting for network savings.'
+  zh:
+  - CPU。
+  - 剩下的部分两次都大约一百五十毫秒。
+  - 明显变化的是重排那一列：从 976 毫秒降到 559 毫秒，回退（fallback）从二十次里四次降到零次。
+  - 在两个 vCPU 下，重排器正好卡在它一秒的截止时间上。
+  - 这就是团队把任务规格翻倍、而不是去找网络上的节省的原因。
+- en: The voice tool would wait up to twelve seconds before giving up, more than ten times the actual trip. A phone conversation can't wait that long. The code itself notes that a single lookup already overshoots the one-second turn target.
+  zh:
+  - 语音工具最多会等十二秒才放弃，是实际一趟的十倍还多。
+  - 电话对话可等不了那么久。
+  - 代码自己就注明了：单次查询已经超过了一秒的对话轮次目标。
+- en: 'The very first lookup after a start also pays for the S T S and S3 calls, once. And in lecture twenty-two''s Kubernetes words, this is the same journey: ingress, service, pod, here a load balancer, a target group, and a task.'
+  zh:
+  - 启动后的第一次查询，还要额外付一次 STS 和 S3 调用的时间。
+  - 用第 22 讲的 Kubernetes 说法，这是同一段旅程：ingress、service、pod，在这里对应负载均衡器、目标组和任务。
+S12:
+- en: 'Back on the laptop. Episode eight showed the two lines Milestone 3 changed in the compose files: one address, and the key. Now you know why the second had to exist: our key reader wants it, and without it, Compose refuses to start.'
+  zh:
+  - 回到笔记本。
+  - 第 8 集展示了 Milestone 3 在 compose 文件里改的两行：一个地址，以及密钥。
+  - 现在你知道为什么必须有第二行了：我们的验钥人需要它，没有它 Compose 就拒绝启动。
+- en: A real call in just U I cloud holds three conversations at once. The browser talks to web over a WebSocket, on your laptop. The voice agent talks to Nova Sonic over a sealed stream to AWS, exactly as in Milestone 2. And each lookup now leaves the laptop as its own sealed request to the load balancer. Milestone 3 moved one arrow out of three.
+  zh:
+  - 在 just ui-cloud 里，一次真实通话同时进行着三段对话。
+  - 浏览器通过 WebSocket 和 web 对话，就在你的笔记本上。
+  - 语音 agent 通过一条密封的流和 AWS 上的 Nova Sonic 对话，和 Milestone 2 一模一样。
+  - 而每次查询现在都作为一个独立的密封请求离开笔记本，发往负载均衡器。
+  - Milestone 3 只移动了三支箭头中的一支。
+- en: The service was deleted on November twenty-sixth. So just U I cloud and just smoke cloud now call a name that no longer answers, and they fail to connect.
+  zh:
+  - 服务在 11 月 26 日被删除了。
+  - 所以 just ui-cloud 和 just smoke-cloud 现在呼叫的是一个不再应答的名字，连接会失败。
+S13:
+- en: Milestone 5 plans to rebuild this service from the runbook. So let's run it the way the next person will, in a fresh terminal. At step four, the command that fills in our JSON reads a variable called secret ARN. In a fresh shell it's empty, so the ticket is filled with nothing.
+  zh:
+  - Milestone 5 计划按运行手册重建这个服务。
+  - 那我们就按下一个人的方式来跑一遍：在一个全新的终端里。
+  - 在第 4 步，填写 JSON 的那条命令会读取一个叫 SECRET_ARN 的变量。
+  - 在全新的 shell 里它是空的，所以凭证被填成了空。
+- en: Quick check. Why did nobody notice?
+  zh:
+  - 小测验。
+  - 为什么没人注意到？
+- en: Because step four hasn't run since that line was added. The only create ran at eleven at night, and the edit came four and a half hours later. Every later deploy, the key deploy included, went through step eight, which looks the ticket up itself.
+  zh:
+  - 因为加上那一行之后，第 4 步就再也没运行过。
+  - 唯一一次创建是在晚上十一点，而那次修改是在四个半小时之后。
+  - 之后的每次部署，包括部署密钥那次，走的都是第 8 步，而第 8 步会自己查出凭证。
+- en: Step six has a second surprise. Its test loop sends no key, so once the key exists, every call is a four oh one, and the little check that prints the rerank status crashes.
+  zh:
+  - 第 6 步还有第二个意外。
+  - 它的测试循环不带密钥，所以一旦密钥存在，每次调用都是 401，那个打印重排状态的小检查就会崩溃。
+- en: So here is the to-do list. Define the secret ARN before step four. Add the key to step six's test. Make the web page's status light for retrieve knock on port four forty-three for an HTTPS address, not port eighty, which may not even exist on the desk. And while the service exists, run the few read-only commands that settle every purple tag. None of this is hard, and all of it is cheaper before the meter starts.
+  zh:
+  - 所以，待办清单是这样的。
+  - 在第 4 步之前定义 SECRET_ARN。
+  - 给第 6 步的测试加上密钥。
+  - 让网页上 retrieve 的状态灯对 HTTPS 地址敲 443 端口，而不是 80 端口，前台上可能根本没有 80 端口。
+  - 还有，趁服务存在的时候，运行那几条只读命令，把每个紫色标签都确认下来。
+  - 这些都不难，而且都是在计价表开始走之前修更便宜。
+S14:
+- en: One more time, the whole trip. A name in the phone book. Door list A, at four forty-three. The sealed envelope, opened at the receptionist. The clipboard. Door list B, at eighty eighty. And the key reader.
+  zh:
+  - 最后再走一遍整趟旅程。
+  - 电话簿里的一个名字。
+  - 门禁名单 A，在 443。
+  - 密封的信封，在前台接待处被拆开。
+  - 写字板。
+  - 门禁名单 B，在 8080。
+  - 还有验钥人。
+- en: So, who said no? Not anyone in AWS. A seven-line function of our own Python, behind a receptionist who lets everyone in and a door list that admits only the receptionist. And the key reached the box because the execution hat redeemed a ticket at start-up, never because anyone typed it.
+  zh:
+  - 那么，是谁说了不？
+  - 不是 AWS 里的任何人。
+  - 是我们自己 Python 里一个七行的函数，它站在一位放所有人进来的前台接待和一张只放行前台的门禁名单后面。
+  - 而密钥之所以到达盒子，是因为执行帽在启动时兑换了一张凭证，从来不是因为有人输入了它。
+- en: 'If a teaching fellow asks why strangers can''t use the service, that''s your answer: the load balancer lets everyone in, our key check stops them, and the key came from Secrets Manager at task start. If they ask where the cloud deployment is: one ECS Express task behind a load balancer in Milestone 3, deleted on November twenty-sixth, to be recreated in Milestone 5.'
+  zh:
+  - 如果助教问为什么陌生人用不了这个服务，这就是你的答案：负载均衡器放所有人进来，我们的密钥检查挡住他们，而密钥是在任务启动时从 Secrets Manager 取来的。
+  - 如果他们问云端部署在哪里：Milestone 3 里在一个负载均衡器后面跑着一个 ECS Express 任务，11 月 26 日已删除，将在 Milestone 5 重建。
+- en: Milestone 4 runs on the laptop, and the README lines that still advertise the deleted address are worth fixing before the Milestone 4 deadline, on December first.
+  zh:
+  - Milestone 4 跑在笔记本上，README 里那些还在宣传已删除地址的行，值得在 12 月 1 日 Milestone 4 截止之前修掉。
+- en: Pause here, and try these eight questions on your own.
+  zh:
+  - 在这里暂停一下，自己试试这八个问题。
+- en: 'Next time: the log lines this box printed, and the dollars it cost.'
+  zh:
+  - 下一集：这个盒子打印的日志行，以及它花掉的钱。
