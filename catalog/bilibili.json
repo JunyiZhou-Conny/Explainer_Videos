@@ -211,6 +211,11 @@
       "bvid": "BV1Ug16zoEss",
       "title": "CareOneX 第二季 E8 · 上云（一）：改一个字符串，中间建起了什么？ECR、ECS Express、Fargate 与没用上的 Kubernetes",
       "pubdate": 1796162664
+    },
+    "careonex-s2-e7-training-run": {
+      "bvid": "BV1Jb16zyEEo",
+      "title": "CareOneX 第二季 E7 · 一次训练：GPU 计费 319 秒，模型只学了 44 秒，其余时间花在哪了？",
+      "pubdate": 1796163605
     }
   },
   "unmatched": [
