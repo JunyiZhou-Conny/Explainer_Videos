@@ -1409,15 +1409,55 @@ def reverb_ir(rt60=2.8, predelay=0.025, seed=11, width=0.8):
     return ir
 
 
-def tv_lowpass(x, cutoff_fn, block=1024):
-    """2nd-order low-pass whose cutoff follows cutoff_fn(t) (one filter per block)."""
-    y = np.zeros_like(x)
+BLOCK = 1 << 16     # samples per block for the streamed (block-wise) filters, reverb and measurements
+
+
+def tv_lowpass(x, cutoff_fn, block=1024, out=None):
+    """2nd-order low-pass whose cutoff follows cutoff_fn(t) (one filter per block). `out` may be `x`
+    (filtered in place)."""
+    y = np.zeros_like(x) if out is None else out
     zi = np.zeros((1, 2, x.shape[1]))
     for i in range(0, len(x), block):
         fc = float(np.clip(cutoff_fn((i + block / 2) / SR), 200, 16000))
         sos = signal.butter(2, fc / (SR / 2), output="sos")
         y[i:i + block], zi = signal.sosfilt(sos, x[i:i + block], axis=0, zi=zi)
     return y
+
+
+def filter_inplace(x, ba=None, sos=None, block=BLOCK):
+    """Filter (n, channels) `x` along time in place, block by block, carrying the filter state from
+    block to block: the same output as one lfilter/sosfilt call over the whole signal (float64
+    arithmetic inside each block), without a full-length copy."""
+    if sos is not None:
+        zi = np.zeros((sos.shape[0], 2, x.shape[1]))
+        for i in range(0, len(x), block):
+            x[i:i + block], zi = signal.sosfilt(sos, x[i:i + block], axis=0, zi=zi)
+    else:
+        b, a = ba
+        zi = np.zeros((max(len(a), len(b)) - 1, x.shape[1]))
+        for i in range(0, len(x), block):
+            x[i:i + block], zi = signal.lfilter(b, a, x[i:i + block], axis=0, zi=zi)
+    return x
+
+
+def reverb_into(out, x, ir, w, block=1 << 17):
+    """out += (x convolved with ir)[:len(out)] * w, by overlap-add: each block of `x` is convolved
+    (FFT, float64) and its tail added into the following samples, so the memory is a few blocks, not
+    the full-length convolution. Silent blocks are skipped (their contribution is exactly zero)."""
+    from scipy import fft as sfft
+    m = len(ir)
+    nfft = sfft.next_fast_len(block + m - 1, real=True)
+    H = sfft.rfft(np.asarray(ir, np.float64), nfft, axis=0)
+    for i in range(0, len(x), block):
+        seg = x[i:i + block]
+        if not np.any(seg):
+            continue
+        y = sfft.irfft(sfft.rfft(np.asarray(seg, np.float64), nfft, axis=0) * H, nfft, axis=0)
+        j = min(len(out), i + len(seg) + m - 1)
+        y = y[:j - i]
+        y *= w
+        out[i:j] += y
+    return out
 
 
 def peaking(f0, gain_db, q):
@@ -1441,24 +1481,19 @@ def high_shelf(f0, gain_db, s=0.7):
     return np.array(b) / a[0], np.array(a) / a[0]
 
 
+def _note_bus(n) -> str:
+    return "pad" if n["inst"] == "pad" else "low" if n["inst"] == "bass" else "keys"
+
+
 def render(score: Score, ctx: dict, settings: Settings, length: float) -> tuple[np.ndarray, np.ndarray]:
-    """Synthesize the score: (bed, accents), each (n, 2) float64 at 48 kHz, `length` seconds long."""
+    """Synthesize the score: (bed, accents), each (n, 2) float32 at 48 kHz, `length` seconds long.
+
+    Memory: one bus at a time is synthesized, filtered, reverberated (overlap-add) and summed into
+    bed or accents, all in place, so the peak is about three full-length float32 stereo buffers
+    (bed, accents, the current bus): ~1.4 GB for 20 minutes rather than a dozen float64 copies."""
     L = int(round(length * SR))
     narrated = bool(ctx["speech"])
     mood = MOODS[settings.mood]
-    buses = {b: np.zeros((L, 2), np.float64) for b in ("pad", "keys", "fx", "acc_fx", "low", "hit")}
-    for i, n in enumerate(score.notes):
-        rng = np.random.default_rng(seed_for(settings.seed, "note", i, n["inst"], n["m"], n["t"]))
-        y = SYN[n["inst"]](n, rng)
-        if n["inst"] != "glass_rev":                     # (a reversed note ends on its own soft attack)
-            y = _tail_fade(y)
-        bus = "pad" if n["inst"] == "pad" else "low" if n["inst"] == "bass" else "keys"
-        start = n["t"] - (len(y) / SR if n["inst"] == "glass_rev" else 0.0)   # a reversed note ends on the event
-        _add(buses[bus], start, y)
-    for i, f in enumerate(score.fx):
-        rng = np.random.default_rng(seed_for(settings.seed, "fx", i, f["kind"], f["t"]))
-        start = f["t"] - (float(f.get("dur", 0.3)) if f["kind"] == "whoosh_rev" else 0.0)   # it lands on the event
-        _add(buses[FX_BUS[f["kind"]]], start, _tail_fade(fx_sound(f, rng), 0.03))
     tt, act = ctx["activity"]
     lo, hi = (700, 2300) if narrated else (mood["cut_lo"], mood["cut_hi"])
     risers = [(f["t"], f["t"] + f.get("dur", 0)) for f in score.fx if f["kind"] == "riser"]
@@ -1470,39 +1505,55 @@ def render(score: Score, ctx: dict, settings: Settings, length: float) -> tuple[
             if r0 <= t <= r1 and r1 > r0:
                 fc += 0.6 * (hi - lo) * ((t - r0) / (r1 - r0)) ** 2
         return fc
-    buses["pad"] = tv_lowpass(buses["pad"], cutoff)
-    buses["fx"] = signal.sosfilt(signal.butter(2, 7500 / (SR / 2), output="sos"), buses["fx"], axis=0)
-    if narrated:      # a pocket for the voice
-        b, a = peaking(2500, -4.0, 0.8)
-        for k in ("pad", "keys"):
-            buses[k] = signal.lfilter(b, a, buses[k], axis=0)
-    elif mood["sparkle"]:
-        b, a = high_shelf(3000, mood["sparkle"])
-        buses["keys"] = signal.lfilter(b, a, buses["keys"], axis=0)
     ir = reverb_ir()
     rv = mood["reverb"]
-    bed = np.zeros((L, 2))
-    acc = np.zeros((L, 2))
+    bed = np.zeros((L, 2), np.float32)
+    acc = np.zeros((L, 2), np.float32)
     gain = {} if narrated else {"low": mood["bass"], "keys": mood["keys"], "acc_fx": mood["keys"]}
     for k, w, out in (("pad", rv, bed), ("fx", 0.3, bed), ("low", 0.06, bed), ("keys", rv + 0.12, acc),
                       ("acc_fx", 0.3, acc), ("hit", 0.1, acc)):
-        x = buses.pop(k)
+        notes = [(i, n) for i, n in enumerate(score.notes) if _note_bus(n) == k]
+        fx = [(i, f) for i, f in enumerate(score.fx) if FX_BUS[f["kind"]] == k]
+        if not notes and not fx:          # an empty bus adds exactly nothing
+            continue
+        x = np.zeros((L, 2), np.float32)
+        for i, n in notes:
+            rng = np.random.default_rng(seed_for(settings.seed, "note", i, n["inst"], n["m"], n["t"]))
+            y = SYN[n["inst"]](n, rng)
+            if n["inst"] != "glass_rev":                     # (a reversed note ends on its own soft attack)
+                y = _tail_fade(y)
+            start = n["t"] - (len(y) / SR if n["inst"] == "glass_rev" else 0.0)   # a reversed note ends on the event
+            _add(x, start, y)
+        for i, f in fx:
+            rng = np.random.default_rng(seed_for(settings.seed, "fx", i, f["kind"], f["t"]))
+            start = f["t"] - (float(f.get("dur", 0.3)) if f["kind"] == "whoosh_rev" else 0.0)   # it lands on the event
+            _add(x, start, _tail_fade(fx_sound(f, rng), 0.03))
+        if k == "pad":
+            tv_lowpass(x, cutoff, out=x)
+        if k == "fx":
+            filter_inplace(x, sos=signal.butter(2, 7500 / (SR / 2), output="sos"))
+        if narrated and k in ("pad", "keys"):      # a pocket for the voice
+            filter_inplace(x, peaking(2500, -4.0, 0.8))
+        elif not narrated and mood["sparkle"] and k == "keys":
+            filter_inplace(x, high_shelf(3000, mood["sparkle"]))
         if k in gain:
             x *= gain[k]
         out += x
         if np.any(x):
-            out += signal.oaconvolve(x, ir, axes=0)[:L] * w
+            reverb_into(out, x, ir, w)
         del x
-    bed, acc = apply_levels(bed, ctx.get("levels"), 1), apply_levels(acc, ctx.get("levels"), 2)
     hp = signal.butter(2, 32 / (SR / 2), "high", output="sos")
-    bed, acc = (signal.sosfilt(hp, x, axis=0) for x in (bed, acc))
-    bed, acc = (apply_silences(x, score.silences) for x in (bed, acc))
-    fade = np.ones(L)
     nf = min(L, int(2.0 * SR))
-    fade[L - nf:] = np.cos(np.linspace(0, np.pi / 2, nf)) ** 2
     nfi = min(L, int(0.02 * SR))
-    fade[:nfi] *= np.linspace(0, 1, nfi)
-    return bed * fade[:, None], acc * fade[:, None]
+    for x, which in ((bed, 1), (acc, 2)):
+        apply_levels(x, ctx.get("levels"), which, inplace=True)
+        filter_inplace(x, sos=hp)
+        apply_silences(x, score.silences, inplace=True)
+        if nf:
+            x[L - nf:] *= (np.cos(np.linspace(0, np.pi / 2, nf)) ** 2)[:, None]
+        if nfi:
+            x[:nfi] *= np.linspace(0, 1, nfi)[:, None]
+    return bed, acc
 
 
 def level_curves(settings: Settings, scenes: list[SceneLog], grid: Grid | None, total: float,
@@ -1531,30 +1582,37 @@ def level_curves(settings: Settings, scenes: list[SceneLog], grid: Grid | None, 
     return tt, np.interp(tt, ts, [p[1] for p in pts]), np.interp(tt, ts, [p[2] for p in pts])
 
 
-def apply_levels(x: np.ndarray, curve, which: int) -> np.ndarray:
-    """Multiply a stem by a level curve (which: 1 = bed, 2 = accents)."""
+def apply_levels(x: np.ndarray, curve, which: int, inplace: bool = False, block: int = BLOCK) -> np.ndarray:
+    """Multiply a stem by a level curve (which: 1 = bed, 2 = accents), block by block."""
     if curve is None or not np.any(curve[which]):
         return x
-    ts = np.arange(len(x)) / SR
-    return x * (10 ** (np.interp(ts, curve[0], curve[which]) / 20))[:, None]
+    y = x if inplace else x.copy()
+    for i in range(0, len(y), block):
+        ts = np.arange(i, min(len(y), i + block)) / SR
+        y[i:i + block] *= (10 ** (np.interp(ts, curve[0], curve[which]) / 20))[:, None]
+    return y
 
 
-def apply_silences(x: np.ndarray, silences) -> np.ndarray:
+def apply_silences(x: np.ndarray, silences, inplace: bool = False) -> np.ndarray:
     """Planned drop-outs (digital silence with 30 ms fades) and tape stops (the music slows to a stop
-    and falls in pitch, as a tape does)."""
-    y = x.copy()
-    n = len(y)
+    and falls in pitch, as a tape does). A tape stop reads the stem as it was before any silence was
+    applied (each span is copied first), so overlapping spans give the same result in place."""
+    n = len(x)
+    spans = []
     for a, b, kind in silences:
         i, j = int(round(a * SR)), int(round(b * SR))
         i, j = max(0, i), min(n, j)
-        if j <= i:
-            continue
+        if j > i:
+            spans.append((i, j, kind, x[i:min(n, j + 1)].copy() if kind == "tape_stop" else None))
+    y = x if inplace else x.copy()
+    for i, j, kind, src in spans:
         if kind == "tape_stop":
             L = j - i
             u = np.arange(L) / L
             rate = (1 - u) ** 1.5                    # playback speed: 1 -> 0
-            pos = i + np.cumsum(rate)
-            seg = np.stack([np.interp(pos, np.arange(n), x[:, c]) for c in range(x.shape[1])], 1)
+            pos = np.cumsum(rate)                    # (from i)
+            xp = np.arange(len(src))
+            seg = np.stack([np.interp(pos, xp, src[:, c]) for c in range(x.shape[1])], 1)
             seg *= (1 - u ** 4)[:, None]
             y[i:j] = seg
         else:
@@ -1575,20 +1633,35 @@ _KW = [([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.690659
        ([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621])]
 
 
-def lufs(x: np.ndarray) -> float:
-    """ITU-R BS.1770-4 integrated loudness (400 ms blocks, 75 % overlap, absolute and relative gates)."""
-    x = np.asarray(x, dtype=float)
+def lufs(x: np.ndarray, mask: np.ndarray | None = None, block: int = BLOCK) -> float:
+    """ITU-R BS.1770-4 integrated loudness (400 ms blocks, 75 % overlap, absolute and relative gates).
+    With `mask` (per sample), the loudness of x[mask] (the selected samples joined end to end). Streamed:
+    the K-weighting filters run block by block with their state carried, and the energy is summed per
+    100 ms hop, so no full-length copy of the signal is made."""
+    x = np.asarray(x)
     if x.ndim == 1:
         x = x[:, None]
-    y = x
-    for b, a in _KW:
-        y = signal.lfilter(b, a, y, axis=0)
-    n, hop = int(0.4 * SR), int(0.1 * SR)
-    if len(y) < n:
+    n, hop = int(0.4 * SR), int(0.1 * SR)          # a gating block is four hops
+    zis = [np.zeros((len(a) - 1, x.shape[1])) for _, a in _KW]
+    hops, carry, total = [], np.zeros(0), 0
+    for i in range(0, len(x), block):
+        y = x[i:i + block]
+        if mask is not None:
+            y = y[mask[i:i + block]]
+        if not len(y):
+            continue
+        y = np.asarray(y, np.float64)
+        for k, (b, a) in enumerate(_KW):
+            y, zis[k] = signal.lfilter(b, a, y, axis=0, zi=zis[k])
+        total += len(y)
+        e = np.concatenate([carry, (y * y).sum(axis=1)])
+        m = len(e) // hop * hop
+        hops.append(e[:m].reshape(-1, hop).sum(axis=1))
+        carry = e[m:]
+    if total < n:
         return -70.0
-    sq = np.cumsum(np.concatenate([np.zeros((1, y.shape[1])), y ** 2]), axis=0)
-    starts = np.arange(0, len(y) - n + 1, hop)
-    ms = ((sq[starts + n] - sq[starts]) / n).sum(axis=1)
+    h = np.concatenate(hops)
+    ms = (h[:-3] + h[1:-2] + h[2:-1] + h[3:]) / n
     ld = -0.691 + 10 * np.log10(ms + 1e-12)
     keep = ld > -70
     if not keep.any():
@@ -1598,10 +1671,28 @@ def lufs(x: np.ndarray) -> float:
     return float(-0.691 + 10 * np.log10(ms[keep].mean()))
 
 
-def true_peak_db(x: np.ndarray) -> float:
-    """Peak of the 4x oversampled signal (an estimate of the true peak, dBTP)."""
-    up = signal.resample_poly(np.asarray(x, dtype=float), 4, 1, axis=0)
-    return float(20 * np.log10(np.max(np.abs(up)) + 1e-12))
+def true_peak_db(x: np.ndarray, block: int = BLOCK, margin: int = 64) -> float:
+    """Peak of the 4x oversampled signal (an estimate of the true peak, dBTP). Oversampled block by
+    block with `margin` samples of context either side (the polyphase filter reaches 10 input samples),
+    so the result equals oversampling the whole signal at once."""
+    x = np.asarray(x)
+    n, peak = len(x), 0.0
+    for i in range(0, n, block):
+        s, e, j = max(0, i - margin), min(n, i + block + margin), min(n, i + block)
+        up = signal.resample_poly(np.asarray(x[s:e], np.float64), 4, 1, axis=0)
+        k0 = 4 * (i - s)
+        peak = max(peak, float(np.max(np.abs(up[k0:k0 + 4 * (j - i)]))))
+    return float(20 * np.log10(peak + 1e-12))
+
+
+def _sample_peak(x: np.ndarray, block: int = BLOCK) -> np.ndarray:
+    """max |x| across channels, per sample (float64, without a full-length |x| copy)."""
+    if x.ndim == 1:
+        return np.abs(x).astype(np.float64)
+    out = np.empty(len(x))
+    for i in range(0, len(x), block):
+        out[i:i + block] = np.max(np.abs(x[i:i + block]), axis=1)
+    return out
 
 
 def limit(x: np.ndarray, ceiling_db: float = -1.0, release: float = 0.12, look: float = 0.005) -> np.ndarray:
@@ -1610,17 +1701,24 @@ def limit(x: np.ndarray, ceiling_db: float = -1.0, release: float = 0.12, look: 
     what the peak needs; then a safety clip at the ceiling."""
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     c = 10 ** (ceiling_db / 20)
-    peak = np.max(np.abs(x), axis=1)
+    peak = _sample_peak(x)
     if peak.max() <= c:
         return x
     need = np.minimum(1.0, c / np.maximum(peak, 1e-9))
+    del peak
     w = max(1, int(look * SR))
     g = minimum_filter1d(need, size=2 * w + 1, mode="nearest")
+    del need
     g = uniform_filter1d(g, size=w, mode="nearest")
     a = math.exp(-1 / (release * SR))
     rel = signal.lfilter([1 - a], [1, -a], g - 1.0, zi=[g[0] - 1.0])[0] + 1.0
-    g = np.minimum(g, rel)
-    return np.clip(x * g[:, None], -c, c)
+    np.minimum(g, rel, out=g)
+    del rel
+    y = np.empty_like(x)
+    for i in range(0, len(x), BLOCK):
+        gi = g[i:i + BLOCK]
+        y[i:i + BLOCK] = np.clip(x[i:i + BLOCK] * (gi[:, None] if x.ndim > 1 else gi), -c, c)
+    return y
 
 
 def master(x: np.ndarray, target_lufs: float = -14.0, ceiling_dbtp: float = -1.0) -> np.ndarray:
@@ -1639,22 +1737,37 @@ def master(x: np.ndarray, target_lufs: float = -14.0, ceiling_dbtp: float = -1.0
     return y
 
 
+def _frame_db(voice: np.ndarray, hop: int, block: int = BLOCK) -> np.ndarray:
+    """Level (dB) of the mono sum in frames of `hop` samples (the last frame zero-padded), computed in
+    blocks so that no full-length mono copy is made."""
+    n = len(voice)
+    nfr = n // hop + 1
+    out = np.empty(nfr)
+    fb = max(1, block // hop)
+    for f0 in range(0, nfr, fb):
+        f1 = min(nfr, f0 + fb)
+        seg = voice[f0 * hop:f1 * hop]
+        v = seg.mean(axis=1, dtype=np.float64) if seg.ndim > 1 else np.asarray(seg, np.float64)
+        if len(v) < (f1 - f0) * hop:
+            v = np.concatenate([v, np.zeros((f1 - f0) * hop - len(v))])
+        out[f0:f1] = 10 * np.log10((v.reshape(f1 - f0, hop) ** 2).mean(axis=1) + 1e-12)
+    return out
+
+
 def duck_curve(voice: np.ndarray, depth_db: float = 12.0, hold: float = 0.45, attack: float = 0.12,
                release: float = 0.6, look: float = 0.15, floor_db: float = 35.0) -> np.ndarray:
-    """Per-sample gain (<= 1) that dips under speech. Speech is any 10 ms frame within `floor_db` of the
+    """Per-sample gain (<= 1, float32) that dips under speech. Speech is any 10 ms frame within `floor_db` of the
     loudest. The music starts going down `look` (150 ms) before speech starts and reaches full depth
     `attack` (120 ms) later, so it is fully down before the first syllable; it stays down until `hold`
     (0.45 s) after speech ends, so it does not pump between words, then comes back over `release`
     (600 ms). Ramps are linear in dB."""
-    v = voice.mean(axis=1) if voice.ndim > 1 else voice
     step = 0.01
     hop = int(SR * step)
-    nfr = len(v) // hop + 1
-    pad = np.zeros(nfr * hop)
-    pad[:len(v)] = v
-    db = 10 * np.log10((pad.reshape(nfr, hop) ** 2).mean(axis=1) + 1e-12)
+    n = len(voice)
+    db = _frame_db(voice, hop)
+    nfr = len(db)
     if db.max() < -80:                       # no voice at all: nothing to duck under
-        return np.ones(len(v))
+        return np.ones(n, np.float32)
     speech = db > (db.max() - floor_db)
     # frame i is at full depth when speech falls anywhere in [i - hold, i + look - attack]: from
     # (start - look + attack) to (end + hold)
@@ -1674,26 +1787,37 @@ def duck_curve(voice: np.ndarray, depth_db: float = 12.0, hold: float = 0.45, at
         return out
     # the release runs forwards in time after each ducked stretch, the attack backwards before it
     g = np.minimum(slew(target, up), slew(target[::-1], down)[::-1])
-    tt = np.arange(len(v)) / SR
-    return 10 ** (np.interp(tt, np.arange(nfr) * step, g) / 20)
+    ft = np.arange(nfr) * step
+    out = np.empty(n, np.float32)
+    for i in range(0, n, BLOCK):
+        tt = np.arange(i, min(n, i + BLOCK)) / SR
+        out[i:i + BLOCK] = 10 ** (np.interp(tt, ft, g) / 20)
+    return out
 
 
 def voice_active(voice: np.ndarray, floor_db: float = 35.0) -> np.ndarray:
     """Per-sample mask of where someone is speaking (10 ms frames within `floor_db` of the loudest)."""
-    v = voice.mean(axis=1) if voice.ndim > 1 else voice
     hop = int(SR * 0.01)
-    nfr = len(v) // hop + 1
-    pad = np.zeros(nfr * hop)
-    pad[:len(v)] = v
-    db = 10 * np.log10((pad.reshape(nfr, hop) ** 2).mean(axis=1) + 1e-12)
+    db = _frame_db(voice, hop)
     act = db > (db.max() - floor_db)
-    return np.repeat(act, hop)[:len(v)]
+    return np.repeat(act, hop)[:len(voice)]
+
+
+def _duck_into(music, bed, acc, g, acc_g, k, block=BLOCK):
+    """music = k * (bed * g + acc * acc_g), block by block, into the preallocated `music`."""
+    for i in range(0, len(music), block):
+        s = slice(i, i + block)
+        m = music[s]
+        np.multiply(bed[s], g[s, None], out=m, casting="unsafe")
+        m += acc[s] * acc_g[s, None]
+        m *= k
 
 
 def mix_under_voice(bed: np.ndarray, acc: np.ndarray, voice: np.ndarray, settings: Settings,
                     voice_lufs: float | None = None) -> tuple[np.ndarray, np.ndarray, dict]:
     """Narrated mix: the voice as it is (build ships it at -16 LUFS), the music ducked under it (bed
-    `depth` dB, accents `accents` dB) and set `gap` LU under the voice where nobody speaks."""
+    `depth` dB, accents `accents` dB) and set `gap` LU under the voice where nobody speaks. Works on
+    float32 inputs without upcasting them; the loudness measurements stream over masked samples."""
     n = len(voice)
     bed, acc = _fit(bed, n), _fit(acc, n)
     if voice.ndim == 1:
@@ -1705,22 +1829,25 @@ def mix_under_voice(bed: np.ndarray, acc: np.ndarray, voice: np.ndarray, setting
     g = duck_curve(voice, depth)
     quiet = g > 0.95
     speech = voice_active(voice)
-    music0 = bed + acc
-    m_quiet = lufs(music0[quiet]) if quiet.sum() > SR else lufs(music0)
+    music = np.empty((n, 2), np.result_type(bed.dtype, acc.dtype, np.float32))
+    np.add(bed, acc, out=music)
+    m_quiet = lufs(music, quiet) if quiet.sum() > SR else lufs(music)
     k = 10 ** ((v_l - float(d.get("gap", 6.0)) - m_quiet) / 20)
     for _ in range(6):                           # duck deeper until the music sits `under` LU below speech
-        acc_g = g ** (acc_depth / depth)
-        music = k * (bed * g[:, None] + acc * acc_g[:, None])
+        acc_g = g ** np.float32(acc_depth / depth)
+        _duck_into(music, bed, acc, g, acc_g, k)
+        del acc_g
         if speech.sum() <= SR:
             break
-        excess = lufs(music[speech]) - (v_l - under)
+        excess = lufs(music, speech) - (v_l - under)
         if excess <= 0.3:
             break
         depth, acc_depth = depth + excess, acc_depth + excess * acc_depth / depth
         g = duck_curve(voice, depth)
-    mixed = limit(voice + music, -1.0)
-    rep = {"voice_lufs": round(v_l, 2), "music_in_gaps_lufs": round(lufs(music[quiet]), 2) if quiet.sum() > SR else None,
-           "music_under_speech_lufs": round(lufs(music[speech]), 2) if speech.sum() > SR else None,
+    mixed = np.add(voice, music, dtype=music.dtype)
+    mixed = limit(mixed, -1.0)
+    rep = {"voice_lufs": round(v_l, 2), "music_in_gaps_lufs": round(lufs(music, quiet), 2) if quiet.sum() > SR else None,
+           "music_under_speech_lufs": round(lufs(music, speech), 2) if speech.sum() > SR else None,
            "mix_lufs": round(lufs(mixed), 2), "mix_true_peak_dbtp": round(true_peak_db(mixed), 2)}
     return mixed, music, rep
 
@@ -1728,7 +1855,7 @@ def mix_under_voice(bed: np.ndarray, acc: np.ndarray, voice: np.ndarray, setting
 def _fit(x, n):
     if len(x) >= n:
         return x[:n]
-    return np.concatenate([x, np.zeros((n - len(x), x.shape[1]))])
+    return np.concatenate([x, np.zeros((n - len(x), x.shape[1]), x.dtype)])
 
 
 def planned_transients(score: Score) -> list[float]:
@@ -1867,9 +1994,8 @@ def write_outputs(out_dir: Path, score: Score, cues: list[Cue], ctx: dict, bed, 
     (out_dir / "cues.json").write_text(json.dumps([{k: v for k, v in c.__dict__.items() if v not in ([], {}, "")}
                                                    for c in cues], indent=1, default=float))
     write_midi(score, out_dir / "score.mid", bpm=(score.grid or {}).get("bpm", 120.0))
-    sf.write(out_dir / "bed.wav", bed.astype(np.float32), SR)
-    sf.write(out_dir / "accents.wav", acc.astype(np.float32), SR)
-    sf.write(out_dir / "music.wav", music.astype(np.float32), SR)
+    for name, x in (("bed", bed), ("accents", acc), ("music", music)):     # (no copy when already float32)
+        sf.write(out_dir / f"{name}.wav", np.asarray(x, np.float32), SR)
     (out_dir / "report.json").write_text(json.dumps(report, indent=1))
     return {"score": out_dir / "score.json", "music": out_dir / "music.wav", "bed": out_dir / "bed.wav",
             "accents": out_dir / "accents.wav", "report": out_dir / "report.json"}
