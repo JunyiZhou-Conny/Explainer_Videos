@@ -26,6 +26,7 @@ S01:
   - "我们有一个集成测试（integration test）正是这样做的，结果回来的还是同一个 MLTSS 问题。"
   - "输入 Medicaid 也好，输入静音也好：出来的问题一样，检查还是绿的。"
   - "这是 bug 吗？"
+  say: [null, "我们有一个集成测试正是这样做的，结果回来的还是同一个 MLTSS 问题。", null, null]
 
 - en: "No, it is a design decision. In mock mode the voice is a fake provider, a ventriloquist's dummy. It counts sixteen thousand bytes of sound, half a second of audio, and then reads its scripted line. It never listens. Roughly the first half second of the recording is all that arrives before the script takes over."
   zh:
@@ -46,6 +47,7 @@ S01:
   zh:
   - "木偶周围的一切都是真的：页面、麦克风代码、语音线路、bridge、工具调用，以及通过 HTTP 的查询。"
   - "看完这一集，你会知道我们 14 个检查（check）里每一个哪些是真的、哪些是替身，为什么里面完全没有 AWS，以及绿色能向助教承诺什么、不能承诺什么。"
+  say: [null, "看完这一集，你会知道我们 14 个检查里每一个哪些是真的、哪些是替身，为什么里面完全没有 AWS，以及绿色能向助教承诺什么、不能承诺什么。"]
 
 S02:
 - en: "This robot did not arrive in Milestone four from nothing. On October nineteenth, a tiny workflow file appeared, called tests dot yaml: thirty-six lines that ran seven services' unit tests on every push, offline. It already set fake AWS keys, the word testing, from day one."
@@ -53,10 +55,11 @@ S02:
   - "这个机器人并不是在 Milestone 4 凭空出现的。"
   - "10 月 19 日，出现了一个小小的 workflow 文件，叫 tests.yml：36 行，每次 push 都离线运行 7 个服务的单元测试（unit test）。"
   - "从第一天起，它就设置了假的 AWS 密钥，值就是 testing 这个词。"
+  say: [null, "10 月 19 日，出现了一个小小的 workflow 文件，叫 tests.yml：36 行，每次 push 都离线运行 7 个服务的单元测试。", null]
 
-- en: "The page's service joined the same day, making eight, and the reranker joined on November sixth, making nine by Milestone three."
+- en: "The web service, which serves the page, joined the same day, making eight, and the reranker joined on November sixth, making nine by Milestone three."
   zh:
-  - "页面所在的服务同一天加入，变成 8 个；reranker 在 11 月 6 日加入，到 Milestone 3 时一共 9 个。"
+  - "提供页面的 web 服务同一天加入，变成 8 个；reranker 在 11 月 6 日加入，到 Milestone 3 时一共 9 个。"
 
 - en: "Milestone four rebuilt it in one week. Lint rules arrived on November twenty-third, mock mode the same evening, and the first integration and browser test seeds came from Helen. On November twenty-sixth, the new file, ci dot yaml, replaced it, committed under your account, Conny: six jobs, fourteen checks, and a browser inside. The old file had one quirk worth remembering: it ran twice for every push to a pull request."
   zh:
@@ -83,6 +86,7 @@ S03:
   - "它从空白开始，检出我们的代码。"
   - "它恢复一份以 lock 文件为键保存的下载缓存（cache），并严格按 lock 文件安装，不多也不少。"
   - "然后它运行测试。"
+  say: [null, null, "它恢复一份以 lock 文件为键保存的下载缓存，并严格按 lock 文件安装，不多也不少。", null]
 
 - en: "Its badge says contents, read. The token GitHub hands each run can read our code, but it cannot push, comment, or publish a release. And just is not installed on the runners, so each step names the just recipe it mirrors. Now notice the push that starts nothing: a push to a feature branch with no pull request."
   zh:
@@ -104,10 +108,11 @@ S04:
   - "第一条，车道。"
   - "往 pull request 推送新提交，会取消这个 pull request 之前那次还在跑的运行：已经被替换的代码，没必要把测试跑完。"
 
-- en: "But every push to milestone four gets a lane of its own, so a merge's run is never cancelled, and the commit we submit always has a result. With one lane per branch, three quick merges could leave the middle one cancelled, with no result at all."
+- en: "But every push to milestone four gets a lane of its own, so a merge's run is never cancelled, and the commit we submit always has a result. With one lane per branch, a lane allows one run in progress and one waiting, and a newer waiting run replaces the older one. So three quick merges could leave the middle one cancelled, with no result at all."
   zh:
   - "但每次推到 milestone4 都有自己的一条车道，所以合并后的运行永远不会被取消，我们提交的那个 commit 一定有结果。"
-  - "如果每个分支只有一条车道，三次快速合并可能让中间那次被取消，什么结果都没有。"
+  - "如果每个分支只有一条车道，一条车道只允许一个运行中、一个排队中，较新的排队运行会顶替较早的那个。"
+  - "所以三次快速合并可能让中间那次被取消，什么结果都没有。"
 
 - en: "Second, what survives. When a job ends, its machine is destroyed. Only two things outlive it: the cache, which makes the next run faster, and the artifacts, the reports it leaves behind, kept for seven days."
   zh:
@@ -128,12 +133,14 @@ S05:
   - "unit job 是一份定义，被 matrix 复制了 9 份，每个服务一份。"
   - "每一份都有自己的检查名，所以一个叫 unit (voice) 的红色检查，会告诉你该去哪里找问题。"
   - "fail-fast 是关着的，所以一份变红，不会取消另外 8 份。"
+  say: [null, null, "每一份都有自己的检查名，所以一个叫 unit voice 的红色检查，会告诉你该去哪里找问题。", null]
 
 - en: "Coverage waits for all nine unit copies. Integration runs alongside them. Build makes all eight images, and only if they all build does the system job start the app and open a browser."
   zh:
   - "coverage 等全部 9 份 unit 跑完。"
   - "integration 和它们并排运行。"
   - "build 构建全部 8 个镜像（image），只有都构建成功，system job 才会启动应用、打开浏览器。"
+  say: [null, null, "build 构建全部 8 个镜像，只有都构建成功，system job 才会启动应用、打开浏览器。"]
 
 - en: "Read the clock. The first run took three minutes and twenty seconds, and almost all of it is one chain: lint, build, system. That is one hundred ninety-two seconds; the other eight or so are machines starting up between jobs. The unit tests, all nine copies, are a side street."
   zh:
@@ -147,6 +154,7 @@ S05:
   - "每个 job 还有一个超时（timeout）。"
   - "GitHub 默认会让卡住的 job 跑 6 个小时；我们的会在 5、10 或 20 分钟时停下，因为一个卡死的 job 就可能烧掉整个月的免费分钟数。"
   - "一次正常运行大约计费 16 分钟，所以免费计划的 2,000 分钟大约够跑 125 次。"
+  say: ["每个 job 还有一个超时。", null, null]
 
 - en: "Count the checks: one lint, nine unit, one coverage, one integration, one build, one system. Fourteen checks are fourteen rented machines, and none of them can see another's disk."
   zh:
@@ -159,6 +167,7 @@ S05:
   - "为什么 system job 要等 build，而 integration 不用？"
   - "integration 在一个进程里跑 Python，没有容器（container）。"
   - "system job 要启动 Docker 那一整套，如果有镜像构建失败，那就毫无意义。"
+  say: [null, null, "integration 在一个进程里跑 Python，没有容器。", null]
 
 S06:
 - en: "First job, lint. Lint is a spell-checker for code. It reads without running anything, and flags things that are almost always bugs: an import you never use, a name that does not exist, two statements crammed onto one line."
@@ -178,6 +187,7 @@ S06:
   - "lint 不是格式化工具（formatter），格式化工具会重写空格和引号。"
   - "我们把格式化关到 Milestone 5，因为它会改写 198 个文件中的 159 个，并和每一个开着的分支冲突。"
   - "它也不是类型检查器（type checker）：CI 里没有任何东西检查我们的类型注解。"
+  say: ["lint 不是格式化工具，格式化工具会重写空格和引号。", null, "它也不是类型检查器：CI 里没有任何东西检查我们的类型注解。"]
 
 - en: "The clean-up landed as one mechanical commit. A file called git blame ignore revs tells blame to skip that commit, so the real author of each line still shows."
   zh:
@@ -233,6 +243,7 @@ S08:
   - "要测试一个零件，就要把它的邻居换成替身，也就是测试替身（test double）。"
   - "我们的规则写在测试文档里：假装 AWS，其余全部真跑。"
   - "理由有三个：CI 没有凭证，每次真实调用都要花钱，而且 AWS 的回答会变。"
+  say: ["要测试一个零件，就要把它的邻居换成替身，也就是测试替身。", null, null]
 
 - en: "A fake is a working toy. The moto library gives us an in-memory S3 that really stores what you put in it, and really lists it back."
   zh:
@@ -250,6 +261,7 @@ S08:
   - "swap 只为一个测试替换一个函数。"
   - "pytest 的 monkeypatch 拔出语音 agent 的查询辅助函数（它在 web 里运行的 voice 库中），插进一个只返回一段文字的函数。"
   - "测试结束时，原来的函数会弹回原位。"
+  say: [null, "pytest 的 monkeypatch 拔出语音 agent 的查询辅助函数，它在 web 里运行的 voice 库中，插进一个只返回一段文字的函数。", null]
 
 - en: "And the AWS keys in CI are placeholders, the word testing, so a call that escapes a fake is refused by AWS instead of quietly using someone's real keys. Your turn. The kb-sync service creates a data source with chunking strategy none. Why would moto alone never catch a typo in that parameter?"
   zh:
@@ -269,6 +281,7 @@ S09:
   zh:
   - "覆盖率（coverage）是单元测试运行时，我们的代码行里被执行到的比例。"
   - "每个服务都必须保持在 50% 以上，否则它的 unit 检查就会变红。"
+  say: ["覆盖率是单元测试运行时，我们的代码行里被执行到的比例。", null]
 
 - en: "The kb-sync service was the only one under the bar, at about forty-one percent on milestone three. Queuing every AWS call with Stubber took it to one hundred percent."
   zh:
@@ -324,6 +337,7 @@ S10:
   - "uvicorn 是让 FastAPI 应用在端口上应答的程序。"
   - "空闲端口（free port）是一扇没有别人在用的编号门。"
   - "后台线程是同一个程序里的第二个工人，daemon 的意思是测试停下时它也停下。"
+  say: [null, null, "空闲端口是一扇没有别人在用的编号门。", null]
 
 - en: "Nothing from your shell leaks in: no AWS profile, no key, no reranker. Real HTTP, real JSON, real validation, real key check. Only Bedrock is a stand-in, called FakeBedrock, and it keeps a diary of every search it was asked for."
   zh:
@@ -348,6 +362,7 @@ S11:
   - "这一场需要两个事实。"
   - "retrieve 把密钥放在一个环境变量里，语音 agent 从另一个环境变量读取它，放在一个叫 x-api-key 的请求头（header）里发送。"
   - "变量名不同是有意的；请求头的名字和值，才是双方的约定。"
+  say: [null, "retrieve 把密钥放在一个环境变量里，语音 agent 从另一个环境变量读取它，放在一个叫 x-api-key 的请求头里发送。", null]
 
 - en: "This test runs both ends for real. First, the server has the key, but the client does not. The request bounces with a four oh one, and Bedrock's diary stays empty, so the refusal happened before we paid for a single search."
   zh:
@@ -364,17 +379,20 @@ S11:
   - "现在看约定本身。"
   - "每一端的单元测试，都是拿这一端和它自己的那份副本比对：服务器的测试说，我要这个请求头；客户端的测试说，我发送那个请求头。"
 
-- en: "We tried it. Rename the header in the client, update the client's own unit test to match, and both unit suites stay green. Only the integration tests go red: one sees retrieve's four oh one, and its typed path twin sees the bridge's five oh two, with the four oh one behind it."
+- en: "We tried it. Rename the header in the client, update the client's own unit test to match, and both unit suites stay green. Only the integration tests go red: one sees retrieve's four oh one, and its typed path twin, which sends a typed question through the bridge, sees a five oh two. That is the bridge saying the service behind it failed, and the four oh one is hiding behind it."
   zh:
   - "我们试过。"
   - "在客户端里改掉请求头的名字，同时把客户端自己的单元测试改成一致，两边的单元测试都还是绿的。"
-  - "只有集成测试变红：一个看到 retrieve 的 401，它在打字路径上的孪生测试看到 bridge 的 502，背后是那个 401。"
+  - "只有集成测试变红：一个看到 retrieve 的 401，它在打字路径（typed path）上的孪生测试经由 bridge 发送一个打字提问，看到的是 502。"
+  - "那是 bridge 在说它背后的服务失败了，而那个 401 就藏在背后。"
+  say: [null, null, "只有集成测试变红：一个看到 retrieve 的 401，它在打字路径上的孪生测试经由 bridge 发送一个打字提问，看到的是 502。", null]
 
 - en: "And the diary counts searches. Naming a program like MLTSS adds a second, curated search, so one spoken MLTSS question costs two Bedrock searches, while a question that names no program costs one. A hidden cost became a number that a test checks."
   zh:
   - "而且日记会数检索次数。"
   - "提到 MLTSS 这样的项目，会多出第二次精选（curated）检索，所以一个说出来的 MLTSS 问题要花两次 Bedrock 检索，而不提任何项目的问题只花一次。"
   - "一项隐藏的成本，变成了测试检查的一个数字。"
+  say: [null, "提到 MLTSS 这样的项目，会多出第二次精选检索，所以一个说出来的 MLTSS 问题要花两次 Bedrock 检索，而不提任何项目的问题只花一次。", null]
 
 - en: "Your turn. Both unit suites pass, yet retrieve answers every voice lookup with a four oh one. Which test catches it, and why can't the unit tests?"
   zh:
@@ -409,6 +427,7 @@ S12:
   - "没有登录镜像仓库（registry），没有 push，整个文件里也没有任何 secret。"
   - "镜像随着 runner 一起消失。"
   - "这就是 CI 和 CD 的分界线，我们稍后再回来讲。"
+  say: [null, "没有登录镜像仓库，没有 push，整个文件里也没有任何 secret。", null, null]
 
 - en: "The system job then starts its own copy of the app with plain docker compose, exactly as you would with just demo. As far as we can tell, it rebuilds those two images without the build job's cache."
   zh:
@@ -475,6 +494,7 @@ S14:
   zh:
   - "然后，Playwright（一个用代码驱动真实浏览器的库）打开 Chromium，把我们的录音插进它的麦克风。"
   - "它像你一样在页面上操作：开始通话，看到已连接，看着查询完成，读对话记录，打开来源，然后结束通话。"
+  say: ["然后，Playwright，一个用代码驱动真实浏览器的库，打开 Chromium，把我们的录音插进它的麦克风。", null]
 
 - en: "It finds every element by its data test I D, a name tag agreed with the frontend for tests, and never by a style class, so a redesign cannot break the tests. The voice line is a WebSocket: the phone line the page holds open to the bridge for the whole call."
   zh:
@@ -514,6 +534,7 @@ S15:
   - "最后，是让绿色保持诚实的守卫。"
   - "在本地，如果没有应用在运行，这 11 个测试会跳过（skip），并提示你先启动 just demo。"
   - "在 CI 里，同样的情况会失败。"
+  say: [null, "在本地，如果没有应用在运行，这 11 个测试会跳过，并提示你先启动 just demo。", null]
 
 - en: "And pytest itself helps. Ask it for integration tests where there are none, and it exits with code five, which CI reads as red. Your turn: locally, the system tests skip without a mock app, but in CI they fail. Why?"
   zh:
@@ -550,6 +571,7 @@ S17:
   zh:
   - "那么，14 个绿色检查证明了什么？"
   - "证明我们的代码路径能拼在一起：页面、bridge、WebSocket、工具调用、API 的契约（contract）和它的密钥，以及 compose 文件里的每个镜像都能构建。"
+  say: [null, "证明我们的代码路径能拼在一起：页面、bridge、WebSocket、工具调用、API 的契约和它的密钥，以及 compose 文件里的每个镜像都能构建。"]
 
 - en: "What they cannot prove is everything behind the two stand-ins. That Nova understands a real voice and really calls the tool. That Bedrock ranks the right passage first on the real index. That the real key and the real permissions work. And CI never builds the image we actually deployed, with the model inside."
   zh:
@@ -563,10 +585,10 @@ S17:
   zh:
   - "这些是由人来检查的：50 个案例的验证运行、检索评估、live 测试、一次必须调用工具的真实 Nova 冒烟测试，以及真实通话的截图。"
 
-- en: "And CI has no AWS keys on purpose. A secret in CI is readable by any pull request's code. Our logins are personal eight-hour sessions, and a robot identity would need an IAM change we are not allowed to make. And a test that costs money, and fails whenever AWS is slow, is a bad gate."
+- en: "And CI has no AWS keys on purpose. A secret in CI is readable by the code in every branch's pull request, and by every action it uses. Our logins are personal eight-hour sessions, and a robot identity would need an IAM change we are not allowed to make. And a test that costs money, and fails whenever AWS is slow, is a bad gate."
   zh:
   - "CI 没有 AWS 密钥，是有意为之。"
-  - "放在 CI 里的 secret，任何 pull request 的代码都读得到。"
+  - "放在 CI 里的 secret，任何分支的 pull request 里的代码都读得到，它用到的每个 action 也读得到。"
   - "我们的登录是个人的、8 小时有效的会话，而给机器人一个身份需要改 IAM，这是我们不被允许做的。"
   - "再说，一个要花钱、AWS 一慢就失败的测试，是个糟糕的门禁。"
 
@@ -601,6 +623,7 @@ S18:
   - "还有一件事是未知的：GitHub 是否真的会阻止一次红色的合并。"
   - "团队请 Nadir 设置必需检查（required check），而且 build 必须在列表上，因为被跳过的必需检查会算作通过。"
   - "仓库里没有任何记录表明这件事已经做了，一次只读的调用就能确认。"
+  say: [null, "团队请 Nadir 设置必需检查，而且 build 必须在列表上，因为被跳过的必需检查会算作通过。", null]
 
 - en: "Quick check. Your list said CI and CD. Which half do we have? CI. The build job builds and never pushes, and nothing deploys on merge."
   zh:

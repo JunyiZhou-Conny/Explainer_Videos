@@ -71,6 +71,7 @@ allowed_spoken_latin:
 - URL
 - Unavailable
 - WebSocket
+- action
 - agent
 - and
 - args

@@ -100,7 +100,7 @@ SAY: This robot did not arrive in Milestone four from nothing. On October ninete
 
 SHOW: Matrix cards grow on the file: 7 → 8 (web, chip 10-19) → 9 (reranker, chip 11-06). Counter: "tests.yml: 2 jobs,
 10 checks by M3 (9 services + compose)".
-SAY: The page's service joined the same day, making eight, and the reranker joined on November sixth, making nine by Milestone three.
+SAY: The web service, which serves the page, joined the same day, making eight, and the reranker joined on November sixth, making nine by Milestone three.
 
 SHOW: Date chips on 11-23 in their lanes: "ruff" (Marco's lane), "mock mode", "test seeds" (Helen's lane). On 11-26
 in Junyi's lane `ci.yml` (261 lines, stamped M4) replaces `tests.yml` with a short dissolve; six job names fan out:
@@ -149,7 +149,7 @@ SAY: Two small rules make the runs trustworthy. First, lanes. A new push to a pu
 SHOW: Lane 2 "`milestone4` pushes · group `ci-<run id>`": three merges in five minutes, three runs, each in its own box,
 all run to green. Inset (TEAM NOTES `:591`): the rejected "one group per branch": the middle run ends "cancelled",
 RED caption "the submitted commit has no result".
-SAY: But every push to milestone four gets a lane of its own, so a merge's run is never cancelled, and the commit we submit always has a result. With one lane per branch, three quick merges could leave the middle one cancelled, with no result at all.
+SAY: But every push to milestone four gets a lane of its own, so a merge's run is never cancelled, and the commit we submit always has a result. With one lane per branch, a lane allows one run in progress and one waiting, and a newer waiting run replaces the older one. So three quick merges could leave the middle one cancelled, with no result at all.
 
 SHOW: Clear. Back to `RunnerLife`, the end: a Markdown "summary" card floats up to a run page (`illustration`); a
 GREEN `coverage.xml` box rises into the storage strip with a `retention-days: 7` tag; then the runner dissolves into
@@ -391,7 +391,7 @@ SHOW: MEASURED split-screen, the drift experiment: only layer 2 breaks — the c
 `x-retrieve-key`, the server's end still reads `x-api-key`. Left: `retrieval.py:33` and `test_retrieve_client.py:25`
 both edited (diff highlights). Right: three terminals — `4 passed` (voice client), `5 passed` (retrieve auth), `2
 failed, 8 passed` (integration: `…_is_sent_and_enforced` with 401; the typed-path twin with the bridge's 502).
-SAY: We tried it. Rename the header in the client, update the client's own unit test to match, and both unit suites stay green. Only the integration tests go red: one sees retrieve's four oh one, and its typed path twin sees the bridge's five oh two, with the four oh one behind it.
+SAY: We tried it. Rename the header in the client, update the client's own unit test to match, and both unit suites stay green. Only the integration tests go red: one sees retrieve's four oh one, and its typed path twin, which sends a typed question through the bridge, sees a five oh two. That is the bridge saying the service behind it failed, and the four oh one is hiding behind it.
 
 SHOW: The bridge test (`test_bridge_to_retrieve.py:68-93`): the fake provider's call through the bridge; two lines land
 on the clipboard, both the MLTSS question — `assert bedrock.calls == [fake.SCRIPTED_QUESTION] * 2` (`:91`), comment
@@ -585,10 +585,10 @@ manual check in Chrome and Edge.
 SAY: Those were checked by people: the fifty-case validation run, the retrieval evaluation, the live test, a smoke run with real Nova that must call the tool, and screenshots from a real call.
 
 SHOW: The "why no AWS keys in CI" triptych (TEAM NOTES `4-ci-github-actions.md:619-625`): (1) a key on a runner →
-readable by any PR's code and every action; (2) a person with an 8-hour SSO badge vs a robot with an empty hat peg,
+readable by every branch's PR code and every action; (2) a person with an 8-hour SSO badge vs a robot with an empty hat peg,
 RED tag "IAM user or OIDC role = IAM change — not ours (`AGENTS.md:44`, rule 4)"; (3) a GOLD meter on every push and
 a RED chip "red when Bedrock is slow". GREY course tag "AC215 L23, 21:53".
-SAY: And CI has no AWS keys on purpose. A secret in CI is readable by any pull request's code. Our logins are personal eight-hour sessions, and a robot identity would need an IAM change we are not allowed to make. And a test that costs money, and fails whenever AWS is slow, is a bad gate.
+SAY: And CI has no AWS keys on purpose. A secret in CI is readable by the code in every branch's pull request, and by every action it uses. Our logins are personal eight-hour sessions, and a robot identity would need an IAM change we are not allowed to make. And a test that costs money, and fails whenever AWS is slow, is a bad gate.
 
 SHOW: The hook's two bubbles return: the WHITE Medicaid bubble gets an arrow to "validation run / real screenshots",
 none to any check. Then the ponder card.

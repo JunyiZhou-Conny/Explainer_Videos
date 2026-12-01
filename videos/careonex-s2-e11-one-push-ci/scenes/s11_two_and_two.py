@@ -186,8 +186,8 @@ class TwoAndTwo(VoiceScene):
         # 4 ---------------------------------------------------------------- each side, its own copy
         with self.voiceover(SAY[3]) as vo:
             self.play(FadeOut(VGroup(fb, plug, diary, b200, got, e9, tst, cl4)), run_time=0.5)
-            sv_card = unit_card("I want x-api-key", "test_auth.py").move_to([SV_X, -1.45, 0])
-            cl_card = unit_card("I send x-api-key", "test_retrieve_client.py").move_to([CL_X - 0.1, -1.45, 0])
+            sv_card = unit_card("I want x-api-key", "test_auth.py").move_to([SV_X + 0.25, -1.45, 0])
+            cl_card = unit_card("I send x-api-key", "test_retrieve_client.py").move_to([CL_X + 0.1, -1.45, 0])
             vo.wait_until("the server's tests")
             self.play(FadeIn(sv_card, shift=UP * 0.2), Indicate(h_sv, color=NET_C), run_time=0.7)
             vo.wait_until("and the client's tests")

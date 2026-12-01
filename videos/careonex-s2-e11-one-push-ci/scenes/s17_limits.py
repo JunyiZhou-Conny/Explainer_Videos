@@ -211,7 +211,7 @@ class GreenLimits(VoiceScene):
             key = key_glyph().move_to(rb.frame.get_center() + DOWN * 0.05)
             klab = mono("AWS_SECRET", 20, QUERY_C).next_to(key, DOWN, buff=0.12)
             self.play(FadeIn(rb), FadeIn(key), FadeIn(klab), run_time=0.5)
-            readers = VGroup(sans("any PR's code", 20, S.WHITE), sans("every action", 20, S.WHITE),
+            readers = VGroup(sans("every branch's PR code", 20, S.WHITE), sans("every action", 20, S.WHITE),
                              sans("every test", 20, S.WHITE)).arrange(DOWN, buff=0.25).move_to([-4.4, -0.8, 0])
             hooks = VGroup(*[Arrow(r.get_top(), klab.get_bottom(), buff=0.1, color=BAD_C, stroke_width=2.5,
                                    max_tip_length_to_length_ratio=0.12) for r in readers[:1]])

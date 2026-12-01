@@ -243,8 +243,8 @@ class UnitLayer(VoiceScene):
 
             results = VGroup()
             cases = [("With no key configured", 0, "unset", "None / anything", "open", S.WHITE),
-                     ("the right key passes", 1, "KEY", "KEY", "passes", S.WHITE),
-                     ("a missing or wrong", 3, "KEY", "None / wrong-key", "401 unauthorized", BAD_C)]
+                     ("the right key passes", 1, "right-key", "right-key", "passes", S.WHITE),
+                     ("a missing or wrong", 3, "right-key", "None / wrong-key", "401 unauthorized", BAD_C)]
             env = None
             for anchor, row, envv, sent, outcome, col in cases:
                 vo.wait_until(anchor)
