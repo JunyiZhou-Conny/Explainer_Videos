@@ -1,0 +1,19 @@
+00:00 The microphone that hears one thing
+01:47 From tests.yml to ci.yml
+02:43 A robot with a clean room
+04:10 Lanes, and what survives a runner
+04:52 The job graph
+06:40 Spell-checkers for code
+08:10 Unit tests, the bottom of the pyramid
+09:13 Test doubles: fake, stub, swap
+11:01 Coverage, and what it cannot say
+12:19 Integration: real pieces, fake cloud
+13:50 Two names, one key; one question, two searches
+15:46 Eight images, no shelf
+16:53 Mock mode, the dress rehearsal again
+18:23 A robot hand on the mouse I
+19:28 A robot hand on the mouse II
+20:56 Reading a red run
+21:34 What green cannot prove
+23:14 Where CD would go
+24:17 Recap and test yourself
