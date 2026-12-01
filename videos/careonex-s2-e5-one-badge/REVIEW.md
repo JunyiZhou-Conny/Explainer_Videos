@@ -3,6 +3,8 @@
 **Review waiver:** Conny's review is optional by default since 2026-10-22. This episode was produced, assembled
 and checked overnight (2026-12-01) without asking. Every decision below was taken by the production agents.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (measured with ffprobe)
 
 | File (in `output/`) | Duration | Streams |
