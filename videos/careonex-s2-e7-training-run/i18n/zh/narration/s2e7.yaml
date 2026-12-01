@@ -1,0 +1,717 @@
+# Chinese subtitles for CareOneX S2 E7 (no narrator: these lines are only shown, never spoken),
+# sentence-aligned to script.md. Policy: ../glossary.yaml (code names, AWS products and the team's working
+# terms stay in English, first use glossed, e.g. 重排器（reranker）; numbers as digits).
+
+S01:
+- en: On November twelfth, just after midnight U T C, our team rented one GPU on AWS. The bill came back as three hundred and nineteen seconds. At about seventy-four cents an hour, that is roughly six and
+    a half cents.
+  zh:
+  - 11 月 12 日，UTC 时间刚过午夜，我们团队在 AWS 上租了一块 GPU。
+  - 账单回来：319 秒。
+  - 按每小时约 0.74 美元算，大约是 6.5 美分。
+- en: Here is what those minutes looked like. First, three and a half minutes of waiting for a free machine, which as far as we can tell costs nothing. Then almost four minutes of starting the machine and
+    downloading. Then about a minute and a half of training, and a few seconds of uploading.
+  zh:
+  - 这几分钟是这样度过的。
+  - 先是 3 分半钟，等一台空闲的机器，据我们判断这段不收费。
+  - 然后将近 4 分钟，用来启动机器和下载。
+  - 接着大约 1 分半钟的训练，最后几秒钟上传。
+- en: And inside that minute and a half, the part where the model actually learned, three passes over the training data, took forty-four seconds. We paid for three hundred and nineteen seconds of a GPU,
+    and the model learned for forty-four of them. So what were we paying for?
+  zh:
+  - 而在这 1 分半钟里，模型真正在学习的部分，也就是把训练数据过三遍，只用了 44 秒。
+  - 我们为一块 GPU 付了 319 秒的钱，模型只学了其中 44 秒。
+  - 那我们到底在为什么付钱？
+- en: To answer that, we will follow this one training run all the way. From a table of labelled pairs to a single request, a rented GPU, a cabinet of drawers, and a model in S3. Then a pipeline whose gate
+    once said no. And finally a Docker layer that answers a live lookup within one second, on its way to the voice model.
+  zh:
+  - 为了回答这个问题，我们会把这一次训练运行（training run）从头跟到尾。
+  - 从一张带标签的问答对表格，到一个请求、一块租来的 GPU、一柜子抽屉，再到 S3 里的一个模型。
+  - 然后是一条 pipeline，它的关卡曾经说过“不”。
+  - 最后是一个 Docker 层（layer），它在一秒之内回答一次实时检索，再交给语音模型。
+  say:
+  - "为了回答这个问题，我们会把这一次训练运行从头跟到尾。"
+  - null
+  - null
+  - "最后是一个 Docker 层，它在一秒之内回答一次实时检索，再交给语音模型。"
+S02:
+- en: Start with why we trained anything at all. When a caller asks a question, retrieve asks Bedrock for ten candidate passages and hands the voice model the best five. Episode four showed that funnel.
+  zh:
+  - 先说说我们为什么要训练任何东西。
+  - 来电者提问时，retrieve 向 Bedrock 要 10 个候选段落，把最好的 5 个交给语音模型。
+  - 第 4 集讲过这个漏斗。
+- en: Caroline wrote thirty caller questions by hand, and the team checked where each answer landed. In twenty-seven of thirty, the answer was somewhere in the five passages the voice model receives. Rank
+    one looks bad, only five of thirty, but rank one is held by our reviewed summary on purpose. The fair question is whether the answer came first among the source passages. That happened in only fifteen
+    of thirty. Retrieval mostly finds the answer. Ranking is the gap.
+  zh:
+  - Caroline 手写了 30 个来电问题，团队逐一检查答案落在哪里。
+  - 30 个里有 27 个，答案就在语音模型收到的那 5 段里。
+  - 排第 1 的只有 30 个里的 5 个，看起来很糟，但第 1 名本来就被我们审核过的摘要占着，这是有意为之。
+  - 公平的问题是：在来源段落里，答案是不是排第一。
+  - 这只在 30 个里的 15 个成立。
+  - 检索大多能找到答案。
+  - 差距在排序。
+- en: 'Order matters, because the voice model reads the first passage first. A reranker is a second reader: it re-reads Bedrock''s ten candidates and puts them in a better order. In season one, the ordering
+    dial had not a single graded passage. Now Marco had labelled thousands of pairs. So we chose a small model we could train on our own labels and run inside our own service. It was also the course''s
+    ask for Milestone three: one serverless training run, tracked and repeatable.'
+  zh:
+  - 顺序很重要，因为语音模型先读第一段。
+  - 重排器（reranker）是第二位读者：它重新读 Bedrock 的 10 个候选，把它们排成更好的顺序。
+  - 在第一季，“排序”这个旋钮连一段打过分的段落都没有。
+  - 现在 Marco 已经标注了几千个问答对。
+  - 所以我们选了一个小模型，能用我们自己的标签训练，也能在我们自己的服务里运行。
+  - 这也正是课程对 Milestone 3 的要求：一次 serverless 训练运行，可追踪、可重复。
+  say:
+  - null
+  - "重排器是第二位读者：它重新读 Bedrock 的 10 个候选，把它们排成更好的顺序。"
+  - null
+  - null
+  - null
+  - null
+- en: Quick check. Can a reranker rescue an answer Bedrock never returned? No. It only re-orders the ten candidates, so a true miss stays a miss.
+  zh:
+  - 快速检查。
+  - 重排器能救回 Bedrock 根本没返回的答案吗？
+  - 不能。
+  - 它只会重新排列那 10 个候选，所以真正漏掉的仍然是漏掉。
+S03:
+- en: Why a second reader? Bedrock's index already reads every passage, but it reads them separately. Titan turns the question and each passage into a fingerprint, a vector, one at a time, and then compares
+    them by angle. That is fast, because the passages were fingerprinted in advance. But the question and the passage never meet.
+  zh:
+  - 为什么需要第二位读者？
+  - Bedrock 的索引已经读过每一段，但它是分开读的。
+  - Titan 把问题和每一段分别变成一个指纹，也就是向量（vector），一次一个，然后按夹角比较。
+  - 这很快，因为段落的指纹是事先算好的。
+  - 但问题和段落从来没有见过面。
+  say:
+  - null
+  - null
+  - "Titan 把问题和每一段分别变成一个指纹，也就是向量，一次一个，然后按夹角比较。"
+  - null
+  - null
+- en: 'A cross-encoder reads them together. The question and one passage are glued into a single input and pass through six layers, and in every layer, words of the question look at words of the passage.
+    Out comes one number: how well this passage answers this question. It is like interviewing two people in the same room, instead of comparing their CVs.'
+  zh:
+  - cross-encoder（交叉编码器）把它们放在一起读。
+  - 问题和一个段落被拼成一个输入，穿过 6 层，每一层里，问题的词都会去看段落的词。
+  - 最后出来一个数字：这一段回答这个问题回答得有多好。
+  - 就像把两个人请到同一个房间面谈，而不是比较他们的简历。
+  say:
+  - "cross-encoder 把它们放在一起读。"
+  - null
+  - null
+  - null
+- en: That is slower, one full pass through the model for every pair, so it only reads the shortlist of ten. And we did not start from scratch. We took a small public model, about twenty-three million parameters,
+    already trained on a million Bing search questions, and taught it our documents. That is the course's weights dial, turned on a very small model.
+  zh:
+  - 这更慢，每个问答对都要完整地过一遍模型，所以它只读 10 个候选的短名单。
+  - 而且我们不是从零开始。
+  - 我们拿了一个小的公开模型，大约 2300 万个参数，已经在一百万个 Bing 搜索问题上训练过，再教它我们的文档。
+  - 这就是课程里的“权重旋钮”，拧在一个很小的模型上。
+- en: 'Before training anything, the team tried the cheap idea: re-score the ten candidates with Titan embeddings. On the thirty caller questions, nothing moved. The same answers in the top five, the same
+    five at rank one, and two seconds slower. Why?'
+  zh:
+  - 训练之前，团队先试了便宜的办法：用 Titan embedding 给 10 个候选重新打分。
+  - 在那 30 个来电问题上，什么都没变。
+  - 前 5 里的答案一样，排第 1 的还是那 5 个，只是慢了两秒。
+  - 为什么？
+- en: Because the index already reads with Titan. Asking the same reader again gives the same order. A reranker has to read differently from the index, or it just agrees with it.
+  zh:
+  - 因为索引本来就是用 Titan 读的。
+  - 让同一位读者再读一遍，得到的是同样的顺序。
+  - 重排器必须用和索引不同的方式读，否则它只会附和索引。
+S04:
+- en: 'To teach the model, we need labels, and Marco built the dataset. Nova Pro wrote questions from our documents, and for each question Bedrock returned ten candidates. Take this one: what is the phone
+    number for Sussex County Division of Social Services? The first candidate looks perfect, the right county and a phone number. But it is the Division of Senior Services, a different office, and Nova
+    Pro, acting as judge, marks it wrong. The second candidate is the passage the question was written from, and it is right.'
+  zh:
+  - 要教模型，就需要标签，数据集是 Marco 做的。
+  - Nova Pro 根据我们的文档写问题，每个问题 Bedrock 返回 10 个候选。
+  - 拿这一个来说：Sussex County 社会服务处（Division of Social Services）的电话号码是多少？
+  - 第一个候选看起来完美：县对了，也有电话号码。
+  - 但它是老年服务处（Division of Senior Services），另一个办公室，充当评审的 Nova Pro 把它判为错误。
+  - 第二个候选正是这个问题出自的段落，它是对的。
+  say:
+  - null
+  - null
+  - "拿这一个来说：Sussex County 社会服务处的电话号码是多少？"
+  - null
+  - "但它是老年服务处，另一个办公室，充当评审的 Nova Pro 把它判为错误。"
+  - null
+- en: 'Each candidate becomes a row: this question, this passage, yes or no. The near miss is the most valuable row of all, because it teaches exactly the difference that matters. A row has twelve fields,
+    but only three reach the training: the question, the passage and the label. The rest are for checks and tracing.'
+  zh:
+  - 每个候选变成一行：这个问题、这个段落、是或否。
+  - 这种“差一点”的错例是最有价值的一行，因为它教的恰恰是最关键的那点区别。
+  - 一行有 12 个字段，但只有 3 个进入训练：问题、段落和标签。
+  - 其余的用于检查和追溯。
+- en: 'In all, there were three hundred and four questions: two hundred and sixty-six of them became two thousand six hundred
+    and eleven training pairs, and only eight hundred and eighty-nine of those pairs are right answers. So each right example
+    counts about twice, a positive weight of one point nine four. Otherwise the model could score well by saying no to everything.
+    Three hundred and seventy-one more pairs, from the other thirty-eight questions, are kept for validation. Your converter
+    turned Marco''s rows into the trainer''s twelve fields.'
+  zh:
+  - 总共有 304 个问题：其中 266 个变成了 2611 个训练问答对，而这些问答对里只有 889 个是正确答案。
+  - 所以每个正例的分量大约是两倍，positive weight 为 1.94。
+  - 否则模型对所有东西都说“不”也能得高分。
+  - 另外 371 个问答对，来自其余 38 个问题，留作验证集（validation）。
+  - 你写的转换器把 Marco 的数据行转成了训练器需要的 12 个字段。
+  say:
+  - null
+  - null
+  - null
+  - "另外 371 个问答对，来自其余 38 个问题，留作验证集。"
+  - null
+- en: 'Now the most important rule: never let the model see the exam before the exam. Marco split the three hundred and thirty-nine source passages first, before any question existed. The questions were
+    then written inside each bin, so a question about a training passage can never land in validation.'
+  zh:
+  - 现在是最重要的规则：考试之前，绝不能让模型看到考卷。
+  - Marco 在任何问题出现之前，先把 339 个来源段落分好了。
+  - 问题随后在各自的箱子里生成，所以关于训练段落的问题永远不会落进验证集。
+- en: The test set is different again. Marco's own test split is still empty, so the exam is two hundred and thirty-two questions written by people. Before they go to AWS, the label column is cut off, so
+    nothing inside the job can peek. The answers stay on the laptop, and test scores are computed there.
+  zh:
+  - 测试集又不一样。
+  - Marco 自己的测试划分还是空的，所以考试用的是 232 个人写的问题。
+  - 发往 AWS 之前，标签那一列被剪掉，任务里的任何东西都偷看不到。
+  - 答案留在笔记本上，测试分数也在那里计算。
+- en: Quick check. Why split the passages before writing any question? So no question about a training passage can end up in validation. Otherwise the model is graded on what it has already seen.
+  zh:
+  - 快速检查。
+  - 为什么要在写任何问题之前先划分段落？
+  - 这样关于训练段落的问题就不会出现在验证集里。
+  - 否则模型就是在它已经见过的内容上被打分。
+- en: 'One last thing before any score appears: how a score is made. N D C G at five rewards putting the useful passage high. With the right passage at rank two, it scores zero point six three. Move it
+    to rank one, and it scores a perfect one. Hit at one only asks whether the first passage was useful. Every score you will see is one of these, averaged over the thirty-eight validation questions.'
+  zh:
+  - 在任何分数出现之前，最后说一件事：分数是怎么算出来的。
+  - NDCG@5 奖励把有用的段落排在前面。
+  - 正确段落排第 2 时，得分是 0.63。
+  - 把它移到第 1，就得满分 1。
+  - Hit@1 只问第一段是否有用。
+  - 你接下来看到的每个分数都是这两种之一，在 38 个验证问题上取平均。
+S05:
+- en: 'Now the run itself, and first a map of the code. Three files run on your laptop: the launcher, which builds and sends the request, a helper that follows the job, and the pipeline, for later. Seven
+    small files travel to the rented GPU, and they are exactly the code that runs there. And one file runs inside retrieve, to serve the model.'
+  zh:
+  - 现在看运行本身，先看一张代码地图。
+  - 有三个文件在你的笔记本上运行：launcher（负责构建并发送请求）、一个跟踪任务的辅助工具，以及留到后面讲的 pipeline。
+  - 有七个小文件被送到租来的 GPU 上，它们恰好就是在那里运行的全部代码。
+  - 还有一个文件在 retrieve 里运行，负责提供模型服务。
+  say:
+  - null
+  - "有三个文件在你的笔记本上运行：launcher、一个跟踪任务的辅助工具，以及留到后面讲的 pipeline。"
+  - null
+  - null
+- en: Training on SageMaker is not a server we log into. It is one API call, create training job, and its body is a complete order. Here is the launcher building one, for a G four D N extra large.
+  zh:
+  - 在 SageMaker 上训练，并不是登录到一台服务器上。
+  - 它只是一次 API 调用，create training job，请求体就是一份完整的订单。
+  - 这是 launcher 正在为一台 G4dn xlarge 构建这样一份订单。
+- en: 'Read it like a kitchen order. Who: a job name, and a role, the hat the job will wear. Which kitchen: AWS''s own PyTorch image. Which recipe: our code, plus about two dozen settings. Which groceries:
+    three S3 folders, called channels, for training, validation and test. Which oven, and for how long at most: one T4 GPU, a thirty gigabyte counter, and a two-hour timer. Where to put the cake: a folder
+    in S3. And how we watch: fourteen patterns for reading progress out of the log, a few settings with no key among them, and four tags.'
+  zh:
+  - 把它当作一张厨房订单来读。
+  - 谁：一个任务名，以及一个角色（role），也就是任务要戴的那顶帽子。
+  - 哪个厨房：AWS 自己的 PyTorch 镜像。
+  - 哪份菜谱：我们的代码，加上大约两打设置。
+  - 哪些食材：三个 S3 文件夹，叫作 channel（通道），分别用于训练、验证和测试。
+  - 哪台烤箱、最多烤多久：一块 T4 GPU、30 GB 的台面，以及一个两小时的计时器。
+  - 蛋糕放哪里：S3 里的一个文件夹。
+  - 以及我们怎么观察：14 个从日志里读出进度的模式、几个不含任何密钥的设置，还有 4 个标签（tag）。
+  say:
+  - null
+  - "谁：一个任务名，以及一个角色，也就是任务要戴的那顶帽子。"
+  - null
+  - null
+  - "哪些食材：三个 S3 文件夹，叫作 channel，分别用于训练、验证和测试。"
+  - null
+  - null
+  - "以及我们怎么观察：14 个从日志里读出进度的模式、几个不含任何密钥的设置，还有 4 个标签。"
+- en: Notice the folder names. They carry a fingerprint of the data and the code, so the same inputs always land at the same address. And notice the last lines. The launcher prints the uploads and a worst-case
+    price, and then it stops. Nothing is uploaded, and no job is created.
+  zh:
+  - 注意这些文件夹的名字。
+  - 名字里带着数据和代码的指纹，所以同样的输入总会落到同一个地址。
+  - 再注意最后几行。
+  - launcher 打印出要上传的文件和最坏情况下的价格，然后就停下了。
+  - 什么都没上传，也没有创建任务。
+- en: Quick check. Why print the whole request and then stop? Because every value in it can be read later by anyone allowed to describe the job, and a typo should fail on your laptop, before anything is
+    uploaded or billed. Only dash dash confirm sends it.
+  zh:
+  - 快速检查。
+  - 为什么要把整个请求打印出来然后停下？
+  - 因为它的每个值，之后任何有权限 describe 这个任务的人都能读到；而且拼写错误应该在你的笔记本上就失败，在任何上传或计费之前。
+  - 只有 --confirm 才会真正发送。
+S06:
+- en: Look at the two sizes in that order. AWS's image is nine point nine gigabytes. Our code is twenty kilobytes, about half a million times smaller.
+  zh:
+  - 看看那份订单里的两个大小。
+  - AWS 的镜像是 9.9 GB。
+  - 我们的代码是 20 KB，小了大约 50 万倍。
+- en: 'We never wrote a Dockerfile for training. AWS''s deep learning container is a fully equipped kitchen, with CUDA and PyTorch already installed. In what AWS calls script mode, we bring only the recipe card: seven
+    files, packed the same way every time, so the same code always gives the same bytes. Inside the kitchen, AWS''s toolkit makes two moves. It installs our pinned requirements, and then runs our entry
+    script with the settings as command-line flags.'
+  zh:
+  - 我们从来没有为训练写过 Dockerfile。
+  - AWS 的深度学习容器（Deep Learning Container）是一间设备齐全的厨房，CUDA 和 PyTorch 都已装好。
+  - 在 AWS 所说的 script mode（脚本模式）下，我们只带菜谱卡：七个文件，每次都用同样的方式打包，所以同样的代码总能得到同样的字节。
+  - 在厨房里，AWS 的工具包做两件事。
+  - 先安装我们锁定版本的依赖，再把设置作为命令行参数，运行我们的入口脚本。
+  say:
+  - null
+  - "AWS 的深度学习容器是一间设备齐全的厨房，CUDA 和 PyTorch 都已装好。"
+  - "在 AWS 所说的 script mode 下，我们只带菜谱卡：七个文件，每次都用同样的方式打包，所以同样的代码总能得到同样的字节。"
+  - null
+  - null
+- en: The team did try its own image once, in a smoke test on November fourth. It learned that SageMaker starts a container with the word train after it, so the program must sit in the entry point, as episode
+    six explained.
+  zh:
+  - 团队确实试过一次自己的镜像，那是 11 月 4 日的一次冒烟测试（smoke test）。
+  - 它学到：SageMaker 启动容器时会在后面加上 train 这个词，所以程序必须写在 ENTRYPOINT 里，正如第 6 集讲过的。
+  say:
+  - "团队确实试过一次自己的镜像，那是 11 月 4 日的一次冒烟测试。"
+  - null
+- en: Now the hat. You ask for the job, but the job does not run as you. It runs as the execution role, which reads S3, pulls the image and writes the logs. Handing that hat over needs its own permission,
+    pass role. On November eleventh, the first submit was refused exactly there. The same day, Nadir's policy update allowed passing our roles to SageMaker, and the hat went through.
+  zh:
+  - 现在说帽子。
+  - 任务是你申请的，但它并不以你的身份运行。
+  - 它以执行角色（execution role）的身份运行，由它读取 S3、拉取镜像、写日志。
+  - 把这顶帽子交出去，需要一项单独的权限：PassRole。
+  - 11 月 11 日，第一次提交正是在这里被拒绝的。
+  - 同一天，Nadir 的策略更新允许把我们的角色交给 SageMaker，帽子就递过去了。
+  say:
+  - null
+  - null
+  - "它以执行角色的身份运行，由它读取 S3、拉取镜像、写日志。"
+  - null
+  - null
+  - null
+S07:
+- en: What happens on the rented machine? SageMaker promises a folder layout called opt M L. Think of a hotel room with labelled drawers. Before our code arrives, SageMaker fills the input drawers, one
+    per channel, from S3, and unpacks the recipe card into the code drawer.
+  zh:
+  - 租来的机器上发生了什么？
+  - SageMaker 承诺一套文件夹布局，叫作 /opt/ml。
+  - 把它想成一间带标签抽屉的酒店房间。
+  - 在我们的代码到达之前，SageMaker 从 S3 把输入抽屉装满，每个 channel 一个，再把菜谱卡解包到代码抽屉里。
+- en: Our script finds each drawer through an environment variable. It leaves the trained model in the model drawer, nine files with a birth certificate on top, and its scores and logs in the output drawer.
+    If it fails, it writes the reason into a small slot, and about the first thousand characters appear on the job's page.
+  zh:
+  - 我们的脚本通过环境变量找到每个抽屉。
+  - 它把训练好的模型留在 model 抽屉里，九个文件，最上面放着一张出生证明；把分数和日志留在 output 抽屉里。
+  - 如果失败，它把原因写进一个小槽，大约前一千个字符会显示在任务页面上。
+- en: At checkout, housekeeping zips those two drawers, carries them to S3, and wipes the room. Then the meter stops.
+  zh:
+  - 退房时，客房服务把这两个抽屉打包，送到 S3，再把房间清空。
+  - 然后计费表停下。
+- en: 'So, back to our three hundred and nineteen seconds. As far as we can tell, the meter ran from boot to the end of the upload: three hundred and twenty seconds of timestamps, against three hundred
+    and nineteen billed. About seventy percent of that went on starting the machine and pulling the nine gigabyte kitchen. With a model this small, the fixed costs dominate.'
+  zh:
+  - 回到我们的 319 秒。
+  - 据我们判断，计费从开机一直持续到上传结束：时间戳算出来是 320 秒，账单是 319 秒。
+  - 其中大约 70% 花在启动机器和拉取那个 9 GB 的厨房上。
+  - 模型这么小，固定开销占了大头。
+- en: Inside the training slice, the script checks that it really has a GPU, loads the two thousand six hundred and eleven rows, and makes three passes over them. Each pass is called an epoch. After every
+    epoch it scores the validation set and keeps the best one. The three epochs took forty-four seconds. On a laptop CPU, the same three epochs took over eighteen minutes, twenty-five times longer.
+  zh:
+  - 在训练那一段里，脚本先确认自己真的有 GPU，加载 2611 行数据，然后把它们过三遍。
+  - 每过一遍叫作一个 epoch（轮）。
+  - 每个 epoch 之后，它给验证集打分，并保留最好的那一个。
+  - 三个 epoch 用了 44 秒。
+  - 在笔记本 CPU 上，同样三个 epoch 用了 18 分钟以上，慢了 25 倍。
+  say:
+  - null
+  - "每过一遍叫作一个 epoch。"
+  - null
+  - null
+  - null
+- en: The account's very first reranker job, a different model with an earlier script, trained fine and then crashed while writing its results, after twenty-two billed minutes. Our trainer saves the best
+    epoch as it goes, so even a job stopped by the timer still leaves a model behind.
+  zh:
+  - 这个账户最早的一次 reranker 任务，用的是另一个模型和更早的脚本，训练得好好的，却在写结果时崩溃了，那时已经计费 22 分钟。
+  - 我们的训练器边训练边保存最好的 epoch，所以即使任务被计时器停掉，也仍然会留下一个模型。
+- en: Quick check. The job finishes. Is the GPU still billing? We believe not. The meter stops after the upload, and the model simply waits in S3.
+  zh:
+  - 快速检查。
+  - 任务结束了。
+  - GPU 还在计费吗？
+  - 我们认为不会。
+  - 计费表在上传之后停下，模型只是在 S3 里等着。
+- en: 'That is what serverless training means: a machine rented for one job and given back, with the meter stopping at the end. Careful, because in episode eight serverless means something else. Fargate
+    runs our service without a machine for us to manage, but it keeps running, and billing, until you delete it.'
+  zh:
+  - 这就是 serverless 训练的含义：一台机器为一个任务租用、用完归还，计费在结束时停止。
+  - 注意，在第 8 集里 serverless 是另一个意思。
+  - Fargate 运行我们的服务，不需要我们管理机器，但它会一直运行、一直计费，直到你把它删掉。
+S08:
+- en: 'How did we watch the training? Our script simply prints a line: the word METRIC, a name, and a number. Remember the fourteen patterns in the order? SageMaker runs each pattern over the log, catches
+    the number, and plots it in CloudWatch. No SDK call and no permission, just a printed line. Episode ten shows retrieve doing the same trick.'
+  zh:
+  - 我们是怎么观察训练的？
+  - 我们的脚本只是打印一行：METRIC 这个词、一个名字、一个数字。
+  - 还记得订单里那 14 个模式吗？
+  - SageMaker 用每个模式扫描日志，抓出数字，画进 CloudWatch。
+  - 不需要 SDK 调用，也不需要权限，只要打印一行。
+  - 第 10 集会讲 retrieve 用的是同一招。
+- en: We also wanted the run on Weights and Biases, a separate company's website, and that needs a key. But we never put the key into the job, because anyone who can describe a training job can read its
+    settings in clear text. So the job must not hold the key, and yet the run appears on the website. How?
+  zh:
+  - 我们还想把这次运行放到 Weights and Biases 上，那是另一家公司的网站，需要一个密钥。
+  - 但我们从来不把密钥放进任务里，因为任何能 describe 训练任务的人，都能以明文读到它的设置。
+  - 所以任务不能持有密钥，可这次运行却出现在了网站上。
+  - 怎么做到的？
+- en: The job runs W and B in offline mode. It writes the run as files into the output drawer, which travels to S3 with everything else. Later, a laptop that already holds the key fetches those files and
+    runs W and B sync. The key never leaves the laptop. The course passed its key into the job on the command line, and we deliberately did not.
+  zh:
+  - 任务以离线模式（offline mode）运行 W&B。
+  - 它把这次运行写成文件放进 output 抽屉，和其他东西一起送到 S3。
+  - 之后，一台已经持有密钥的笔记本取回这些文件，运行 wandb sync。
+  - 密钥从未离开过笔记本。
+  - 课程是把密钥写在命令行里传进任务的，我们刻意没有这样做。
+  say:
+  - "任务以离线模式运行 W&B。"
+  - null
+  - null
+  - null
+  - null
+- en: And yet a secret leaked once. Job one finished fine, but W and B had helpfully copied every hyperparameter into the run. One of them was the S3 path to our code, and the bucket's name contains our
+    account number. That run was never uploaded. The same night, one commit switched that copying off, and Job two, with the same data, is the graded run.
+  zh:
+  - 可还是泄露过一次秘密。
+  - Job 1 运行得很顺利，但 W&B 很“贴心”地把每个超参数（hyperparameter）都复制进了运行记录。
+  - 其中一个是我们代码的 S3 路径，而 bucket 的名字里含有我们的账户号。
+  - 那次运行从未上传。
+  - 当天夜里，一次提交关掉了这种复制，用同样数据跑的 Job 2 才是正式评分的那次运行。
+  say:
+  - null
+  - "Job 1 运行得很顺利，但 W&B 很“贴心”地把每个超参数都复制进了运行记录。"
+  - null
+  - null
+  - null
+- en: Quick check. Job one had no key in it. How did the account number still reach the run? Through the bucket name inside a hyperparameter, copied by the W and B SageMaker integration.
+  zh:
+  - 快速检查。
+  - Job 1 里没有密钥。
+  - 账户号是怎么跑进运行记录的？
+  - 通过超参数里的 bucket 名，被 W&B 的 SageMaker 集成复制了过去。
+- en: So after one job, we have a model in S3 and one clean run on the website. But a model in S3 answers nobody. And who stopped this job from renting a much bigger machine, for much longer, by mistake?
+  zh:
+  - 所以跑完一个任务，我们在 S3 里有了一个模型，网站上有了一条干净的运行记录。
+  - 但 S3 里的模型不会回答任何人。
+  - 还有，是谁防止这个任务误租一台大得多的机器、跑得久得多？
+S09:
+- en: Two fences stand around that GPU, owned by two different people. The outer fence is the account's, set by Nadir on November eleventh. Whatever our code does, AWS itself refuses any machine outside
+    seven small types, and any timer above four hours. It is a deny, and as episode five showed, a deny beats every allow.
+  zh:
+  - 这块 GPU 周围有两道围栏，分别属于两个人。
+  - 外层围栏属于账户，是 Nadir 在 11 月 11 日设的。
+  - 不管我们的代码做什么，AWS 自己都会拒绝七种小机型之外的任何机器，以及任何超过四小时的计时器。
+  - 这是一条 Deny，正如第 5 集所说，Deny 胜过任何 Allow。
+- en: The inner fence is ours, in the launcher. It allows only two machine types, a CPU one and the G four D N, and at most two hours. It also guesses how long the run will take, pessimistically on purpose,
+    and refuses to send if the guess comes close to the timer, unless you say you know better.
+  zh:
+  - 内层围栏是我们自己的，在 launcher 里。
+  - 它只允许两种机型，一种 CPU 机型和 G4dn，最多两小时。
+  - 它还会估计运行时长，而且故意估得悲观；如果估计值接近计时器上限，它就拒绝发送，除非你声明自己心里有数。
+- en: Watch two requests. A G four D N for two hours passes both fences. A huge eight-GPU machine for four hours is stopped by the launcher, with a message naming both problems. And if someone skipped the
+    launcher, the account would still say deny.
+  zh:
+  - 看两个请求。
+  - 一台 G4dn 跑两小时，两道围栏都能通过。
+  - 一台有 8 块 GPU 的巨型机器跑四小时，被 launcher 拦下，报错信息把两个问题都列了出来。
+  - 就算有人绕过 launcher，账户仍然会说 Deny。
+- en: Here is a question with numbers. A G four D N costs about seventy-four cents an hour, and a job runs until a fence's timer stops it. What is the most one job can cost inside our fence, and inside
+    the account's?
+  zh:
+  - 来一道带数字的题。
+  - G4dn 每小时大约 0.74 美元，任务一直运行，直到某道围栏的计时器把它停掉。
+  - 在我们的围栏内、在账户的围栏内，一个任务最多分别能花多少钱？
+- en: 'Inside our fence, two hours of GPU plus the disk comes to one dollar forty-eight, exactly what the dry run printed. Inside the account''s fence, four hours comes to two dollars ninety-seven. Small
+    numbers, and that is the point: the fences turn a typo into pocket change instead of a surprise bill.'
+  zh:
+  - 在我们的围栏内，两小时 GPU 加上磁盘，一共 1.48 美元，正是 dry run 打印的数字。
+  - 在账户的围栏内，四小时一共 2.97 美元。
+  - 数字都很小，这正是重点：围栏把一次手误变成零钱，而不是一张吓人的账单。
+- en: 'Why two sets of numbers? On November sixth, the team proposed a policy with exactly two types and two hours, and the launcher copied those numbers. On November eleventh, Nadir applied wider guard
+    rails instead. So three of our docs still call two hours the account''s cap. It is not: two hours is our own, stricter rule.'
+  zh:
+  - 为什么有两套数字？
+  - 11 月 6 日，团队提议了一条策略，正好两种机型、两小时，launcher 照抄了这些数字。
+  - 11 月 11 日，Nadir 实际上线的是更宽的护栏（guard rails）。
+  - 所以我们有三份文档仍然把两小时说成账户的上限。
+  - 并不是：两小时是我们自己更严格的规则。
+  say:
+  - null
+  - null
+  - "11 月 11 日，Nadir 实际上线的是更宽的护栏。"
+  - null
+  - null
+- en: Neither fence notices many small jobs adding up. That is the job of a monthly budget alarm, set at forty dollars, and it only sends e-mails. It stops nothing.
+  zh:
+  - 两道围栏都不会注意到许多小任务累积起来的花费。
+  - 那是每月预算警报的工作，上限 40 美元，而且它只发邮件。
+  - 它什么都不会停掉。
+- en: Quick check. A flag called outside policy skips our own fence. Can it rent the eight-GPU machine? No. The account's deny still refuses it.
+  zh:
+  - 快速检查。
+  - 有一个叫 outside policy 的参数可以跳过我们自己的围栏。
+  - 它能租到那台 8 块 GPU 的机器吗？
+  - 不能。
+  - 账户的 Deny 仍然会拒绝它。
+S10:
+- en: 'The launcher sends one job by hand. Marco''s pipeline, objective three of the milestone, wraps the same job in a recipe that the kitchen follows the same way every time, and it keeps a history of
+    every execution. It has five steps: preprocess, train, evaluate, decide, and then approve or fail.'
+  zh:
+  - launcher 是手动发送一个任务。
+  - Marco 的 pipeline，也就是里程碑的目标三，把同样的任务包进一份菜谱，厨房每次都按同样的方式执行，并保留每次执行（execution）的历史。
+  - 它有五步：preprocess、train、evaluate、decide，然后是 approve 或 fail。
+  say:
+  - null
+  - "Marco 的 pipeline，也就是里程碑的目标三，把同样的任务包进一份菜谱，厨房每次都按同样的方式执行，并保留每次执行的历史。"
+  - null
+- en: Preprocess builds the three channels from Marco's files and the exam, with the test labels cut off. Train is the very same training job the launcher sends. Evaluate opens the job's output and reads
+    its scores. Approve copies the model and a receipt into an approved folder. Fail stops the execution and prints the scores.
+  zh:
+  - Preprocess 用 Marco 的文件和考试题构建三个 channel，并剪掉测试标签。
+  - Train 就是 launcher 发送的那个训练任务，一模一样。
+  - Evaluate 打开任务的输出，读取分数。
+  - Approve 把模型和一张收据复制到 approved 文件夹。
+  - Fail 停止这次执行，并打印分数。
+- en: 'The arrows are not drawn by hand. Train''s input says: whatever folder preprocess produced. That is a property reference, resolved when the step starts, and it is also what draws the arrow. Ten parameters
+    on the left, such as the machine type and the number of epochs, can change from one execution to the next.'
+  zh:
+  - 箭头不是手画的。
+  - Train 的输入写的是：preprocess 产出的那个文件夹，不管它是什么。
+  - 这叫属性引用（property reference），在这一步开始时才解析，箭头也是由它画出来的。
+  - 左边的 10 个参数，比如机型和 epoch 数，每次执行都可以不同。
+  say:
+  - null
+  - null
+  - "这叫属性引用，在这一步开始时才解析，箭头也是由它画出来的。"
+  - null
+- en: The gate is a written rule, not anyone's memory. A model is approved only if it beats Bedrock's own order, beats the same model before fine-tuning, and gets the first passage right at least as often
+    as Bedrock's order does.
+  zh:
+  - 关卡是一条写下来的规则，而不是靠谁的记忆。
+  - 模型只有同时满足三点才会被批准：胜过 Bedrock 自己的顺序，胜过微调之前的同一个模型，而且第一段答对的频率至少和 Bedrock 的顺序一样高。
+- en: Under the hood, the pipeline is one JSON document wrapping the same kind of requests the launcher sends. Preprocess, evaluate and approve run as processing jobs, the training job's sibling for data
+    work.
+  zh:
+  - 在底层，pipeline 是一份 JSON 文档，包着和 launcher 发送的同类请求。
+  - Preprocess、evaluate 和 approve 以处理任务（processing job）的形式运行，它是训练任务处理数据的兄弟。
+  say:
+  - null
+  - "Preprocess、evaluate 和 approve 以处理任务的形式运行，它是训练任务处理数据的兄弟。"
+- en: Quick check. When the pipeline's train step runs, whose hat is on the job, yours or the execution role's? The execution role's. You only started the pipeline.
+  zh:
+  - 快速检查。
+  - pipeline 的 train 步骤运行时，任务戴的是谁的帽子，你的还是执行角色的？
+  - 执行角色的。
+  - 你只是启动了 pipeline。
+S11:
+- en: On November eleventh, the pipeline ran three times. The first execution, called wiring check, produced a fine-tuned model that beat Bedrock's order. But against the untrained model it scored zero
+    point eight eight three, against zero point eight eight five. It lost by about sixteen ten-thousandths. One validation question slipping from first to second place would move the average six times more
+    than that.
+  zh:
+  - 11 月 11 日，pipeline 运行了三次。
+  - 第一次执行叫 wiring check，产出的微调模型胜过了 Bedrock 的顺序。
+  - 但和未训练的模型相比，它得了 0.883，对方是 0.885。
+  - 它输了大约万分之十六。
+  - 只要一个验证问题从第一名滑到第二名，平均分的变化就会是这个差距的六倍。
+- en: Should the gate have let it through?
+  zh:
+  - 关卡当时该放它过去吗？
+- en: 'No. A written rule does not weigh noise, and that is the point. It refuses anything that is not better, so nobody argues a tiny gap away late at night. And here is the reveal. Wiring check was a
+    deliberately starved test: fifty training rows, one pass, on a CPU, just to prove the plumbing. So the refusal was also the proof that the gate works.'
+  zh:
+  - 不该。
+  - 写下来的规则不会去掂量噪声，而这正是重点。
+  - 它拒绝任何不更好的结果，所以没人能在深夜把一个微小的差距说没。
+  - 再揭个底。
+  - wiring check 是一次故意“饿着”的测试：50 行训练数据、只过一遍、在 CPU 上跑，只为验证管道接通了。
+  - 所以这次拒绝，同时也证明了关卡是管用的。
+- en: 'The second execution, full GPU, trained on all the rows for three passes. It scored zero point nine three seven, well above both baselines, and put a useful passage first for every validation question.
+    All three rules held, and the gate opened. Those are the same scores as the launcher''s graded job: two roads, one model quality.'
+  zh:
+  - 第二次执行叫 full GPU，用全部数据训练了三遍。
+  - 它得了 0.937，远高于两条基线，而且每个验证问题都把有用的段落排在了第一。
+  - 三条规则全部满足，关卡打开。
+  - 这和 launcher 正式评分任务的分数一样：两条路，同一个模型质量。
+S12:
+- en: The third execution was a rerun of the second, with nothing changed. It finished in two minutes forty instead of eleven and a half, and rented no GPU at all. Preprocess, train and evaluate each took
+    one second. SageMaker remembers what it already cooked. Ask for the same step with exactly the same arguments within thirty days, and it hands you the earlier result.
+  zh:
+  - 第三次执行是第二次的重跑，什么都没改。
+  - 它用了 2 分 40 秒，而不是 11 分半，而且根本没租 GPU。
+  - Preprocess、train 和 evaluate 各用了一秒。
+  - SageMaker 记得它已经做过什么菜。
+  - 30 天内用完全相同的参数请求同一个步骤，它就把之前的结果交给你。
+- en: 'But look at what it compares: the order slip. The image, the arguments, the settings, and the input folders by name. Not the groceries themselves.'
+  zh:
+  - 但看看它比较的是什么：订单。
+  - 镜像、参数、设置，以及按名字记录的输入文件夹。
+  - 而不是食材本身。
+- en: So if someone replaced a data file under the same name, the cache would happily reuse the old result. The fix is small. Before starting, our start command asks S3 for the fingerprint of each of the
+    four input files, and writes it onto the slip as one more argument. New data, new slip, no stale cache.
+  zh:
+  - 所以如果有人在同一个名字下替换了数据文件，缓存会照样复用旧结果。
+  - 修法很小。
+  - 开始之前，我们的 start 命令向 S3 要来四个输入文件各自的指纹，作为多一个参数写到订单上。
+  - 新数据，新订单，不会有过期缓存。
+- en: Quick check. You change only the number of epochs. Which steps rerun? Train and evaluate, then the decision, and approve if the gate passes, because approve is never cached. Preprocess comes from
+    the cache.
+  zh:
+  - 快速检查。
+  - 你只改了 epoch 数。
+  - 哪些步骤会重跑？
+  - Train 和 evaluate，然后是判定，如果关卡通过还有 approve，因为 approve 从不缓存。
+  - Preprocess 来自缓存。
+S13:
+- en: 'What does approved actually mean here? In many companies it means an entry in a model registry, with versions and lineage. Ours is simpler: a copy of the model in an approved folder, and a receipt,
+    approval dot JSON, saying when, which execution, which model, which rule and which scores.'
+  zh:
+  - 在这里，“批准”到底是什么意思？
+  - 在很多公司，它意味着模型注册表（model registry）里的一条记录，带版本和血缘信息。
+  - 我们的更简单：approved 文件夹里的一份模型副本，加一张收据 approval.json，写明何时、哪次执行、哪个模型、哪条规则、哪些分数。
+  say:
+  - null
+  - "在很多公司，它意味着模型注册表里的一条记录，带版本和血缘信息。"
+  - null
+- en: SageMaker does have a registry, but we do not use it, and our execution role is not even allowed to write to it.
+  zh:
+  - SageMaker 确实有注册表，但我们没用，我们的执行角色甚至没有写入它的权限。
+- en: And here is the twist. The model that went live is not the approved one. It came from the launcher's graded job, objective one, on November twelfth. The pipeline's approved copy has the same validation
+    scores, and nobody deployed it. That is honest and enough for the milestone, but say it plainly to a teaching fellow. The next step would be to deploy only from the latest receipt.
+  zh:
+  - 转折来了。
+  - 上线的那个模型并不是被批准的那个。
+  - 它来自 launcher 的正式评分任务，也就是目标一，11 月 12 日。
+  - pipeline 批准的副本验证分数相同，但没有人部署它。
+  - 这很诚实，对这个里程碑也够用，但要跟助教讲清楚。
+  - 下一步应该是只从最新的收据部署。
+- en: Quick check. How would you prove which model a running retrieve serves? Ask its health endpoint. It reports the reranker's run name from the model's birth certificate, and the image tag names it too.
+  zh:
+  - 快速检查。
+  - 你怎么证明一个正在运行的 retrieve 用的是哪个模型？
+  - 问它的健康检查端点（/health）。
+  - 它会从模型的出生证明里报告 reranker 的 run name，镜像标签里也写着。
+  say:
+  - null
+  - null
+  - "问它的健康检查端点。"
+  - null
+S14:
+- en: 'The model is not a service. It is a folder. A person fetches the job''s output to a laptop and unpacks it. Then the folder is published back to S3, under a folder path, a prefix, meant for serving: nine files, about
+    ninety megabytes.'
+  zh:
+  - 模型不是一个服务。
+  - 它是一个文件夹。
+  - 有人把任务的输出取回到笔记本上并解包。
+  - 然后这个文件夹被重新发布到 S3，放在一个专门用于服务的文件夹路径下，也就是所谓的前缀：九个文件，大约 90 MB。
+- en: A deployer syncs that folder down and builds retrieve's image with the model as the top layer. So one image tag pins both the code and the model.
+  zh:
+  - 部署的人把这个文件夹同步下来，构建 retrieve 的镜像，模型作为最上面一层。
+  - 所以一个镜像标签同时锁定了代码和模型。
+- en: And retrieve checks the birth certificate. A model folder that cannot say which run and which data made it is refused.
+  zh:
+  - 而且 retrieve 会检查出生证明。
+  - 一个说不清是哪次运行、哪份数据造出来的模型文件夹，会被拒绝。
+- en: Every hop here is a person running a command. There is no automatic delivery yet. In the early hours of November twelfth, the live service switched from the laptop-trained model to this one. How the
+    image travels to the cloud is the next episode's story.
+  zh:
+  - 这里的每一跳，都是一个人在运行一条命令。
+  - 目前还没有自动交付。
+  - 11 月 12 日凌晨，线上服务从笔记本训练的模型切换到了这个模型。
+  - 镜像怎样去到云端，是下一集的故事。
+S15:
+- en: 'Now follow the season''s question into one lookup: what is the income limit for M L T S S in New Jersey? Give the model two passages. The one that explains what long-term services are scores minus
+    nine. The one with the two thousand nine hundred and eighty-two dollar limit scores plus five. These are raw scores: only higher or lower matters, and they are not probabilities.'
+  zh:
+  - 现在跟着本季的问题进入一次检索：新泽西州 MLTSS 的收入上限是多少？
+  - 给模型两个段落。
+  - 解释什么是长期服务的那一段，得分是负 9。
+  - 写着 2982 美元上限的那一段，得分是正 5。
+  - 这些是原始分数：只有高低有意义，它们不是概率。
+- en: In a real lookup, retrieve scores all ten candidate pairs in one batch. Our reviewed summary stays pinned on top, unscored. The passage with the answer comes next, with a score of three point nine.
+    The reply says the reranker was used, and that it took about half a second.
+  zh:
+  - 在真实的检索里，retrieve 把全部 10 个候选对一批打分。
+  - 我们审核过的摘要固定在最上面，不打分。
+  - 带答案的段落排在其后，得分 3.9。
+  - 回复里写着用了 reranker，耗时大约半秒。
+- en: There is one worker desk, so one lookup is scored at a time, which keeps things simple and predictable. And a clock stands over the desk. If the scores are not back within one second, retrieve keeps
+    Bedrock's order and says fallback. The reranker can make a lookup better, but it can never break one.
+  zh:
+  - 只有一张工作台，所以一次只给一个检索打分，这让事情简单、可预测。
+  - 工作台上方还立着一个时钟。
+  - 如果一秒之内分数没回来，retrieve 就保持 Bedrock 的顺序，并标注 fallback。
+  - 重排器能让检索变好，但永远不会让它坏掉。
+- en: On your laptop, the default app does not rerank at all. Just up reports not requested. The reranker ran in the Milestone three cloud service, and it runs locally when you ask for it with just serve
+    cross encoder.
+  zh:
+  - 在你的笔记本上，默认的应用根本不做重排。
+  - just up 报告的是 not requested。
+  - 重排器只在 Milestone 3 的云端服务里跑过；在本地，要用 just serve-cross-encoder 主动开启。
+- en: One more hop before Nova hears anything. The voice agent keeps the model's order only when the status says used. Otherwise it puts the newest documents first, as episode four showed. Either way, the
+    reviewed summary goes on top. That is how a file in S3 ends up answering a phone call.
+  zh:
+  - 在 Nova 听到任何东西之前，还有一跳。
+  - 只有状态是 used 时，语音 agent 才保留模型的顺序。
+  - 否则它把最新的文档排在前面，正如第 4 集所讲。
+  - 无论哪种情况，审核过的摘要都放在最上面。
+  - S3 里的一个文件，就是这样最终回答了一通电话。
+- en: One last puzzle for this part. We trained on a GPU, but we serve on a CPU. Why?
+  zh:
+  - 这一部分的最后一个谜题。
+  - 我们用 GPU 训练，却用 CPU 提供服务。
+  - 为什么？
+- en: Training made about seven thousand eight hundred forward and backward passes. A lookup scores ten pairs, in about half a second on a CPU. And a GPU waiting for calls all day would bill every hour.
+  zh:
+  - 训练做了大约 7800 次前向加反向传播。
+  - 一次检索只给 10 个问答对打分，在 CPU 上大约半秒。
+  - 而一块整天等电话的 GPU，每个小时都在计费。
+S16:
+- en: 'Before the recap, three honest caveats. The validation questions were written and judged by the same model, and they share passages with training, so those scores are optimistic. On Caroline''s thirty
+    caller questions, the answer came first among the source passages eighteen times instead of fifteen: a direction, not proof. And the graded model''s score on the two hundred and thirty-two exam questions
+    was never written down.'
+  zh:
+  - 回顾之前，先说三条诚实的保留意见。
+  - 验证问题由同一个模型出题和评审，还和训练集共享段落，所以那些分数偏乐观。
+  - 在 Caroline 的 30 个来电问题上，答案在来源段落里排第一的次数从 15 变成了 18：这是一个方向，不是证明。
+  - 而正式评分模型在那 232 个考试问题上的分数，从来没有记录下来。
+- en: Now the journey. Labelled pairs, with the exam kept clean. One request, a complete order. A rented GPU in AWS's kitchen, with our twenty kilobyte recipe. Drawers that SageMaker fills and empties.
+    A model in S3. A gate that once said no. A Docker layer. And a lookup with a one-second deadline, on its way to Nova.
+  zh:
+  - 现在回顾这段旅程。
+  - 带标签的问答对，考试保持干净。
+  - 一个请求，一份完整的订单。
+  - AWS 厨房里一块租来的 GPU，配上我们 20 KB 的菜谱。
+  - SageMaker 装满又清空的抽屉。
+  - S3 里的一个模型。
+  - 一道曾经说过“不”的关卡。
+  - 一个 Docker 层。
+  - 以及一次带一秒截止时间的检索，送往 Nova。
+- en: So what did the three hundred and nineteen seconds buy? Forty-four seconds of learning, yes. But mostly a run that anyone on the team can repeat from one commit, inside two fences, with the key kept
+    out.
+  zh:
+  - 那么，这 319 秒买到了什么？
+  - 是的，买到了 44 秒的学习。
+  - 但更多的是：一次团队里任何人都能从一个提交重现的运行，在两道围栏之内，密钥始终不进任务。
+- en: 'In Milestone four, three rows of the design document cite this work: the training jobs and the pipeline, the fine-tuned model at zero point nine three seven against Bedrock''s zero point eight six,
+    and the graceful fallback. The reranker''s tests, about a hundred and thirty of them, run in C I. And if a teaching fellow sees not requested after just up, that is by design: show them just serve cross
+    encoder.'
+  zh:
+  - 在 Milestone 4 里，设计文档有三行引用了这项工作：训练任务和 pipeline、微调模型 0.937 对 Bedrock 的 0.86，以及优雅降级（fallback）。
+  - reranker 的测试大约 130 个，在 CI 里运行。
+  - 如果助教在 just up 之后看到 not requested，那是设计如此：给他们演示 just serve-cross-encoder。
+  say:
+  - "在 Milestone 4 里，设计文档有三行引用了这项工作：训练任务和 pipeline、微调模型 0.937 对 Bedrock 的 0.86，以及优雅降级。"
+  - null
+  - null
+- en: 'Pause here and test yourself with these seven questions. Next time, the image goes to a shelf and a taxi: E C R, E C S and Fargate.'
+  zh:
+  - 在这里暂停，用这七个问题测测自己。
+  - 下一集，镜像去到一个货架和一辆出租车：ECR、ECS 和 Fargate。
