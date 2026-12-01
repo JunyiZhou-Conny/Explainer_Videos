@@ -7,12 +7,14 @@ S01:
   - "一位助教（TF）在一台没有 AWS 账号的笔记本上打开终端。"
   - "他只装了 Docker Desktop 和一个叫 just 的小工具。"
   - "他输入 README 里印着的三行：克隆仓库，进入文件夹，然后 just demo。"
+  say: ["一位助教在一台没有 AWS 账号的笔记本上打开终端。", null, null]
 
 - en: "The first time, Docker has to build two images, so the prompt comes back a few minutes later. Every run after that takes about fifteen seconds. Two boxes turn healthy, and the terminal prints one address: localhost, port eighty-seven sixty-five."
   zh:
   - "第一次运行时，Docker 要构建两个镜像（image），所以要过几分钟提示符才回来。"
   - "之后每次只要大约 15 秒。"
   - "两个容器（container）变成 healthy，终端打印出一个地址：localhost，端口 8765。"
+  say: ["第一次运行时，Docker 要构建两个镜像，所以要过几分钟提示符才回来。", null, "两个容器变成 healthy，终端打印出一个地址：localhost，端口 8765。"]
 
 - en: "They open it. The browser asks for the microphone, and the corner of the page says: Mock mode, no AWS. Even the fake needs half a second of sound. It counts bytes, and it never listens."
   zh:
@@ -75,6 +77,7 @@ S02:
   zh:
   - "其中五个一启动就访问 S3。"
   - "还有两个会启动要计费的 AWS 工作：kb-sync 会跑一次 Knowledge Base 导入任务（ingestion job），voice 容器会调用一次 Nova Sonic 冒烟测试。"
+  say: [null, "还有两个会启动要计费的 AWS 工作：kb-sync 会跑一次 Knowledge Base 导入任务，voice 容器会调用一次 Nova Sonic 冒烟测试。"]
 
 - en: "After the change, the same command starts two: retrieve and web. Six pipeline jobs sit behind a profile called pipeline. The voice container was renamed voice-smoke and sits behind a profile called smoke. A profile is a tag that keeps a container out of plain compose up until you ask for it. The two that remain touch AWS only when someone asks a question."
   zh:
@@ -101,6 +104,7 @@ S02:
   - "Milestone 4 让普通的 compose up 只启动两个，并让它们不需要 AWS 也能运行。"
   - "它通过 web 上的健康检查（health check），让 wait 参数真正意味着“可以用了”。"
   - "它还把 retrieve 关在了本机上。"
+  say: [null, null, "它通过 web 上的健康检查，让 wait 参数真正意味着“可以用了”。", null]
 
 S03:
 - en: "The course asks for five things, plus a talk. On November nineteenth the team wrote down, for each ask, what we had and what was missing. Milestone 4 is closing those gaps. So we check each card the way a teaching fellow would: what was asked, what was missing, what we built, where the file is, and which episode explains it."
@@ -169,6 +173,7 @@ S04:
   - "19 日那天，没有 lint，没有镜像构建，没有覆盖率，也没有集成测试或系统测试。"
   - "现在一个工作流文件 ci.yml，在每个 pull request 上运行 14 项检查，而且不带 AWS 凭证。"
   - "第一次有记录的运行用了 3 分 20 秒。"
+  say: ["第三张卡片，持续集成。", null, null, null]
 
 - en: "The fourteen add up like this. One lint, nine unit suites, one coverage gate, one integration job, one build job, and one system job. Nine unit suites, but only eight images: reranker is the training package, so it has tests but no image, and ingest reuses the data image."
   zh:
@@ -338,12 +343,13 @@ S06:
   - "现在，助教开始提问了。"
 
 S07:
-- en: "The TF drill. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does."
+- en: "The TF drill, TF as in teaching fellow. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does."
   zh:
-  - "助教问答演练。"
+  - "助教（TF，teaching fellow）问答演练。"
   - "十个问题，每个 30 秒。"
   - "规则是：一口气、一张图，加上一个你能指出来的文件。"
   - "试着在卡片揭晓之前先说出答案。"
+  say: ["助教问答演练。", null, null, null]
 
 - en: "Question one. What runs on just demo? Two containers, retrieve and web, in mock mode with no AWS. A scripted fake caller makes one real HTTP lookup, against fourteen bundled passages."
   zh:
@@ -525,6 +531,7 @@ S08:
   - "第三步：找到它的测试，test_corpus_endpoint.py。"
   - "第四步：在设计文档里找到它那一行。"
   - "第 7.1 节，GET /corpus：它从 S3 读取，在 mock 模式下总是返回 503。"
+  say: ["第三步：找到它的测试，test corpus endpoint.py。", null, null]
 
 - en: "Now say it in twenty seconds. It serves the whole document set for the agent's full-context mode. It reads S3, so in mock mode it answers five-oh-three on purpose. Its test is test corpus endpoint, and its contract is in section seven point one."
   zh:
@@ -532,6 +539,7 @@ S08:
   - "它为 agent 的全文上下文模式提供整个文档集。"
   - "它读取 S3，所以在 mock 模式下故意返回 503。"
   - "它的测试是 test_corpus_endpoint，契约写在第 7.1 节。"
+  say: [null, null, null, "它的测试是 test corpus endpoint，契约写在第 7.1 节。"]
 
 S09:
 - en: "How was the submission checked? Here is the habit, worth repeating at Milestone 5. On December first, work stopped at six in the evening: the freeze. After that, nobody pushed. Then the full forty-character commit hash went onto Canvas before ten."
@@ -555,6 +563,7 @@ S09:
   - "system 任务依赖 build。"
   - "如果 build 失败，system 会被跳过，而 GitHub 把被跳过的必需检查算作通过。"
   - "如果 build 不在列表里，一个构建不了的 Dockerfile 也可能被合并。"
+  say: ["第二，build 必须是必需检查。", null, null, null]
 
 - en: "Now the talk. The team's plan has seven segments in fifteen minutes. What changed since Milestone 3, one minute. Architecture and one call, three minutes. A live demo, three. Containers and mock mode, two. The CI run page, two. The test pyramid and coverage, two. And what comes next, two."
   zh:

@@ -150,11 +150,11 @@ class CardsDocPage(VoiceScene):
             self.play(FadeIn(c1.proof, shift=UP * 0.1), run_time=0.8)
             vo.wait_until("Seven hundred")
             self.play(FadeIn(c1.ours, shift=UP * 0.1), run_time=0.8)
-            meas = source_tag("measured").next_to(c1.ours, RIGHT, buff=0.3)
-            meas.align_to(c1.frame, RIGHT).shift(RIGHT * 1.6)
             nums = VGroup(mono("777", 34, S.YELLOW), serif("lines", 22, S.GREY), mono("14", 34, S.YELLOW),
                           serif("sections", 22, S.GREY), mono("4", 34, S.YELLOW), serif("diagrams", 22, S.GREY)
                           ).arrange(DOWN, buff=0.08).next_to(c1.frame, RIGHT, buff=0.35)
+            # the tag sits under the numbers (it used to overlap "diagrams")
+            meas = source_tag("measured").next_to(nums, DOWN, buff=0.2)
             self.play(LaggedStart(*[FadeIn(n, shift=LEFT * 0.2) for n in nums], lag_ratio=0.15), FadeIn(meas),
                       run_time=1.2)
             vo.wait_until("It is the spine")

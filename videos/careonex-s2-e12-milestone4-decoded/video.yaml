@@ -15,8 +15,8 @@ scenes:
   - {file: scenes/s04_cards_ci_tests.py,   cls: CardsCiTests,  title: "Five asks II: one command, a robot, three sizes of tests"}
   - {file: scenes/s05_who_can_explain.py,  cls: WhoCanExplain, title: "Who built what, and who can explain it"}
   - {file: scenes/s06_doc_map.py,          cls: DocMap,        title: "The design document as a map of the season"}
-  - {file: scenes/s07_tf_drill_1.py,       cls: TFDrillOne,    title: "The TF drill I: how the app runs"}
-  - {file: scenes/s08_tf_drill_2.py,       cls: TFDrillTwo,    title: "The TF drill II: cloud, CI, and explain this file"}
+  - {file: scenes/s07_tf_drill_1.py,       cls: TFDrillOne,    title: "The teaching-fellow (TF) drill I: how the app runs"}
+  - {file: scenes/s08_tf_drill_2.py,       cls: TFDrillTwo,    title: "The teaching-fellow (TF) drill II: cloud, CI, and explain this file"}
   - {file: scenes/s09_how_checked.py,      cls: HowChecked,    title: "How a submission is checked, and the talk"}
   - {file: scenes/s10_milestone5.py,       cls: MilestoneFive, title: "Milestone 5: the sixth layer"}
   - {file: scenes/s11_recap.py,            cls: Recap,         title: "Season recap: the whole thing lit"}
@@ -25,7 +25,7 @@ parts:
     title: "CareOneX S2 E12, part 1: the stranger's path"
     scenes: [s01_first_minutes, s02_one_sentence, s03_cards_doc_page, s04_cards_ci_tests, s05_who_can_explain, s06_doc_map]
   - id: part2
-    title: "CareOneX S2 E12, part 2: the TF drill and what comes next"
+    title: "CareOneX S2 E12, part 2: the teaching-fellow (TF) drill and what comes next"
     scenes: [s07_tf_drill_1, s08_tf_drill_2, s09_how_checked, s10_milestone5, s11_recap]
 # Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
 publish:

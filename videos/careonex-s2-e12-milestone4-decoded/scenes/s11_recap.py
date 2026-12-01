@@ -283,11 +283,12 @@ class Recap(VoiceScene):
                 qlines.add(row)
             qlines.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
             thead = serif("Test yourself", 28, S.YELLOW)
-            tin = VGroup(thead, qlines).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+            tfoot = serif("answers: exercises.md, in this episode's folder", 20, S.GREY)
+            tin = VGroup(thead, qlines, tfoot).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
             if tin.width > 6.0:
                 tin.scale_to_fit_width(6.0)
             tbox = SurroundingRectangle(tin, buff=0.25, corner_radius=0.14, stroke_color=S.YELLOW, stroke_width=2)
-            tcard = VGroup(tbox, tin).move_to([3.3, 0, 0])
+            tcard = VGroup(tbox, tin).move_to([3.3, 0.2, 0])
             for i, a in enumerate(["A stranger can start", "use it through", "and trust it", "All of it"]):
                 vo.wait_until(a)
                 ms = [sent[0], sent[1]] if i == 0 else [sent[i + 1]]
@@ -295,6 +296,7 @@ class Recap(VoiceScene):
             vo.wait_until("Test yourself")
             self.play(Create(tbox), FadeIn(thead), run_time=0.6)
             self.play(LaggedStart(*[FadeIn(l) for l in qlines], lag_ratio=0.12), run_time=1.6)
+            self.play(FadeIn(tfoot), run_time=0.4)
             self.wait(vo.remaining(0.3))
         self.wait(4.0)
         clear(self, 1.0)

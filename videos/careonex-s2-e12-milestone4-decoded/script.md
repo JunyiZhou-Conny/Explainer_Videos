@@ -316,9 +316,9 @@ SAY: Sections six and seven match the code, row by row, except for these four se
 
 ## S07 · Ten questions, 30 seconds each — I: how the app runs — `s07_tf_drill_1.py` · `TFDrillOne`
 
-SHOW: Title card "The TF drill" and three rules: "one breath · one picture · one file". A GREY ring
+SHOW: Title card "The TF drill", subtitle "TF = teaching fellow · ten questions · thirty seconds each", and three rules: "one breath · one picture · one file". A GREY ring
 timer "30 s".
-SAY: The TF drill. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does.
+SAY: The TF drill, TF as in teaching fellow. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does.
 
 SHOW: Card 1. YELLOW question "What runs on `just demo`?"; the ring timer runs (2× speed); three answer
 lines write: "2 containers: retrieve + web · mock mode, no AWS" / "a scripted fake caller" / "1 real HTTP
@@ -546,6 +546,6 @@ SHOW: The S02 sentence returns above the cake. Beside it a "Test yourself" card:
 sentence. · 2 Which two containers start on `just demo`; which two AWS pieces does mock replace? · 3
 Which proof was planned but not committed? · 4 Which file shows the page talks over one WebSocket? · 5
 One design.md sentence that doesn't match the code, and the fix? · 6 Where did the M3 service go, when,
-why? · 7 What must be true of the hash on Canvas? · 8 What does M5 need that CI doesn't have?" Hold the
-final frame 4 s, then fade out.
+why? · 7 What must be true of the hash on Canvas? · 8 What does M5 need that CI doesn't have?" A grey footer
+line: "answers: exercises.md, in this episode's folder". Hold the final frame 4 s, then fade out.
 SAY: So, one last time. A stranger can start it with one command, use it through a finished page, and trust it because a robot checks every change. All of it is explained in one document and one talk. Test yourself with the questions on screen, and take these answers into the room.

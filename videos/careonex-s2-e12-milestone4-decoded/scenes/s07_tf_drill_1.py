@@ -144,7 +144,7 @@ class TFDrillOne(DrillScene):
         # 0 ---------------------------------------------------------------- title and rules
         with self.voiceover(SAY[0]) as vo:
             ttl = serif("The TF drill", 60).move_to(UP * 2.2)
-            sub = serif("ten questions · thirty seconds each", 30, S.GREY).next_to(ttl, DOWN, buff=0.3)
+            sub = serif("TF = teaching fellow · ten questions · thirty seconds each", 30, S.GREY).next_to(ttl, DOWN, buff=0.3)
             self.play(Write(ttl), run_time=0.9)
             self.play(FadeIn(sub, shift=UP * 0.1), run_time=0.5)
             ring = LiveRing(speed=6.0, radius=0.7).move_to(DOWN * 2.2 + RIGHT * 4.6)

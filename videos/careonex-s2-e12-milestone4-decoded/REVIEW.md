@@ -3,6 +3,10 @@
 Conny's review is optional by default since 2026-10-22 (the waiver). Every decision below was taken
 overnight (2026-12-01) without asking, so that a watchable video exists by morning.
 
+**The 720p draft sent on 2026-12-01 predates the fixes below** (the PR-review pass and the simulated-viewer QA
+pass). The files in `output/` are that draft. The released cut is rebuilt by CI from the committed sources, so it
+carries these fixes; the durations in the table below are the draft's and may move by a second or two.
+
 **Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
 
 ## What was built
@@ -77,6 +81,45 @@ Per-scene durations at 720p (s):
    resampled for the mix only). At this volume (−32 LUFS under speech) the difference is hard to hear.
 4. **The S08 scene render was OOM-killed** in the first `--jobs 2` build. It was re-rendered alone with
    `--jobs 1`.
+
+## PR review (GitHub Codex, 2026-12-01)
+
+| Finding | Verdict | What was done |
+| --- | --- | --- |
+| `video.yaml:35` (P2): the Bilibili description promises a "Terraform 演练" and the tags classify it as Terraform, while S07–S08 drill a teaching fellow's questions | Not reproducible on the current source | `description_zh` already says 「再模拟助教（TF）可能提出的问题、练习如何作答」 and `tags_zh` has no Terraform tag (grep over the folder finds "terraform" only in the brief's Kubernetes/IaC grep). The root cause, though, is real: "TF" was never spelled out. Fixed in the viewer-QA pass below (S07 narration and title card, the zh line, and the English scene and part titles in `video.yaml`) |
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+Viewer: Conny, who knows Python and RAG well and is new to infrastructure, AWS and front/back-end. Pass over the
+whole 720p draft (`output/careonex-s2-e12-milestone4-decoded_720p30.mp4`, 27:13), scene by scene: `script.md`
+read against the timed subtitles (`output/*_720p30.srt`), and frames pulled with ffmpeg at 20/40/60/80 % of every
+scene plus close-ups at each suspect moment (≈ 60 frames). Facts were checked against the brief's SOURCES table.
+Timestamps are in the full draft.
+
+| Timestamp | Scene | Kind | Finding | Fix or decision |
+| --- | --- | --- | --- | --- |
+| 00:00–01:44 | S01 | — | Hook works: the stranger's path, then the dead `<SERVICE_URL>` and the stale README line. Facts match the brief | none |
+| 03:50 | S02 | confusing | "It made the wait flag mean usable": `--wait` only flashed by in S01's terminal line; a newcomer may not know it is the flag of `docker compose up` | Left: the same line names the health check on web, and E6 tells `--wait` in full. Not worth a narration change and a re-render |
+| 04:53 | S03 | polish | The MEASURED tag sat on top of the word "diagrams" beside card 1 (the 777 / 14 / 4 column) | **Fixed**: the tag now sits under the numbers (`s03_cards_doc_page.py`, step 3) |
+| 06:57–09:40 | S04 | polish | The card row keeps the "2b" outline yellow while cards 3, 4 and 5 are open | Left |
+| 08:20 | S04 | — | A blank grey box mid-move is the Talk card growing; it fills a second later | none |
+| 12:02 | S06 | polish | The E1, E5 and E9 chips show doubled for about half a second while they are re-highlighted | Left (a cross-fade, never legible as two labels) |
+| 13:54–13:59 | S06 → S07 | confusing | "TF" is never expanded. S01 says "teaching fellow", the S06 caption says "Now the TF starts asking", and S07 opens with "The TF drill". In an infrastructure episode TF easily reads as Terraform (the PR reviewer read it exactly that way) | **Fixed**: S07 narration now says "The TF drill, TF as in teaching fellow"; the title card's subtitle reads "TF = teaching fellow · ten questions · thirty seconds each"; zh line 「助教（TF，teaching fellow）问答演练。」; the English titles of S07, S08 and part 2 in `video.yaml` say "teaching-fellow (TF) drill" |
+| 14:37 | S07 | polish | In card 1's thumbnail the small "14" passage stack pokes past the thumbnail's frame | Left |
+| 18:59 | S08 | polish | Card 8 ("Why no Kubernetes?") points at `design.md:244-250`, which says what runs where, not why there is no Kubernetes; the brief names no better single file | Left |
+| 20:08, 20:27 | S08 | polish | "IAM change" is used without saying what IAM is | Left: E5 introduced IAM and the permission set, and S10 repeats that only the account owner can make the change |
+| 22:17–22:40 | S09 | polish | The freeze and the Canvas hash are told in the past tense, while the on-screen hash stays the placeholder `<final full hash>` (G1 not captured) | Left, as the brief asks: S09 is "how a submission is checked", reusable for M5 |
+| 27:03 | S11 | confusing | "Test yourself with the questions on screen, and take these answers into the room": eight questions, and no answers anywhere | **Fixed**: `exercises.md` written (the eight answers, the five ponder answers, the brief's ten exercises); the Test-yourself card gets a footer "answers: exercises.md, in this episode's folder" |
+
+No **wrong** items: every number and claim in the narration (container counts, 14 checks, 653/654 tests, coverage,
+the four doc-vs-code sentences, the $6/day service deleted 11-26, the talk's 15 minutes) matches the brief.
+Counts: 0 wrong, 3 confusing (2 fixed, 1 left), 7 polish (1 fixed, 6 left).
+
+Checks after the fixes: `explainer.check` passes for S03, S07 and S11 (0 OUT, 0 SMALL, empty last frame); each
+was re-rendered at 480p and looked at (the moved tag, the new title-card subtitle, the card footer) with no
+overlap. `check_narration(..., 'zh')` prints `[]`: the zh lines whose spoken form tripped the voice rules
+(brackets, underscores; this episode has no Chinese voice) got bracket-free `say:` forms, the subtitles are
+unchanged. `release_episode.py --preflight` passes.
 
 ## Known limitations (left as is)
 
