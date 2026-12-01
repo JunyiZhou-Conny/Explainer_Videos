@@ -66,3 +66,46 @@ Chapters: 00:00 hook · 00:52 building · 02:13 handshake · 04:17 8-hour clock 
 
 - No scene was re-rendered at assembly: the QA found no real defect.
 - I kept the two-part split from video.yaml (Part 1 = S01–S09, Part 2 = S10–S16) and built with music.
+
+## Codex review findings on the PR (2026-12-01)
+
+- **P2 · recap ARN question (s16_recap.py:290) — fixed.** The card's question 1 called the caller ARN's parts
+  "permission set, role, you", which contradicts S03's own breakdown (account, role, session). It now reads "Caller
+  ARN: account, role, session. Where is the permission set?", and the answer sheet explains
+  that the permission set is the template whose name shows up inside the role name.
+- **P2 · missing answer sheet (s16_recap.py:298) — fixed.** The card promised `exercises.md`, which did not exist.
+  This folder now has `exercises.md` with answers to the seven card questions, the ponders and quick checks, and the
+  brief's eight laptop exercises with their expected results. It contains no private data: the account number
+  appears only as `<TEAM_ACCOUNT_ID>`.
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+The viewer is Conny: she knows Python and RAG well, and she is new to infrastructure, AWS and front/back-end. I went
+through script.md scene by scene, together with the timed subtitles (`output/*_720p30.srt`). For every scene I
+looked at a 6-frame contact sheet from the 720p draft (`output/careonex-s2-e5-one-badge_720p30.mp4`), and I
+looked closer at S08 (11:55–12:15) and S12. Timestamps refer to the 720p draft.
+
+| timestamp | scene | kind | finding | fix or decision |
+| --- | --- | --- | --- | --- |
+| 05:06 | S04 | wrong | "A lost laptop, or a teammate who leaves, stops working by itself within eight hours" contradicts the two-clocks beat 20 s earlier. While the sign-in is alive, the CLI prints fresh keys, so a lost laptop keeps working past 8 h until someone cuts it off. The source (`TEAM_SETUP.md:549`) only covers a *removed* teammate. | Fixed: the narration now says "once Nadir cuts someone off, for a lost laptop or a teammate who leaves, the old badge stops working by itself within eight hours". The matching zh line and the on-screen card ("Nadir cuts off a lost laptop or a leaver → their old keys die within 8 h") changed with it. |
+| 26:09 | S16 | wrong | Test-yourself Q1 named "permission set, role, you" as the ARN parts (Codex P2). | Fixed on the card (see above). |
+| 26:09 | S16 | wrong | The card points to `exercises.md`, which was missing (Codex P2). | Fixed: `exercises.md` written. |
+| 26:09 | S16 | confusing | Q7 asks for "one service from each of the five shelves". The episode uses "five shelves" for the atlas's five *columns* (people … operations, also in the recap caption), but the brief's question means five *cost* groups. | Fixed: Q7 now reads "One door each: billing, free, allowed-unused, eval-only, never used." (shortened so the card text stays at 20 pt or larger). `exercises.md` answers it. |
+| 19:15 | S12 | confusing | The narration credits "the policy checker Nadir used for his fifty-one tests", but the people-column tile says only "Access Analyzer". The 51 tests ran in the IAM policy simulator. | Decision: left as is. S12's detail card names both ("Access Analyzer + policy simulator · 51 tests"), and S09 already showed "policy simulator, 11-11". It is noted here, and `exercises.md` uses the simulator's name. |
+| 20:44 | S13 | confusing | "Cross-region profile" is a third meaning of "profile", after the AWS profile and the Compose profile (S05). | Polish, noted: a "not your AWS profile" aside would need a new beat and re-timed narration. Left for a future cut. |
+| 01:32 | S02 | polish | The narration says "for the four teammates", but five AC215 badges queue (Nadir's included, plus his Admin key). | Noted: the source says "four teammates in group AC215". Left as is. |
+| 11:59 | S08 | polish | In the bucket name `ac215-program-kb-<TEAM_ACCOUNT_ID>`, the highlight box over the account number hides the dash before it. | Noted. |
+| 23:30 | S15 | polish | The "two lists withheld" beat starts on a mostly empty frame for a few seconds (already listed under known limitations). | Noted. |
+| 00:00–25:00 | S01–S15 | — | Nothing else is wrong or confusing for this viewer. The terms she meets for the first time (log group, load balancer, container, Compose, ARN, trust policy, PassRole) each get an on-screen gloss or a one-sentence definition when they first appear. | — |
+
+Totals: 3 wrong (all fixed), 3 confusing (1 fixed, 2 decided and noted), 3 polish (noted).
+
+After the fixes I linted `s04_clock` (EightHours) and `s16_recap` (RecapBadge) with `explainer.check` (0 OUT/SMALL)
+and re-rendered both at 480p. I checked frames of the new S04 card and the new S16 card: no overlap or clipping.
+`check_narration(…, 'zh')` now prints `[]`. Earlier it flagged full-width brackets in 38 subtitle lines as a voice
+problem. These subtitles are never spoken, so I added `say:` spoken forms with the brackets stripped. The displayed
+zh subtitles are unchanged.
+
+**The 720p draft sent on 2026-12-01 predates these fixes.** It still has the old S04 sentence and card and the old
+S16 card, and the answer sheet did not exist yet. The released 1080p cut is rebuilt by CI from these sources, so
+it carries the fixes. Do not publish the files in `output/`, which are from before the fixes.

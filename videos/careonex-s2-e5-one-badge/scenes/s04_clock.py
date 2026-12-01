@@ -174,7 +174,7 @@ class EightHours(VoiceScene):
                           Indicate(trk.row[2 + i], color=ROUTE_C), run_time=0.45)
             self.play(FadeIn(nb, shift=LEFT * 0.4, scale=0.8), run_time=0.6)
             vo.wait_until("And the clock is a feature")
-            feat = card("lost laptop · a teammate leaves  →  the keys die by themselves within 8 h", color=OK_C,
+            feat = card("Nadir cuts off a lost laptop or a leaver  →  their old keys die within 8 h", color=OK_C,
                         width=11, size=26).move_to([0, -1.7, 0])
             src = evidence_tag("notes", "TEAM_SETUP.md:549").next_to(feat, DOWN, buff=0.25)
             self.play(FadeIn(feat, shift=UP * 0.1), FadeIn(src), run_time=0.7)

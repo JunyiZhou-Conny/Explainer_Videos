@@ -287,13 +287,13 @@ class RecapBadge(VoiceScene):
 
         # 5 ------------------------------------------------------------- test yourself + next episodes
         with self.voiceover(SAY[5]) as vo:
-            qs = ["1. Name the three parts of your caller ARN: permission set, role, you.",
+            qs = ["1. Caller ARN: account, role, session. Where is the permission set?",
                   "2. Order the sign-in steps. Which one has a clock?",
                   "3. just up says \"Sign in first\". Who printed it, and why before Docker?",
                   "4. Why does an empty ~/.aws/credentials calm the voice CLI?",
                   "5. One Allow plus one Deny; a request matching nothing. What happens?",
                   "6. Who wears the SageMaker hat? Why not hand the ECS hat to Lambda?",
-                  "7. Name one service from each of the five shelves."]
+                  "7. One door each: billing, free, allowed-unused, eval-only, never used."]
             hd = VGroup(sans("TEST YOURSELF", 24, QUESTION_C),
                         sans("answers in exercises.md", 20, S.GREY)).arrange(RIGHT, buff=0.4)
             body = VGroup(*[serif(q, 24) for q in qs]).arrange(DOWN, buff=0.16, aligned_edge=LEFT)

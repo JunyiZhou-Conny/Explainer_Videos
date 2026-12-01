@@ -167,8 +167,9 @@ setting". A small loop arrow: token file → STS → fresh badge, while the smal
 SAY: There are really two clocks. The role keys on the badge last eight hours, but the command line quietly prints fresh ones while your sign-in is still alive. The second clock is the sign-in itself, the token in the cache, and when that one runs out, nothing can print new keys. That is our reading of how AWS sign-in works; how long the second clock runs is a setting only Nadir can see.
 
 SHOW: `aws sso login --profile careonex-team` types; stations 3–5 replay quickly; a new WHITE badge. Then a card:
-"lost laptop · teammate leaves → keys die within 8 h" (`TEAM_SETUP.md:549`).
-SAY: The fix is the one you already know. AWS SSO login runs stations three to five again, and a new badge comes out. And the clock is a feature, not a nuisance: a lost laptop, or a teammate who leaves, stops working by itself within eight hours.
+"Nadir cuts off a lost laptop or a leaver → their old keys die within 8 h" (`TEAM_SETUP.md:549`; the removal is what
+stops new keys, the 8 h bounds the ones already printed).
+SAY: The fix is the one you already know. AWS SSO login runs stations three to five again, and a new badge comes out. And the clock is a feature, not a nuisance: once Nadir cuts someone off, for a lost laptop or a teammate who leaves, the old badge stops working by itself within eight hours.
 
 SHOW: Station 7 lights. `justfile:13-15` in a `code_panel()`:
 `@aws sts get-caller-identity --profile "${AWS_PROFILE:-careonex-team}" > /dev/null || { echo "Sign in first: aws sso
