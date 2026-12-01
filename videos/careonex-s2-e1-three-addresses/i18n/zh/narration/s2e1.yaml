@@ -1,0 +1,495 @@
+# Chinese subtitles for CareOneX S2 E1 (no Chinese narrator: these lines are only shown),
+# sentence-aligned to script.md. Technical terms stay in English with a Chinese gloss on first use:
+# process, port, localhost, loopback, request, header, body, JSON, status code, DNS, Docker, Compose,
+# container, WebSocket, REST, stream, Origin, CORS, API key, HTTPS, TLS, load balancer, uvicorn, FastAPI.
+S01:
+- en: Here is one small letter, the question this whole season follows. What is the income limit for MLTSS in New Jersey? Send me the top five passages.
+  zh:
+  - 这是一封小小的信，也是整季都会跟着走的那个问题。
+  - 新泽西州 MLTSS 的收入上限是多少？
+  - 请把前五段相关内容发给我。
+- en: From a terminal on your Mac, it goes to localhost, port eighty-eighty, slash retrieve. The retrieve program answers.
+  zh:
+  - 从你 Mac 上的终端（terminal）出发，它去的是 localhost、端口（port）8080、/retrieve。
+  - retrieve 程序回答了。
+- en: 'From inside the web container, the voice agent sends the very same letter to a different address: retrieve, port eighty-eighty. The same program answers.'
+  zh:
+  - 在 web 容器（container）里面，voice agent 把同一封信发到另一个地址：retrieve、端口 8080。
+  - 回答的是同一个程序。
+- en: And in Milestone 3, from the same terminal, the deploy guide sent it to an https address in the cloud, with a key in a header. Again retrieve answered, but a different running copy of it, on Amazon's machines. That service was deleted on November twenty-sixth, so its address here is a placeholder.
+  zh:
+  - 而在 Milestone 3，部署指南从同一个终端把它发到云上的一个 https 地址，header 里带着一把 key。
+  - 回答的仍然是 retrieve，但这次是它的另一份正在运行的副本，在亚马逊的机器上。
+  - 那个服务已在 11 月 26 日删除，所以这里的地址只是占位符。
+- en: Now the strange one. Send the first address, localhost port eighty-eighty, from inside web. Connection refused. Same words, same program, and nobody answers.
+  zh:
+  - 现在来看奇怪的那一条。
+  - 在 web 里面发送第一个地址：localhost、端口 8080。
+  - Connection refused（连接被拒绝）。
+  - 同样的字，同样的程序，却没有人应答。
+- en: Same body, same program. Three addresses work, and one fails. Why? By the end of this episode you will name every hop on all four lines.
+  zh:
+  - 同样的 body，同样的程序。
+  - 三个地址能用，一个失败。
+  - 为什么？
+  - 看完这一集，你能说出四条线上的每一跳（hop）。
+- en: 'To get there, we need five words: process, port, request, name and connection. And two guards: fences, and a seal. This is the dictionary episode, and later episodes use these words without explaining them again. Everything you see today runs on a laptop in mock mode, with no AWS and no cost.'
+  zh:
+  - 为此我们需要五个词：process、port、request、name 和 connection。
+  - 还有两道守卫：围栏（fence）和封印（seal）。
+  - 这是“词典”一集，之后各集都会直接使用这些词，不再重复解释。
+  - 今天看到的一切都在一台笔记本上以 mock mode 运行：不碰 AWS，也不花钱。
+S02:
+- en: 'Word one: process. A program on disk is a recipe. A process is that recipe being cooked, right now. The operating system gives each process a number, its P I D, like a ticket.'
+  zh:
+  - 第一个词：process（进程）。
+  - 磁盘上的程序是一份菜谱。
+  - 进程就是这份菜谱此刻正在被烹饪。
+  - 操作系统给每个进程一个号码，叫 PID，就像一张取号单。
+- en: 'Retrieve''s recipe is one command: careonex retrieve serve. In its container it is the first process, so its number should be one. It starts uvicorn, the web server that holds the door and speaks HTTP. Inside uvicorn sits FastAPI, which turns our Python functions into routes, like slash health and slash retrieve.'
+  zh:
+  - retrieve 的菜谱是一条命令：careonex-retrieve serve。
+  - 在它的容器里，它是第一个进程，所以号码应该是 1。
+  - 它启动 uvicorn，这个 web 服务器守着门、说 HTTP。
+  - uvicorn 里面是 FastAPI，它把我们的 Python 函数变成路由（route），比如 /health 和 /retrieve。
+- en: 'Here is a bare run on a laptop, without Docker, in mock mode. It prints its process number, says the key check is off, says lookups come from the mock file, and ends with: Uvicorn running on zero dot zero dot zero dot zero, port eighty-eighty. We decode that odd address in a few minutes. To serve means to sit by that door and wait for knocks, forever.'
+  zh:
+  - 这是在笔记本上直接运行（bare run）的样子：没有 Docker，mock mode。
+  - 它打印自己的进程号，说 key 检查已关闭，说查询来自 mock 文件，最后一行是：Uvicorn running on 0.0.0.0，端口 8080。
+  - 这个奇怪的地址是什么意思，几分钟后我们会拆开讲。
+  - 所谓 serve，就是守在那扇门边，永远等着有人敲门。
+- en: 'Notice what start-up does not do: it makes no AWS call. The Bedrock client is created only on the first lookup, and slash health never touches AWS. That is why a health check can knock every five seconds for free.'
+  zh:
+  - 注意启动时没有做的事：它不调用任何 AWS。
+  - Bedrock client 只在第一次查询时才创建，而 /health 从不碰 AWS。
+  - 所以健康检查（health check）可以每 5 秒敲一次门，而且免费。
+- en: The web container has its own process, python server dot py, the bridge, behind door eighty-seven sixty-five.
+  zh:
+  - web 容器有它自己的进程：python server.py，也就是 bridge，守在 8765 号门后。
+- en: One recipe can be cooked in two kitchens at once. The retrieve on your laptop and the retrieve that ran in the cloud in Milestone 3 were the same program, but two different processes. That is the third address from the opening.
+  zh:
+  - 同一份菜谱可以同时在两个厨房里做。
+  - 你笔记本上的 retrieve，和 Milestone 3 在云上运行的 retrieve，是同一个程序，却是两个不同的进程。
+  - 这就是开头的第三个地址。
+- en: 'Quick check: if retrieve''s process stops, what happens to door eighty-eighty? It goes dark. No process, no door.'
+  zh:
+  - 小测验：如果 retrieve 的进程停了，8080 号门会怎样？
+  - 门会熄灭。
+  - 没有进程，就没有门。
+S03:
+- en: 'Word two: port. An IP address finds a machine, the way a street address finds a building. A port picks one door on it. There are about sixty-five thousand numbered doors, and behind each open one stands exactly one listening process.'
+  zh:
+  - 第二个词：port（端口）。
+  - IP 地址找到一台机器，就像街道地址找到一栋楼。
+  - 端口则选中楼上的一扇门。
+  - 大约有六万五千扇编号的门，每扇开着的门后面恰好站着一个正在监听的进程。
+- en: We use three. Eighty-eighty is retrieve. Eighty-seven sixty-five is the bridge in web, which also serves the page. And four forty-three, on the cloud side, is the standard door for HTTPS.
+  zh:
+  - 我们用三扇。
+  - 8080 是 retrieve。
+  - 8765 是 web 里的 bridge，网页也由它提供。
+  - 443 在云的那一侧，是 HTTPS 的标准门。
+- en: 'In Milestone 3, none of our code stood at door four forty-three. A receptionist did: the load balancer. It took each letter and forwarded it to retrieve''s door eighty-eighty. Episode nine shows it in detail.'
+  zh:
+  - 在 Milestone 3，站在 443 号门口的不是我们的代码。
+  - 是一位接待员：load balancer（负载均衡器）。
+  - 它接过每封信，转交到 retrieve 的 8080 号门。
+  - 第 9 集会详细展示它。
+- en: 'Quick check: why did the cloud address have no four forty-three in it? Because it is the default door for HTTPS, so curl and browsers fill it in for you.'
+  zh:
+  - 小测验：为什么云上的地址里没有 443？
+  - 因为它是 HTTPS 的默认门，curl 和浏览器会替你补上。
+- en: 'Season one called a port a numbered door, and that is still true. It also explains a common error. Start a second container on eighty-eighty while retrieve holds it, and Docker says: port is already allocated. One door, one listener.'
+  zh:
+  - 第一季把端口叫作编号的门，这个说法现在依然成立。
+  - 它还能解释一个常见错误。
+  - retrieve 占着 8080 时，再启动第二个容器用 8080，Docker 会说：port is already allocated（端口已被占用）。
+  - 一扇门，一个监听者。
+- en: 'The fifth word lives between two doors, so it belongs here too. Before any letter moves, the two sides open a connection: a phone call between two doors, called TCP. HTTP letters travel on that call. A request can ask to hang up after one reply, and a WebSocket, later, is a call that stays open.'
+  zh:
+  - 第五个词住在两扇门之间，所以也放在这里讲。
+  - 在任何信件出发之前，双方先建立一个 connection（连接）：两扇门之间的一通电话，叫 TCP。
+  - HTTP 信件就在这通电话上传送。
+  - 一个请求可以要求回复一次就挂断，而后面要讲的 WebSocket，则是一通一直不挂的电话。
+S04:
+- en: 'Zoom into one machine. Each of its network cards is a wall with its own address. The inner wall is loopback: one two seven dot zero dot zero dot one, also called localhost. Only programs on this same machine can reach a door in that wall. The outer wall is the Wi-Fi card, with the address the network gave you.'
+  zh:
+  - 放大到一台机器。
+  - 它的每块网卡都是一面墙，各有自己的地址。
+  - 里面那面墙是 loopback（回环）：127.0.0.1，也叫 localhost。
+  - 只有同一台机器上的程序才能够到这面墙上的门。
+  - 外面那面墙是 Wi-Fi 网卡，地址是网络分配给你的。
+- en: 'When a server starts, it chooses which walls get its door. Listening on loopback puts the door in the inner wall only. Listening on zero dot zero dot zero dot zero means: put my door in every wall I have.'
+  zh:
+  - 服务器启动时，会选择把门开在哪几面墙上。
+  - 监听 loopback，门只开在里面那面墙上。
+  - 监听 0.0.0.0 的意思是：在我所有的墙上都开这扇门。
+- en: 'A container gets its own network room inside the laptop, with its own walls: its own loopback and its own network card. It is not a separate computer; episode six shows what it shares. Uvicorn listens on all interfaces inside the container, and it must. Docker''s porter, the helper that carries knocks in from the laptop, arrives at the container''s network card, not at its loopback, so a loopback-only door would be out of its reach.'
+  zh:
+  - 容器在笔记本里有自己的网络房间，有自己的墙：自己的 loopback，自己的网卡。
+  - 它不是一台独立的电脑；第 6 集会讲它和笔记本共享了什么。
+  - uvicorn 在容器里监听所有网卡（all interfaces），而且必须这样。
+  - Docker 的门房（porter），也就是把笔记本上的敲门转送进来的帮手，是从容器的网卡进来的，不是从它的 loopback 进来，所以只开在 loopback 上的门，门房够不着。
+- en: Here is the porter at work. Your curl calls the laptop's door eighty-eighty. The porter picks up, opens a second connection to the container's door eighty-eighty, and moves the bytes across, without opening the envelope. Docker moves bytes; it does not read HTTP.
+  zh:
+  - 来看门房怎么工作。
+  - 你的 curl 呼叫笔记本的 8080 号门。
+  - 门房接起来，再向容器的 8080 号门开第二个连接，把字节搬过去，从不拆开信封。
+  - Docker 搬运字节，不读 HTTP。
+- en: 'The publish rule in the Compose file decides which laptop wall gets that door. Read it in three parts. First, one two seven dot zero dot zero dot one: the laptop''s loopback wall. Then eighty-eighty, the laptop''s door. Then eighty-eighty again, the container''s door.'
+  zh:
+  - Compose 文件里的发布规则（publish rule）决定笔记本的哪面墙开这扇门。
+  - 分三段来读。
+  - 第一段，127.0.0.1：笔记本的 loopback 墙。
+  - 然后是 8080，笔记本的门。
+  - 再一个 8080，容器的门。
+- en: 'In Milestone 2, retrieve''s rule had no address in front: just eighty-eighty to eighty-eighty. Docker reads that as all interfaces, so the door was in the Wi-Fi wall too. Picture a café. A stranger at the next table, on the same Wi-Fi, could send lookups to your retrieve. Locally, retrieve has no key, and each real lookup is a Bedrock search the team pays for.'
+  zh:
+  - 在 Milestone 2，retrieve 的规则前面没有地址，只有 8080 对 8080。
+  - Docker 把它理解为所有网卡，所以 Wi-Fi 墙上也开了这扇门。
+  - 想象一家咖啡馆。
+  - 邻桌的陌生人连着同一个 Wi-Fi，就能向你的 retrieve 发查询。
+  - 本地的 retrieve 没有 key，而每次真正的查询都是一次由团队付费的 Bedrock 检索。
+- en: 'On November twenty-third, your commit changed that one line. Retrieve''s door now carries a sign: residents only, one two seven dot zero dot zero dot one. The comment above it says why: locally there is no API key, and anyone on the same network could call retrieve. The stranger''s knock now bounces: connection refused.'
+  zh:
+  - 11 月 23 日，你的 commit 改了这一行。
+  - retrieve 的门现在挂上了一块牌子：仅限住户，127.0.0.1。
+  - 上面的注释说明了原因：本地没有 API key，同一网络上的任何人都能调用 retrieve。
+  - 陌生人的敲门现在被弹回：connection refused。
+- en: Web's door had that sign from its first day, in October, because the bridge has no login at all. You closed the second door; the first was closed on day one.
+  zh:
+  - web 的门从第一天起就挂着这块牌子，那是 10 月，因为 bridge 根本没有登录。
+  - 你关上了第二扇门；第一扇门从第一天起就是关着的。
+- en: No. All interfaces inside the container means the container's own walls. The laptop's Wi-Fi wall gets a door only if the publish rule says so, and this rule says loopback only.
+  zh:
+  - 不能。
+  - 容器里的“所有网卡”指的是容器自己的墙。
+  - 笔记本的 Wi-Fi 墙只有在发布规则这样写时才会开门，而这条规则写的是只限 loopback。
+S05:
+- en: 'Word three: request. HTTP is a letter format, and these are the real bytes our voice tool sends to retrieve, caught by a small listener. This is the simplest case, with no caller details yet.'
+  zh:
+  - 第三个词：request（请求）。
+  - HTTP 是一种信件格式，这些是我们的 voice 工具发给 retrieve 的真实字节，由一个小监听程序截获。
+  - 这是最简单的情况，还没有来电者的信息。
+- en: 'The first line is the request line. The method, POST, means: here is something for you to process. GET would mean: give me something. Then the path, slash retrieve, which picks the function behind the door. Then the protocol version.'
+  zh:
+  - 第一行叫请求行（request line）。
+  - 方法 POST 的意思是：这里有东西请你处理。
+  - GET 的意思则是：给我点东西。
+  - 接着是路径 /retrieve，它选中门后的哪个函数。
+  - 然后是协议版本。
+- en: 'Next come the headers, labels on the outside of the envelope. Host names the address the sender dialled; inside Compose, that would be retrieve, port eighty-eighty. Content type says the body is JSON. Content length says how many bytes to expect. User agent names the sender: Python''s own URL library. And connection close means: hang up after one reply.'
+  zh:
+  - 接下来是 header，贴在信封外面的标签。
+  - Host 写的是发送方拨的地址；在 Compose 里，那会是 retrieve、端口 8080。
+  - Content-Type 说明 body 是 JSON。
+  - Content-Length 说明要等多少字节。
+  - User-Agent 写明发送方：Python 自带的 URL 库。
+  - 'Connection: close 的意思是：回复一次就挂断。'
+- en: 'Then one blank line, and the body: the JSON with the question, top k of five, and a search mode.'
+  zh:
+  - 然后是一个空行，再是 body：带着问题的 JSON，top_k 为 5，外加一个搜索模式。
+- en: Our code wrote all of this in a few lines. It sets the content type, adds a key header only if one is configured, and posts the JSON to the retrieve address, once per lookup. In a real call it also adds the caller's age, county and program; episode four opens that fuller letter.
+  zh:
+  - 这些都是我们的代码用几行写出来的。
+  - 它设置 Content-Type，只有配置了 key 才加上 key 的 header，然后把 JSON POST 到 retrieve 的地址，每次查询一次。
+  - 在真实通话里，它还会加上来电者的年龄、所在县和项目；第 4 集会打开那封更完整的信。
+- en: 'Quick check: which line tells retrieve that the body is JSON? Content type: application slash JSON.'
+  zh:
+  - 小测验：哪一行告诉 retrieve，body 是 JSON？
+  - 'Content-Type: application/json。'
+- en: 'The reply is a letter too. Ask retrieve for slash health, and it answers with a status line: two hundred, OK. Then its own headers: the server is uvicorn, and the content is JSON. Then a body: ok true, mock true.'
+  zh:
+  - 回复也是一封信。
+  - 向 retrieve 要 /health，它回答一个状态行：200 OK。
+  - 然后是它自己的 header：服务器是 uvicorn，内容是 JSON。
+  - 然后是 body：ok 为 true，mock 为 true。
+- en: 'Before our function ever runs, FastAPI checks the body against a form. The query must be two to a thousand characters, and top k between one and twenty. Send a one-letter query, and FastAPI answers four twenty-two for us: string should have at least two characters.'
+  zh:
+  - 在我们的函数运行之前，FastAPI 先拿 body 去对照一张表格。
+  - query 必须是 2 到 1000 个字符，top_k 在 1 到 20 之间。
+  - 发一个只有一个字母的 query，FastAPI 就替我们回答 422：string should have at least 2 characters。
+- en: In the cloud there was one more check. When retrieve has a key set and the letter doesn't carry the X API key header, a guard at the door answers four oh one, unauthorized, before any search runs. With the right key, two hundred. Helen added that guard in Milestone 3.
+  zh:
+  - 在云上还多一道检查。
+  - 当 retrieve 设置了 key，而信上没有 X-API-Key 这个 header，门口的守卫就回答 401 unauthorized，任何检索都不会运行。
+  - 带上正确的 key，就是 200。
+  - 这道守卫是 Helen 在 Milestone 3 加上的。
+- en: 'Quick check: why do you never see that four oh one locally? Because Compose never sets the key, so the check is off. Locally, the guard is the door sign from the last scene.'
+  zh:
+  - 小测验：为什么在本地你从来看不到这个 401？
+  - 因为 Compose 从不设置这个 key，所以检查是关着的。
+  - 在本地，守卫是上一场景里的那块门牌。
+S06:
+- en: 'The number on a reply is its status code, and the first digit tells the whole story. Two: it worked. Four: you sent something wrong. Five: we, or someone behind us, failed.'
+  zh:
+  - 回复上的数字叫状态码（status code），第一位数字就说明了一切。
+  - 2：成功了。
+  - 4：你发的东西有错。
+  - 5：我们，或者我们身后的某个服务，出错了。
+- en: 'Two hundred comes from our code. Four oh one and four oh three come from our guards: retrieve''s key reader, and the bridge''s origin check, which part two explains. Four twenty-two comes from FastAPI''s form. And five oh two is our code saying: the service I depend on failed.'
+  zh:
+  - 200 来自我们的代码。
+  - 401 和 403 来自我们的守卫：retrieve 的 key 检查，以及 bridge 的 Origin 检查，第二部分会讲到它。
+  - 422 来自 FastAPI 的表格检查。
+  - 502 是我们的代码在说：我依赖的服务失败了。
+- en: 'Our own errors always carry two fields: a stable code a program can switch on, and a fixed sentence a person can read. We never forward Amazon''s error text. It can contain resource names, called A R Ns, and an A R N contains the team''s account number. The full error stays in the server log.'
+  zh:
+  - 我们自己的错误总是带两个字段：一个程序可以据此分支的稳定代码，和一句人能读懂的固定句子。
+  - 我们从不转发亚马逊的错误文本。
+  - 它可能包含资源名，叫 ARN，而 ARN 里含有团队的账号。
+  - 完整的错误留在服务器日志里。
+- en: One honest footnote. FastAPI's own answers, like four twenty-two, four oh four and four oh five, keep FastAPI's detail shape. Only the bridge rewrites its four twenty-two.
+  zh:
+  - 一个诚实的脚注。
+  - FastAPI 自己的回答，比如 422、404 和 405，保留 FastAPI 的 detail 格式。
+  - 只有 bridge 会改写它的 422。
+- en: And whatever fails, the voice agent tells Nova it could not verify, never a figure from memory. Episode four tells that story.
+  zh:
+  - 而且无论什么失败，voice agent 都会告诉 Nova 无法核实，绝不凭记忆报一个数字。
+  - 第 4 集会讲这个故事。
+- en: Not retrieve. Our five oh threes are always JSON with an error code. In Milestone 3, for about thirty seconds after a deploy, the load balancer answered with its own HTML page, because it had no healthy copy of retrieve to send you to yet.
+  zh:
+  - 不是 retrieve。
+  - 我们的 503 总是带着 error 代码的 JSON。
+  - 在 Milestone 3，每次部署后大约 30 秒内，load balancer 会用它自己的 HTML 页面回答，因为它还没有健康的 retrieve 副本可以把你转过去。
+- en: 'Everything so far happened in one network room. But web has its own room: its own walls, its own localhost, its own address. That is where the fourth line fails, and where part two begins.'
+  zh:
+  - 到目前为止，一切都发生在同一个网络房间里。
+  - 但 web 有自己的房间：自己的墙、自己的 localhost、自己的地址。
+  - 第四条线正是在那里失败，第二部分也从那里开始。
+S07:
+- en: 'Part two: many machines. Zoom into the web container. It has its own walls, its own loopback, and its own localhost.'
+  zh:
+  - 第二部分：许多台机器。
+  - 放大到 web 容器。
+  - 它有自己的墙、自己的 loopback、自己的 localhost。
+- en: 'Word four: name. Computers dial numbers, but people and programs remember names. DNS is the phone book that turns a name into a number.'
+  zh:
+  - 第四个词：name（名字）。
+  - 计算机拨的是号码，人和程序记的却是名字。
+  - DNS 就是把名字变成号码的电话簿。
+- en: 'When Compose starts our services, it builds one private network for the project, named after your folder, underscore default. That network has its own phone book, with one page per service: retrieve, and web. So inside the network, retrieve is a hostname. The voice agent looks it up, gets a private address, and dials door eighty-eighty directly. No laptop door is involved.'
+  zh:
+  - Compose 启动我们的服务时，会为这个项目建一个私有网络，以你的文件夹命名，后面加 _default。
+  - 这个网络有自己的电话簿，每个服务一页：retrieve 和 web。
+  - 所以在这个网络里，retrieve 是一个主机名（hostname）。
+  - voice agent 查到它，拿到一个私有地址，直接拨 8080 号门。
+  - 不经过笔记本的任何一扇门。
+- en: 'Your Mac reads a different phone book. It knows localhost and the internet''s names, but it has no page for retrieve. Ask for retrieve, port eighty-eighty, from the Mac, and curl fails: could not resolve host.'
+  zh:
+  - 你的 Mac 读的是另一本电话簿。
+  - 它认识 localhost 和互联网上的名字，却没有 retrieve 这一页。
+  - 在 Mac 上请求 retrieve、端口 8080，curl 就会失败：could not resolve host（无法解析主机）。
+- en: 'So a name is not a place. It is a page in a phone book, and every machine reads its own book. And the first page of every book says the same thing: localhost means me.'
+  zh:
+  - 所以，名字不是一个地方。
+  - 它是电话簿里的一页，而每台机器读的都是自己的那本。
+  - 每本电话簿的第一页都写着同一句话：localhost 就是我。
+- en: Now you can answer the opening puzzle. Retrieve's health check calls one two seven dot zero dot zero dot one, port eighty-eighty, from inside retrieve, every five seconds, and it works. The voice agent calling localhost, port eighty-eighty, from inside web fails. Why?
+  zh:
+  - 现在你可以回答开头的谜题了。
+  - retrieve 的健康检查在 retrieve 里面调用 127.0.0.1、端口 8080，每 5 秒一次，而且能成功。
+  - voice agent 在 web 里面调用 localhost、端口 8080，却失败了。
+  - 为什么？
+- en: 'Localhost is whoever is asking. Inside retrieve, that is retrieve, and it holds door eighty-eighty. Inside web, it is web, which only holds eighty-seven sixty-five. The letter makes a U-turn, knocks on an empty door, and Python reports: connection refused. The right address from web is retrieve, port eighty-eighty. The team wrote the same idea into a code comment: inside Compose, the retrieve service is a hostname, not localhost.'
+  zh:
+  - localhost 就是正在发问的那一方。
+  - 在 retrieve 里面，它就是 retrieve，而 retrieve 守着 8080 号门。
+  - 在 web 里面，它就是 web，而 web 只守着 8765。
+  - 这封信掉头回来，敲了一扇空门，Python 报告：connection refused。
+  - 从 web 出发，正确的地址是 retrieve、端口 8080。
+  - 团队把同样的意思写进了代码注释：在 Compose 里，retrieve 服务是一个主机名，不是 localhost。
+- en: On the Mac, localhost eighty-eighty works only because of the publish rule. And in Milestone 3, a public phone book turned the service's name into the load balancer's addresses.
+  zh:
+  - 在 Mac 上，localhost 8080 能用，只是因为那条发布规则。
+  - 而在 Milestone 3，是一本公共电话簿把服务的名字变成了 load balancer 的地址。
+- en: 'One switch decides where the voice agent looks: the environment variable careonex retrieve URL. The cloud Compose file changed only that line for web, plus the key, to point the same agent at the cloud.'
+  zh:
+  - 有一个开关决定 voice agent 去哪里找：环境变量 CAREONEX_RETRIEVE_URL。
+  - 云端的 Compose 文件只为 web 改了这一行，再加上 key，就让同一个 agent 指向了云端。
+S08:
+- en: Before we return to word five, three boxes need names. Open localhost, port eighty-seven sixty-five. The browser's first letter is a GET for slash. Web answers with index dot HTML, and then app dot J S. Those files, running in your browser, are the frontend.
+  zh:
+  - 回到第五个词之前，有三个方框需要起名字。
+  - 打开 localhost、端口 8765。
+  - 浏览器的第一封信是对 / 的 GET。
+  - web 回复 index.html，接着是 app.js。
+  - 这些文件在你的浏览器里运行，它们就是前端（frontend）。
+- en: 'The backend is web: the bridge in server dot py, plus the voice agent library inside it. Behind it sits the backend''s backend, retrieve. And outside, in Amazon''s cloud, is Nova Sonic.'
+  zh:
+  - 后端（backend）是 web：server.py 里的 bridge，加上它里面的 voice agent 库。
+  - 它后面是后端的后端：retrieve。
+  - 而在外面，在亚马逊的云里，是 Nova Sonic。
+- en: 'Quick check: which box is the frontend, and where does its code come from? The browser. Its files are served by web, from the static folder.'
+  zh:
+  - 小测验：哪个方框是前端，它的代码从哪里来？
+  - 浏览器。
+  - 它的文件由 web 从 static 文件夹提供。
+- en: 'Now, word five again: a connection comes in three styles. The first is REST: a letter. You write, you wait, one reply comes back, and the connection may close. That is our slash retrieve request: out and back in about a second, once per lookup. For a lookup, a letter is enough.'
+  zh:
+  - 现在再回到第五个词：连接有三种方式。
+  - 第一种是 REST：一封信。
+  - 你写信，你等待，回来一封回复，然后连接可以关闭。
+  - 这就是我们的 /retrieve 请求：一去一回大约一秒，每次查询一次。
+  - 对查询来说，一封信就够了。
+- en: 'A voice call can''t be letters. Your voice has to keep flowing up while Nova''s keeps flowing down. And the bridge must be able to push news you didn''t ask for: a lookup started, or you interrupted.'
+  zh:
+  - 语音通话不能靠写信。
+  - 你的声音要不断往上传，同时 Nova 的声音要不断往下传。
+  - 而且 bridge 必须能主动推送你没问的消息：一次查询开始了，或者你打断了。
+- en: 'So the page opens a WebSocket to slash W S slash voice. It starts life as one ordinary HTTP request on door eighty-seven sixty-five, asking to upgrade. The server answers one oh one: switching protocols. From then on, the same connection is a two-way pipe for the whole call. The first two messages arrive right away: a status note, then ready.'
+  zh:
+  - 所以页面打开一个 WebSocket，连到 /ws/voice。
+  - 它一开始只是 8765 号门上的一个普通 HTTP 请求，请求升级（upgrade）。
+  - 服务器回答 101：Switching Protocols（切换协议）。
+  - 从此，同一个连接就成了贯穿整通电话的双向管道。
+  - 前两条消息马上到达：一条 status 状态消息，然后是 ready。
+- en: 'The third style is the bidirectional stream. When the call starts, the voice agent inside web opens a long line to Nova Sonic on Bedrock, where both sides talk at once. Your audio goes up at sixteen kilohertz, Nova''s comes down at twenty-four, and events flow both ways. In mock mode this line is fake: the scripted caller never leaves the laptop.'
+  zh:
+  - 第三种方式是双向流（bidirectional stream）。
+  - 通话开始时，web 里的 voice agent 打开一条通往 Bedrock 上 Nova Sonic 的长线，双方可以同时说话。
+  - 你的音频以 16 kHz 往上传，Nova 的音频以 24 kHz 往下传，事件（event）双向流动。
+  - 在 mock mode 下这条线是假的：脚本化的来电者从不离开笔记本。
+- en: So one spoken question uses all three. The page holds a WebSocket to web. The voice agent holds a stream to Nova. And when Nova asks for the lookup tool, our code writes one REST letter to retrieve.
+  zh:
+  - 所以，一个口头问题会同时用到这三种方式。
+  - 页面握着一个通往 web 的 WebSocket。
+  - voice agent 握着一条通往 Nova 的流。
+  - 当 Nova 要求使用查询工具时，我们的代码给 retrieve 写一封 REST 信。
+- en: 'Quick check: does Nova ever send an HTTP request to retrieve? No. Nova asks for a tool by name, inside its stream. Our own process writes the letter.'
+  zh:
+  - 小测验：Nova 会向 retrieve 发 HTTP 请求吗？
+  - 不会。
+  - Nova 只是在它的流里按名字请求一个工具。
+  - 写信的是我们自己的进程。
+- en: 'The typed path is simpler. Ask in writing sends one REST letter from the page to web''s slash API slash ask, and web writes another letter to retrieve. Who opens each line, how long it lives, and what flows: that is the table to remember. Episode three opens every WebSocket message, and episode four follows the tool call.'
+  zh:
+  - 文字提问的路径更简单。
+  - Ask in writing 从页面向 web 的 /api/ask 发一封 REST 信，web 再给 retrieve 写另一封。
+  - 谁打开每条线、它活多久、上面流动什么：这就是要记住的那张表。
+  - 第 3 集会打开每一条 WebSocket 消息，第 4 集会跟着工具调用走。
+- en: Each letter waits for its own reply, and the server could never push you interrupted, or Nova's audio, to the page unasked. A WebSocket is one call that stays open both ways.
+  zh:
+  - 每封信都要等自己的回复，而且服务器永远无法主动把“你打断了”或 Nova 的音频推给页面。
+  - WebSocket 是一通双向都一直开着的电话。
+S09:
+- en: Now the two guards, starting with the fences. The bridge has no login. Anyone who reaches door eighty-seven sixty-five could start a Nova session on your AWS login, or send questions to retrieve. Two fences make that acceptable for a laptop demo.
+  zh:
+  - 现在讲两道守卫，先从围栏开始。
+  - bridge 没有登录。
+  - 任何能到达 8765 号门的人，都能用你的 AWS 登录启动一个 Nova 会话，或者向 retrieve 发问题。
+  - 有两道围栏，才让这在笔记本演示里可以接受。
+- en: Fence one is the door sign, one two seven dot zero dot zero dot one. Only programs on this laptop can connect, so the café stranger bounces.
+  zh:
+  - 第一道围栏就是那块门牌：127.0.0.1。
+  - 只有这台笔记本上的程序能连接，所以咖啡馆的陌生人被弹回。
+- en: But programs on this laptop include every website open in your browser. Their JavaScript runs on your machine, and it can reach localhost. Fence one lets them through.
+  zh:
+  - 但“这台笔记本上的程序”包括你浏览器里打开的每一个网站。
+  - 它们的 JavaScript 在你的机器上运行，可以够到 localhost。
+  - 第一道围栏会放它们进来。
+- en: 'Quick check: a malicious tab can reach localhost. Which fence stops it? Fence two, the origin check.'
+  zh:
+  - 小测验：一个恶意标签页能够到 localhost。
+  - 哪道围栏能拦住它？
+  - 第二道围栏：Origin 检查。
+- en: 'Browsers write an Origin header on a page''s POST requests and WebSocket openings, naming the site that made them, and the page''s own code cannot change it. The bridge accepts exactly two origins: its own page at localhost, and at one two seven dot zero dot zero dot one, port eighty-seven sixty-five. It checks them on the two doors that cost money: slash W S slash voice, and slash API slash ask.'
+  zh:
+  - 浏览器会在页面发出的 POST 请求和 WebSocket 握手上写一个 Origin header，写明是哪个网站发的，页面自己的代码改不了它。
+  - bridge 只接受两个 Origin：它自己在 localhost 上的页面，以及在 127.0.0.1、端口 8765 上的页面。
+  - 它在两扇花钱的门上检查：/ws/voice 和 /api/ask。
+- en: 'Here is what a foreign origin gets. A typed question from evil dot example: four oh three, forbidden origin. A WebSocket from the same site: four oh three at the handshake, and no WebSocket ever opens. The code asks to close with code ten oh eight, but before the line is accepted, uvicorn turns that into a plain four oh three.'
+  zh:
+  - 来看外来 Origin 会得到什么。
+  - 来自 evil.example 的文字提问：403 forbidden_origin。
+  - 来自同一网站的 WebSocket：握手时就是 403，WebSocket 根本不会打开。
+  - 代码要求用 1008 关闭，但在连接被接受之前，uvicorn 会把它变成一个普通的 403。
+- en: Why not CORS? CORS is the browser's rule about whether a page may read another site's reply. It doesn't stop the request from arriving, and it doesn't cover WebSockets at all. There is no CORS setup anywhere in our code. The team checks Origin itself, on purpose. Marco added the WebSocket check with the page in October, and the same rule on typed questions in November.
+  zh:
+  - 为什么不用 CORS？
+  - CORS 是浏览器的规则，管的是一个页面能不能读取另一个网站的回复。
+  - 它不阻止请求到达，而且完全不管 WebSocket。
+  - 我们的代码里没有任何 CORS 设置。
+  - 团队有意自己检查 Origin。
+  - Marco 在 10 月随页面一起加上了 WebSocket 检查，11 月又把同样的规则用到文字提问上。
+- en: 'Retrieve has no origin check, because its callers are programs, not pages. In the cloud, its guard was the API key. One door stayed open beside it: slash health.'
+  zh:
+  - retrieve 没有 Origin 检查，因为它的调用方是程序，不是页面。
+  - 在云上，它的守卫是 API key。
+  - 旁边有一扇门一直开着：/health。
+- en: 'Quick check: why must slash health stay keyless? Its callers are machines without a key: Compose''s health check every five seconds, and in the cloud, the load balancer. And it touches no AWS.'
+  zh:
+  - 小测验：为什么 /health 必须不需要 key？
+  - 它的调用方是没有 key 的机器：Compose 每 5 秒一次的健康检查，以及云上的 load balancer。
+  - 而且它不碰 AWS。
+- en: One last question about fences. Curl can write any origin it likes.
+  zh:
+  - 关于围栏的最后一个问题。
+  - curl 可以随意写任何 Origin。
+- en: No. It stops other browser tabs, whose origin the browser writes. Someone running curl is already running a program on your laptop, and fence one already limits who that can be.
+  zh:
+  - 不是。
+  - 它拦住的是其他浏览器标签页，它们的 Origin 由浏览器来写。
+  - 用 curl 的人已经在你的笔记本上运行程序了，而第一道围栏已经限制了这可能是谁。
+S10:
+- en: The second guard is the seal. Over the internet, letters pass through strangers' machines, so they travel in a sealed envelope. HTTPS is HTTP inside TLS. Only the two ends can open it, and the receiving end proves its name with a certificate.
+  zh:
+  - 第二道守卫是封印。
+  - 在互联网上，信件要经过陌生人的机器，所以要装进密封的信封。
+  - HTTPS 就是装在 TLS 里的 HTTP。
+  - 只有两端能打开它，接收的一端还要用证书（certificate）证明自己的名字。
+- en: Follow the third address. The envelope, now with a key label, is sealed on your laptop. A public phone book gives the load balancer's address. At door four forty-three the seal breaks, and a plain letter walks the last hop to retrieve's door eighty-eighty, inside Amazon's private network.
+  zh:
+  - 跟着第三个地址走。
+  - 信封现在多了一个 key 标签，在你的笔记本上被封好。
+  - 一本公共电话簿给出 load balancer 的地址。
+  - 在 443 号门，封印被打开，一封普通的信走完最后一跳，到达 retrieve 的 8080 号门，在亚马逊的私有网络里。
+- en: Our code never seals or opens an envelope itself. Uvicorn is started without any certificate, and a search of our source finds none. So we infer that the load balancer opened the envelopes, and episode nine settles it.
+  zh:
+  - 我们的代码自己从不封装或打开信封。
+  - uvicorn 启动时没有任何证书，搜遍我们的源码也找不到。
+  - 所以我们推断是 load balancer 打开了信封，第 9 集会确认这一点。
+- en: Locally there is no envelope at all; every hop stays inside one laptop. Browsers still let the page use your microphone, because they trust localhost. That is why the README says to open the page by localhost, not by a Wi-Fi address.
+  zh:
+  - 在本地根本没有信封；每一跳都在一台笔记本里。
+  - 浏览器仍然允许页面使用你的麦克风，因为它们信任 localhost。
+  - 这就是 README 让你用 localhost 打开页面、而不是用 Wi-Fi 地址的原因。
+- en: 'Quick check: does our Python ever open an HTTPS envelope? Not as a server; the load balancer did that. As a client, calling Bedrock, the AWS library seals our envelopes for us.'
+  zh:
+  - 小测验：我们的 Python 会打开 HTTPS 信封吗？
+  - 作为服务器不会；那是 load balancer 做的。
+  - 作为客户端调用 Bedrock 时，是 AWS 的库替我们封好信封。
+S11:
+- en: Back to the opening puzzle, with every hop named.
+  zh:
+  - 回到开头的谜题，这次每一跳都有名字。
+- en: 'Localhost, port eighty-eighty, from your Mac: through the laptop''s loopback door, which the publish rule connects to retrieve''s door. Docker''s porter moves the bytes, and the retrieve process in the laptop''s container answers.'
+  zh:
+  - 从你的 Mac 访问 localhost、端口 8080：经过笔记本的 loopback 门，发布规则把它接到 retrieve 的门。
+  - Docker 的门房搬运字节，回答的是笔记本容器里的 retrieve 进程。
+- en: 'Retrieve, port eighty-eighty, from web: a page in the Compose phone book, straight to retrieve''s own door. The same process answers.'
+  zh:
+  - 从 web 访问 retrieve、端口 8080：Compose 电话簿里的一页，直达 retrieve 自己的门。
+  - 回答的是同一个进程。
+- en: 'The cloud address: a public name, a sealed envelope opened by the load balancer, and a key at the door. A different process answered there: the same recipe, cooked on a Fargate task in Amazon''s cloud.'
+  zh:
+  - 云上的地址：一个公共名字，一个由 load balancer 拆开的密封信封，门口还有一把 key。
+  - 在那里回答的是另一个进程：同一份菜谱，在亚马逊云上的一个 Fargate task 里烹饪。
+- en: 'And localhost, port eighty-eighty, from inside web: that is web itself. Nobody is home.'
+  zh:
+  - 而在 web 里面访问 localhost、端口 8080：那就是 web 自己。
+  - 家里没人。
+- en: 'Five words: process, port, request, name and connection. Two guards: the fences, and the seal. Later episodes point back here whenever they use one of them.'
+  zh:
+  - 五个词：process、port、request、name 和 connection。
+  - 两道守卫：围栏和封印。
+  - 之后各集每用到其中一个，都会指回这里。
+- en: Pause here and test yourself with these eight questions. The answers, and commands to try each one on your own laptop for free, are in the exercises.
+  zh:
+  - 在这里暂停，用这八个问题测测自己。
+  - 答案，以及在你自己的笔记本上免费逐一尝试的命令，都在练习里。
+- en: 'Next, episode three opens the WebSocket, episode four follows the request inside retrieve, episode six shows how Compose builds this network, and episode nine walks the sealed envelope hop by hop. And remember: you closed one of these doors yourself, on November twenty-third.'
+  zh:
+  - 接下来，第 3 集打开 WebSocket，第 4 集跟着请求走进 retrieve，第 6 集展示 Compose 如何搭建这个网络，第 9 集一跳一跳地走过那个密封信封。
+  - 还有，记住：其中一扇门，是你自己在 11 月 23 日关上的。

@@ -1,0 +1,11 @@
+order,key,label,reward,lambda_false_box_price,train_seed,train_steps,greedy_pq,greedy_box_tp,greedy_box_fp,greedy_boxes,coverage_union16,coverage_union16_exact,per_sample_recall,boxes_per_sample,m_eff,dTP_vs_start_curve,dTP_ci_low,dTP_ci_high,greedy_id,k16_arm,note
+1,start,Start SFT model (9B 448 px),-,,,0,0.450,231,127,358,0.789,0.7891,0.4277,5.4131,4,-8.8644,-22.76,4.5953,s9-h1c128:final,s9-h1c128,the SFT model every arm starts from
+2,sft_s42,Extra SFT seed 42,sft,,42,300,0.460,239,133,372,0.812,0.8125,0.4604,5.7344,4,-1.8814,-16.2352,13.2623,q4-sftctl-lr2e5-s42:step300,q4-sftctl-lr2e5-s42-c300,
+3,sft_s43,Extra SFT seed 43,sft,,43,300,0.447,220,127,347,0.781,0.7812,0.4481,5.5615,5,-19.8644,-35.8418,-3.5472,q4-sftctl-lr2e5-s43:step300,q4-sftctl-lr2e5-s43-c300,
+4,rl_l008_s42,RL price 0.08 seed 42,obj,0.08,42,300,0.478,236,96,332,0.753,0.7526,0.5658,5.2197,3,5.0588,-11.4083,19.8663,q4-obj008-s42:final-recovered,q4-obj008-s42-c300,greedy point from a separate evaluation of the final adapter (step 300)
+5,rl_l008_s43,RL price 0.08 seed 43,obj,0.08,43,300,0.493,249,107,356,0.789,0.7891,0.5815,5.7197,4,14.1765,0.9044,27.645,q4-obj008-s43:final-resumed,q4-obj008-s43-r250-c300,run crashed at step 292 and was resumed from step 250 to 300
+6,rl_l025_s42,RL price 0.25 seed 42,obj,0.25,42,300,0.486,218,76,294,0.714,0.7135,0.5373,4.584,6,-3.6364,-23.0332,14.6684,q3a-obj025:final,q3a-obj025,
+7,rl_l025_s43,RL price 0.25 seed 43,obj,0.25,43,300,0.487,228,88,316,0.745,0.7448,0.5571,4.8779,4,-0.1176,-15.4768,15.0036,q4-obj025-s43:step300,q4-obj025-s43-c300-try2,
+8,rl_l050_s42,RL price 0.5 seed 42,obj,0.5,42,300,0.464,208,84,292,0.711,0.7109,0.52,4.5205,6,-18.7059,-33.0265,-3.0,q3a-obj050:final,q3a-obj050,
+9,rl_l100_s42,RL price 1.0 seed 42,obj,1.0,42,300,0.480,211,72,283,0.690,0.6901,0.5218,4.3311,6,-7.7273,-26.6,9.0,q4-obj100-s42:step300,q4-obj100-s42-c300,
+10,rl_pq_g6x,RL PQ reward (G6x) seed 42,pq,,42,433,0.474,217,93,310,0.719,0.7188,0.5459,4.7939,6,-12.8824,-30.6715,3.7513,g6x:final,g6x,"PQ reward, not a lambda price; final adapter at step 433 (wall-time stop)"

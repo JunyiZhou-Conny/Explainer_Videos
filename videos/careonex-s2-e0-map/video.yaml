@@ -1,0 +1,32 @@
+id: careonex-s2-e0-map
+title: "CareOneX S2 E0 · Which milestone is which? The map of CareOneX"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, season 2)
+audience: "Conny (Junyi) first, then any teammate or public viewer who knows Python and RAG; new to the infrastructure, the AWS side and frontend vs backend"
+source: "<owner>/AC215_CareOneX milestone4@b75a300 (2026-11-28); design: BRIEF.md"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed (explainer/music.py) that ducks under
+# the voice; the English build also burns the bilingual (Chinese over English) subtitles in.
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 0, volume_db: 0}
+scenes:
+  - {file: scenes/s01_dead_link.py, cls: DeadLink,        title: "The dead link"}
+  - {file: scenes/s02_envelopes.py, cls: ThreeEnvelopes,  title: "One request, three milestones"}
+  - {file: scenes/s03_halves.py,    cls: TwoHalves,       title: "Two halves, then a third"}
+  - {file: scenes/s04_cake.py,      cls: LayerCake,       title: "A cake in four layers"}
+  - {file: scenes/s05_places.py,    cls: ThreePlaces,     title: "Three places code runs"}
+  - {file: scenes/s06_treemap.py,   cls: CodeTreemap,     title: "21,154 lines at a glance"}
+  - {file: scenes/s07_then_now.py,  cls: ThenVsNow,       title: "Then vs now"}
+  - {file: scenes/s08_graded.py,    cls: HypothesisTable, title: "Your guess, graded"}
+  - {file: scenes/s09_route.py,     cls: RouteMap,        title: "The route"}
+  - {file: scenes/s10_recap.py,     cls: Recap,           title: "Recap and test yourself"}
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E0 · 哪个里程碑是哪个？CareOneX 全景地图"
+  description_zh: |
+    一张地图看懂 CareOneX：各个里程碑分别交付了什么，代码、文档和云上部署各在哪里，第二季接下来每一集会走哪条路线。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，但对基础设施、AWS 和前后端分工还比较陌生。
+    全片以我们的课程项目 CareOneX 为贯穿案例，先猜后讲，再给你的猜测打分。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, RAG, 项目全景, 里程碑, AWS, 代码导读, 哈佛, 学习笔记]
+  tid: 231

@@ -1,0 +1,13 @@
+title: "CareOneX 第二季 第 0 集 · 哪个 milestone 是哪个？CareOneX 全景地图"
+description: "整个季度的地图：一个请求的三个信封、四层蛋糕（账号、资料库与应用、云上训练与计算、打包与证明）、代码运行的三个地方（笔记本、AWS、GitHub）、21,154 行代码的树状图、第一季以来的三处变化、对你的猜测的打分与 Milestone 4 要交的五样东西，以及选哪条路线看后面的各集。"
+chapters:
+  s01_dead_link: "失效的链接"
+  s02_envelopes: "一个请求，三个 milestone"
+  s03_halves: "两半，然后第三半"
+  s04_cake: "四层蛋糕"
+  s05_places: "代码运行的三个地方"
+  s06_treemap: "一眼看懂 21,154 行"
+  s07_then_now: "当时与现在"
+  s08_graded: "给你的猜测打分"
+  s09_route: "路线图"
+  s10_recap: "回顾"

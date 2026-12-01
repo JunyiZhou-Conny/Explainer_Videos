@@ -1,0 +1,51 @@
+{
+ "what": "The 9B SFT start model (448 px input, checkpoint 128) run tile by tile over one whole 1000 x 1000 validation image, then stitched; scored against the image's full reference mask.",
+ "image": "TCGA-B0-5710-01Z-00-DX1 (validation patient TCGA-B0-5710)",
+ "model": "Qwen/Qwen3.5-9B",
+ "decoding": "greedy",
+ "tiles": 121,
+ "tile_px": 128,
+ "stride_px": 96,
+ "objects_before_stitch": 732,
+ "invalid_answers": 1,
+ "tiles_with_8_objects": 20,
+ "found": 313,
+ "gt_nuclei": 359,
+ "tp": 283,
+ "fp": 30,
+ "fn": 76,
+ "matched_iou_sum": 207.0486,
+ "sq": 0.7316,
+ "dq": 0.8423,
+ "pq": 0.6162,
+ "precision": 0.9042,
+ "recall": 0.7883,
+ "seconds": {
+  "answers": 106.4,
+  "sam": 6.3,
+  "total": 118.3
+ },
+ "gpu": "NVIDIA H200",
+ "limitations": [
+  "The model writes at most 8 objects per 128 px tile, so tiles with more than 8 nuclei are undercounted; an answer breaking the format (e.g. 9+ objects) is rejected whole, as in evaluation (tiles[].answers_valid).",
+  "Nuclei cut by tile borders are merged by the stitch rule (stitch_eval.stitch): an instance is kept only by the tile owning its centroid; one overlapping an earlier instance by >= 20% of its area extends it.",
+  "Trained and validated only on MoNuSeg 2018 H&E (official 30 training images; validation = 4 held-out patients); accuracy on other tissues, stains, scanners or magnifications is unknown. Counts include false positives.",
+  "This is a research prototype, not a clinical device."
+ ],
+ "worked_pq": {
+  "dq": "TP / (TP + FP/2 + FN/2) = 283 / (283 + 15 + 38) = 283 / 336",
+  "sq": "sum of matched IoU / TP = 207.0486 / 283",
+  "pq": "SQ x DQ = 207.0486 / 336"
+ },
+ "overlay": {
+  "file": "assets/demo_whole_overlay.jpg",
+  "shows": "SAM outlines (coloured) and the model's points (white dots); 'N nuclei' label top left",
+  "encoding": "JPEG q90 4:4:4 copy of the 1000 x 1000 PNG"
+ },
+ "source": {
+  "files": [
+   "RLVR/S-Seg-RLVR-/runs/demo-20261127/check-sft-whole.json",
+   "RLVR/S-Seg-RLVR-/runs/demo-20261127/sft-whole/result.json"
+  ]
+ }
+}

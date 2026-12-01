@@ -1,0 +1,9 @@
+00:00 The microphone that hears one thing
+01:47 From tests.yml to ci.yml
+02:43 A robot with a clean room
+04:10 Lanes, and what survives a runner
+04:52 The job graph
+06:40 Spell-checkers for code
+08:10 Unit tests, the bottom of the pyramid
+09:13 Test doubles: fake, stub, swap
+11:01 Coverage, and what it cannot say

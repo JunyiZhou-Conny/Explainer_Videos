@@ -1,0 +1,41 @@
+id: careonex-s2-e1-three-addresses
+title: "CareOneX S2 E1 · One program, three addresses: why does localhost:8080 work on your Mac and fail inside web?"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, SEASON2.md)
+audience: "Conny first (knows RAG deeply, new to infra; has watched S2 E0), then any teammate or viewer who knows Python and the idea of RAG"
+source: "CareOneX milestone4 @ b75a300 (2026-11-28); measured outputs: the 2026-11-30 mock-mode scratch run (checks/wire_capture.py, checks/retrieve_status_codes.py), no AWS, no Docker"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed that ducks under the voice; the English
+# build also burns the bilingual (Chinese over English) subtitles in (i18n/zh/narration/s2e1.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 1, volume_db: 0}
+scenes:
+  - {file: scenes/s01_hook.py,          cls: ThreeAddresses,       title: "Three addresses, one request"}
+  - {file: scenes/s02_process.py,       cls: ProgramIsProcess,     title: "A program is a process"}
+  - {file: scenes/s03_ports.py,         cls: NumberedDoors,        title: "Ports are numbered doors"}
+  - {file: scenes/s04_loopback.py,      cls: LoopbackAndCafe,      title: "Loopback vs every interface"}
+  - {file: scenes/s05_http.py,          cls: HttpEnvelopeScene,    title: "Anatomy of an HTTP request"}
+  - {file: scenes/s06_status.py,        cls: StatusVocabulary,     title: "Status codes as a vocabulary"}
+  - {file: scenes/s07_dns.py,           cls: NamesNotPlaces,       title: "Names: DNS"}
+  - {file: scenes/s08_conversations.py, cls: ThreeWaysToTalk,      title: "Three ways to talk"}
+  - {file: scenes/s09_knock.py,         cls: WhoMayKnock,          title: "Who may knock"}
+  - {file: scenes/s10_tls.py,           cls: SealedEnvelopeTeaser, title: "A sealed envelope"}
+  - {file: scenes/s11_recap.py,         cls: RecapAndTest,         title: "Recap: three addresses, one request"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E1, part 1: one machine"
+    scenes: [s01_hook, s02_process, s03_ports, s04_loopback, s05_http, s06_status]
+  - id: part2
+    title: "CareOneX S2 E1, part 2: many machines"
+    scenes: [s07_dns, s08_conversations, s09_knock, s10_tls, s11_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E1 · 一个程序，三个地址：为什么 localhost:8080 在你的 Mac 上能用，在 web 容器里却不行？"
+  description_zh: |
+    同一个服务，在你的电脑上、在 Docker 容器之间、在云上分别用什么地址找到它？localhost 为什么一进容器就失灵？
+    从端口、DNS、容器网络讲到 HTTPS/TLS，把一次请求经过的每个地址讲清楚。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，刚开始接触基础设施。
+    全片以我们的课程项目 CareOneX 为贯穿案例，数字来自本地 mock 模式的实测。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, Docker, localhost, 网络基础, DNS, HTTPS, 容器, 哈佛]
+  tid: 231

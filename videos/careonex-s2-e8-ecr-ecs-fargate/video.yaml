@@ -1,0 +1,47 @@
+id: careonex-s2-e8-ecr-ecs-fargate
+title: "CareOneX S2 E8 · To the cloud I: one string changed, so what got built between the two ends of it? A shelf and a taxi: ECR, ECS Express, Fargate, and the Kubernetes we didn't use"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, SEASON2.md)
+audience: "Conny first (knows RAG deeply, new to infra; has watched S2 E5, E6 and E7; never ran the AWS deployment herself), then any teammate who knows Python and RAG"
+source: "CareOneX milestone4 @ b75a300 (2026-11-28): deploy/retrieve (README runbook, Dockerfile, Dockerfile.swap-model, express-service.json); measured numbers: checks/e8_facts.sh (offline git and arithmetic, no AWS). The service was deleted 11-26: console views are illustrations"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed that ducks under the voice; the English
+# build also burns the bilingual (Chinese over English) subtitles in (i18n/zh/narration/s2e8.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 8, volume_db: 0}
+scenes:
+  - {file: scenes/s01_hook.py,         cls: OneString,       title: "One variable, eight services"}
+  - {file: scenes/s02_two_builds.py,   cls: TwoBuilds,       title: "Two builds"}
+  - {file: scenes/s03_bake.py,         cls: BakeOrMount,     title: "Bake it in"}
+  - {file: scenes/s04_arch.py,         cls: SocketCheck,     title: "Plugs and sockets: amd64"}
+  - {file: scenes/s05_shelf.py,        cls: Shelf,           title: "A warehouse shelf: ECR"}
+  - {file: scenes/s06_layers.py,       cls: OnlyTheTopSlab,  title: "Only the top slab travels"}
+  - {file: scenes/s07_rehearsal.py,    cls: DressRehearsal,  title: "Run it the way ECS will"}
+  - {file: scenes/s08_orchestrator.py, cls: OrchestratorDesk, title: "What an orchestrator promises"}
+  - {file: scenes/s09_json.py,         cls: ExpressJson,     title: "One JSON file builds a building"}
+  - {file: scenes/s10_birth.py,        cls: BirthOfAService, title: "What it built, and a five-minute birth"}
+  - {file: scenes/s11_fargate.py,      cls: SizeStopwatch,   title: "A taxi, not a car: Fargate"}
+  - {file: scenes/s12_meter.py,        cls: CostMeter,       title: "The meter that runs with nobody in the cab"}
+  - {file: scenes/s13_canary.py,       cls: CanaryRollback,  title: "Canary, and the rollback nobody pressed"}
+  - {file: scenes/s14_teardown.py,     cls: Teardown,        title: "Teardown: what goes, what stays"}
+  - {file: scenes/s15_rosetta.py,      cls: RosettaStone,    title: "The Kubernetes we didn't use"}
+  - {file: scenes/s16_roads.py,        cls: RoadsNotTaken,   title: "Roads not taken"}
+  - {file: scenes/s17_recap.py,        cls: LadderTopRecap,  title: "How many microservices? and recap"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E8, part 1: from the laptop to a shelf"
+    scenes: [s01_hook, s02_two_builds, s03_bake, s04_arch, s05_shelf, s06_layers, s07_rehearsal, s08_orchestrator]
+  - id: part2
+    title: "CareOneX S2 E8, part 2: one call builds a building"
+    scenes: [s09_json, s10_birth, s11_fargate, s12_meter, s13_canary, s14_teardown, s15_rosetta, s16_roads, s17_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E8 · 上云（一）：改一个字符串，中间建起了什么？ECR、ECS Express、Fargate 与没用上的 Kubernetes"
+  description_zh: |
+    从笔记本上的镜像出发，讲 ECR 镜像仓库（“货架”）、ECS Express 和 Fargate（“出租车”）怎样在一次调用里把服务部署起来，
+    以及我们为什么没有选择 Kubernetes。
+    面向 AC215 MLOps 课程的队友和学习者。
+    这一集以 CareOneX 项目为贯穿全片的实例。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，与课程组无关。
+  tags_zh: [AC215, MLOps, CareOneX, AWS, ECR, ECS, Fargate, Kubernetes, 云部署, 教程]
+  tid: 231

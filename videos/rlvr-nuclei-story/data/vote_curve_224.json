@@ -1,0 +1,470 @@
+{
+ "curve": [
+  {
+   "m": 1,
+   "tp": 258,
+   "fp": 2449,
+   "boxes": 2707,
+   "precision": 0.0953,
+   "recall": 0.6719,
+   "f1": 0.1669
+  },
+  {
+   "m": 2,
+   "tp": 217,
+   "fp": 422,
+   "boxes": 639,
+   "precision": 0.3396,
+   "recall": 0.5651,
+   "f1": 0.4242
+  },
+  {
+   "m": 3,
+   "tp": 200,
+   "fp": 198,
+   "boxes": 398,
+   "precision": 0.5025,
+   "recall": 0.5208,
+   "f1": 0.5115
+  },
+  {
+   "m": 4,
+   "tp": 198,
+   "fp": 112,
+   "boxes": 310,
+   "precision": 0.6387,
+   "recall": 0.5156,
+   "f1": 0.5706
+  },
+  {
+   "m": 5,
+   "tp": 196,
+   "fp": 83,
+   "boxes": 279,
+   "precision": 0.7025,
+   "recall": 0.5104,
+   "f1": 0.5913
+  },
+  {
+   "m": 6,
+   "tp": 191,
+   "fp": 69,
+   "boxes": 260,
+   "precision": 0.7346,
+   "recall": 0.4974,
+   "f1": 0.5932
+  },
+  {
+   "m": 7,
+   "tp": 186,
+   "fp": 55,
+   "boxes": 241,
+   "precision": 0.7718,
+   "recall": 0.4844,
+   "f1": 0.5952
+  },
+  {
+   "m": 8,
+   "tp": 175,
+   "fp": 41,
+   "boxes": 216,
+   "precision": 0.8102,
+   "recall": 0.4557,
+   "f1": 0.5833
+  },
+  {
+   "m": 9,
+   "tp": 164,
+   "fp": 32,
+   "boxes": 196,
+   "precision": 0.8367,
+   "recall": 0.4271,
+   "f1": 0.5655
+  },
+  {
+   "m": 10,
+   "tp": 158,
+   "fp": 22,
+   "boxes": 180,
+   "precision": 0.8778,
+   "recall": 0.4115,
+   "f1": 0.5603
+  },
+  {
+   "m": 11,
+   "tp": 141,
+   "fp": 18,
+   "boxes": 159,
+   "precision": 0.8868,
+   "recall": 0.3672,
+   "f1": 0.5193
+  },
+  {
+   "m": 12,
+   "tp": 131,
+   "fp": 15,
+   "boxes": 146,
+   "precision": 0.8973,
+   "recall": 0.3411,
+   "f1": 0.4943
+  },
+  {
+   "m": 13,
+   "tp": 112,
+   "fp": 8,
+   "boxes": 120,
+   "precision": 0.9333,
+   "recall": 0.2917,
+   "f1": 0.4444
+  },
+  {
+   "m": 14,
+   "tp": 87,
+   "fp": 4,
+   "boxes": 91,
+   "precision": 0.956,
+   "recall": 0.2266,
+   "f1": 0.3663
+  },
+  {
+   "m": 15,
+   "tp": 64,
+   "fp": 2,
+   "boxes": 66,
+   "precision": 0.9697,
+   "recall": 0.1667,
+   "f1": 0.2844
+  },
+  {
+   "m": 16,
+   "tp": 32,
+   "fp": 0,
+   "boxes": 32,
+   "precision": 1.0,
+   "recall": 0.0833,
+   "f1": 0.1538
+  }
+ ],
+ "best_f1": {
+  "m": 7,
+  "tp": 186,
+  "fp": 55,
+  "boxes": 241,
+  "precision": 0.7718,
+  "recall": 0.4844,
+  "f1": 0.5952
+ },
+ "curve_source": {
+  "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+  "line": 1385,
+  "title": "(d) START VOTE CURVE s9-224final (best F1 at m=7: F1 0.5952, P 0.7718, R 0.4844, TP/FP 186/55)",
+  "json": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.json"
+ },
+ "gt_nuclei": 384,
+ "points": [
+  {
+   "key": "start",
+   "label": "Start SFT model (9B 224 px)",
+   "kind": "start",
+   "reward": "-",
+   "lambda_false_box_price": null,
+   "train_seed": null,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "224start:final",
+   "k16_arm": null,
+   "box_tp": 193,
+   "box_fp": 198,
+   "boxes": 391,
+   "box_fn": 191,
+   "sam_tp": 192,
+   "sam_fp": 198,
+   "sam_fn": 192,
+   "pq": 0.3643,
+   "pq_display": "0.364",
+   "curve_tp_at_same_fp": 200.0,
+   "dTP": -7.0,
+   "dTP_ci95": [
+    -22.261,
+    5.5132
+   ],
+   "dTP_display": "-7.0 [-22.3, +5.5]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    4,
+    6
+   ],
+   "m_eff_agreement": 0.9115,
+   "move_vs_start_greedy": 0.0,
+   "move_ci95": [
+    0.0,
+    0.0
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1391
+   }
+  },
+  {
+   "key": "g1",
+   "label": "RL foreground-overlap reward (G1)",
+   "kind": "rl",
+   "reward": "fg_iou",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "g1-224:final",
+   "k16_arm": null,
+   "box_tp": 215,
+   "box_fp": 77,
+   "boxes": 292,
+   "box_fn": 169,
+   "sam_tp": 206,
+   "sam_fp": 84,
+   "sam_fn": 178,
+   "pq": 0.4586,
+   "pq_display": "0.459",
+   "curve_tp_at_same_fp": 193.8571,
+   "dTP": 21.1429,
+   "dTP_ci95": [
+    8.0848,
+    37.1566
+   ],
+   "dTP_display": "+21.1 [+8.1, +37.2]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    3,
+    5
+   ],
+   "m_eff_agreement": 0.9271,
+   "move_vs_start_greedy": 28.1429,
+   "move_ci95": [
+    11.1478,
+    48.8491
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1395
+   }
+  },
+  {
+   "key": "g2",
+   "label": "RL PQ reward (G2)",
+   "kind": "rl",
+   "reward": "pq",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "g2-224:final",
+   "k16_arm": null,
+   "box_tp": 214,
+   "box_fp": 72,
+   "boxes": 286,
+   "box_fn": 170,
+   "sam_tp": 209,
+   "sam_fp": 76,
+   "sam_fn": 175,
+   "pq": 0.466,
+   "pq_display": "0.466",
+   "curve_tp_at_same_fp": 192.0714,
+   "dTP": 21.9286,
+   "dTP_ci95": [
+    9.0,
+    37.118
+   ],
+   "dTP_display": "+21.9 [+9.0, +37.1]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    3,
+    4
+   ],
+   "m_eff_agreement": 0.9349,
+   "move_vs_start_greedy": 28.9286,
+   "move_ci95": [
+    13.9982,
+    48.1761
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1399
+   }
+  },
+  {
+   "key": "g3",
+   "label": "RL foreground + count + separation reward (G3)",
+   "kind": "rl",
+   "reward": "fg_iou+count+separation",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "g3-224:final",
+   "k16_arm": null,
+   "box_tp": 194,
+   "box_fp": 155,
+   "boxes": 349,
+   "box_fn": 190,
+   "sam_tp": 195,
+   "sam_fp": 153,
+   "sam_fn": 189,
+   "pq": 0.3792,
+   "pq_display": "0.379",
+   "curve_tp_at_same_fp": 199.0,
+   "dTP": -5.0,
+   "dTP_ci95": [
+    -20.7504,
+    10.6817
+   ],
+   "dTP_display": "-5.0 [-20.8, +10.7]",
+   "m_eff": 5,
+   "m_eff_ci95": [
+    4,
+    6
+   ],
+   "m_eff_agreement": 0.9193,
+   "move_vs_start_greedy": 2.0,
+   "move_ci95": [
+    -8.9857,
+    15.155
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1403
+   }
+  },
+  {
+   "key": "g5",
+   "label": "RL PQ reward higher learning rate (G5)",
+   "kind": "rl",
+   "reward": "pq",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "g5-224:final",
+   "k16_arm": null,
+   "box_tp": 215,
+   "box_fp": 67,
+   "boxes": 282,
+   "box_fn": 169,
+   "sam_tp": 215,
+   "sam_fp": 67,
+   "sam_fn": 169,
+   "pq": 0.4706,
+   "pq_display": "0.471",
+   "curve_tp_at_same_fp": 190.2857,
+   "dTP": 24.7143,
+   "dTP_ci95": [
+    9.4316,
+    44.5367
+   ],
+   "dTP_display": "+24.7 [+9.4, +44.5]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    3,
+    4
+   ],
+   "m_eff_agreement": 0.9219,
+   "move_vs_start_greedy": 31.7143,
+   "move_ci95": [
+    13.1807,
+    55.553
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1407
+   }
+  },
+  {
+   "key": "c1",
+   "label": "Continued SFT (C1)",
+   "kind": "sft",
+   "reward": "sft",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "c1-224:final",
+   "k16_arm": null,
+   "box_tp": 198,
+   "box_fp": 139,
+   "boxes": 337,
+   "box_fn": 186,
+   "sam_tp": 206,
+   "sam_fp": 131,
+   "sam_fn": 178,
+   "pq": 0.4152,
+   "pq_display": "0.415",
+   "curve_tp_at_same_fp": 198.6279,
+   "dTP": -0.6279,
+   "dTP_ci95": [
+    -13.6727,
+    12.8879
+   ],
+   "dTP_display": "-0.6 [-13.7, +12.9]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    4,
+    7
+   ],
+   "m_eff_agreement": 0.8672,
+   "move_vs_start_greedy": 6.3721,
+   "move_ci95": [
+    -6.5477,
+    20.1424
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1411
+   }
+  }
+ ],
+ "pools": {
+  "224 GRPO finals (G1, G2, G3, G5)": {
+   "members": [
+    "g1-224:final",
+    "g2-224:final",
+    "g3-224:final",
+    "g5-224:final"
+   ],
+   "mean_dTP": 15.6964,
+   "ci95": [
+    5.1177,
+    28.3321
+   ],
+   "display": "+15.70 [+5.12, +28.33]",
+   "mean_move_vs_start_greedy": 22.6964,
+   "move_display": "+22.70 [+10.26, +38.48]",
+   "logo_same_sign": "4/4",
+   "within_same_sign": "3/4",
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-gateA1.txt",
+    "line": 1414
+   }
+  }
+ },
+ "what": "Weak start: the 9B SFT model at 224 px input (a 128 px crop = 7 x 7 visual tokens), its own 16-vote curve, and the single answers of the 224 px RL runs and the continued-SFT control. Validation only.",
+ "start": {
+  "arm": "s9-224final",
+  "coverage_union16_display": "0.729",
+  "coverage_source_line": 1372
+ },
+ "also_in": {
+  "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_9b-validate4.txt",
+  "block_lines": [
+   994,
+   1062
+  ]
+ },
+ "tool": {
+  "report": "run_9b.py --preset gatea --tag gateA1",
+  "sha256": {
+   "core.py": "d0719ea7bbc1a2f1fafe74e7222a690c4009d51b6f05981d3800d0ea5be57da4",
+   "run_9b.py": "46ebb1acbcaaa021002121e4dcbfa03f20882ec12d15d6e265512a438803c149",
+   "voting_threshold.py": "b648f4067c72c94091afb4324e7af2d7648fa3eed2eee7e57ff2c3b8532901f3",
+   "q3a_support.py": "8a8749ff76519d3cbdcf2ae8f916613171ec0b369b82857b16a72d3e484cb00d"
+  }
+ }
+}

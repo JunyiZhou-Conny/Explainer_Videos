@@ -1,0 +1,439 @@
+{
+ "curve": [
+  {
+   "m": 1,
+   "tp": 760,
+   "fp": 2296,
+   "boxes": 3056,
+   "precision": 0.2487,
+   "recall": 0.7779,
+   "f1": 0.3769
+  },
+  {
+   "m": 2,
+   "tp": 695,
+   "fp": 425,
+   "boxes": 1120,
+   "precision": 0.6205,
+   "recall": 0.7114,
+   "f1": 0.6629
+  },
+  {
+   "m": 3,
+   "tp": 675,
+   "fp": 247,
+   "boxes": 922,
+   "precision": 0.7321,
+   "recall": 0.6909,
+   "f1": 0.7109
+  },
+  {
+   "m": 4,
+   "tp": 646,
+   "fp": 176,
+   "boxes": 822,
+   "precision": 0.7859,
+   "recall": 0.6612,
+   "f1": 0.7182
+  },
+  {
+   "m": 5,
+   "tp": 622,
+   "fp": 145,
+   "boxes": 767,
+   "precision": 0.811,
+   "recall": 0.6366,
+   "f1": 0.7133
+  },
+  {
+   "m": 6,
+   "tp": 604,
+   "fp": 113,
+   "boxes": 717,
+   "precision": 0.8424,
+   "recall": 0.6182,
+   "f1": 0.7131
+  },
+  {
+   "m": 7,
+   "tp": 586,
+   "fp": 86,
+   "boxes": 672,
+   "precision": 0.872,
+   "recall": 0.5998,
+   "f1": 0.7107
+  },
+  {
+   "m": 8,
+   "tp": 571,
+   "fp": 69,
+   "boxes": 640,
+   "precision": 0.8922,
+   "recall": 0.5844,
+   "f1": 0.7062
+  },
+  {
+   "m": 9,
+   "tp": 550,
+   "fp": 54,
+   "boxes": 604,
+   "precision": 0.9106,
+   "recall": 0.5629,
+   "f1": 0.6958
+  },
+  {
+   "m": 10,
+   "tp": 526,
+   "fp": 39,
+   "boxes": 565,
+   "precision": 0.931,
+   "recall": 0.5384,
+   "f1": 0.6822
+  },
+  {
+   "m": 11,
+   "tp": 486,
+   "fp": 32,
+   "boxes": 518,
+   "precision": 0.9382,
+   "recall": 0.4974,
+   "f1": 0.6502
+  },
+  {
+   "m": 12,
+   "tp": 446,
+   "fp": 26,
+   "boxes": 472,
+   "precision": 0.9449,
+   "recall": 0.4565,
+   "f1": 0.6156
+  },
+  {
+   "m": 13,
+   "tp": 396,
+   "fp": 20,
+   "boxes": 416,
+   "precision": 0.9519,
+   "recall": 0.4053,
+   "f1": 0.5686
+  },
+  {
+   "m": 14,
+   "tp": 332,
+   "fp": 12,
+   "boxes": 344,
+   "precision": 0.9651,
+   "recall": 0.3398,
+   "f1": 0.5026
+  },
+  {
+   "m": 15,
+   "tp": 226,
+   "fp": 6,
+   "boxes": 232,
+   "precision": 0.9741,
+   "recall": 0.2313,
+   "f1": 0.3739
+  },
+  {
+   "m": 16,
+   "tp": 109,
+   "fp": 3,
+   "boxes": 112,
+   "precision": 0.9732,
+   "recall": 0.1116,
+   "f1": 0.2002
+  }
+ ],
+ "best_f1": {
+  "m": 4,
+  "tp": 646,
+  "fp": 176,
+  "boxes": 822,
+  "precision": 0.7859,
+  "recall": 0.6612,
+  "f1": 0.7182
+ },
+ "curve_source": {
+  "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+  "line": 115,
+  "title": "(d) START VOTE CURVE s27-s2c256-v170 (best F1 at m=4: F1 0.7182, P 0.7859, R 0.6612, TP/FP 646/176)",
+  "json": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.json"
+ },
+ "gt_nuclei": 977,
+ "points": [
+  {
+   "key": "start",
+   "label": "27B start S2 (checkpoint 256)",
+   "kind": "start",
+   "reward": "-",
+   "lambda_false_box_price": null,
+   "train_seed": null,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "S2@256 start greedy",
+   "k16_arm": null,
+   "box_tp": 641,
+   "box_fp": 144,
+   "boxes": 785,
+   "box_fn": 336,
+   "sam_tp": 639,
+   "sam_fp": 146,
+   "sam_fn": 338,
+   "pq": 0.5668,
+   "pq_display": "0.567",
+   "curve_tp_at_same_fp": 621.4375,
+   "dTP": 19.5625,
+   "dTP_ci95": [
+    -4.0012,
+    43.1755
+   ],
+   "dTP_display": "+19.6 [-4.0, +43.2]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    3,
+    5
+   ],
+   "m_eff_agreement": 0.9181,
+   "move_vs_start_greedy": 0.0,
+   "move_ci95": [
+    0.0,
+    0.0
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 126
+   }
+  },
+  {
+   "key": "g2",
+   "label": "RL PQ reward (G2)",
+   "kind": "rl",
+   "reward": "pq",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "G2:final",
+   "k16_arm": null,
+   "box_tp": 656,
+   "box_fp": 134,
+   "boxes": 790,
+   "box_fn": 321,
+   "sam_tp": 652,
+   "sam_fp": 138,
+   "sam_fn": 325,
+   "pq": 0.5734,
+   "pq_display": "0.573",
+   "curve_tp_at_same_fp": 615.8125,
+   "dTP": 40.1875,
+   "dTP_ci95": [
+    17.1538,
+    61.6588
+   ],
+   "dTP_display": "+40.2 [+17.2, +61.7]",
+   "m_eff": 4,
+   "m_eff_ci95": [
+    3,
+    5
+   ],
+   "m_eff_agreement": 0.9191,
+   "move_vs_start_greedy": 20.625,
+   "move_ci95": [
+    0.1513,
+    40.4684
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 128
+   }
+  },
+  {
+   "key": "g5",
+   "label": "RL recall-weighted PQ (G5)",
+   "kind": "rl",
+   "reward": "wpq (FN 0.7, FP 0.3)",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "G5:final",
+   "k16_arm": null,
+   "box_tp": 663,
+   "box_fp": 142,
+   "boxes": 805,
+   "box_fn": 314,
+   "sam_tp": 663,
+   "sam_fp": 142,
+   "sam_fn": 314,
+   "pq": 0.5808,
+   "pq_display": "0.581",
+   "curve_tp_at_same_fp": 620.3125,
+   "dTP": 42.6875,
+   "dTP_ci95": [
+    16.4828,
+    68.4778
+   ],
+   "dTP_display": "+42.7 [+16.5, +68.5]",
+   "m_eff": 3,
+   "m_eff_ci95": [
+    2,
+    5
+   ],
+   "m_eff_agreement": 0.9263,
+   "move_vs_start_greedy": 23.125,
+   "move_ci95": [
+    0.4689,
+    45.335
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 129
+   }
+  },
+  {
+   "key": "sftctl",
+   "label": "Matched continued SFT",
+   "kind": "sft",
+   "reward": "sft",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "sftctl:final",
+   "k16_arm": null,
+   "box_tp": 669,
+   "box_fp": 181,
+   "boxes": 850,
+   "box_fn": 308,
+   "sam_tp": 672,
+   "sam_fp": 178,
+   "sam_fn": 305,
+   "pq": 0.5678,
+   "pq_display": "0.568",
+   "curve_tp_at_same_fp": 648.0423,
+   "dTP": 20.9577,
+   "dTP_ci95": [
+    -4.2185,
+    50.6694
+   ],
+   "dTP_display": "+21.0 [-4.2, +50.7]",
+   "m_eff": 3,
+   "m_eff_ci95": [
+    2,
+    4
+   ],
+   "m_eff_agreement": 0.9202,
+   "move_vs_start_greedy": 1.3952,
+   "move_ci95": [
+    -24.5219,
+    34.0
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 130
+   }
+  },
+  {
+   "key": "g6",
+   "label": "RL PQ reward group of 16 (G6)",
+   "kind": "rl",
+   "reward": "pq",
+   "lambda_false_box_price": null,
+   "train_seed": 42,
+   "train_steps": null,
+   "secondary": false,
+   "greedy_id": "G6:final",
+   "k16_arm": null,
+   "box_tp": 674,
+   "box_fp": 165,
+   "boxes": 839,
+   "box_fn": 303,
+   "sam_tp": 675,
+   "sam_fp": 164,
+   "sam_fn": 302,
+   "pq": 0.5712,
+   "pq_display": "0.571",
+   "curve_tp_at_same_fp": 637.4839,
+   "dTP": 36.5161,
+   "dTP_ci95": [
+    2.6839,
+    72.128
+   ],
+   "dTP_display": "+36.5 [+2.7, +72.1]",
+   "m_eff": 3,
+   "m_eff_ci95": [
+    2,
+    4
+   ],
+   "m_eff_agreement": 0.9212,
+   "move_vs_start_greedy": 16.9536,
+   "move_ci95": [
+    -6.434,
+    42.6581
+   ],
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 131
+   }
+  }
+ ],
+ "pools": {
+  "27B GRPO from S2@256 (G2, G5)": {
+   "members": [
+    "G2:final",
+    "G5:final"
+   ],
+   "mean_dTP": 41.4375,
+   "ci95": [
+    18.6382,
+    63.9076
+   ],
+   "display": "+41.44 [+18.64, +63.91]",
+   "mean_move_vs_start_greedy": 21.875,
+   "move_display": "+21.88 [+2.31, +41.35]",
+   "logo_same_sign": "24/24",
+   "within_same_sign": "17/24",
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 136
+   }
+  },
+  "27B GRPO from S2@256 (G2, G5, G6)": {
+   "members": [
+    "G2:final",
+    "G5:final",
+    "G6:final"
+   ],
+   "mean_dTP": 39.797,
+   "ci95": [
+    14.4133,
+    66.6879
+   ],
+   "display": "+39.80 [+14.41, +66.69]",
+   "mean_move_vs_start_greedy": 20.2345,
+   "move_display": "+20.23 [+1.78, +40.48]",
+   "logo_same_sign": "24/24",
+   "within_same_sign": "15/24",
+   "source": {
+    "file": "RLVR/local-notes/outside-the-box-1126/gatea/core/run_v170-gateA1.txt",
+    "line": 137
+   }
+  }
+ },
+ "STATUS": "UNCONFIRMED: show only as a hint, always labelled unconfirmed. A box-size check (pre-registered Z7) and an independent replicate (Night-2 L1) are pending.",
+ "what": "Qwen3.6-27B start S2 (checkpoint 256) on a DIFFERENT validation set: 170 tiles, 977 nuclei, 24 patient groups, from MoNuSeg + CoNSeP + PUMA. CIs resample the 24 groups.",
+ "caveats": [
+  "The start's own single answer already sits +19.6 [-4.0, +43.2] above its vote curve, so 'answer minus curve' overstates what RL added; RL's move relative to the start's answer is the fairer number (pool move +21.88 [+2.31, +41.35]).",
+  "Different data, model and validation set from the 9B MoNuSeg-64 results."
+ ],
+ "tool": {
+  "report": "run_v170.py --preset gatea --tag gateA1",
+  "sha256": {
+   "core.py": "d0719ea7bbc1a2f1fafe74e7222a690c4009d51b6f05981d3800d0ea5be57da4",
+   "run_v170.py": "e9ee6f509324dfbc3af1ca1d99b7eb0713484a6bfba80336b8cef5c72ba89b1f",
+   "voting_threshold.py": "b648f4067c72c94091afb4324e7af2d7648fa3eed2eee7e57ff2c3b8532901f3",
+   "q3a_support.py": "8a8749ff76519d3cbdcf2ae8f916613171ec0b369b82857b16a72d3e484cb00d"
+  }
+ }
+}

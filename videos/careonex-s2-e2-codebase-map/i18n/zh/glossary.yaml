@@ -1,0 +1,183 @@
+# Chinese subtitle glossary for CareOneX S2 E2 (subtitles only, no voice). See GLOSSARY.md.
+policy: Mandarin first; code names, folder names, AWS products and the team's working terms stay in English; numbers as digits;
+  half-width space between Chinese and Latin/digits. Subtitles only (no Chinese voice).
+terms:
+- en: container
+  zh_subtitle: 容器（container）
+- en: image
+  zh_subtitle: 镜像（image）
+- en: Compose service
+  zh_subtitle: Compose 服务
+- en: profile
+  zh_subtitle: profile（不翻译）
+- en: microservice
+  zh_subtitle: 微服务（microservice）
+- en: library (code)
+  zh_subtitle: 库（library）
+- en: library (documents)
+  zh_subtitle: 资料库
+- en: bucket
+  zh_subtitle: 存储桶（bucket）
+- en: reranker
+  zh_subtitle: 重排序器（reranker）
+- en: treemap
+  zh_subtitle: 树状图（treemap）
+- en: bridge
+  zh_subtitle: 桥接（bridge）
+- en: smoke test
+  zh_subtitle: 冒烟测试（smoke test）
+- en: lock file
+  zh_subtitle: 锁文件（lock file）
+- en: coverage
+  zh_subtitle: 覆盖率（coverage）
+- en: root commit
+  zh_subtitle: 根提交（root commit）
+- en: parent
+  zh_subtitle: 父提交（parent）
+- en: merge commit
+  zh_subtitle: 合并提交（merge commit）
+- en: fast-forward
+  zh_subtitle: 快进（fast-forward）
+- en: runbook
+  zh_subtitle: 部署手册（runbook）
+- en: rank fusion (RRF)
+  zh_subtitle: 排名融合（rank fusion）
+- en: stub
+  zh_subtitle: 桩（stub）
+- en: milestone
+  zh_subtitle: Milestone（保留英文）
+- en: teaching fellow / TF
+  zh_subtitle: 助教
+- en: measure and improve
+  zh_subtitle: 衡量与改进
+- en: build the library
+  zh_subtitle: 建资料库
+- en: answer a caller
+  zh_subtitle: 接听来电者
+allowed_spoken_latin:
+- API
+- AWS
+- Amazon
+- Base
+- CI
+- CloudWatch
+- Compose
+- Conny
+- Dockerfile
+- ElevenLabs
+- GitHub
+- HTTP
+- Helen
+- Knowledge
+- Lite
+- MLTSS
+- Marco
+- Markdown
+- Milestone
+- Nadir
+- Nova
+- OpenAI
+- PDF
+- POST
+- PyTorch
+- README
+- SageMaker
+- Sonic
+- Titan
+- UTC
+- WebSocket
+- agent
+- app
+- baseline
+- batch
+- blame
+- boto
+- bridge
+- bucket
+- chunk
+- chunker
+- commit
+- compare
+- compose
+- config
+- container
+- context
+- coverage
+- cross
+- data
+- demo
+- deploy
+- docker
+- docs
+- encoder
+- evaluation
+- expanded
+- extract
+- fake
+- fast-forward
+- feedback
+- file
+- frontend
+- fusion
+- git
+- id
+- image
+- ingest
+- integration
+- intent
+- just
+- justfile
+- kb-sync
+- key
+- knowledge-base.json
+- lexical
+- library
+- lint
+- lock
+- logo
+- main
+- make
+- merge
+- microservice
+- milestone
+- mock
+- mode
+- model
+- none
+- parent
+- persona
+- profile
+- prompt
+- provider
+- push
+- pyproject
+- rank
+- raw
+- rerank
+- reranker
+- retrieve
+- retriever
+- root
+- run
+- runbook
+- search
+- service
+- services
+- session
+- sidecar
+- smoke
+- source
+- staging
+- stub
+- system
+- test
+- test-retrieve
+- tests
+- training
+- treemap
+- up
+- uv
+- validate
+- voice
+- web
+- workspace

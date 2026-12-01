@@ -1,0 +1,179 @@
+policy: Mandarin first; code names, tools, AWS products and the team's working terms
+  stay in English; numbers as digits; half-width space between Chinese and Latin/digits.
+  Subtitles only (no Chinese voice).
+terms:
+- en: container
+  zh_subtitle: 容器（container）
+- en: image
+  zh_subtitle: 镜像（image）
+- en: unit test
+  zh_subtitle: 单元测试（unit test）
+- en: integration test
+  zh_subtitle: 集成测试（integration test）
+- en: test double
+  zh_subtitle: 测试替身（test double）
+- en: coverage
+  zh_subtitle: 覆盖率（coverage）
+- en: formatter
+  zh_subtitle: 格式化工具（formatter）
+- en: type checker
+  zh_subtitle: 类型检查器（type checker）
+- en: header
+  zh_subtitle: 请求头（header）
+- en: registry
+  zh_subtitle: 镜像仓库（registry）
+- en: required check
+  zh_subtitle: 必需检查（required check）
+- en: contract
+  zh_subtitle: 契约（contract）
+- en: timeout
+  zh_subtitle: 超时（timeout）
+- en: cache
+  zh_subtitle: 缓存（cache）
+- en: check
+  zh_subtitle: 检查（check）
+allowed_spoken_latin:
+- API
+- AWS
+- Bedrock
+- CD
+- CI
+- Chromium
+- Compose
+- Conny
+- Docker
+- ECS
+- ESLint
+- FakeBedrock
+- FastAPI
+- GitHub
+- HTTP
+- Helen
+- IAM
+- JSON
+- JavaScript
+- Jersey
+- Linux
+- MLTSS
+- Medicaid
+- Milestone
+- NONE
+- Nadir
+- New
+- Nova
+- OIDC
+- Playwright
+- Python
+- Ruff
+- Run
+- S
+- Stubber
+- URL
+- Unavailable
+- WebSocket
+- action
+- agent
+- and
+- args
+- artifact
+- bake
+- blame
+- botocore
+- bridge
+- bug
+- build
+- buildx
+- cache
+- check
+- checker
+- ci.yml
+- commit
+- compose
+- container
+- contents
+- contract
+- cov
+- coverage
+- curated
+- daemon
+- data
+- data-testid
+- demo
+- docker
+- double
+- draft
+- enforced
+- fail-fast
+- fake
+- formatter
+- free
+- git-blame-ignore-revs
+- handleTool
+- header
+- healthy
+- if
+- image
+- import
+- ingest
+- ingestion
+- integration
+- integration-key
+- is
+- job
+- just
+- kb-sync
+- key
+- l
+- lambda
+- lint
+- live
+- lock
+- main
+- marker
+- matrix
+- milestone
+- mock
+- monkeypatch
+- moto
+- port
+- profile
+- provider
+- pull
+- push
+- pytest
+- read
+- registry
+- release
+- request
+- required
+- reranker
+- retrieve
+- reval
+- ruff
+- runner
+- secret
+- sent
+- shell
+- skip
+- socket
+- source
+- strict-markers
+- stub
+- swap
+- system
+- test
+- test-integration
+- test-system
+- testing
+- tests.yml
+- the
+- timeout
+- token
+- trace
+- type
+- unit
+- uvicorn
+- voice
+- web
+- workflow
+- x-api-key

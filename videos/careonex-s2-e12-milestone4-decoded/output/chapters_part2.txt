@@ -1,0 +1,5 @@
+00:00 The TF drill I: how the app runs
+03:10 The TF drill II: cloud, CI, and explain this file
+08:18 How a submission is checked, and the talk
+09:55 Milestone 5: the sixth layer
+11:29 Season recap: the whole thing lit

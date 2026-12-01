@@ -1,0 +1,118 @@
+# CareOneX S2 E12 · Milestone 4 decoded: what a stranger sees between git clone and a working page
+
+## 00:00 — The graded first minutes
+A teaching fellow opens a terminal on a laptop with no AWS account. All they have installed is Docker Desktop and a small tool called just. They type the three lines our README prints: clone the repo, change into the folder, and just demo.
+The first time, Docker has to build two images, so the prompt comes back a few minutes later. Every run after that takes about fifteen seconds. Two boxes turn healthy, and the terminal prints one address: localhost, port eighty-seven sixty-five.
+They open it. The browser asks for the microphone, and the corner of the page says: Mock mode, no AWS. Even the fake needs half a second of sound. It counts bytes, and it never listens.
+Then a scripted caller asks: What is the income limit for MLTSS in New Jersey? A lookup indicator turns, one real request travels to our retrieve service, and five source cards slide in. The page and our two programs are real. The voice and the library are fakes.
+Every one of those minutes is graded, and much of it is work you shipped yourself.
+Now the teaching fellow scrolls the README to Call the API, and pastes the base address it prints. Nothing answers. That service was deleted on November twenty-sixth. Yet in the snapshot of November twenty-eighth, the same section still promises: The service stays up until Milestone 3 is graded.
+So what else in our hand-in tells a story that is no longer true? By the end of this video you will know every piece of what we hand in, what was missing before, where its proof lives, and how to read any file a teaching fellow points at.
+
+## 01:44 — Milestone 4 in one sentence
+First, Milestone 4 in one sentence. Milestone 2 made the app work. Milestone 3 put pieces of it in the cloud. Milestone 4 makes it something a stranger can start, use, and trust.
+Here is the sentence, slowly. A stranger can start the app with one command, use it through a finished page, and trust it because a robot checks every change. All of it is explained in one design document and a fifteen-minute talk.
+Said plainly: Milestone 4 added no new AI and no new cloud. It added what a stranger needs. A typed way in, visible states, a no-AWS mode, one command, a robot, and a document. The whole app in the cloud, deployed on every merge, waits for Milestone 5.
+The best single picture of Milestone 4 is not a new box. It is boxes disappearing. Before November twenty-third, plain docker compose up started nine containers.
+Five of them touched S3 the moment they started. Two started billed AWS work: kb-sync ran a Knowledge Base ingestion job, and the voice container made a Nova Sonic smoke call.
+After the change, the same command starts two: retrieve and web. Six pipeline jobs sit behind a profile called pipeline. The voice container was renamed voice-smoke and sits behind a profile called smoke. A profile is a tag that keeps a container out of plain compose up until you ask for it. The two that remain touch AWS only when someone asks a question.
+To be fair to October: a recipe called just ui already started only those two. But the most natural command started all nine.
+Something to ponder. Milestone 2 already had containers. So is Milestone 4 containerized at all?
+It is, but the containers are not new. Milestone 4 made plain compose up start only two, and made them run with no AWS. It made the wait flag mean usable, through a health check on web. And it closed retrieve to the laptop.
+
+## 03:58 — Five asks I: the document and the page
+The course asks for five things, plus a talk. On November nineteenth the team wrote down, for each ask, what we had and what was missing. Milestone 4 is closing those gaps. So we check each card the way a teaching fellow would: what was asked, what was missing, what we built, where the file is, and which episode explains it.
+Card one, the design document. The course asks for wireframes, user flows, architecture, data flow, a sequence diagram, an API contract, and the code layout. On the nineteenth, there was no design document and no sequence diagram, and the WebSocket messages were written down nowhere.
+Now there is design dot m d, in the milestone 4 docs. Seven hundred seventy-seven lines, fourteen sections, four diagrams, and every message the page and the bridge exchange. It is the spine of the hand-in, and later in this video we walk it section by section.
+Card two a, the frontend wired to the API. The course asks for loading indicators, error and empty states, and a screenshot or demo of it working end to end. On the nineteenth, the page had no looking-it-up indicator and no typed input, so nobody could try it without a microphone and AWS.
+Now the page has a voice call with a live transcript, a lookup indicator, source cards, an Ask in writing box, loading, error and empty states, and the mock badge. The proof is the web folder, and nine screenshots in the demo folder, four of them from a real Nova call.
+Look at the little name tags pinned on the page. There are eighteen test I D labels. A robot test finds a button by its name, not by its look, so a redesign does not break the tests. Episode eleven shows the robot.
+One honest note. The course asks for a screenshot or demo, and the screenshots meet it. The team also planned a sixty to ninety second recording of a real call. That is an extra, and at the snapshot it was still open: it needs a person speaking, and a few cents of Nova.
+Quick check. Which proof was planned but not committed yet? The recording. The course's own ask is already met.
+
+## 06:16 — Five asks II: one command, a robot, three sizes of tests
+Card two b: containerized, with one command. On the nineteenth, plain compose up started seven extra containers, and nothing ran without AWS, not even CI. Now there are profiles, health checks, and retrieve bound to the laptop only. Just up runs the real app, and just demo runs it with no AWS. This is your workstream, Conny, told in full in episode six.
+Card three, continuous integration. On the nineteenth there was no lint, no image builds, no coverage, and no integration or system tests. Now one workflow file, ci dot yml, runs fourteen checks on every pull request, with no AWS credentials. The first recorded run took three minutes and twenty seconds.
+The fourteen add up like this. One lint, nine unit suites, one coverage gate, one integration job, one build job, and one system job. Nine unit suites, but only eight images: reranker is the training package, so it has tests but no image, and ingest reuses the data image.
+Card four, tests with at least fifty percent coverage. On the nineteenth there were about five hundred sixty unit tests, no integration or system tests, and coverage had never been measured. Now there are six hundred fifty-three unit tests collected, six hundred fifty-four reported by CI, ten integration tests, and eleven system tests where a real browser drives the mock app. Coverage is sixty-six to a hundred percent per service, and eighty-six on retrieve, our API.
+Two honest details. Six fifty-three versus six fifty-four is one skipped module that the CI report counts. And the CI evidence in the repo is the first run, with seven system tests. Today there are eleven, and no newer run is on file.
+Card five, test documentation. There was none. Now testing dot m d has the pyramid with counts, the fakes, how to run each level, and what is not covered. The talk card stays grey: fifteen minutes, anyone may be asked anything, and the slides are not in the repo.
+Now the most important sentence for the talk. Follow one question through eight hops: microphone, page, bridge, Nova, tool call, retrieve, Bedrock, and back. At every test level, and in just demo itself, Nova and Bedrock stay dashed. They are always faked.
+So mock mode proves that the page, the bridge, the tool call and the API work together. It does not prove the AI answers well. Nova's ears and Bedrock's ranking are checked elsewhere: in the validation runs, and in the real-call screenshots.
+Make it concrete. A typo in the retrieve JSON shape? Every level catches it. A wrong Nova model I D, or an expired login? No test level sees it. Only a real just up does, and it checks your login first. A Knowledge Base that ranks the wrong passage first? Only the fifty-case validation run catches that.
+Your turn. Name one bug that just demo could never catch.
+An expired login, a wrong model I D, or a bad ranking. Mock mode never calls AWS, so it cannot see AWS being wrong.
+
+## 09:43 — Who built what, and who can explain it
+Now, who built what. Start with you, Conny. The just demo recipe, the mock override file, the web health check, retrieve's local-only port, the fake slot in the provider registry, and the mock badge. Those first minutes of the grader's path are commits you made.
+Then a general lesson, without names. On a real team, three questions can have three different answers. Who did the plan make responsible? Who does the README name as owner? Whose account committed the file? People pair, take over, merge for others, and use tools.
+Where the columns differ, it is not a bug, so the outline is amber, never red. But a teaching fellow who reads the git log may notice, and the course rule is that anyone can be asked about any part of the repo.
+The plan already had the cure: a rehearsal where everyone presents a workstream they did not build, and its owner only corrects. So the goal is simple. The named owner can explain it, and the person who wrote it can too.
+
+## 10:44 — The design document as a map of the season
+The design document is the teaching fellow's map, and it is also this season's table of contents. If you can say which episode explains each section, you can defend it. Its fourteen sections fall into three groups.
+What it is: sections one to three. Section one says what the app does, and the difference between just demo and just up. Section two shows the users and their flows: the wireframes, the page, the voice, typed and mock flows, and the page states. Section three is the architecture: the boxes, what runs where, and the deleted cloud service.
+How it works: sections four to eight. Section four names the technologies and patterns: the provider registry, the adapter, the fallback, and one container per pipeline step. Section five is the data flow through the pipeline. Section six holds the sequence diagrams for voice, mock and typed questions, the nineteen stages of episodes three and four. Section seven is the API contract: every request, every message, every error body. Section eight is the folder layout from episode two.
+How we run, test and decide: sections nine to fourteen. Running it, from episode six. Testing and CI, from episode eleven. Security and privacy, from episodes one, five and nine: the local-only ports, the origin check, the API key. Decisions and known limits, like what mock mode cannot prove. Then the Milestone 5 plan, and one open question: the recording.
+The document is unusually precise. Sections six and seven name the function behind every arrow, and checked row by row, they match the code. Except for four sentences. Know them before the teaching fellow does.
+One. Section four point two says depends on keeps the pipeline in order. But just run passes the no deps flag to every step. The order is simply the line order in the justfile.
+Two. Section six point one says the real app runs with the reranker on. Locally it is off. The reranker ran only in the Milestone 3 deployment, and the document itself says so, three hundred lines later.
+Three. Section seven point three says a WebSocket from a foreign page is closed with code ten-oh-eight. In fact the server refuses before accepting, so the handshake fails with HTTP four-oh-three, and no WebSocket ever opens.
+Four. The same section says the page holds audio frames back while more than five hundred thousand bytes are unsent. The page drops them. A frame that fails the test is simply not sent, and never queued.
+Each one is a one-line fix, or a one-line spoken correction. Quick check: the teaching fellow asks why audio sometimes goes missing on a slow connection. Which section do you open? Section seven point three, and you say: the page drops frames, it does not hold them.
+Sections six and seven match the code, row by row, except for these four sentences. Now the teaching fellow starts asking.
+
+## 13:59 — The TF drill I: how the app runs
+The TF drill. Ten questions, thirty seconds each. The rule: one breath, one picture, and one file you can point at. Try to say each answer before the card does.
+Question one. What runs on just demo? Two containers, retrieve and web, in mock mode with no AWS. A scripted fake caller makes one real HTTP lookup, against fourteen bundled passages.
+If they push further: mock mode is a flight simulator. The cockpit is real, our page and our two programs, but the weather and the other planes, Nova and the Knowledge Base, are played by a script. The switch is one environment variable, set only in the mock override file.
+Question two. Where is the voice agent? It is a Python library inside the web container: the server imports the voice package. It was never its own service, and never ran on AWS. The bridge is the small web server in front of it, a switchboard operator between the page and the agent.
+Question three. How does the page talk to it? Over one WebSocket, slash w s slash voice. Audio frames of one thousand twenty-four bytes go up. Audio, plus small JSON notes like status, transcript and tool, come down. A typed question uses an ordinary POST to slash api slash ask.
+A WebSocket is a phone line held open, so both sides can talk at any time. An ordinary request is a letter with one reply. Speech needs the phone line, and a typed question is a letter.
+Question four. How does it get facts? Nova asks for the lookup tool. Our code posts the question to retrieve, on port eighty-eighty. Retrieve asks Bedrock for ten candidates, plus a curated search when a program is named, applies our rules, and returns five.
+If they push further: the curated search is a second, narrower search inside our hand-picked program pages, run in parallel. So a named program costs two Bedrock searches, each a fraction of a cent. Our rules drop table rows, hold back outdated figures, pin a curated passage, and cut to five.
+Question five. Why can't strangers use it? Both ports are published on the laptop's own address only. Web's since Milestone 2, because the bridge has no sign-in. Retrieve's since Milestone 4, because locally it has no API key, and anyone on café Wi-Fi could have spent our Bedrock money. The bridge also accepts only the two local origins, so a foreign page gets a four-oh-three. And the cloud retrieve in Milestone 3 required an API key from Secrets Manager.
+If they push further: one twenty-seven dot zero dot zero dot one is a door that opens only from inside the house. Zero dot zero dot zero dot zero is a door onto the street. The origin is the return address the browser writes on every request, and a page cannot forge it.
+Notice that every answer names a file.
+
+## 17:09 — The TF drill II: cloud, CI, and explain this file
+Question six. What does CI prove? That our code paths work together, with AWS faked everywhere: lint, unit suites with coverage, real HTTP between our services, eight images that build, and a real browser driving the mock app. It does not prove that Nova hears, or that Bedrock ranks well. Each of the fourteen jobs leaves one check run on the commit: one green or red light.
+Before question seven, ponder this. With just up, which AWS services does one spoken question touch, and which one bills for every second of talk?
+Nova Sonic for the voice, and the Bedrock Knowledge Base for the lookup, two searches for a fraction of a cent. Nova bills by the amount of audio, silence included, so it runs like a taxi meter. And just demo touches none of them.
+Question seven. Where is your cloud deployment? In Milestone 3, retrieve ran on ECS Express Mode: one Fargate task with four virtual CPUs and eight gigabytes, behind a load balancer with an HTTPS address, and its image in ECR with the model baked in. It cost about six dollars a day. It was deleted on November twenty-sixth, after grading, and Milestone 5 recreates it from the runbook.
+If they push further. ECR is a private shelf for our images. Fargate rents us a computer just big enough for one container. ECS Express Mode means: here is an image, give me an HTTPS address. And a load balancer is the receptionist who sends each visitor to a running copy.
+Question eight. Why no Kubernetes? One stateless service, and no permissions for EKS. ECS Express gave us what we needed without running Kubernetes, and Kubernetes appears nowhere in the repo.
+If they push further. Desired count means always keep one copy running. A rolling deploy starts the new copy, waits until it is healthy, then stops the old one, so the address never goes dark. And the control plane is the manager servers Kubernetes needs before any app starts. With ECS, that manager is AWS's problem.
+Question nine. Is coverage a hundred percent? No. The floor is fifty percent per service, and we are at sixty-six to a hundred, with eighty-six on retrieve. And coverage counts lines that ran, not behaviour that was checked. It is a highlighter over the code while the tests play.
+Question ten. Is there CD? No. The build job builds eight images and never pushes, and there are no secrets in ci dot yml. Deploy on merge needs AWS credentials in CI. That is an IAM change we don't make ourselves, so it waits for Milestone 5.
+If they push further: the likely mechanism is called OIDC. GitHub shows AWS a signed ID card that lasts minutes instead of a stored password, and AWS lends the runner a role. Creating that role is the IAM change.
+Here are all ten on one page. Print this frame: it is the Q and A of the talk.
+One more to ponder. A teaching fellow points at the mock compose file and asks: what does volumes, reset, empty list do, and why?
+An override file normally adds to the base file's lists, so mock mode would inherit the mount of your AWS folder. The reset tag empties that list for retrieve and web, so no AWS credentials ever enter a mock container. It needs Compose two point twenty-four point four or newer.
+The course rule is that anyone can be asked about any file. So the last skill is not an answer, but a method. Four questions, in this order, work on any file in the repo.
+Try it on a file you did not write: corpus dot py. Step one: which folder is it in? The retrieve folder, so it runs in the retrieve container. Step two: read its top docstring. It says: the extracted document set, read straight from the knowledge bucket, for GET slash corpus.
+Step three: find its test, test corpus endpoint dot py. Step four: find its row in the design document. Section seven point one, GET slash corpus: it reads from S3, and in mock mode it always answers five-oh-three.
+Now say it in twenty seconds. It serves the whole document set for the agent's full-context mode. It reads S3, so in mock mode it answers five-oh-three on purpose. Its test is test corpus endpoint, and its contract is in section seven point one.
+
+## 22:17 — How a submission is checked, and the talk
+How was the submission checked? Here is the habit, worth repeating at Milestone 5. On December first, work stopped at six in the evening: the freeze. After that, nobody pushed. Then the full forty-character commit hash went onto Canvas before ten.
+Two ideas matter. First, the final hash, not the badge. The badge shows the latest run on the branch, which may not be the commit you hand in. So you look up the check runs on that exact hash, and expect fourteen green rows.
+Second, build must be a required check. The system job needs build. If build fails, system is skipped, and GitHub counts a skipped required check as passing. Without build on the list, a Dockerfile that doesn't build could merge.
+Now the talk. The team's plan has seven segments in fifteen minutes. What changed since Milestone 3, one minute. Architecture and one call, three minutes. A live demo, three. Containers and mock mode, two. The CI run page, two. The test pyramid and coverage, two. And what comes next, two.
+Two segments hide prerequisites. The live demo of a real question needs just up, an SSO login, and a few cents of Nova. And the CI run page is private, so it needs a screenshot, which the repo does not have yet.
+To show an error state on purpose, for free, type two spaces into Ask in writing and press send. The page sends nothing and says: Type a question of 2 to 1000 characters. A system test does exactly this.
+
+## 23:54 — Milestone 5: the sixth layer
+Milestone 5 is where the Milestone 3 cloud and the Milestone 4 laptop meet. It is a sixth layer, still dashed.
+Three things land on it. First, the whole app in the cloud, web and retrieve, with sign-in on the web app. Second, deploy on merge: the robot that today only checks will also ship. Third, enforcing ruff format, deferred because it would rewrite most files and conflict with every open branch.
+That second arrow needs the one thing CI deliberately does not have: AWS credentials. Most likely that means an IAM role that GitHub borrows for minutes, and only the account owner can create it.
+So Milestone 5 inherits five items. Recreate retrieve from the runbook, and expect a new address, so the cloud compose file and the README change too. Deploy the whole app with authentication. Today the bridge has none, which is why it lives only on the laptop. Deploy on merge from CI. Enforce ruff format. And decide about monitoring: re-arm the dashboard and alarms for the new service, or delete them.
+Ponder this. Why couldn't we just add deploy on merge to ci dot yml?
+It needs AWS credentials in CI, which means a new IAM user or role. The team rule forbids us to make IAM changes ourselves. Only the account owner can.
+
+## 25:28 — Season recap: the whole thing lit
+Let's light the whole thing. Follow the question one last time through all nineteen stages. Milestone 2 built every one of them. Milestone 3 added the API key on the cloud address, and the reranker, in the deployment only. Milestone 4 stamped four stages: the page states and mock badge, the origin check, the lookup indicator, and the source cards with their test I D tags. Every dashed outline is a stage that mock mode can fake.
+The same kind of answer, three ways of asking. In October, a command line on a laptop: three passages in about twelve hundred milliseconds. In November, a cloud address with an API key, and the reranker used. Now, a laptop address in mock mode, with fourteen bundled passages.
+And the whole season, one layer at a time. The account and its badge, episode five. The library and the app, episodes two, three, four and six. The cloud that came and went, episodes seven to ten. The packaging and the robot, episodes six and eleven. And the stranger's path that ties them together, this episode.
+Remember the guess from the start of the season, about which episode was which milestone? Milestone 4 turned out to be its own thing. Not a new technology, but how a stranger starts, checks and understands the app.
+So, one last time. A stranger can start it with one command, use it through a finished page, and trust it because a robot checks every change. All of it is explained in one document and one talk. Test yourself with the questions on screen, and take these answers into the room.

@@ -1,0 +1,18 @@
+title: "CareOneX 第二季第 3 集 · 一个问题（上）：从你的嘴到 Nova"
+description: "voice agent 在哪里、线上传的是什么：web 容器里的 bridge 和 voice 库、三个柜台、麦克风如何变成 32 毫秒的音频帧、/ws/voice 上的每一条消息、页面的状态机、大脑与电话线、Nova 的 event 套娃、两个循环和一次轮询、barge-in，以及通话如何结束。"
+chapters:
+  s01_where: "voice agent 在哪里？"
+  s02_counters: "一扇门后的三个柜台"
+  s03_page_loads: "页面加载"
+  s04_mic: "你的麦克风变成数字"
+  s05_open_line: "打开线路"
+  s06_states: "TF 会点到的状态"
+  s07_brain: "大脑与电话线"
+  s08_brackets: "俄罗斯套娃：Nova 的 event"
+  s09_two_loops: "两个循环和一次轮询"
+  s10_barge_in: "互相打断"
+  s11_ending: "结束通话，以及 8 分钟之墙"
+  s12_recap: "回顾与自测"
+parts:
+  part1: "CareOneX 第二季第 3 集（上）：页面与 bridge"
+  part2: "CareOneX 第二季第 3 集（下）：bridge 与 Nova"

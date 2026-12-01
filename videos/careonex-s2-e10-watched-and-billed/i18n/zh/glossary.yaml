@@ -1,0 +1,5 @@
+# Chinese subtitle glossary for CareOneX S2 E10 (subtitles only, no Chinese voice).
+# Only the spoken-form allow-list lives here (no `terms:`), so it changes no other episode's subtitle line breaking.
+policy: Mandarin first; code names, commands, AWS products and the team's working terms stay in English; first use glossed
+  as 中文（English） or English（中文）; numbers as digits; half-width space between Chinese and Latin/digits. Subtitles only.
+allowed_spoken_latin: [AC, ac, agent, ALARM, alerts, API, AWS, aws, Bedrock, Budgets, CareOneX, Caroline, Cloud, CloudWatch, compose, CPU, default, delete-alarms, describe, echo, ECS, EMF, endpoint, Express, fallback, Fargate, get, get-secret-value, git, GPU, group, health, ID, INFO, JSON, just, latency, list, log, logger, logging, Logs, MacBook, Milestone, MLTSS, mock, Mode, Nadir, Nova, ok, OK, pipeline, print, Program, Python, Question, rerank, retrieve, Retrieve, run, Run, runbook, SageMaker, secret, set-alarm-state, slash, SNS, Sonic, status, Target, token, true, used, UTC, vCPU, Vectors, web, Web, xx]

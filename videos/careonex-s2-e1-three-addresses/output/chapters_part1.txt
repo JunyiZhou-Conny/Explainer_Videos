@@ -1,0 +1,6 @@
+00:00 Three addresses, one request
+01:27 A program is a process
+03:07 Ports are numbered doors
+04:34 Loopback vs every interface
+07:26 Anatomy of an HTTP request
+09:51 Status codes as a vocabulary
