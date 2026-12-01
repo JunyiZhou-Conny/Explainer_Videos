@@ -4,6 +4,8 @@
 and checked overnight on 2026-12-01 by Claude agents without a human watching. Decisions below were taken
 without asking and are recorded here so they can be reversed.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (720p30, Kokoro `af_heart` 0.95, music seed 9, 24 kHz music wrapper)
 
 | File (in `output/`) | Duration | Notes |
