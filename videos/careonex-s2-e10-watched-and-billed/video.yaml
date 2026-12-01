@@ -1,0 +1,47 @@
+id: careonex-s2-e10-watched-and-billed
+title: "CareOneX S2 E10 · Watched and billed: every check is green, so how do we know callers got a good answer, and who sees the bill? One lookup into CloudWatch, one dollar to the bill"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, SEASON2.md)
+audience: "Conny first (knows RAG deeply, new to infra; has watched S2 E4, E7, E8 and E9; has never opened CloudWatch or monitored AWS cost), then any teammate who knows Python and RAG"
+source: "CareOneX milestone4 @ b75a300 (2026-11-28): src/retrieve (telemetry.py, retriever.py, app.py, cli.py), deploy/monitoring (alarms.sh, dashboard.json), deploy/retrieve (README runbook, express-service.json), docs/milestone3 (monitoring.md, training-run.md, iam/as-built), docs/milestone4, TEAM_SETUP.md; measured offline 2026-11-30 (checks/e10_facts.sh: emf_record, alarms.sh DRY_RUN, stream defaults, arithmetic), no AWS. The service was deleted 11-26: every CloudWatch / Billing view is an illustration"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed that ducks under the voice; the English
+# build also burns the bilingual (Chinese over English) subtitles in (i18n/zh/narration/s2e10.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 10, volume_db: 0}
+scenes:
+  - {file: scenes/s01_hook.py,          cls: PolitelyWrong,      title: "200 OK, worse answer"}
+  - {file: scenes/s02_five_words.py,    cls: FiveWords,          title: "Diary, thermometer, smoke detector"}
+  - {file: scenes/s03_two_lines.py,     cls: TwoLines,           title: "One lookup, two lines"}
+  - {file: scenes/s04_funnel.py,        cls: TheFunnel,          title: "The funnel: EMF"}
+  - {file: scenes/s05_dashboard.py,     cls: Dashboard,          title: "The dashboard"}
+  - {file: scenes/s06_percentiles.py,   cls: HundredDots,        title: "The average that lies"}
+  - {file: scenes/s07_tripwires.py,     cls: Tripwires,          title: "Three tripwires"}
+  - {file: scenes/s08_email.py,         cls: TheEmail,           title: "The e-mail, and the fourth alarm"}
+  - {file: scenes/s09_light_dark.py,    cls: LightAndDark,       title: "In the light and in the dark"}
+  - {file: scenes/s10_five_prices.py,   cls: FivePrices,         title: "Five prices"}
+  - {file: scenes/s11_coin_slot.py,     cls: CoinSlot,           title: "The coin slot"}
+  - {file: scenes/s12_meters.py,        cls: StopwatchAndTaxi,   title: "The stopwatch and the taxi"}
+  - {file: scenes/s13_reconcile.py,     cls: Reconcile,          title: "Five prices, one service"}
+  - {file: scenes/s14_budgets.py,       cls: SmokeNotSprinklers, title: "Smoke alarms, not sprinklers"}
+  - {file: scenes/s15_idle.py,          cls: StillBilling,       title: "What still bills tonight"}
+  - {file: scenes/s16_checklist.py,     cls: CostChecklist,      title: "Your cost checklist"}
+  - {file: scenes/s17_recap.py,         cls: Recap,              title: "Recap: watched and billed"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E10, part 1: one lookup, watched"
+    scenes: [s01_hook, s02_five_words, s03_two_lines, s04_funnel, s05_dashboard, s06_percentiles, s07_tripwires, s08_email, s09_light_dark]
+  - id: part2
+    title: "CareOneX S2 E10, part 2: one dollar, followed"
+    scenes: [s10_five_prices, s11_coin_slot, s12_meters, s13_reconcile, s14_budgets, s15_idle, s16_checklist, s17_recap]
+publish:
+  title_zh: "CareOneX 第二季 E10 · 被监控，也被计费：检查全绿，怎知调用方拿到好答案？账单谁看？一次 CloudWatch 查询，一美元进账单"
+  description_zh: |
+    检查全是绿的，返回也是 200，可我们怎么知道调用方真的拿到了好答案？这一集从一次检索请求出发，讲清 CloudWatch 指标与 EMF 嵌入式日志格式、
+    仪表盘与百分位延迟、三个告警加第四个告警，以及 SNS 如何把告警变成一封邮件。
+    后半集跟着一美元走进账单：日志、指标、仪表盘、告警、SNS 各自怎么收费，预算与闲置资源又该怎么看。
+    面向 AC215 MLOps 课程的队友和学习者。
+    这一集以 CareOneX 项目为贯穿全片的实例。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，与课程组无关。
+  tags_zh: [AC215, MLOps, CareOneX, CloudWatch, EMF, 监控, 告警, SNS, AWS, 成本]
+  tid: 231

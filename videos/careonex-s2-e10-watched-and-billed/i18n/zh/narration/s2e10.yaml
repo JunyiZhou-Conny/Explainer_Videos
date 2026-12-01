@@ -1,0 +1,534 @@
+# Chinese subtitles for CareOneX S2 E10 (no Chinese narrator: these lines are only shown),
+# sentence-aligned to script.md. Technical terms stay in English with a Chinese gloss on first use:
+# log / log group / metric / namespace / dimension / alarm / notification / dashboard, SNS topic, EMF, p95,
+# standard output / standard error, log driver, execution role, notBreaching, rerank / fallback, Budgets,
+# ingestion job, scale to zero, tag, teardown. Season names: 投币口 (coin slot), 秒表 (stopwatch),
+# 出租车计价器 (taxi meter), 存钱罐 (piggy bank), 烟雾报警器 (smoke detector).
+
+S01:
+- en: 'It''s the twelfth of November, Milestone 3, and our retrieve service is running on AWS. The same question goes in twice: what is the income limit for MLTSS in New Jersey? Both times the answer comes back two hundred, OK, with three passages. Both times the health light on the box is green.'
+  zh:
+  - 这是 11 月 12 日，Milestone 3，我们的 retrieve 服务正跑在 AWS 上。
+  - 同一个问题进去了两次：新泽西州 MLTSS 的收入上限是多少？
+  - 两次的回答都是 200 OK，都带着三段文本（passage）。
+  - 两次，盒子上的健康指示灯都是绿的。
+- en: 'But look at the small tag under each answer. On the left, rerank status says used: the fine-tuned model put the passages in order. On the right it says fallback: the model was late, so retrieve gave up on it and kept Bedrock''s order. The curated MLTSS card stays on top in both, because it is pinned after the rerank. What moved is the two cards under it. And the caller on the right waited up to a second longer. For a question that names no program, nothing is pinned, and the whole list would be in Bedrock''s order.'
+  zh:
+  - 但请看每个回答下面的小标签。
+  - 左边，rerank status 写着 used：微调过的模型给这些段落排了序。
+  - 右边写着 fallback（回退）：模型超时了，于是 retrieve 放弃了它，保留了 Bedrock 的原始顺序。
+  - 精选的 MLTSS 卡片在两边都排在最上面，因为它是在重排（rerank）之后才被钉上去的。
+  - 变了的是它下面那两张卡片。
+  - 右边的来电者还多等了最多一秒。
+  - 如果问题里没提到具体项目，就什么都不会被钉住，整张列表都会是 Bedrock 的顺序。
+- en: 'Now ask the usual judges. The load balancer saw a two hundred: fine. E C S asked slash health and got ok: fine. The error counter reads zero: fine. And here is why slash health can''t help: in our code, ok stays true even when the model never loaded, because lookups still answer, in Bedrock''s order. It''s an alive check, not a ready check.'
+  zh:
+  - 现在去问问平常的那几位裁判。
+  - 负载均衡器（load balancer）看到的是 200：没问题。
+  - ECS 问了 slash health，得到 ok：没问题。
+  - 错误计数器显示 0：没问题。
+  - slash health 为什么帮不上忙：在我们的代码里，就算模型根本没加载，ok 也一直是 true，因为查询照样能回答，只是用 Bedrock 的顺序。
+  - 它是一个「活着吗」的检查，不是「准备好了吗」的检查。
+- en: 'The reranker was built to fail politely. That''s a good design for callers, who never see an error, and a terrible one for anyone who only asks: is it up? So what noticed? A number our own code writes down: fell back, one. Caroline built the code that writes it, just after midnight on November twelfth.'
+  zh:
+  - 重排器（reranker）被设计成体面地失败。
+  - 对来电者来说这是好设计，他们永远看不到错误；但对只问「服务在不在」的人来说，这是个糟糕的设计。
+  - 那么，是什么注意到了？
+  - 一个我们自己的代码记下来的数字：回退了，1 次。
+  - 写这个数字的代码是 Caroline 写的，就在 11 月 12 日午夜刚过。
+- en: Her monitoring asks three questions, not one. Was each lookup answered? Was it answered well? Was the model trained well? In this episode we follow one lookup into CloudWatch, Amazon's monitoring service, to see who answers each question. Then we follow one dollar, to see who pays for all of it, and who can even see the bill.
+  zh:
+  - 她的监控问的是三个问题，而不是一个。
+  - 每次查询都被回答了吗？
+  - 回答得好吗？
+  - 模型训练得好吗？
+  - 这一集，我们跟着一次查询走进 CloudWatch，也就是亚马逊的监控服务，看看每个问题由谁来回答。
+  - 然后我们跟着一美元走，看看这一切由谁买单，以及谁才能看到账单。
+S02:
+- en: First, five words that sound alike but aren't. A log is a diary. Every line is a sentence with a time stamp, and you read it when something went wrong. Ours live in one log group, a folder of diaries that Express Mode created for the retrieve service, and each line is kept thirty days.
+  zh:
+  - 先说五个听起来很像、其实不一样的词。
+  - 日志（log）是一本日记。
+  - 每一行都是一句带时间戳的话，出了问题的时候你去读它。
+  - 我们的日志放在一个 log group（日志组）里，那是 Express Mode 为 retrieve 服务建的一个日记文件夹，每一行保留 30 天。
+- en: A metric is a thermometer. It is one named number, recorded again and again, so it can be drawn as a line. Ours live in a namespace called CareOneX Retrieve, for example rerank latency, and they're kept for fifteen months, rolled up into coarser points as they age.
+  zh:
+  - 指标（metric）是一支温度计。
+  - 它是一个有名字的数字，被一遍又一遍地记录下来，所以能画成一条线。
+  - 我们的指标放在一个叫 CareOneX Retrieve 的命名空间（namespace）里，比如 rerank latency，保留 15 个月，越旧的点合并得越粗。
+- en: 'An alarm is a smoke detector. It''s a rule on a metric, with three states: OK, alarm, and insufficient data. You don''t watch it. It shouts.'
+  zh:
+  - 告警（alarm）是一个烟雾报警器。
+  - 它是作用在某个指标上的一条规则，有三种状态：OK、ALARM，以及数据不足（insufficient data）。
+  - 你不用盯着它看。
+  - 它会自己喊。
+- en: 'The notification is the shout reaching a person. Our alarms post to a mailing list for machines, an S N S topic called A C two fifteen alerts, which e-mails the team. And a dashboard is the wall of gauges you glance at: one saved page of graphs. Data flows in that order. Our log lines become metrics, metrics trip alarms, alarms send notifications, and the dashboard draws the metrics.'
+  zh:
+  - 通知（notification）就是这声喊叫传到一个人那里。
+  - 我们的告警会发到一个给机器用的邮件列表，也就是名为 ac215-alerts 的 SNS 主题（topic），它再给团队发邮件。
+  - 仪表盘（dashboard）则是你扫一眼的那面仪表墙：一页保存好的图表。
+  - 数据就是按这个顺序流动的。
+  - 我们的日志行变成指标，指标触发告警，告警发出通知，仪表盘把指标画出来。
+- en: 'Now attach the three questions. Answered? AWS measures that for free: the load balancer counts its own errors and response times. Trained well? That''s the twin trick from episode seven: the trainer prints a line, and SageMaker draws it. But answered well? Nobody at AWS knows what a fallback is. That number we had to make ourselves.'
+  zh:
+  - 现在把那三个问题挂上去。
+  - 被回答了吗？
+  - 这个 AWS 免费帮你测：负载均衡器会统计自己的错误数和响应时间。
+  - 训练得好吗？
+  - 这就是第 7 集里的孪生把戏：训练程序打印一行，SageMaker 把它画成图。
+  - 那，回答得好吗？
+  - AWS 那边没有人知道「回退」是什么。
+  - 这个数字只能我们自己造。
+- en: Quick check. The alarm went off. Which of the five do you open to learn why?
+  zh:
+  - 小测验。
+  - 告警响了。
+  - 要弄清原因，你会打开这五样中的哪一样？
+- en: The diary, the log. The metric only says how much; the log says why.
+  zh:
+  - 日记，也就是日志。
+  - 指标只告诉你有多少；日志告诉你为什么。
+S03:
+- en: Let's follow one lookup. The timings come from a real lookup on the afternoon of November twelfth; the question is our usual one. The search took four hundred forty-two milliseconds, and the rerank another four hundred nineteen. So the caller waited at least eight hundred sixty-one milliseconds, plus a curated search that runs alongside and sits inside neither number. Only the load balancer sees the whole wait.
+  zh:
+  - 我们来跟踪一次查询。
+  - 这些时间来自 11 月 12 日下午一次真实的查询；问题还是我们常用的那个。
+  - 检索花了 442 毫秒，重排又花了 419 毫秒。
+  - 所以来电者至少等了 861 毫秒，再加上一个并行运行的精选检索（curated search），它不在这两个数字里的任何一个里面。
+  - 只有负载均衡器看得到完整的等待时间。
+- en: When the lookup is done, the function's last two lines each print something. The first writes a line for people. The second writes a line for machines.
+  zh:
+  - 查询结束时，函数的最后两行各打印一样东西。
+  - 第一行写一行给人看的。
+  - 第二行写一行给机器看的。
+- en: 'The human line says how long the search took, how many hits came back, whether the rerank was used, and, at the very end, the first eighty characters of the question, kept on purpose for debugging. Its four forty-two is the search alone, not the whole wait. The two lines leave through different doors. Python''s logging writes to standard error. A plain print writes to standard output. And the web server adds a third, thin line on standard output: an access line saying the request got a two hundred.'
+  zh:
+  - 给人看的那一行写着检索花了多久、命中了几条、有没有用重排，并且在最末尾，写着问题的前 80 个字符，这是为了调试特意留下的。
+  - 其中的 442 只是检索本身，不是整个等待时间。
+  - 这两行从不同的门出去。
+  - Python 的 logging 写到标准错误（standard error）。
+  - 普通的 print 写到标准输出（standard output）。
+  - Web 服务器还会在标准输出上加第三行细细的：一条访问日志（access line），说这次请求得到了 200。
+- en: 'But our code makes no network call. So who carries a print out of the container to AWS? E C S does. Its log driver collects both doors and ships every line, wearing the execution role you met in episode nine. They all land in the same log group, kept thirty days. And the diary is mostly noise: on the twelfth there were almost fifteen thousand lines, for eight real lookups.'
+  zh:
+  - 但我们的代码不发任何网络请求。
+  - 那么，是谁把一行 print 从容器里运到 AWS 的？
+  - 是 ECS。
+  - 它的日志驱动（log driver）收集两扇门的输出，把每一行都运出去，戴的是你在第 9 集见过的执行角色（execution role）。
+  - 它们都落进同一个日志组，保留 30 天。
+  - 而这本日记大多是噪音：12 日那天有将近一万五千行，却只有 8 次真正的查询。
+S04:
+- en: 'Here is the trick. CloudWatch Logs looks at every line in the group. If a line is pure JSON, and carries a block called underscore A W S, it is a receipt in the Embedded Metric Format, E M F for short. The human line starts with the word info, so it bounces off. The access line bounces too. The machine line goes in. Its A W S block is a stencil: it names four fields as metrics, and CloudWatch punches them out. Search latency. Rerank latency. Rerank fallback, zero here. And lookups, one.'
+  zh:
+  - 诀窍在这里。
+  - CloudWatch Logs 会查看日志组里的每一行。
+  - 如果一行是纯 JSON，并且带着一个叫 _aws 的块，它就是一张嵌入式指标格式（Embedded Metric Format）的收据，简称 EMF。
+  - 给人看的那行以 INFO 开头，所以被弹开了。
+  - 访问日志也被弹开。
+  - 给机器看的那行进去了。
+  - 它的 _aws 块是一张镂空模板：它点名四个字段作为指标，CloudWatch 就把它们冲压出来。
+  - 检索延迟（SearchLatency）。
+  - 重排延迟（RerankLatency）。
+  - 重排回退（RerankFallback），这里是 0。
+  - 还有查询次数（Lookups），1。
+- en: 'Remember the red one from the start? This is its real form, one field in a line like this. Three more fields ride along without being metrics: the rerank status, the error reason, and the passage count. They stay in the diary, searchable, at no metric cost.'
+  zh:
+  - 还记得开头那个红色的 1 吗？
+  - 这就是它的真实形态：像这样一行里的一个字段。
+  - 另外还有三个字段跟着一起走，但不是指标：重排状态、错误原因和段落数。
+  - 它们留在日记里，可以搜索，不产生指标费用。
+- en: Why a plain print, and not the logger? Because the logger puts a word like info in front, and then the line isn't JSON any more. And it only prints when a switch called CareOneX E M F is set to exactly one. Spaces are ignored, but the word true does nothing, and a test checks that.
+  zh:
+  - 为什么用普通的 print，而不用 logger？
+  - 因为 logger 会在前面加一个像 INFO 这样的词，这样这一行就不再是 JSON 了。
+  - 而且只有当一个叫 CareOneX EMF 的开关正好设成 1 的时候，它才会打印。
+  - 空格会被忽略，但写 true 不起任何作用，有一个测试专门检查这一点。
+- en: 'Each metric is also cut by one label, the rerank mode. A label like that is called a dimension: one line on the graph per value, and we only have a handful of values. That''s why every alarm names the value it watches.'
+  zh:
+  - 每个指标还按一个标签切分：重排模式（rerank mode）。
+  - 这样的标签叫作维度（dimension）：每个取值在图上占一条线，而我们只有寥寥几个取值。
+  - 这也是为什么每个告警都要写明它盯的是哪个取值。
+- en: 'One thing is deliberately not a label: the question. A question can carry a caller''s age, county and income. And as a dimension, every different question would become its own metric, each one billed. To be plain about it, the question reaches CloudWatch only in the human line, its first eighty characters, kept thirty days. The machine line never has it, and a test checks that too.'
+  zh:
+  - 有一样东西被刻意排除在标签之外：问题本身。
+  - 一个问题里可能带着来电者的年龄、县和收入。
+  - 而且如果把它当维度，每个不同的问题都会变成一个单独的指标，每个都要收费。
+  - 说清楚一点：问题进入 CloudWatch 的唯一途径是那行给人看的日志，只有前 80 个字符，保留 30 天。
+  - 给机器看的那行从来没有它，也有一个测试检查这一点。
+- en: 'Program would be a judgement call: a handful of fixed values, so a few extra metrics at about thirty cents a month each. Question, never: personal data, and no limit on the bill. Now notice what never prints a machine line at all. A lookup that failed with a five oh two. A call to slash rerank. A lookup in mock mode. And anything on your laptop, because the switch is set in exactly one file, the cloud service definition. Our code never calls an AWS API and holds no permission of its own. It just prints, like the trainer in episode seven: same trick, other format.'
+  zh:
+  - Program 要看情况判断：固定的几个取值，所以只是多出几个指标，每个大约每月三十美分。
+  - Question 绝对不行：它是个人数据，而且账单没有上限。
+  - 现在注意，哪些情况根本不会打印机器那一行。
+  - 一次以 502 失败的查询。
+  - 一次对 slash rerank 的调用。
+  - 一次 mock 模式下的查询。
+  - 还有你笔记本上的一切，因为这个开关只在一个文件里设置：云端的服务定义。
+  - 我们的代码从不调用 AWS API，自己也不持有任何权限。
+  - 它只是打印，就像第 7 集里的训练程序：同一个把戏，换了一种格式。
+S05:
+- en: 'All of this lands on one page, the dashboard. It''s built on a grid of three rows, and each row answers one question. The note at the top says it plainly: a fallback is not an error, so it shows here, and not in the error count.'
+  zh:
+  - 这一切都落到一页上：仪表盘。
+  - 它由三行组成，每一行回答一个问题。
+  - 顶部的说明写得很直白：回退不是错误，所以它显示在这里，而不在错误计数里。
+- en: 'The top row is ours, made from those printed lines: lookups, rerank time with two lines drawn across it at eight hundred and a thousand milliseconds, fallbacks, and Bedrock search time. This row answers: answered well?'
+  zh:
+  - 最上面一行是我们自己的，由那些打印出来的行生成：查询次数、重排时间（上面横着画了 800 和 1000 毫秒两条线）、回退次数，以及 Bedrock 检索时间。
+  - 这一行回答：回答得好吗？
+- en: 'The middle row is what AWS measures for free at the load balancer and the container: server errors, response time, C P U and memory. Target just means our container, as the load balancer sees it. This row answers: answered?'
+  zh:
+  - 中间一行是 AWS 在负载均衡器和容器上免费测量的：服务器错误、响应时间、CPU 和内存。
+  - Target（目标）就是负载均衡器眼中的我们的容器。
+  - 这一行回答：被回答了吗？
+- en: 'The bottom row is the training job from episode seven: trained well? The file in git holds placeholders instead of real load balancer names, and a setup command fills them in, so no ids live in the repository.'
+  zh:
+  - 最下面一行是第 7 集的训练任务：训练得好吗？
+  - git 里的文件用占位符代替真实的负载均衡器名字，由一条配置命令把它们填上，所以仓库里不存任何 ID。
+- en: 'And on November twelfth it showed what a quiet test service looks like: two or three lookups at a time, rerank time well under the lines, zero fallbacks, zero errors, and a nearly idle C P U.'
+  zh:
+  - 11 月 12 日那天，它展示了一个安静的测试服务是什么样子：每次只有两三次查询，重排时间远低于那两条线，零回退，零错误，CPU 几乎闲着。
+S06:
+- en: Why does that panel draw p ninety-five, and not the average? Take a hundred lookups. Ninety-five take three hundred milliseconds, and five take three seconds. The average is four hundred thirty-five. Sounds fine. But one caller in twenty waited three seconds.
+  zh:
+  - 为什么那个面板画的是 p95，而不是平均值？
+  - 拿 100 次查询来说。
+  - 95 次花 300 毫秒，5 次花 3 秒。
+  - 平均是 435 毫秒。
+  - 听起来还行。
+  - 但每 20 个来电者里就有一个等了 3 秒。
+- en: 'Think of p ninety-five as a yes or no question: are more than one in twenty callers slow? Start with ten slow lookups out of a hundred. The average is five hundred seventy, and p ninety-five sits at three thousand.'
+  zh:
+  - 把 p95 想成一个是非题：慢的来电者是不是超过了二十分之一？
+  - 先从 100 次里有 10 次慢的开始。
+  - 平均是 570，p95 在 3000。
+- en: 'Now move slow dots back, one at a time. The average slides a little each time: five forty-three, five sixteen, four eighty-nine, four sixty-two. P ninety-five doesn''t budge. Then one more step, to four slow in a hundred, and it flips straight down to three hundred. The average slides; p ninety-five flips exactly when the slow share crosses one in twenty. That''s the line you want an alarm to watch.'
+  zh:
+  - 现在把慢的点一个一个移回来。
+  - 平均值每次都滑一点：543、516、489、462。
+  - p95 纹丝不动。
+  - 再走一步，到 100 次里只有 4 次慢，它就一下子直接掉到 300。
+  - 平均值是滑动的；p95 恰好在慢的比例越过二十分之一时翻转。
+  - 这正是你想让告警盯着的那条线。
+- en: One honest caveat, for a quiet service. Quick check. Three lookups in a five-minute bucket took five seventy-one, five ninety and six twelve milliseconds. What is p ninety-five?
+  zh:
+  - 对一个安静的服务，有一点要老实说明。
+  - 小测验。
+  - 一个 5 分钟的桶里有三次查询，分别花了 571、590 和 612 毫秒。
+  - p95 是多少？
+- en: Six twelve. With three lookups, p ninety-five is simply the slowest of the three, and p fifty is the middle one.
+  zh:
+  - 612。
+  - 只有三次查询时，p95 就是三次里最慢的那次，p50 是中间那次。
+S07:
+- en: 'Caroline set three tripwires. The first: any server error from our container in five minutes. The second: three or more fallbacks in five minutes. The third is the early warning: rerank p ninety-five above eight hundred milliseconds, for three five-minute buckets in a row. Fifteen minutes of smoke, not one burnt toast.'
+  zh:
+  - Caroline 设了三根绊线。
+  - 第一根：5 分钟内容器返回任何一个服务器错误。
+  - 第二根：5 分钟内三次或更多回退。
+  - 第三根是提前预警：重排 p95 超过 800 毫秒，连续三个 5 分钟的桶。
+  - 要冒烟十五分钟，而不是烤焦一片吐司。
+- en: 'All three treat missing data as not breaching. A quiet night with no lookups is not a fire: no data, no alarm.'
+  zh:
+  - 三个告警都把缺失的数据当作未越线（notBreaching）。
+  - 没有查询的安静夜晚不是火灾：没有数据，就没有告警。
+- en: 'Why eight hundred? Watch the reranker''s stopwatch. On a MacBook its median was one hundred sixty-five milliseconds. On Fargate with four v C P U, five hundred fifty-nine. At one thousand is the cliff: the deadline, where retrieve abandons the model. Eight hundred means you''re walking toward the edge. At two v C P U the median was nine hundred seventy-six, right on the edge, and four lookups in twenty fell off. That''s why the service went to four.'
+  zh:
+  - 为什么是 800？
+  - 看看重排器的秒表。
+  - 在 MacBook 上，它的中位数是 165 毫秒。
+  - 在 4 vCPU 的 Fargate 上，是 559。
+  - 1000 就是悬崖：截止时间，过了它 retrieve 就放弃模型。
+  - 800 的意思是：你正在走向边缘。
+  - 在 2 vCPU 时，中位数是 976，正在边缘上，20 次查询里有 4 次掉了下去。
+  - 这就是服务升到 4 vCPU 的原因。
+- en: When the hand passes a thousand, the model is dropped mid-thought, the passages leave in Bedrock's order, and one fallback token drops into the bucket. If the model is missing entirely, the hand never even starts, and the token drops anyway.
+  zh:
+  - 指针越过 1000 时，模型在半途中被丢下，段落按 Bedrock 的顺序离开，一个回退令牌落进桶里。
+  - 如果模型完全不存在，指针连动都不会动，令牌照样落下。
+- en: Quick check. The model folder is missing from the image. Which alarm fires?
+  zh:
+  - 小测验。
+  - 镜像里缺了模型文件夹。
+  - 哪个告警会响？
+- en: The fallback alarm, but only if three callers hit it within five minutes. Rerank time is near zero, so p ninety-five stays quiet. And on our real traffic, two or three lookups per bucket, maybe never.
+  zh:
+  - 回退告警，但前提是 5 分钟内有三个来电者碰上它。
+  - 重排时间接近零，所以 p95 保持安静。
+  - 而按我们真实的流量，每个桶只有两三次查询，可能永远不会响。
+S08:
+- en: 'Did the chain really reach a person? Caroline tested it without breaking anything. At three in the morning, UTC, she forced the error alarm into the alarm state by hand. One e-mail went out, and one arrived. About a minute later, CloudWatch checked the real numbers and set the alarm back to OK by itself. One detail mattered: the subscriber had first confirmed the e-mail that AWS sends. Unconfirmed, nothing is delivered.'
+  zh:
+  - 这条链真的能通到一个人那里吗？
+  - Caroline 在不弄坏任何东西的前提下测试了它。
+  - UTC 时间凌晨三点，她手动把错误告警强制设成了 ALARM 状态。
+  - 发出了一封邮件，也收到了一封。
+  - 大约一分钟后，CloudWatch 检查了真实的数字，自己把告警设回了 OK。
+  - 有一个细节很关键：订阅者事先确认了 AWS 发来的那封确认邮件。
+  - 没有确认，什么都送不到。
+- en: There's a fourth alarm the team didn't write. Express Mode built its own, which watches each new deploy and pulls it back if errors spike. It rolled back one deploy at twenty-five past midnight that night, and a retry eight minutes later went through. The runbook warns that malformed test calls can trip it and undo a good deploy. Either way, it e-mails no one. Ours are the ones that tell people.
+  zh:
+  - 还有第四个告警，不是团队写的。
+  - Express Mode 自己建了一个，它盯着每次新部署，错误一飙升就把部署撤回。
+  - 那天夜里零点二十五分，它回滚了一次部署，八分钟后的重试成功了。
+  - runbook 提醒说，格式错误的测试调用可能触发它，把一次好的部署也撤掉。
+  - 不管怎样，它不给任何人发邮件。
+  - 会通知人的，是我们自己的那几个告警。
+- en: Now a harder case.
+  zh:
+  - 现在来个更难的情况。
+- en: 'Probably none of them. The error alarm counts errors our container returned, and the container is silent. The fallback and latency alarms get no data, and no data reads as fine. The load balancer''s own errors are a separate metric that nobody watched. Something does notice, though: E C S sees the dead task and starts a new one. In between, a few minutes of five oh threes go unnoticed by every alarm of ours.'
+  zh:
+  - 很可能一个都不会响。
+  - 错误告警统计的是我们容器返回的错误，而容器已经没声了。
+  - 回退告警和延迟告警收不到数据，而没有数据就被当作一切正常。
+  - 负载均衡器自己产生的错误是另一个指标，没有人盯着它。
+  - 不过确实有东西会注意到：ECS 看到任务死了，会启动一个新的。
+  - 在这之间，几分钟的 503 不会被我们任何一个告警注意到。
+S09:
+- en: 'Let''s put it all on one map. In the light: the load balancer, the container''s C P U and memory, our own lookup numbers, and the training job. Bedrock''s search is in half-light: we only see how long it took.'
+  zh:
+  - 我们把一切放到一张地图上。
+  - 在光里的：负载均衡器、容器的 CPU 和内存、我们自己的查询数字，还有训练任务。
+  - Bedrock 的检索在半明半暗里：我们只看得到它花了多久。
+- en: 'In the dark: the whole voice side. The voice agent and the web bridge run on your laptop and log to your terminal, and the voice side carefully leaves the question out. How good the speech was, and whether the answer was right, are checked offline, in evaluation, not here.'
+  zh:
+  - 在暗处的：整个语音那一侧。
+  - 语音 agent 和 web 桥接（bridge）跑在你的笔记本上，日志写到你的终端，而语音这一侧特意不记录问题。
+  - 语音质量如何、答案对不对，是离线评估（evaluation）检查的，不在这里。
+- en: 'Also dark: four hundred errors, like a bad key. The load balancer''s own five oh threes. Very low traffic, where an alarm that needs three fallbacks can never count to three. And money.'
+  zh:
+  - 同样在暗处的：4xx 错误，比如密钥错了。
+  - 负载均衡器自己产生的 503。
+  - 流量极低的时候，需要三次回退才响的告警永远数不到三。
+  - 还有钱。
+- en: And since November twenty-sixth, everything. The service was deleted after grading, because it bills by the hour, so the dashboard has nothing new to draw. The dashboard and the alarms may still exist, watching nothing; the repository doesn't record deleting them.
+  zh:
+  - 而从 11 月 26 日起，一切都在暗处。
+  - 服务在评分后被删除了，因为它按小时计费，所以仪表盘再没有新东西可画。
+  - 仪表盘和告警可能还在，什么都不盯着；仓库里没有记录删除它们。
+- en: In Milestone 4, nothing ships to CloudWatch. The only watchers are the compose health checks, and they ask the same alive question as E C S. A fallback is green there too.
+  zh:
+  - 在 Milestone 4 里，没有任何东西发往 CloudWatch。
+  - 唯一的看守是 compose 的健康检查，它们问的和 ECS 一样，是「活着吗」。
+  - 回退在那里同样显示绿色。
+- en: Every one of these watchers was built to notice a bad answer. None of them was built to notice money.
+  zh:
+  - 这些看守里的每一个，都是为了发现糟糕的回答而建的。
+  - 没有一个是为了发现钱而建的。
+S10:
+- en: Part two follows that coin. Our team's own documents give five prices for the same service. About fifty dollars a month. A dollar seventy a day. Two fifty to three dollars a day. Three to four dollars a day. And five sixty to six ten a day, or a hundred seventy to a hundred eighty-five dollars per thirty days.
+  zh:
+  - 第二部分跟着那枚硬币走。
+  - 我们团队自己的文档，给同一个服务写了五个价格。
+  - 每月大约 50 美元。
+  - 每天 1.70 美元。
+  - 每天 2.50 到 3 美元。
+  - 每天 3 到 4 美元。
+  - 以及每天 5.60 到 6.10 美元，也就是每 30 天 170 到 185 美元。
+- en: Same service. Which one is real? And why can only one person on the team check? Before we decide, we need to know how AWS charges at all, because it doesn't charge one way. It has three meters, plus rent.
+  zh:
+  - 同一个服务。
+  - 哪一个是真的？
+  - 又为什么团队里只有一个人能核对？
+  - 在下结论之前，我们得先知道 AWS 到底怎么收费，因为它不只有一种收法。
+  - 它有三种计价表，外加租金。
+S11:
+- en: 'The first meter is a coin slot: you pay per use. A voice call to Nova Sonic is priced in tokens, and Nova cuts speech into about twenty-five tokens a second. Our page streams the microphone for the whole call, so silence costs too.'
+  zh:
+  - 第一种计价表是投币口：用一次付一次。
+  - 给 Nova Sonic 的语音通话按 token 计价，Nova 把语音切成每秒大约 25 个 token。
+  - 我们的网页在整个通话期间都在传麦克风，所以沉默也要花钱。
+- en: Listening is priced at three dollars per million tokens, so five minutes of open microphone is about two cents. Talking back costs twelve dollars per million; if the agent talks for two of those minutes, that's about four cents. So a five-minute test call costs six to eight cents, as the team's table says.
+  zh:
+  - 听的部分每百万 token 3 美元，所以开着麦克风五分钟大约 2 美分。
+  - 回话每百万 token 12 美元；如果 agent 在这五分钟里说了两分钟，大约是 4 美分。
+  - 所以一次五分钟的测试通话花 6 到 8 美分，和团队的价格表一致。
+- en: 'One footnote: the team''s prices are for Nova two, and we run Nova two point five. Whether it costs the same isn''t written down.'
+  zh:
+  - 一个脚注：团队的价格是 Nova 2 的，而我们用的是 Nova 2.5。
+  - 它是不是一样的价钱，没有写下来。
+- en: Bedrock's Knowledge Base charges per search, a fraction of a cent each. A lookup that names a program drops two coins, because it runs two searches.
+  zh:
+  - Bedrock 的知识库（Knowledge Base）按检索次数收费，每次不到一美分。
+  - 提到具体项目的查询会投两枚硬币，因为它要跑两次检索。
+- en: One coin is dropped by us, not by callers. Every pipeline run ends by starting a Knowledge Base ingestion job, and that job is billed. That's why the team asks before anyone runs just run on the shared account. And when nobody calls, the coin slot stays silent.
+  zh:
+  - 有一枚硬币是我们自己投的，不是来电者。
+  - 每次 pipeline 运行结束时都会启动一个知识库导入任务（ingestion job），而这个任务是收费的。
+  - 这就是为什么在共享账号上有人要跑 just run 之前，团队会先问一声。
+  - 而没人打电话的时候，投币口就安静了。
+S12:
+- en: 'The second meter is a stopwatch. SageMaker rents you a GPU by the second, and stops when the job ends. Our graded training run took three hundred nineteen seconds: six and a half cents. A failed run on November fourth ran longer, and cost about fifty cents.'
+  zh:
+  - 第二种计价表是秒表。
+  - SageMaker 按秒租给你一块 GPU，任务一结束就停表。
+  - 我们被评分的那次训练跑了 319 秒：六美分半。
+  - 11 月 4 日那次失败的运行跑得更久，花了大约 50 美分。
+- en: 'The third meter you met in episode eight: the taxi meter. It charges by the hour while the thing exists, used or not. With nobody calling, our service cost about six dollars a day. The Cloud Run service from the course could scale to zero. This one can''t.'
+  zh:
+  - 第三种你在第 8 集见过：出租车计价器。
+  - 只要这东西存在，它就按小时收费，用不用都一样。
+  - 没人打电话的时候，我们的服务一天也要大约 6 美元。
+  - 课程里的 Cloud Run 服务可以缩到零（scale to zero）。
+  - 这个不行。
+- en: Quick check. The training job has ended, the service is still up, and nobody calls for a week. Which meters are still running?
+  zh:
+  - 小测验。
+  - 训练任务已经结束，服务还开着，一个星期没人打电话。
+  - 哪些计价表还在走？
+- en: Only the taxi, plus a little rent. That's about forty dollars for the week, roughly six hundred times the whole training run.
+  zh:
+  - 只有出租车，外加一点租金。
+  - 一周大约 40 美元，差不多是整次训练的六百倍。
+S13:
+- en: 'Now the five prices. They aren''t five opinions. They''re three sizes and two shopping lists. The fifty dollars a month is the one v C P U plan: a dollar seventy a day, times thirty, is fifty-one. That''s our best reading of where it came from; the documents don''t say.'
+  zh:
+  - 现在来看那五个价格。
+  - 它们不是五种意见。
+  - 它们是三种规格，加两种购物清单。
+  - 每月 50 美元是 1 vCPU 的方案：每天 1.70 美元，乘以 30，是 51。
+  - 这是我们对它来源的最佳解读；文档里没写。
+- en: Two fifty to three a day is two v C P U, counting the task and the load balancer, but not the public addresses. Three to four is the same size with them; the runbook's own row says three thirty to three eighty.
+  zh:
+  - 每天 2.50 到 3 美元是 2 vCPU，算了任务和负载均衡器，但没算公网地址。
+  - 3 到 4 美元是同样规格加上公网地址；runbook 自己那一行写的是 3.30 到 3.80。
+- en: 'And five sixty to six ten a day is what actually ran: four v C P U, chosen after that nine hundred seventy-six millisecond test. The receipt per hour: about twenty cents for the Fargate task, two cents for the load balancer, and a few cents for the public addresses. About a quarter of a dollar, every hour, callers or not.'
+  zh:
+  - 而每天 5.60 到 6.10 美元才是真正跑起来的：4 vCPU，是在那次 976 毫秒的测试之后选的。
+  - 每小时的收据：Fargate 任务大约 20 美分，负载均衡器 2 美分，公网地址几美分。
+  - 每小时大约四分之一美元，不管有没有来电者。
+- en: The meter started just after eleven at night on November eleventh, at two v C P U, and was resized to four about twenty minutes later. It ran until the twenty-sixth. Fourteen or fifteen days at that rate is roughly eighty to ninety dollars. That's a guess from dates and list prices, not a bill.
+  zh:
+  - 计价器在 11 月 11 日晚上十一点刚过时以 2 vCPU 开始计费，大约二十分钟后被调到 4。
+  - 它一直跑到 26 日。
+  - 按这个费率跑十四五天，大约是 80 到 90 美元。
+  - 这是根据日期和标价推算的，不是账单。
+- en: 'Your own Milestone 4 task file already says so: the team plan''s fifty dollars a month is lower than the runbook, so check which size you left running. Three documents still carry that fifty, which prices the service that ran at about a third of its real cost.'
+  zh:
+  - 你自己的 Milestone 4 任务文件早就说了：团队计划里的每月 50 美元低于 runbook，所以要查一下你留着跑的是哪个规格。
+  - 有三份文档还写着那个 50，它把真正跑的服务估成了实际成本的三分之一左右。
+- en: 'Why only a guess? Because of what the bill looks like. It''s itemised by AWS service, not by project. Our one service shows up as three lines: the Fargate task, the load balancer, and the public addresses, mixed in with the production business''s own. The training job carries a project tag, but the service carries none, so its lines can only be picked out by date. A fix for Milestone 5: tag the service.'
+  zh:
+  - 为什么只能推算？
+  - 因为账单长的样子。
+  - 它是按 AWS 服务分项的，不是按项目。
+  - 我们一个服务在账单上变成三行：Fargate 任务、负载均衡器和公网地址，和生产业务自己的费用混在一起。
+  - 训练任务带着项目标签（tag），而服务一个标签都没有，所以它的那几行只能按日期挑出来。
+  - 给 Milestone 5 的修正：给服务打上标签。
+- en: 'And who could check the real number? Only the account owner can open the itemised bill. For any cost table, ask two questions: which size, and what''s on the receipt?'
+  zh:
+  - 那么，谁能核对真实的数字？
+  - 只有账号所有者能打开分项账单。
+  - 看任何成本表，都问两个问题：什么规格，收据上有什么？
+S14:
+- en: 'So what watches money? AWS Budgets, the money version of an alarm. Two carry the course''s name. One is thirty dollars a month for Bedrock, from Milestone 1. The other is forty dollars for SageMaker, from the start of Milestone 3; an earlier plan said twenty. Each e-mails the account owner at fifty, eighty and a hundred percent, and when the month''s forecast crosses the line. There''s also a two hundred dollar budget for all services. The team notes only say that it exists: not who set it, when it e-mails, or to whom.'
+  zh:
+  - 那么，是什么在盯着钱？
+  - AWS Budgets（预算），告警的金钱版。
+  - 有两个带着课程的名字。
+  - 一个是 Bedrock 的每月 30 美元，来自 Milestone 1。
+  - 另一个是 SageMaker 的 40 美元，来自 Milestone 3 开始的时候；更早的计划写的是 20。
+  - 每个都会在达到 50%、80% 和 100% 时，以及当月预测越线时，给账号所有者发邮件。
+  - 还有一个覆盖所有服务的 200 美元预算。
+  - 团队笔记只说它存在：没说谁设的、什么时候发邮件、发给谁。
+- en: 'Watch the Bedrock budget fill. At each mark, an envelope goes to the owner. At a hundred percent, nothing else happens. Calls keep working, and the bill keeps growing. A budget is a smoke alarm, not a sprinkler: nothing turns off.'
+  zh:
+  - 看 Bedrock 预算慢慢填满。
+  - 每到一个刻度，就有一封邮件发给所有者。
+  - 到了 100%，什么别的也没发生。
+  - 调用照样能用，账单照样在涨。
+  - 预算是烟雾报警器，不是喷淋头：什么都不会被关掉。
+- en: Now notice the gap. The taxi meter isn't under either course budget, because neither covers Fargate or load balancers. Only the two hundred dollar catch-all does.
+  zh:
+  - 现在注意那个缺口。
+  - 出租车计价器不在任何一个课程预算底下，因为两个都不覆盖 Fargate 和负载均衡器。
+  - 只有那个 200 美元的兜底预算覆盖它。
+- en: 'The runbook''s plan was to deploy shortly before grading and delete it right after. Instead, the taxi ran for two more weeks. Would anything have told anyone? Not our four alarms: they watch answers, not money. Not the two course budgets: they don''t cover the taxi. Only the catch-all could. And even if it used the same marks as ours, the taxi alone never reached half of two hundred.'
+  zh:
+  - runbook 的计划是在评分前不久部署，评分一结束就删掉。
+  - 结果，出租车又多跑了两个星期。
+  - 有什么东西会告诉谁吗？
+  - 我们的四个告警不会：它们盯的是回答，不是钱。
+  - 两个课程预算不会：它们不覆盖出租车。
+  - 只有兜底预算有可能。
+  - 而且就算它用和我们一样的刻度，出租车自己也从没达到 200 的一半。
+- en: Only the catch-all, and only if the whole account's spending, or its forecast, crossed its first mark. That total includes production, which we can't see from here. So probably nobody's alarm saw our taxi; that's a guess only the owner can check. And your own view? Your key opens two of the three budgets, the two named A C two fifteen, and none of the bill.
+  zh:
+  - 只有兜底预算，而且前提是整个账号的花费或预测越过了它的第一个刻度。
+  - 那个总额包括生产业务，我们在这里看不到。
+  - 所以很可能谁的告警都没看到我们的出租车；这是推测，只有所有者能核实。
+  - 那你自己能看到什么？
+  - 你的钥匙能打开三个预算中的两个，也就是名字带 AC215 的那两个，账单一点都打不开。
+S15:
+- en: 'After the taxi stopped, what''s left is the fourth instrument: the piggy bank. That''s rent, for things that are stored, whether anyone uses them or not.'
+  zh:
+  - 出租车停下之后，剩下的是第四种仪器：存钱罐。
+  - 那是租金，为存放着的东西付的，不管有没有人用。
+- en: The API key's secret costs forty cents a month, flat, whether anyone reads it or not. The three alarms cost about ten cents a month each, if they survived the teardown.
+  zh:
+  - API 密钥的 secret 每月 40 美分，固定价，不管有没有人读它。
+  - 三个告警每个每月大约 10 美分，如果它们在拆除（teardown）后还活着的话。
+- en: The training job's logs were given no expiry date, so they only grow, while the retrieve diary shreds its lines after thirty days. And the data bucket keeps every old version of every file it has ever held.
+  zh:
+  - 训练任务的日志没有设过期时间，所以只会越来越多；相比之下，retrieve 的日记 30 天后就会把旧行销毁。
+  - 数据存储桶（bucket）会保留它存过的每个文件的每一个旧版本。
+- en: 'Everything else is cents or free: the container images, the vector index, the data snapshots, the dashboard, the roles, the budgets themselves. The vector index is cheap because of a season one choice: S3 Vectors, not a search cluster with a minimum of about a hundred seventy-five dollars a month. All together, the rent comes to roughly a dollar or two a month. That''s a guess, and you can check it yourself.'
+  zh:
+  - 其余的都只要几美分或者免费：容器镜像、向量索引、数据快照、仪表盘、角色，还有预算本身。
+  - 向量索引便宜，是因为第一季的一个选择：用 S3 Vectors，而不是一个每月最低约 175 美元的检索集群。
+  - 加起来，租金大约每月一两美元。
+  - 这是推测，你可以自己核对。
+- en: And the meters that run by the hour? The service is deleted. The training jobs have ended. No model endpoint was ever created. And custom metrics are billed only while something publishes them, which nothing does now.
+  zh:
+  - 那按小时计费的计价表呢？
+  - 服务已经删除。
+  - 训练任务都已结束。
+  - 从来没有创建过模型 endpoint。
+  - 而自定义指标（custom metric）只在有东西发布它们时才收费，现在什么都不发布。
+S16:
+- en: 'Here''s what you can check tonight, in two minutes, without asking anyone and without spending anything. First, the two budgets you''re allowed to read: the limit, what''s been spent, and the forecast. Keep the account number in a variable, and never echo it. Second, is anything that bills by the hour still running? List the E C S services in the default cluster: expect none. List the training jobs in progress: expect zero.'
+  zh:
+  - 下面是你今晚就能查的东西，两分钟，不用问任何人，也不花一分钱。
+  - 第一，你被允许读的那两个预算：上限、已花的金额和预测。
+  - 把账号号码放在一个变量里，并且永远不要 echo 它。
+  - 第二，有没有按小时计费的东西还在跑？
+  - 列出 default 集群里的 ECS 服务：应该一个都没有。
+  - 列出正在进行的训练任务：应该是零。
+- en: Three things need the owner, Nadir. The real bill, broken down by service, which would settle the eighty to ninety dollars. The two hundred dollar budget. And the account-wide billing metric, which includes the production business, so ask before you look.
+  zh:
+  - 有三件事需要所有者 Nadir。
+  - 按服务分项的真实账单，它能确定那 80 到 90 美元。
+  - 那个 200 美元的预算。
+  - 还有全账号的计费指标，它包括生产业务，所以看之前先问。
+- en: 'And a short list your role can run, but you never should. Set alarm state looks harmless, but it e-mails the whole team. Delete alarms removes the watchers. Get secret value prints a secret. The team''s rule is simple: read-only describe, list and get calls are fine, unless they print secrets; ask before anything that costs money or changes AWS.'
+  zh:
+  - 还有一小串命令，你的角色能跑，但你永远不该跑。
+  - set-alarm-state 看起来无害，但它会给全队发邮件。
+  - delete-alarms 会删掉看守。
+  - get-secret-value 会打印出一个 secret。
+  - 团队的规则很简单：只读的 describe、list 和 get 调用没问题，除非它们会打印 secret；任何花钱或改动 AWS 的事，先问。
+- en: 'Allowed is not harmless. It changes an alarm''s state, and the alarm e-mails everyone on the alerts list, exactly what Caroline''s test at three in the morning did on purpose. One last thing about Milestone 4: it added no AWS at all. Its one AWS action was switching the taxi off, and that task was addressed to you.'
+  zh:
+  - 被允许不等于无害。
+  - 它会改变告警的状态，而告警的动作会给 alerts 列表上的每个人发邮件，正是 Caroline 凌晨三点那次测试有意做的事。
+  - 关于 Milestone 4 最后一点：它完全没有新增 AWS 资源。
+  - 它唯一的 AWS 操作是把出租车关掉，而那项任务是分配给你的。
+S17:
+- en: Let's put it together. One lookup prints two lines. One is for people. The other becomes four numbers, a graph, a tripwire and an e-mail. And none of it notices money.
+  zh:
+  - 我们把它串起来。
+  - 一次查询打印两行。
+  - 一行给人看。
+  - 另一行变成四个数字、一张图、一根绊线和一封邮件。
+  - 而这一切都不会注意到钱。
+- en: 'One dollar can be spent three ways: per call, per second while a job runs, and per hour while something simply exists. Plus rent, for whatever is stored. The clever part, the GPU training, cost six and a half cents. The cheapest-looking thing, a small computer waiting for callers, was the expensive one.'
+  zh:
+  - 一美元有三种花法：按次、任务运行时按秒、以及东西只要存在就按小时。
+  - 再加上存放东西的租金。
+  - 聪明的那部分，也就是 GPU 训练，花了六美分半。
+  - 看起来最便宜的东西，一台等着来电者的小电脑，反而是最贵的。
+- en: 'Pause here and test yourself; the answers are in this episode''s notes. Next time: continuous integration, a watcher that looks at the code before it ever ships.'
+  zh:
+  - 在这里暂停，自己测一测；答案在本集的笔记里。
+  - 下一集：持续集成（CI），一个在代码上线之前就盯着它的看守。
