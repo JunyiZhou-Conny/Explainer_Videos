@@ -1,0 +1,17 @@
+title: "CareOneX 第二季第 1 集 · 一个程序，三个地址：为什么 localhost:8080 在你的 Mac 上能用，在 web 里却失败？"
+description: "网络入门“词典”一集，全程用我们自己的两个容器讲：五个词（process 进程、port 端口、request 请求、name 名字、connection 连接）和两道守卫（围栏：127.0.0.1 门牌、Origin 检查与云上的 API key；封印：HTTPS）。从 Mac 的终端、从 web 容器内部、从 Milestone 3 的云端，同一个 retrieve 有三个地址；第四个地址为什么 connection refused。全程 mock mode，不碰 AWS，不花钱。"
+chapters:
+  s01_hook: "三个地址，一个请求"
+  s02_process: "程序就是进程"
+  s03_ports: "端口是编号的门"
+  s04_loopback: "loopback 与所有网卡：咖啡馆里的陌生人"
+  s05_http: "拆开一个 HTTP 请求"
+  s06_status: "状态码是一套词汇"
+  s07_dns: "名字：DNS"
+  s08_conversations: "三种对话方式"
+  s09_knock: "谁可以敲门"
+  s10_tls: "密封的信封"
+  s11_recap: "回顾：三个地址，一个请求"
+parts:
+  part1: "CareOneX 第二季第 1 集（上）：一台机器"
+  part2: "CareOneX 第二季第 1 集（下）：许多台机器"
