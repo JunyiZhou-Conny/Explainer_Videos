@@ -1,0 +1,152 @@
+# Chinese subtitle glossary for CareOneX S2 E12 (subtitles only, no Chinese voice). Rules: GLOSSARY.md.
+policy: Mandarin first; code names, AWS products and the team's working terms stay in English; numbers as digits;
+  half-width space between Chinese and Latin/digits.
+terms:
+- en: teaching fellow
+  zh_subtitle: 助教（TF）
+- en: container
+  zh_subtitle: 容器（container）
+- en: image
+  zh_subtitle: 镜像（image）
+- en: health check
+  zh_subtitle: 健康检查（health check）
+- en: required check
+  zh_subtitle: 必需检查（required check）
+- en: deploy on merge
+  zh_subtitle: 合并即部署
+- en: curated search
+  zh_subtitle: 精选搜索
+- en: load balancer
+  zh_subtitle: 负载均衡器
+- en: rolling deploy
+  zh_subtitle: 滚动部署
+allowed_spoken_latin:
+- AI
+- API
+- AWS
+- Ask
+- Base
+- Bedrock
+- CD
+- CI
+- Call
+- Canvas
+- Compose
+- Conny
+- Desktop
+- Docker
+- Dockerfile
+- ECR
+- ECS
+- EKS
+- Express
+- Fargate
+- GB
+- GET
+- GitHub
+- HTTP
+- HTTPS
+- IAM
+- ID
+- JSON
+- Knowledge
+- Kubernetes
+- MLTSS
+- Manager
+- Milestone
+- Mock
+- Mode
+- Nova
+- OIDC
+- POST
+- Python
+- README
+- SSO
+- Secrets
+- Sonic
+- TF
+- WebSocket
+- Wi-Fi
+- agent
+- api
+- ask
+- bridge
+- bucket
+- bug
+- build
+- check
+- ci.yml
+- commit
+- compose
+- container
+- control
+- corpus
+- corpus.py
+- count
+- data
+- demo
+- depends
+- deps
+- design.md
+- desired
+- docker
+- docstring
+- endpoint
+- endpoint.py
+- fake
+- format
+- git
+- hash
+- health
+- healthy
+- image
+- in
+- ingest
+- ingestion
+- job
+- just
+- justfile
+- kb-sync
+- key
+- lint
+- localhost
+- log
+- milestone
+- mock
+- mode
+- 'no'
+- 'on'
+- origin
+- pipeline
+- plane
+- profile
+- provider
+- pull
+- request
+- required
+- reranker
+- reset
+- retrieve
+- ruff
+- run
+- runbook
+- runner
+- secret
+- smoke
+- status
+- system
+- test
+- testing.md
+- the
+- tool
+- transcript
+- ui
+- up
+- vCPU
+- voice
+- voice-smoke
+- volumes
+- wait
+- web
+- writing
+- ws

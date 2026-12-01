@@ -1,0 +1,17 @@
+title: "CareOneX 第二季第 12 集 · 拆解 Milestone 4：从 git clone 到能用的页面，陌生人看到了什么"
+description: "Milestone 4 交了什么：一条命令启动、完成的页面、mock 模式、CI 机器人和设计文档；11 月 19 日缺什么、证据在哪个文件、哪一集讲它；设计文档的 14 节和四句与代码不符的话；助教十问、读懂任意文件的四步法、提交怎么检查，以及 Milestone 5 要继承什么。"
+chapters:
+  s01_first_minutes: "评分的最初几分钟"
+  s02_one_sentence: "一句话说清 Milestone 4"
+  s03_cards_doc_page: "五项要求（上）：文档和页面"
+  s04_cards_ci_tests: "五项要求（下）：一条命令、机器人、三种测试"
+  s05_who_can_explain: "谁做了什么，谁能讲清楚"
+  s06_doc_map: "设计文档：这一季的地图"
+  s07_tf_drill_1: "助教十问（上）：应用怎么运行"
+  s08_tf_drill_2: "助教十问（下）：云、CI 和读懂任意文件"
+  s09_how_checked: "提交怎么检查，以及汇报"
+  s10_milestone5: "Milestone 5：第六层"
+  s11_recap: "整季回顾"
+parts:
+  part1: "CareOneX 第二季第 12 集（上）：陌生人的路径"
+  part2: "CareOneX 第二季第 12 集（下）：助教问答与下一步"
