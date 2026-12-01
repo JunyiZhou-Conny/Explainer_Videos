@@ -1,0 +1,50 @@
+id: careonex-s2-e11-one-push-ci
+title: "CareOneX S2 E11 · One push: fourteen green checks, and what green proved"
+papers: []                     # not a paper: an explainer of the team's own CI and tests (series: videos/careonex-series, season 2)
+audience: "Conny (Junyi) first: knows RAG and the AC215 CI lectures, new to our own ci.yml and tests; then any teammate or public viewer who knows Python and RAG"
+source: "<owner>/AC215_CareOneX milestone4@b75a300 (2026-11-28); design, facts and tags: BRIEF.md (measurements offline, 2026-11-30, no AWS)"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed (explainer/music.py) that ducks under
+# the voice; the English build also burns the bilingual (Chinese over English) subtitles in
+# (i18n/zh/narration/e11.yaml, subtitles only, no Chinese voice).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 11, volume_db: 0}
+scenes:
+  - {file: scenes/s01_hook.py,          cls: TwoQuestions,     title: "The microphone that hears one thing"}
+  - {file: scenes/s02_born_on.py,       cls: BornOn,           title: "From tests.yml to ci.yml"}
+  - {file: scenes/s03_runner.py,        cls: RunnerLife,       title: "A robot with a clean room"}
+  - {file: scenes/s04_lanes.py,         cls: ConcurrencyLanes, title: "Lanes, and what survives a runner"}
+  - {file: scenes/s05_jobdag.py,        cls: JobDAG,           title: "The job graph"}
+  - {file: scenes/s06_lint.py,          cls: ThreeLenses,      title: "Spell-checkers for code"}
+  - {file: scenes/s07_unit.py,          cls: UnitLayer,        title: "Unit tests, the bottom of the pyramid"}
+  - {file: scenes/s08_doubles.py,       cls: DoublesBench,     title: "Test doubles: fake, stub, swap"}
+  - {file: scenes/s09_coverage.py,      cls: NineToOne,        title: "Coverage, and what it cannot say"}
+  - {file: scenes/s10_integration.py,   cls: IntegrationRig,   title: "Integration: real pieces, fake cloud"}
+  - {file: scenes/s11_two_and_two.py,   cls: TwoAndTwo,        title: "Two names, one key; one question, two searches"}
+  - {file: scenes/s12_bake.py,          cls: EightDishes,      title: "Eight images, no shelf"}
+  - {file: scenes/s13_reality.py,       cls: RealityBands,     title: "Mock mode, the dress rehearsal again"}
+  - {file: scenes/s14_playwright.py,    cls: RobotHand,        title: "A robot hand on the mouse I"}
+  - {file: scenes/s15_edges.py,         cls: PageEdges,        title: "A robot hand on the mouse II"}
+  - {file: scenes/s16_red_run.py,       cls: RedRun,           title: "Reading a red run"}
+  - {file: scenes/s17_limits.py,        cls: GreenLimits,      title: "What green cannot prove"}
+  - {file: scenes/s18_cd.py,            cls: MissingHalf,      title: "Where CD would go"}
+  - {file: scenes/s19_recap.py,         cls: Recap,            title: "Recap and test yourself"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E11, part 1: from push to unit tests"
+    scenes: [s01_hook, s02_born_on, s03_runner, s04_lanes, s05_jobdag, s06_lint, s07_unit, s08_doubles, s09_coverage]
+  - id: part2
+    title: "CareOneX S2 E11, part 2: from real HTTP to a real browser"
+    scenes: [s10_integration, s11_two_and_two, s12_bake, s13_reality, s14_playwright, s15_edges, s16_red_run, s17_limits, s18_cd, s19_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E11 · 一次推送：十四个绿勾，绿色到底证明了什么"
+  description_zh: |
+    从一次 git push 出发，逐个看持续集成流水线里的十四项检查：单元测试、真实 HTTP 集成测试、真实浏览器端到端测试，
+    并追问每一个绿勾到底证明了什么、没有证明什么。
+    面向 AC215 MLOps 课程的队友和学习者。
+    这一集以 CareOneX 项目为贯穿全片的实例。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，与课程组无关。
+  tags_zh: [AC215, MLOps, CareOneX, CI, 持续集成, GitHub Actions, 自动化测试, 单元测试, 端到端测试, 教程]
+  tid: 231
