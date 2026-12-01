@@ -1,0 +1,47 @@
+id: careonex-s2-e5-one-badge
+title: "CareOneX S2 E5 · One badge: why can you see production's names but not read one line of them?"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, season 2)
+audience: "Conny (Junyi) first: knows RAG deeply, has typed aws sso login and just up and has seen ExpiredToken; new to the AWS account, IAM and the service names. Then any teammate or public viewer who knows Python and RAG"
+source: "<owner>/AC215_CareOneX milestone4@b75a300 (2026-11-28); measured offline 2026-11-30 (rulebook size, simulation counts, docker compose config, greps); design: BRIEF.md"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed (explainer/music.py) that ducks under
+# the voice; the English build also burns the bilingual (Chinese over English) subtitles in
+# (i18n/zh/narration/s2e5.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 5, volume_db: 0}
+scenes:
+  - {file: scenes/s01_hook.py,              cls: SignedInAndNot,      title: "Signed in, and not"}
+  - {file: scenes/s02_building.py,          cls: FencedBuilding,      title: "Two businesses, one building"}
+  - {file: scenes/s03_handshake.py,         cls: BadgeHandshake,      title: "From face to badge"}
+  - {file: scenes/s04_clock.py,             cls: EightHours,          title: "The 8-hour clock, and the gate on just up"}
+  - {file: scenes/s05_mount.py,             cls: MountTunnel,         title: "The badge enters a container"}
+  - {file: scenes/s06_toggles.py,           cls: ThreeSwitches,       title: "Three switches and a signed envelope"}
+  - {file: scenes/s07_quirk.py,             cls: TwoGates,            title: "The voice quirk"}
+  - {file: scenes/s08_rulebook.py,          cls: PolicyEvaluator,     title: "The rulebook"}
+  - {file: scenes/s09_staircase.py,         cls: PermissionStaircase, title: "The staircase, the declined shortcut, and the proof"}
+  - {file: scenes/s10_hats.py,              cls: HatRack,             title: "Hats for machines"}
+  - {file: scenes/s11_passrole.py,          cls: PassRole,            title: "Handing a hat: PassRole and the confused deputy"}
+  - {file: scenes/s12_atlas_people_data.py, cls: AtlasPeopleData,     title: "The atlas I: people and data"}
+  - {file: scenes/s13_atlas_models.py,      cls: AtlasModels,         title: "The atlas II: models"}
+  - {file: scenes/s14_atlas_rest.py,        cls: AtlasComputeOps,     title: "The atlas III: compute, operations, and the shelf we never used"}
+  - {file: scenes/s15_glass.py,             cls: GlassWall,           title: "What you can and can't see"}
+  - {file: scenes/s16_recap.py,             cls: RecapBadge,          title: "Recap and test yourself"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E5, part 1: the badge"
+    scenes: [s01_hook, s02_building, s03_handshake, s04_clock, s05_mount, s06_toggles, s07_quirk, s08_rulebook, s09_staircase]
+  - id: part2
+    title: "CareOneX S2 E5, part 2: the doors"
+    scenes: [s10_hats, s11_passrole, s12_atlas_people_data, s13_atlas_models, s14_atlas_rest, s15_glass, s16_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E5 · 一张工牌：为什么你能看到生产环境的名字，却读不了其中一行？"
+  description_zh: |
+    把 AWS 权限想象成一张工牌：登录后你是谁、能打开哪些门、为什么能列出生产资源的名字却读不到里面的数据。
+    讲 IAM 角色、策略、PassRole 以及团队账号里人、数据和模型各自的权限边界。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，用过 aws sso login，但对 AWS 账号和 IAM 还比较陌生。
+    全片以我们的课程项目 CareOneX 为贯穿案例，所有账号信息和资源名均已打码。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, AWS, IAM, 权限管理, 云安全, PassRole, 哈佛, 学习笔记]
+  tid: 231
