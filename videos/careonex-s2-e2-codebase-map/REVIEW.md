@@ -4,6 +4,8 @@
 and checked overnight by the agents without a human review; the decisions below were taken
 without asking and are recorded here so they can be revisited.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (720p30, built 2026-12-01)
 
 | File (in `output/`) | Duration | Notes |
