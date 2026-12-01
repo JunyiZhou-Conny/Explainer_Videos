@@ -1,0 +1,588 @@
+# Chinese subtitles for CareOneX S2 E3 (no Chinese narrator: these lines are only shown),
+# sentence-aligned to script.md. Technical terms stay in English (WebSocket, frame, JSON, PCM16,
+# provider, transport, VoiceSession, event, stream, base64, barge-in, polling, asyncio, mock mode).
+S01:
+- en: 'Press Start voice conversation. A moment later the pill turns green: Connected. The page says: I''m listening. Something is listening to you. So where is it?'
+  zh:
+  - 按下 Start voice conversation。
+  - 片刻之后，状态胶囊 pill 变绿：Connected。
+  - 页面上写着：I'm listening。
+  - 有什么东西正在听你说话。
+  - 那它到底在哪儿？
+- en: 'Ask Docker what is running. Two services: retrieve and web. Neither one is called voice.'
+  zh:
+  - 问问 Docker 现在在运行什么。
+  - 两个服务：retrieve 和 web。
+  - 没有一个叫 voice。
+- en: There is a voice service in the Compose file, called voice smoke. But it hides behind a profile. When you run it, it plays one recorded question, writes a report, and exits. You renamed it in Milestone 4 so that nobody mistakes it for the live agent.
+  zh:
+  - Compose 文件里确实有一个语音服务，叫 voice-smoke。
+  - 但它藏在一个 profile 后面。
+  - 运行它时，它播放一个录好的问题，写一份报告，然后退出。
+  - 你在 Milestone 4 给它改了名，免得有人把它当成正在通话的 agent。
+- en: The answer is one line in web's pyproject.toml. It installs the voice folder as a library. So the voice agent runs inside web's one Python process, right next to the bridge that imports it.
+  zh:
+  - 答案就在 web 的 pyproject.toml 里的一行。
+  - 它把 voice 文件夹当作一个库，也就是 library，安装进来。
+  - 所以 voice agent 就运行在 web 唯一的那个 Python 进程里，紧挨着导入它的 bridge，也就是桥接服务。
+- en: Not a service, but a library inside one. We run two microservices, retrieve and web. The voice agent is not a third.
+  zh:
+  - 它不是一个服务，而是服务里的一个库。
+  - 我们运行两个微服务，也就是 microservice：retrieve 和 web。
+  - voice agent 不是第三个。
+- en: The same library has three hosts. Web, for calls from the browser. Voice smoke, for one test question. And the laptop command line, the way the team called Nova before the page existed.
+  zh:
+  - 同一个库有三个宿主。
+  - web：处理来自浏览器的通话。
+  - voice-smoke：跑一个测试问题。
+  - 还有笔记本上的命令行 CLI：在有网页之前，团队就是这样呼叫 Nova 的。
+- en: 'Quick check: if the web container stops, does the voice agent keep running? No. It is inside web.'
+  zh:
+  - 小测验：如果 web 容器停了，voice agent 还会继续运行吗？
+  - 不会。
+  - 它就在 web 里面。
+- en: 'In this episode we follow your voice, 32 milliseconds at a time, from your microphone to Nova and back out of your speaker. And we read every message on the wire. The exact numbers come from mock mode: free, with no AWS. Nova''s own side is read from our code, and where we haven''t watched it live, the tag says so.'
+  zh:
+  - 这一集我们跟着你的声音走，每次 32 毫秒，从麦克风到 Nova，再从扬声器回来。
+  - 我们还会读懂线上的每一条消息。
+  - 精确的数字都来自 mock mode：免费，不用 AWS。
+  - Nova 那一侧是从我们的代码里读出来的；凡是我们没有实际观察过的地方，标签都会注明。
+S02:
+- en: 'Step through door 8765 into web. Behind it is the bridge: a small Fast API app of 343 lines. Fast API turns a decorated Python function into a web address, called a route. Think of each route as a counter behind the door.'
+  zh:
+  - 穿过 8765 这扇门，走进 web。
+  - 门后是 bridge：一个 343 行的小型 FastAPI 应用。
+  - FastAPI 把一个加了装饰器的 Python 函数变成一个网址，叫作路由，也就是 route。
+  - 把每个路由想象成门后的一个柜台。
+- en: 'Counter one hands out files. A get request for slash returns the page itself, index dot HTML, with a note on it: no store, never reuse an old copy. Everything else, the script, the audio worklet and the style sheet, comes from slash static.'
+  zh:
+  - 一号柜台发文件。
+  - 对 / 的 GET 请求返回页面本身 index.html，上面贴着一张便条：no-store，永远不要复用旧副本。
+  - 其余的文件，脚本、audio worklet 和样式表，都来自 /static。
+- en: Counter two answers letters. API status tells the page whether the bridge is ready. API ask takes a question typed in writing. One letter in, one reply out, and the window shuts.
+  zh:
+  - 二号柜台回信。
+  - /api/status 告诉页面 bridge 是否准备好了。
+  - /api/ask 接收用文字输入的问题。
+  - 一封信进，一封回信出，然后窗口关上。
+- en: 'Counter three is different. The WebSocket at slash W S slash voice is a phone line. It plugs in when the call starts and stays plugged in for the whole call. Either side may talk at any moment. Two kinds of thing travel on it: text frames, which are small JSON notes, and binary frames, which are raw sound.'
+  zh:
+  - 三号柜台不一样。
+  - /ws/voice 上的 WebSocket 是一条电话线。
+  - 通话开始时插上，整个通话期间一直插着。
+  - 任何一方随时都可以说话。
+  - 线上跑两种东西：text frame，也就是小小的 JSON 便条；还有 binary frame，也就是原始声音。
+- en: 'Why does a call need a phone line, and not letters? Because sound flows both ways at once, for minutes, and surprises arrive in the middle: a tool started, or the caller interrupted.'
+  zh:
+  - 为什么通话需要电话线，而不是写信？
+  - 因为声音同时双向流动，一流就是几分钟，而且中途会冒出意外：一个工具开始运行了，或者来电者打断了。
+- en: 'The page never talks to retrieve or to Nova itself. It only visits these three counters, all behind one door. Marco built this page and its bridge on 19 October: 206 lines then, 343 now.'
+  zh:
+  - 页面从不直接和 retrieve 或 Nova 说话。
+  - 它只去这三个柜台，全都在同一扇门后面。
+  - Marco 在 10 月 19 日写了这个页面和它的 bridge：当时 206 行，现在 343 行。
+- en: 'Quick check: which counter does the page visit first? Counter one. Before anything else, it needs the page itself.'
+  zh:
+  - 小测验：页面最先去哪个柜台？
+  - 一号柜台。
+  - 在做任何事之前，它得先拿到页面本身。
+S03:
+- en: Here is the whole frontend. An 87-line HTML page, a 317-line script, a 37-line audio worklet, and 51 lines of style. Plain HTML and JavaScript, with no React, no build step, and not even a package file. A framework is a road we did not take. Still, CI lints these exact files with ESLint, fetched on the fly.
+  zh:
+  - 这就是整个前端，也就是 frontend。
+  - 一个 87 行的 HTML 页面，一个 317 行的脚本，一个 37 行的 audio worklet，再加 51 行样式。
+  - 纯 HTML 和 JavaScript：没有 React，没有构建步骤，连 package 文件都没有。
+  - 框架是我们没有走的那条路。
+  - 不过，CI 仍然会用临时下载的 ESLint 检查这几个文件。
+- en: 'And the backend? The word has three meanings here. In web development, it is everything behind the browser: the bridge, the voice library, and retrieve. In the team''s docs, a backend is a voice provider, like Nova, and we''ll call that a phone line. And in your question, the backend meant retrieve, which is episode 4.'
+  zh:
+  - 那后端，也就是 backend 呢？
+  - 这个词在这里有三种意思。
+  - 在 Web 开发里，它指浏览器背后的一切：bridge、voice 库和 retrieve。
+  - 在团队文档里，backend 指一个语音 provider，比如 Nova；我们把它叫作电话线。
+  - 而在你的问题里，backend 指的是 retrieve，那是第 4 集的内容。
+- en: 'The script runs top to bottom. It wires up the buttons, then sends one letter to counter two: API status. In mock mode the reply says the provider is the scripted fake, mock is true, and the knowledge mode is rag. The page turns those fields into what you see: the mock badge, the provider line, and Knowledge search connected.'
+  zh:
+  - 脚本从上到下运行。
+  - 它先给按钮接上事件，然后给二号柜台寄一封信：/api/status。
+  - 在 mock mode 下，回信说 provider 是脚本化的 fake，mock 为 true，knowledge mode 是 rag。
+  - 页面把这些字段变成你看到的东西：mock 徽章、provider 那一行，以及 Knowledge search connected。
+- en: 'How does the bridge know retrieve is running? It knocks on retrieve''s port and waits at most 350 milliseconds. Its comment says it well: a configured address is not evidence that the service is running. With real Nova, the reply names Amazon Nova 2.5 Sonic, and the badge stays hidden. That badge is yours, from Milestone 4: a TF can tell mock from real at a glance.'
+  zh:
+  - bridge 怎么知道 retrieve 在运行？
+  - 它去敲 retrieve 的端口 port，最多等 350 毫秒。
+  - 它的注释说得好：配置了地址，并不能证明服务在运行。
+  - 接真实 Nova 时，回信写的是 Amazon Nova 2.5 Sonic，徽章也不会显示。
+  - 这个徽章是你在 Milestone 4 做的：TF 一眼就能分清 mock 和真实。
+- en: 'This same status letter is web''s health check: Compose asks it every five seconds. It makes no AWS call. And notice the microphone: it hasn''t been touched yet.'
+  zh:
+  - 这封状态信同时也是 web 的健康检查，也就是 health check：Compose 每五秒问一次。
+  - 它不调用任何 AWS。
+  - 再注意麦克风：它还没被碰过。
+- en: 'Quick check: does loading the page cost anything on AWS? No. The status check only knocks on retrieve''s door.'
+  zh:
+  - 小测验：加载页面会在 AWS 上花钱吗？
+  - 不会。
+  - 状态检查只去敲 retrieve 的门。
+S04:
+- en: Now press Start. Sound is moving air pressure. A microphone measures it tens of thousands of times a second, and that is the sample rate. The browser hands us those measurements as decimals between minus one and one, usually 48,000 a second.
+  zh:
+  - 现在按下 Start。
+  - 声音是空气压力的变化。
+  - 麦克风每秒测量它几万次，这就是采样率，也就是 sample rate。
+  - 浏览器把这些测量值以负 1 到 1 之间的小数交给我们，通常每秒 48,000 个。
+- en: 'Nova wants something else: 16,000 a second, as whole numbers in 16 bits, on one channel. Someone has to convert, every moment of the call.'
+  zh:
+  - Nova 要的是另一种格式：每秒 16,000 个，16 位整数，单声道。
+  - 通话的每一刻，都得有人来转换。
+- en: 'That someone is the audio worklet: a tiny program on the browser''s audio thread. A thread is one worker inside a program, and the browser gives sound its own worker, so the page can''t make it stutter. The worklet receives the samples in trays of 128.'
+  zh:
+  - 这个人就是 audio worklet：浏览器音频线程上的一个小程序。
+  - 线程，也就是 thread，是程序里的一个工人；浏览器给声音单独安排一个工人，这样页面就没法让它卡顿。
+  - worklet 每次收到 128 个一托盘的采样。
+- en: At 48 kilohertz, the step is exactly three, so it simply keeps one value in three. On a 44.1 kilohertz mic, the moments it wants fall between two samples. So it draws a straight line between the two neighbours and reads the value off the line. That is resampling.
+  zh:
+  - 在 48 kHz 下，步长正好是 3，所以它只是每三个值留一个。
+  - 在 44.1 kHz 的麦克风上，它想要的时刻落在两个采样之间。
+  - 于是它在两个相邻点之间画一条直线，从线上读出数值。
+  - 这就是重采样，也就是 resampling。
+- en: 'Each kept value is stamped into a 16-bit whole number, from about minus 32,000 to plus 32,000. Then 512 of them fill one crate: 1,024 bytes, or 32 milliseconds of your voice. The worklet hands the crate to the page without copying it.'
+  zh:
+  - 每个留下的值被压成一个 16 位整数，范围大约从负 32,000 到正 32,000。
+  - 然后 512 个装满一个箱子：1,024 字节，也就是你声音的 32 毫秒。
+  - worklet 把箱子交给页面，不做复制。
+- en: Then app dot J S sends it as one binary frame, but only if four lamps are lit. The call is alive, ready has arrived, the socket is open, and less than 500,000 bytes are still waiting, about 15 seconds of audio. Otherwise the crate is dropped, not saved. Our design doc says frames are held back, but the code drops them.
+  zh:
+  - 接着 app.js 把它作为一个 binary frame 发出去，但前提是四盏灯都亮着。
+  - 通话还活着、ready 已经到达、socket 是打开的，而且排队待发的数据少于 500,000 字节，约 15 秒的音频。
+  - 否则这个箱子就被丢掉，不会保存。
+  - 我们的设计文档说帧会被扣住，但代码其实是丢弃。
+- en: 'One odd part of the audio graph: the worklet feeds a volume knob turned to zero, and then the speakers. The worklet only runs while it is connected toward an output, and zero volume keeps you from hearing yourself. That reason is our inference. Also note that the browser''s echo cancellation is switched on: remember it for barge-in. And the worklet is still, byte for byte, Marco''s original from 19 October.'
+  zh:
+  - 音频图里有个奇怪的地方：worklet 接到一个调到零的音量旋钮，再接到扬声器。
+  - worklet 只有在连向某个输出时才会运行，而零音量让你不会听到自己。
+  - 这个原因是我们的推断。
+  - 还要注意，浏览器的回声消除，也就是 echo cancellation，是打开的：讲 barge-in 时记得它。
+  - 而这个 worklet 至今仍和 Marco 10 月 19 日的原版逐字节相同。
+- en: Now read the meter. Sixteen thousand samples a second at 512 per crate makes 31.25 crates a second. That is 32,000 bytes a second, going up the line.
+  zh:
+  - 现在看计量表。
+  - 每秒 16,000 个采样，每箱 512 个，就是每秒 31.25 箱。
+  - 也就是每秒 32,000 字节，沿着线往上送。
+- en: Pause and think. You stop talking. How many bytes a second leave your laptop now?
+  zh:
+  - 暂停想一想。
+  - 你不说话了。
+  - 现在每秒有多少字节离开你的笔记本？
+- en: Still about 32,000. Silence is streamed too, and that is how Nova hears that you have stopped. And Nova bills input for the whole session, silence included.
+  zh:
+  - 仍然大约 32,000。
+  - 静音也会被传输，Nova 正是靠它听出你已经说完了。
+  - 而且 Nova 按整个 session 收取输入费用，静音也算。
+S05:
+- en: 'Here is what Start does, step by step. First, the page asks the bridge: is anyone home? If not, it stops right there, with an error and no microphone prompt, so nobody grants the microphone to a server that isn''t there. Only then does it ask for your mic.'
+  zh:
+  - 下面一步一步看 Start 做了什么。
+  - 首先，页面问 bridge：有人在家吗？
+  - 如果没有，它就停在这里，给出错误，也不弹麦克风授权，这样就没人会把麦克风授权给一个不存在的服务器。
+  - 之后它才请求你的麦克风。
+- en: Next, the pill turns amber, Connecting, and the page opens the WebSocket to slash W S slash voice. At the same moment, it starts a 20-second stopwatch.
+  zh:
+  - 接着，状态胶囊变成琥珀色 Connecting，页面打开通往 /ws/voice 的 WebSocket。
+  - 同时，它启动一个 20 秒的秒表。
+- en: 'A WebSocket starts life as an ordinary HTTP request that asks to switch protocols. The bouncer checks the Origin, as in episode 1, and the answer is 101, switching protocols: the line is open.'
+  zh:
+  - WebSocket 一开始只是一个普通的 HTTP 请求，请求切换协议。
+  - 门卫检查 Origin，和第 1 集一样，答复是 101，也就是 Switching Protocols：线路打通了。
+- en: Then the bridge builds the voice session, sends a status note, and starts the provider. When the provider is up, it sends ready. The page stops the stopwatch, lights the last lamp, and says I'm listening.
+  zh:
+  - 然后 bridge 建立 voice session，发出一条 status 便条，并启动 provider。
+  - provider 准备好之后，它发出 ready。
+  - 页面停下秒表，点亮最后一盏灯，显示 I'm listening。
+- en: In mock mode, all of this takes 23 milliseconds. With Nova, the code's own comment says one to three seconds. Now look at ready closely. It carries the provider and two sample rates. The fake says its output is 16,000 a second. Nova would say 24,000.
+  zh:
+  - 在 mock mode 下，这一切只需要 23 毫秒。
+  - 换成 Nova，代码自己的注释说要一到三秒。
+  - 现在仔细看看 ready。
+  - 它带着 provider 和两个采样率。
+  - fake 说它的输出是每秒 16,000。
+  - Nova 会说 24,000。
+- en: 'So ready is a contract. It tells the page the one thing it must not assume: the rate of the reply. The same page plays Nova, the fake, or OpenAI correctly, because it reads that number.'
+  zh:
+  - 所以 ready 是一份契约，也就是 contract。
+  - 它告诉页面唯一不能假设的东西：回复的采样率。
+  - 同一个页面能正确播放 Nova、fake 或 OpenAI，就是因为它读了这个数字。
+- en: And the stopwatch? A stuck provider used to leave the page on Connecting forever. Marco's 20-second timer, from late November, turns that silence into a clear error.
+  zh:
+  - 那秒表呢？
+  - 以前，一个卡住的 provider 会让页面永远停在 Connecting。
+  - Marco 在 11 月下旬加的 20 秒计时器，把这种沉默变成一个明确的错误。
+- en: 'How is a reply played? Each binary frame becomes a small audio buffer made at the output rate. It is scheduled exactly where the previous one ends: back to back, with no gaps and no clicks. The first one goes 55 milliseconds into the future, so it is never scheduled in the past, and that reason is our inference. While buffers sit on the clock, the orb pulses: Speaking.'
+  zh:
+  - 回复是怎么播放的？
+  - 每个 binary frame 都变成一个按输出采样率生成的小 audio buffer。
+  - 它被排在上一个结束的位置：首尾相接，没有空隙，也没有爆音。
+  - 第一个排在未来 55 毫秒处，这样永远不会被排到过去；这个原因是我们的推断。
+  - 只要时间轴上还有 buffer，那个圆球就在跳动：Speaking。
+- en: Pause and think. Suppose the page hard-coded 24,000, and you run the mock demo. What does its beep sound like?
+  zh:
+  - 暂停想一想。
+  - 假设页面把 24,000 写死，而你运行 mock 演示。
+  - 它的提示音听起来会是什么样？
+- en: Faster and higher. The fake sends 16,000 samples a second. Played at 24,000, its beep of 0.6 seconds at 440 hertz lasts 0.4 seconds at 660 hertz, about seven semitones up. That is why ready carries the rate.
+  zh:
+  - 更快，也更高。
+  - fake 每秒发送 16,000 个采样。
+  - 按 24,000 播放，0.6 秒、440 赫兹的提示音会变成 0.4 秒、660 赫兹，大约高了七个半音。
+  - 这就是 ready 要带上采样率的原因。
+- en: 'Quick check: what does the page do with knowledge mode from ready? Nothing. The ready handler only uses the provider name and the output rate. The rag mode on the provider line came from the status letter.'
+  zh:
+  - 小测验：页面拿 ready 里的 knowledge mode 做什么？
+  - 什么也不做。
+  - ready 的处理函数只用 provider 名称和输出采样率。
+  - provider 那一行里的 rag mode，来自那封 status 信。
+S06:
+- en: 'All of this shows up as states. The page is a small state machine: it is always in exactly one state, and every click or message moves it. Ready. Preparing your microphone. Connecting. Listening, which flips to Speaking while a reply plays, or to Muted. And finally, Conversation ended.'
+  zh:
+  - 这一切都体现为状态。
+  - 页面是一个小小的状态机，也就是 state machine：它总是恰好处在一个状态，每次点击或每条消息都会让它移动。
+  - Ready。
+  - Preparing your microphone。
+  - Connecting。
+  - Listening：回复播放时切换到 Speaking，或者切到 Muted。
+  - 最后是 Conversation ended。
+- en: 'Seven red arrows lead to one box: Unavailable. The bridge is down at Start. The microphone is blocked or missing. No ready within 20 seconds. An error message from the bridge. A socket error. The line closes before ready. Or it closes abnormally after ready. The Unavailable state is Marco''s, from his first page, and Milestone 4 made every exit say something specific.'
+  zh:
+  - 七条红色箭头通向同一个框：Unavailable。
+  - 按 Start 时 bridge 没在运行。
+  - 麦克风被禁止或找不到。
+  - 20 秒内没有收到 ready。
+  - bridge 发来一条 error 消息。
+  - socket 出错。
+  - 线路在 ready 之前就关闭了。
+  - 或者在 ready 之后非正常关闭。
+  - Unavailable 这个状态是 Marco 的，来自他的第一版页面；Milestone 4 让每个出口都说出具体的原因。
+- en: 'Your commit made provider errors reach the page, including an expired SSO login, which Python raises as a system exit. One subtlety: if the bridge dies mid-call, the browser may report a socket error first. Then the page says the local voice server is unavailable, not that the call was interrupted. That depends on how the line closes, and exercise 7 settles it.'
+  zh:
+  - 你的提交让 provider 的错误能传到页面上，包括过期的 SSO 登录，Python 会把它作为 SystemExit 抛出。
+  - 有个细节：如果 bridge 在通话中途挂掉，浏览器可能先报一个 socket 错误。
+  - 这时页面会说本地语音服务器不可用，而不是说通话被中断。
+  - 这取决于线路是怎么关闭的，练习 7 会给出答案。
+- en: Now the robot's view. Eighteen elements wear name tags called data test I Ds. A test finds the Start button by its tag, a name that doesn't change when the design does. The system tests drive a real Chromium with a fake microphone that plays a recorded file, and episode 11 shows them in full.
+  zh:
+  - 现在看看机器人的视角。
+  - 有十八个元素戴着名牌，叫 data-testid。
+  - 测试通过名牌找到 Start 按钮，这个名字不会因为设计改动而改变。
+  - 系统测试驱动一个真实的 Chromium，配一个播放录音文件的假麦克风；第 11 集会完整展示。
+- en: One test is lovely. It installs a fake clock, fakes a WebSocket that accepts and never speaks, presses Start, and fast-forwards 21 seconds in an instant. The error box appears. That is how CI tests a 20-second timer without waiting 20 seconds.
+  zh:
+  - 有一个测试很巧妙。
+  - 它装上一个假时钟，伪造一个接受连接却永不说话的 WebSocket，按下 Start，然后瞬间快进 21 秒。
+  - 错误框出现了。
+  - CI 就是这样测试一个 20 秒计时器，而不用真的等 20 秒。
+- en: 'This is Milestone 4''s frontend deliverable, and everything is done except the short real-voice recording. Here are two questions the TF may ask. Where is the voice agent? A Python library inside the web container. How does the page talk to it? One WebSocket: audio frames up, audio and JSON notes down.'
+  zh:
+  - 这就是 Milestone 4 的前端交付物，除了那段简短的真实语音录屏，其他都完成了。
+  - TF 可能会问两个问题。
+  - voice agent 在哪里？
+  - web 容器里的一个 Python 库。
+  - 页面怎么和它通信？
+  - 一条 WebSocket：音频帧往上，音频和 JSON 便条往下。
+- en: 'Quick check: your SSO login expired an hour ago, and you press Start. Which red arrow do you take? Usually the error message, Could not connect to the voice provider, because the bridge now catches that exit.'
+  zh:
+  - 小测验：你的 SSO 登录一小时前就过期了，你按下 Start。
+  - 你会走哪条红色箭头？
+  - 通常是 error 消息 Could not connect to the voice provider，因为 bridge 现在会捕获那个退出。
+- en: The page has done its part. Every 32 milliseconds, a frame goes into web. What happens to it in there?
+  zh:
+  - 页面的部分完成了。
+  - 每 32 毫秒，就有一帧进入 web。
+  - 它在里面发生了什么？
+S07:
+- en: 'Through door 8765, counter three. The bridge hands every frame to one Python object, and that object is shaped like this: one brain, many phone lines. The brain is Voice Session. It owns everything that must be the same whichever model answers: the transcript, the list of tool calls, the audio queue, the barge-in flag, the intake rules, the language, and how to close safely.'
+  zh:
+  - 穿过 8765 号门，三号柜台。
+  - bridge 把每一帧交给一个 Python 对象，而这个对象的结构是：一个大脑，多条电话线。
+  - 大脑就是 VoiceSession。
+  - 无论哪个模型来回答都必须一致的东西，都归它管：转写、工具调用列表、音频队列、barge-in 标志、intake 规则、语言，以及如何安全地关闭。
+- en: 'A phone line, or transport, only knows how to talk to one company''s model. It must provide five things: start, open the audio, send audio, send a tool result, and hang up. Python''s abstract base class is the template that refuses to build a phone line with a missing socket.'
+  zh:
+  - 电话线，也就是 transport，只知道怎么和某一家公司的模型通话。
+  - 它必须提供五样东西：启动、打开音频、发送音频、发送工具结果，以及挂断。
+  - Python 的抽象基类，也就是 abstract base class，就是那个模板：少了一个插口的电话线，它拒绝构建。
+- en: 'The lines live in a registry: a phone book, looked up by name from an environment variable, and the default is Nova. A module is imported only when its row is chosen, so the OpenAI library is never loaded for a Nova call.'
+  zh:
+  - 这些电话线都登记在一个注册表，也就是 registry 里：一本电话簿，按环境变量里的名字查找，默认是 Nova。
+  - 只有选中某一行时才导入对应模块，所以 Nova 通话永远不会加载 OpenAI 的库。
+- en: 'Why several lines? OpenAI and Eleven Labs are there for comparisons: the same prompt and the same tools, and only the model changes. But the line that matters for Milestone 4 is your fake one. It has no model at all, and its question and its beep are scripted. Yet its lookup is a real HTTP call to retrieve.'
+  zh:
+  - 为什么要好几条线？
+  - OpenAI 和 ElevenLabs 是用来对比的：同样的 prompt，同样的工具，只换模型。
+  - 但对 Milestone 4 来说最重要的是你写的 fake 这条线。
+  - 它根本没有模型，它的问题和提示音都是写好的脚本。
+  - 可它的检索却是一次真实的、发往 retrieve 的 HTTP 调用。
+- en: Pause and think. CI has no AWS credentials. How can a robot still click through a whole voice call?
+  zh:
+  - 暂停想一想。
+  - CI 没有 AWS 凭证。
+  - 机器人怎么还能点完一整通语音通话？
+- en: The registry swaps in the fake phone line. Everything above it, the bridge, the brain, the tools and the real lookup, stays real. And a guard makes sure that mock mode can never dial a real provider.
+  zh:
+  - 注册表换上了 fake 电话线。
+  - 它之上的一切，bridge、大脑、工具和真实的检索，都是真的。
+  - 还有一道保护，确保 mock mode 永远不会拨给真实的 provider。
+- en: One difference between hosts. The laptop command line checks credentials before dialling. The bridge skips that on purpose, because SSO users have an AWS config file but no credentials file. The real check happens when Nova starts.
+  zh:
+  - 不同宿主之间有一个区别。
+  - 笔记本命令行在拨号前会检查凭证。
+  - bridge 故意跳过这一步，因为 SSO 用户有 AWS config 文件，却没有 credentials 文件。
+  - 真正的检查发生在 Nova 启动时。
+- en: 'You built this split on 18 October, in two commits. The first made the registry. The second pulled the brain out of the Nova phone line: the Nova file shrank from 635 lines to 263, and the new Voice Session file was born at 476.'
+  zh:
+  - 你在 10 月 18 日用两次提交完成了这个拆分。
+  - 第一次建立了注册表。
+  - 第二次把大脑从 Nova 电话线里抽了出来：Nova 文件从 635 行缩到 263 行，新的 VoiceSession 文件一出生就是 476 行。
+- en: 'Quick check: the browser always sends 16 kilohertz. What does the bridge do for OpenAI, which wants 24? It resamples each frame first. For Nova and the fake, it doesn''t need to.'
+  zh:
+  - 小测验：浏览器总是发送 16 kHz。
+  - 对于要 24 kHz 的 OpenAI，bridge 会怎么做？
+  - 它先把每一帧重采样。
+  - 对 Nova 和 fake 则不需要。
+S08:
+- en: Before the first event come the credentials. The usual AWS library, boto 3, sends a request and reads a reply. Nova Sonic needs a line that both sides talk on at once, so AWS ships a separate, still experimental package for it. That package only reads keys from environment variables, so a short credentials module copies your SSO session's keys there. If your session has expired, it tells you to log in again.
+  zh:
+  - 在第一个 event 之前，先要有凭证。
+  - 常用的 AWS 库 boto3 发出请求、读取回复。
+  - Nova Sonic 需要一条双方能同时说话的线，所以 AWS 为它单独发布了一个仍在实验阶段的包。
+  - 这个包只从环境变量读取密钥，所以一个很短的凭证模块会把你 SSO 会话的密钥复制到那里。
+  - 如果会话过期了，它会提示你重新登录。
+- en: 'Then the line opens: one long-lived, two-way stream from web to Bedrock, model Nova 2.5 Sonic. On it travel small JSON messages called events. Like a radio protocol, every event says which conversation and which part it belongs to.'
+  zh:
+  - 然后线路打开：一条从 web 到 Bedrock 的长连接双向流 stream，模型是 Nova 2.5 Sonic。
+  - 上面跑的是叫作 event 的小 JSON 消息。
+  - 就像无线电通话规程一样，每个 event 都说明自己属于哪段对话、哪个部分。
+- en: 'The events nest like Russian dolls. A session holds a prompt, and a prompt holds content blocks. We open the session with its settings: max tokens of 256 keeps replies short, and endpointing medium sets how long a pause counts as you''re done.'
+  zh:
+  - 这些 event 像俄罗斯套娃一样嵌套。
+  - 一个 session 包含一个 prompt，一个 prompt 包含若干 content block。
+  - 我们用设置来打开 session：maxTokens 为 256，让回答保持简短；endpointing 设为 MEDIUM，决定停顿多久才算你说完了。
+- en: 'Next we declare the prompt: text and audio out, at 24 kilohertz, in the voice called Matthew, with four tools that Nova may call.'
+  zh:
+  - 接着声明 prompt：输出文字和音频，24 kHz，用名叫 Matthew 的声音，并带上 Nova 可以调用的四个工具。
+- en: 'Then the system prompt goes in as one closed block: 7,944 characters of instructions.'
+  zh:
+  - 然后 system prompt 作为一个封闭的块送进去：7,944 个字符的指令。
+- en: Then we open one user audio block, and we never close it until hang-up. Every 32-millisecond frame becomes an audio input event. JSON can't carry raw bytes, so they are written out as base 64 text.
+  zh:
+  - 然后我们打开一个用户音频块，直到挂断都不关闭。
+  - 每个 32 毫秒的帧都变成一个 audioInput event。
+  - JSON 装不下原始字节，所以它们被写成 base64 文本。
+- en: 'Quick check: 1,024 bytes of your voice go into the WebSocket. How many bytes leave web toward Nova? About 1,519. Base 64 makes the bytes a third bigger, and the JSON wrapper adds the rest. That is about 47 kilobytes a second, instead of 32.'
+  zh:
+  - 小测验：你声音的 1,024 字节进入 WebSocket。
+  - 离开 web 发往 Nova 的有多少字节？
+  - 大约 1,519。
+  - base64 让字节变大三分之一，JSON 包装再补上其余部分。
+  - 也就是每秒约 47 KB，而不是 32 KB。
+- en: 'Nova answers on the same line. First, what it heard you say. Then what it is about to say: we record that speculative copy, so the bubble appears as the voice starts. Then the audio itself. And sometimes, a request to run a tool, and that door leads to episode 4.'
+  zh:
+  - Nova 在同一条线上回答。
+  - 先是它听到你说了什么。
+  - 然后是它准备要说的话：我们记录的是这份 speculative 副本，所以气泡会在声音开始时出现。
+  - 然后是音频本身。
+  - 有时还会请求运行一个工具，那扇门通往第 4 集。
+- en: Notice what our code does not do. There is no speech recognition, no reasoning, and no voice in it. Nova does all three. We move bytes, and we keep rules.
+  zh:
+  - 注意我们的代码不做什么。
+  - 里面没有语音识别，没有推理，也没有语音合成。
+  - 这三样都由 Nova 完成。
+  - 我们搬运字节，守住规则。
+- en: 'At hang-up, the dolls close from the inside out: the audio block, then the prompt, then the session.'
+  zh:
+  - 挂断时，套娃从内向外依次关闭：先是音频块，然后是 prompt，最后是 session。
+- en: 'Quick check: does Nova ever see our browser? No. Nova sees one stream from the web container. The browser''s line ends at the bridge.'
+  zh:
+  - 小测验：Nova 会看到我们的浏览器吗？
+  - 不会。
+  - Nova 只看到一条来自 web 容器的 stream。
+  - 浏览器的线到 bridge 就结束了。
+S09:
+- en: 'Back inside web, the bridge runs a few jobs at once. The main one receives your frames. Each frame is checked: not empty, not too big, and an even number of bytes, because every sample takes two. Then it goes to the session''s send audio. A stop note ends the loop.'
+  zh:
+  - 回到 web 里面，bridge 同时跑着好几项工作。
+  - 主要的一项是接收你的帧。
+  - 每一帧都要检查：不能为空，不能太大，字节数必须是偶数，因为每个采样占两个字节。
+  - 然后它被交给 session 的 send audio。
+  - 一条 stop 便条会结束这个循环。
+- en: 'All of these jobs share one worker. That is async I O: one cook watching several pots. The second job is stream speech. It waits at the audio queue, at most 70 milliseconds at a time, and the moment a crate of reply drops in, it carries it straight out to the WebSocket.'
+  zh:
+  - 这些工作共用一个工人。
+  - 这就是 asyncio：一个厨师照看好几口锅。
+  - 第二项工作是 stream speech。
+  - 它守在音频队列旁，每次最多等 70 毫秒；一旦有一箱回复掉进来，就立刻把它送到 WebSocket 上。
+- en: 'The third job is stream updates: a lighthouse that sweeps every 120 milliseconds. Each sweep reads three Python lists, the transcripts, the tool calls and the intake details, and sends a note for anything new or changed.'
+  zh:
+  - 第三项工作是 stream updates：一座每 120 毫秒扫一圈的灯塔。
+  - 每扫一次，它读三个 Python 列表，转写、工具调用和 intake 详情，有新的或变化的就发一条便条。
+- en: 'The fourth job belongs to the voice package: the Nova reader, started when the session starts. It reads every event Nova sends. Audio is decoded from base 64 and dropped into the queue. Text is appended to the transcript list. A tool request starts a small tool task. Four cooks, one kitchen.'
+  zh:
+  - 第四项工作属于 voice 包：Nova reader，在 session 启动时开始运行。
+  - 它读取 Nova 发来的每一个 event。
+  - 音频从 base64 解码后放进队列。
+  - 文字被追加到转写列表里。
+  - 工具请求会启动一个小的工具任务。
+  - 四个厨师，一个厨房。
+- en: Now the important absence. The voice package never calls the bridge. It only appends to lists and puts crates on a queue, and the bridge polls. That is why the same voice code runs in the laptop command line, the smoke test and the browser, without ever knowing what a WebSocket is.
+  zh:
+  - 现在看一个重要的缺席。
+  - voice 包从不调用 bridge。
+  - 它只往列表里追加、往队列里放箱子，由 bridge 来轮询，也就是 polling。
+  - 所以同一份 voice 代码能在笔记本命令行、smoke 测试和浏览器里运行，却完全不需要知道 WebSocket 是什么。
+- en: Two jobs write to one socket, so a lock acts as a turnstile. A JSON note and an audio frame are never written at the same moment.
+  zh:
+  - 两项工作往同一个 socket 写，所以用一把锁 lock 当闸机。
+  - 一条 JSON 便条和一帧音频永远不会在同一时刻被写入。
+- en: Pause and think. A lookup starts and finishes between two sweeps. What does the page see?
+  zh:
+  - 暂停想一想。
+  - 一次检索在两次扫描之间开始并结束。
+  - 页面会看到什么？
+- en: Only finished. A poll can miss the middle of a story. That is why the page creates a tool line from whichever update arrives first, and why the fake pauses 0.4 seconds inside its lookup.
+  zh:
+  - 只看到 finished。
+  - 轮询可能错过故事的中间部分。
+  - 所以页面会根据先到的那条更新创建工具行，fake 也会在检索里暂停 0.4 秒。
+- en: Here is the real mock call, slowed down. At 0.63 seconds, one sweep carries your transcript and the tool running. At 0.92, six crates of beep go out. Only at 0.99 does the next sweep carry the answer text and tool finished. The audio overtook the note, because it doesn't wait for the lighthouse.
+  zh:
+  - 这是真实的 mock 通话，放慢了播放。
+  - 在 0.63 秒，一次扫描同时带出你的转写和 tool running。
+  - 在 0.92 秒，六箱提示音发了出去。
+  - 直到 0.99 秒，下一次扫描才带出回答文字和 tool finished。
+  - 音频超过了便条，因为它不用等灯塔。
+- en: 'Quick check: in a real Nova call, will the source cards beat the voice? Probably yes. Nova must first receive the tool result and then generate speech, so the next sweep usually shows the sources first. That is our inference, and episode 4 opens right there.'
+  zh:
+  - 小测验：在真实的 Nova 通话里，来源卡片会比声音先到吗？
+  - 很可能会。
+  - Nova 必须先收到工具结果，再生成语音，所以下一次扫描通常会先显示来源。
+  - 这是我们的推断，第 4 集正好从这里开始。
+S10:
+- en: Callers interrupt. An interruption has to be handled at both ends, because Nova makes speech faster than real time. By the time you cut in, seconds of reply may already sit in the queue in web and on the browser's clock.
+  zh:
+  - 来电者会打断。
+  - 打断必须在两端都处理，因为 Nova 生成语音的速度比实时播放快。
+  - 等你插话时，可能已经有好几秒的回复躺在 web 的队列里和浏览器的时间轴上。
+- en: Hop one. You speak over Nova. Remember that the user audio block never closed, so Nova is always listening. It notices you, and stops generating on its side.
+  zh:
+  - 第一跳。
+  - 你在 Nova 说话时开口。
+  - 记得用户音频块从未关闭，所以 Nova 一直在听。
+  - 它注意到你，在自己那边停止生成。
+- en: Hop two. Nova says so on the stream, with an interrupted marker, or with a content end whose stop reason is interrupted. The Nova reader turns either one into a call to handle barge in.
+  zh:
+  - 第二跳。
+  - Nova 在 stream 上告知这件事：发一个 interrupted 标记，或者一个 stopReason 为 INTERRUPTED 的 contentEnd。
+  - Nova reader 把任意一种都变成对 handle barge in 的调用。
+- en: Hop three. The brain sets a flag. Within 70 milliseconds, stream speech sees it, tips the whole audio queue into the bin, clears the flag, and sends the page an interrupt note.
+  zh:
+  - 第三跳。
+  - 大脑设置一个标志。
+  - 70 毫秒之内，stream speech 看到它，把整个音频队列倒进垃圾桶，清除标志，并给页面发一条 interrupt 便条。
+- en: Hop four. In the browser, clear playback stops every buffer already laid on the clock, and resets it, so the next reply starts fresh with its 55-millisecond lead.
+  zh:
+  - 第四跳。
+  - 在浏览器里，clearPlayback 停掉已经排在时间轴上的每一个 buffer 并重置时间轴，让下一段回复重新带着 55 毫秒的提前量开始。
+- en: 'Pause and think. On a barge-in, who stops the speech: Nova, or us?'
+  zh:
+  - 暂停想一想。
+  - barge-in 时，是谁让语音停下的：Nova，还是我们？
+- en: 'Both. Nova stops making it, and we throw away what it already made: once in the bridge, and once in the browser. A unit test pins the queue drain.'
+  zh:
+  - 两者都是。
+  - Nova 停止生成，而我们丢掉它已经生成的部分：bridge 里一次，浏览器里一次。
+  - 有一个单元测试专门固定了清空队列这一行为。
+- en: One more thing. Why doesn't the assistant hear itself through your speakers? In the browser, echo cancellation is on. The laptop command line has no browser, so it has its own echo gate, and the exercises tell that story.
+  zh:
+  - 还有一件事。
+  - 助手为什么不会从你的扬声器里听到自己？
+  - 在浏览器里，回声消除是打开的。
+  - 笔记本命令行没有浏览器，所以它有自己的 echo gate，练习里讲了这个故事。
+- en: 'Quick check: you mute the microphone. Does Nova still receive frames? Probably yes. A muted track feeds the worklet silence, so silent frames keep flowing. That one is our inference, until we count them.'
+  zh:
+  - 小测验：你把麦克风静音。
+  - Nova 还会收到帧吗？
+  - 很可能会。
+  - 静音的音轨给 worklet 送去的是静音，所以静音帧会继续流动。
+  - 这一点是我们的推断，要等实际数一数才能确定。
+S11:
+- en: Ending is a small protocol too. You press End call. The page sends a stop note, closes the socket, releases the microphone, closes its audio clock, and says Conversation ended.
+  zh:
+  - 结束通话也是一个小协议。
+  - 你按下 End call。
+  - 页面发出一条 stop 便条，关闭 socket，释放麦克风，关掉它的音频时钟，并显示 Conversation ended。
+- en: The bridge leaves its receive loop, cancels its two jobs, and asks the session to close. Here is the one subtle rule, and it is kindness to data. If a caller hangs up a second after confirming their callback number, the save may still be running. So close waits up to four seconds for running tools.
+  zh:
+  - bridge 离开接收循环，取消它的两项工作，并让 session 关闭。
+  - 这里有一条微妙的规则，它是对数据的体贴。
+  - 如果来电者在确认回拨号码一秒后就挂断，保存操作可能还在运行。
+  - 所以 close 会最多等四秒，让正在运行的工具完成。
+- en: Then the phone line hangs up, and the dolls close from the inside out.
+  zh:
+  - 然后电话线挂断，套娃从内向外关闭。
+- en: Now the wall. The team's notes say a Nova session lasts about eight minutes, and that a forgotten open stream costs under 20 cents. Those notes were written for the older Nova 2 Sonic, and whether 2.5 costs the same isn't in the repo.
+  zh:
+  - 现在说说那堵墙。
+  - 团队笔记说，一个 Nova session 大约持续八分钟，忘了关的 stream 花费不到 20 美分。
+  - 这些笔记是为更早的 Nova 2 Sonic 写的，而 2.5 的价格是否相同，仓库里没有写。
+- en: 'Nothing in our code handles the cap. There is no timer, no reconnect, and no renewal. What probably happens is this: Bedrock ends the stream, our reader logs an error and stops, the next sweep notices, and the page says the voice service stopped. That is our inference. One long, silent, real call would settle it, for under 20 cents.'
+  zh:
+  - 我们的代码里没有任何处理这个上限的逻辑。
+  - 没有计时器，没有重连，也没有续期。
+  - 大概会发生的是：Bedrock 结束 stream，我们的 reader 记录一条错误并停止，下一次扫描发现了，页面显示语音服务已停止。
+  - 这是我们的推断。
+  - 一通长时间、静音的真实通话就能验证，花费不到 20 美分。
+- en: 'Quick check: you close the tab mid-call. Does the Nova stream stay open? No. The page closes the socket as it unloads, the bridge sees the disconnect, and its cleanup hangs up.'
+  zh:
+  - 小测验：你在通话中关掉标签页。
+  - Nova stream 还会保持打开吗？
+  - 不会。
+  - 页面在卸载时关闭 socket，bridge 发现连接断开，它的清理代码会挂断。
+S12:
+- en: Here is the whole call again, in twenty seconds. Numbers from the microphone. Crates on a held line. A bridge that forwards and polls. A brain with interchangeable phone lines. And Russian-doll events to Nova, and back.
+  zh:
+  - 把整通电话再看一遍，二十秒。
+  - 来自麦克风的数字。
+  - 一条保持连接的线上的箱子。
+  - 一个负责转发和轮询的 bridge。
+  - 一个可以换电话线的大脑。
+  - 还有发往 Nova 又返回的俄罗斯套娃式 event。
+- en: Who decides what? The page decides when to send a frame, when to give up, and when to play each chunk. The bridge decides who may connect, which frames are valid, and how often to look for news. The voice package decides the provider, the prompt and the tools, and the rules. Nova decides when you've finished speaking, what to say, when to call a tool, and when you interrupted.
+  zh:
+  - 谁决定什么？
+  - 页面决定何时发送一帧、何时放弃，以及每段音频何时播放。
+  - bridge 决定谁可以连接、哪些帧有效，以及多久看一次新消息。
+  - voice 包决定 provider、prompt 和工具，以及各项规则。
+  - Nova 决定你何时说完、说什么、何时调用工具，以及你何时打断。
+- en: 'On the journey strip, we have lit the first eight stages, from Start to Nova''s tool request, and the last two: the spoken reply and the hang-up. The middle, from the tool call to retrieve and back, is episode 4.'
+  zh:
+  - 在旅程图上，我们点亮了前八个阶段，从 Start 到 Nova 的工具请求，还有最后两个：语音回复和挂断。
+  - 中间那段，从工具调用到 retrieve 再回来，是第 4 集。
+- en: 'And here is every message on the wire. Going up: binary audio, and stop. Coming down: status, ready, binary audio, transcripts, tool updates, intake state, interrupt, and error. Each one has a job on the page.'
+  zh:
+  - 这就是线上的每一条消息。
+  - 往上：binary 音频和 stop。
+  - 往下：status、ready、binary 音频、转写、工具更新、intake state、interrupt 和 error。
+  - 每一条在页面上都有自己的作用。
+- en: Three conversations make one call. The browser and the bridge talk on a WebSocket. The bridge and Nova talk on one two-way stream. And the voice package calls retrieve with one HTTP request per lookup. That thin arrow is next time.
+  zh:
+  - 三段对话组成一通电话。
+  - 浏览器和 bridge 通过 WebSocket 对话。
+  - bridge 和 Nova 通过一条双向 stream 对话。
+  - voice 包每次检索都向 retrieve 发一个 HTTP 请求。
+  - 那条细箭头，我们下次再讲。
+- en: 'Test yourself. Where does the voice agent run, and which line of configuration puts it there? The answers, and seven more questions, are in the exercises. The voice agent is a library inside web. See you in episode 4, at the moment Nova says: let me check.'
+  zh:
+  - 自测一下。
+  - voice agent 在哪里运行，是哪一行配置把它放在那里的？
+  - 答案和另外七个问题都在练习里。
+  - voice agent 是 web 里的一个库。
+  - 第 4 集见，从 Nova 说出“让我查一下”的那一刻开始。

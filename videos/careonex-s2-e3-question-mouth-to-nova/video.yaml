@@ -1,0 +1,42 @@
+id: careonex-s2-e3-question-mouth-to-nova
+title: "CareOneX S2 E3 · One question I: from your mouth to Nova. Where does the voice agent live, and what travels on the wire?"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, SEASON2.md)
+audience: "Conny first (knows RAG deeply, new to infra; has watched S2 E0 and E1), then any teammate who knows Python and RAG"
+source: "CareOneX milestone4 @ b75a300 (2026-11-28); measured numbers: the 2026-11-30 mock-mode scratch run (checks/ws_mock_call.py, checks/nova_events.py), no AWS"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed that ducks under the voice; the English
+# build also burns the bilingual (Chinese over English) subtitles in (i18n/zh/narration/s2e3.yaml).
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 3, volume_db: 0}
+scenes:
+  - {file: scenes/s01_where.py,       cls: WhereIsTheAgent,    title: "Where is the voice agent?"}
+  - {file: scenes/s02_counters.py,    cls: ThreeCounters,      title: "Three counters behind one door"}
+  - {file: scenes/s03_page_loads.py,  cls: PageLoads,          title: "The page loads"}
+  - {file: scenes/s04_mic.py,         cls: MicToNumbers,       title: "Your microphone becomes numbers"}
+  - {file: scenes/s05_open_line.py,   cls: OpeningTheLine,     title: "Opening the line"}
+  - {file: scenes/s06_states.py,      cls: PageStates,         title: "States the TF will click"}
+  - {file: scenes/s07_brain.py,       cls: BrainAndPhoneLines, title: "Brain vs phone line"}
+  - {file: scenes/s08_brackets.py,    cls: EventBrackets,      title: "Russian dolls: Nova's events"}
+  - {file: scenes/s09_two_loops.py,   cls: TwoLoopsAndAPoll,   title: "Two loops and a poll"}
+  - {file: scenes/s10_barge_in.py,    cls: BargeIn,            title: "Talking over each other"}
+  - {file: scenes/s11_ending.py,      cls: EndingACall,        title: "Ending a call, and the 8-minute wall"}
+  - {file: scenes/s12_recap.py,       cls: RecapTable,         title: "Recap and test yourself"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E3, part 1: the page and the bridge"
+    scenes: [s01_where, s02_counters, s03_page_loads, s04_mic, s05_open_line, s06_states]
+  - id: part2
+    title: "CareOneX S2 E3, part 2: the bridge and Nova"
+    scenes: [s07_brain, s08_brackets, s09_two_loops, s10_barge_in, s11_ending, s12_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E3 · 一个问题（上）：从你的嘴到 Nova。语音智能体住在哪里，线路上传的是什么？"
+  description_zh: |
+    跟着一个语音问题从麦克风出发：浏览器、WebSocket 桥接服务、再到 Amazon Nova 语音模型，语音智能体到底运行在哪里？
+    线路上传的是什么格式的数据，事件如何收发，用户插话打断时又发生了什么。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，对实时语音链路还不熟悉。
+    全片以我们的课程项目 CareOneX 为贯穿案例，数字来自本地 mock 模式的实测。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, 语音智能体, WebSocket, Amazon Nova, 实时语音, RAG, 哈佛, 系统架构]
+  tid: 231
