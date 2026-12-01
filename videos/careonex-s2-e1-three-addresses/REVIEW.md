@@ -4,6 +4,8 @@
 overnight by agents (scene agents in four batches, then one assembly/QA agent) and has not been
 reviewed by a person.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (720p30, built 2026-12-01 with `e0tools/build24k.py -q m --jobs 2`, music seed 1)
 
 | File (`output/`) | Duration | Audio |
