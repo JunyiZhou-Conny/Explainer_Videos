@@ -32,10 +32,10 @@ publish:
   title_zh: "CareOneX 第二季 E12 · 解读 Milestone 4：从 git clone 到页面跑起来，一个陌生人看到了什么"
   description_zh: |
     站在第一次接触项目的陌生人的角度，走一遍从 git clone 到打开可用页面的完整路径，
-    对照 Milestone 4 的各项交付要求，再做一次 Terraform 演练，并展望接下来的工作。
+    对照 Milestone 4 的各项交付要求，再模拟助教（TF）可能提出的问题、练习如何作答，并展望接下来的工作。
     面向 AC215 MLOps 课程的队友和学习者。
     这一集以 CareOneX 项目为贯穿全片的实例。
     英文旁白，中英双语字幕。
     本视频是个人学习用的非官方讲解，与课程组无关。
-  tags_zh: [AC215, MLOps, CareOneX, Milestone 4, Terraform, 项目交付, 文档, 开源实践, 教程]
+  tags_zh: [AC215, MLOps, CareOneX, Milestone 4, 答辩准备, 项目交付, 文档, 开源实践, 教程]
   tid: 231
