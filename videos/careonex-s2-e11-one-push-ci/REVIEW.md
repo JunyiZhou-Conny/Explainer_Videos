@@ -4,6 +4,8 @@ Produced overnight on 2026-11-30 / 2026-12-01 by Claude Code agents (scene agent
 pass). Plan and fact-check: `BRIEF.md`; evidence: `SOURCES.md`. No git commands were run; nothing outside this
 folder was edited.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Deliverables (measured with ffprobe, 2026-12-01)
 
 All 1280 × 720, 30 fps, H.264 + AAC 48 kHz stereo. Built with
