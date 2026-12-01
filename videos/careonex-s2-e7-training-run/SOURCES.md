@@ -83,6 +83,7 @@ Paths relative to the CareOneX repo at `milestone4` @ `b75a300` unless marked (v
 | Same LLM writes and judges; 107 assumed negatives; 30 human test questions not written | slide 6; `evaluation/RERANKER_DATASET.md` | TEAM NOTES |
 | The 12-field row; only 3 reach the loss; train 3.4 MB, val 0.5 MB, code 20 KB | slide 7 | TEAM NOTES |
 | Dataset: 339 chunks split 270/39/30 before questions; 304 of 309; label sources; ~$2.30 | `evaluation/RERANKER_DATASET.md` | TEAM NOTES |
+| 304 questions = 266 train + 38 val (S04, fixed 2026-12-01): the training label sources 2,238 `llm_judged` + 266 `source_verified` + 107 `assumed_negative` sum to the 2,611 training pairs, one source-verified pair per training question; 304 − 38 = 266 | `evaluation/RERANKER_DATASET.md`; `training-run.md:21` | MEASURED (arithmetic) |
 | Converter: grade = 2 × label; test copied byte for byte; "exam scores are optimistic" | `evaluation/marco_reranker_dataset_to_pairs.py:1-27` | READ IN CODE |
 | `TEST_FIELDS`, `strip_labels`, `check_leakage` | `src/reranker/careonex_reranker/data.py:25`, `:203`, `:217` | READ IN CODE |
 | Unlabelled test channel | `launch.py:158-162` | READ IN CODE |

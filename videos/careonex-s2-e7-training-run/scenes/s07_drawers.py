@@ -198,13 +198,12 @@ class OptMlDrawers(VoiceScene):
             vo.wait_until("housekeeping zips")
             self.play(FadeIn(z1, shift=RIGHT * 1.5), FadeIn(z2, shift=RIGHT * 1.5), sw_spin, run_time=0.9)
             vo.wait_until("carries them to S3")
-            arc = ArcBetweenPoints(z1.get_right(), s3.get_bottom() + LEFT * 0.4, angle=0.6)
-            arc2 = ArcBetweenPoints(z2.get_right(), s3.get_bottom() + RIGHT * 0.3, angle=0.6)
+            # each tarball flies straight to its own slot under S3, so the two chips never overlap in flight
+            arc = ArcBetweenPoints(z1.get_center(), s3[0].get_center() + DOWN * 0.95, angle=0.6)
+            arc2 = ArcBetweenPoints(z2.get_center(), s3[0].get_center() + DOWN * 1.45, angle=0.6)
             self.play(MoveAlongPath(z1, arc), MoveAlongPath(z2, arc2),
                       sw.hand.animate(rate_func=linear).rotate(-2 * PI, about_point=sw.ring.get_center()),
-                      run_time=1.2)
-            self.play(z1.animate.move_to(s3[0].get_center() + DOWN * 0.95), z2.animate.move_to(
-                s3[0].get_center() + DOWN * 1.45), run_time=0.4)
+                      run_time=1.6)
             vo.wait_until("and wipes the room")
             self.play(*[d.front.animate.set_stroke(S.GREY_DARK) for d in drawers],
                       *[d.name.animate.set_opacity(0.35) for d in drawers], plates.animate.set_opacity(0.3),

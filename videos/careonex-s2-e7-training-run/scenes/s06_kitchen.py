@@ -183,7 +183,7 @@ class Kitchen(VoiceScene):
             self.play(FadeIn(crate), FadeIn(dlc), run_time=0.7)
             vo.wait_until("with CUDA and PyTorch")
             self.play(LaggedStart(*[FadeIn(c, scale=0.8) for c in inside], lag_ratio=0.2), run_time=1.0)
-            vo.wait_until("In script mode")
+            vo.wait_until("In what AWS calls script mode")
             self.play(FadeOut(VGroup(dock, no_dock, no_l)), FadeIn(card, shift=RIGHT * 0.2), FadeIn(card_l),
                       FadeIn(ctag), run_time=0.6)
             vo.wait_until("seven files")

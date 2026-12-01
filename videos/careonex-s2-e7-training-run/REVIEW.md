@@ -110,3 +110,50 @@ assumed. Nothing was padded.
   holds the seven Test-yourself answers (from the facts in `SOURCES.md`) and the brief's eight laptop
   exercises, unchanged.
 - **Wrote `SOURCES.md`** from the brief's SOURCES table, plus the list of errata the episode states.
+
+## Review findings (GitHub Codex, PR) — 2026-12-01
+
+The saved findings file for this episode is an empty list: there was nothing to verify or fix from the PR
+review. `exercises.md` (promised by the S16 card and by `script.md`) already exists and was re-checked against
+`script.md`, `BRIEF.md` and `SOURCES.md`: the seven answers match the facts the episode states.
+
+## Simulated target-viewer QA (full draft, 2026-12-01)
+
+Viewer simulated: Conny (knows Python and RAG well; new to infrastructure, AWS, front end and back end).
+Method: `script.md` read scene by scene against the timed subtitles of the full cut
+(`output/careonex-s2-e7-training-run_720p30.srt`), plus frames from the burned 720p draft
+(`output/careonex-s2-e7-training-run_720p30.zh-en.mp4`) at 30 % and 70 % of every chapter (32 frames), and close-ups
+where a frame looked suspicious (S07 at 10:39–10:45, S09 at 15:05–15:12). Timestamps are in the full 720p draft.
+Facts were checked against `BRIEF.md` (its evidence and the conflict table), `SOURCES.md` and the arithmetic.
+
+| timestamp | scene | kind | finding | fix or decision |
+| --- | --- | --- | --- | --- |
+| 05:04 | S04 data | wrong | "In all, three hundred and four questions became 2,611 training pairs", then "371 more pairs, from 38 questions" for validation: this says all 304 questions became training pairs and the 38 validation questions are extra. In fact 304 = 266 train + 38 val (the training label sources 2,238 + 266 + 107 sum to exactly 2,611, one `source_verified` pair per training question). | **Fixed.** SAY now: "In all, there were 304 questions: 266 of them became 2,611 training pairs … 371 more pairs, from the other 38 questions, are kept for validation." The "304 questions" tile on screen gains a line "266 train · 38 val". zh line updated; SOURCES row added. |
+| 08:59 | S06 kitchen | confusing | "In script mode we bring only the recipe card": "script mode" arrives as an unexplained term for someone new to SageMaker; it sounds like something we set. | **Fixed.** SAY: "In what AWS calls script mode, we bring only the recipe card: …" (marks it as AWS's name for "bring your code, use our image"). zh updated. |
+| 10:41–10:43 | S07 drawers | confusing | At checkout the `model.tar.gz` and `output.tar.gz` chips fly to the same point under S3 and sit on top of each other for about a second (unreadable "modoutput.tar.gz"), the kind of overlap the season rules forbid. | **Fixed.** Each chip now flies along its own arc straight to its own slot under S3; no shared landing point. |
+| 22:14 | S14 bake | confusing | "published back to S3, under a prefix meant for serving": "prefix" is S3 jargon a newcomer does not have (it is just a folder path). | **Fixed.** SAY: "under a folder path, a prefix, meant for serving". zh updated. |
+| 08:26 | S05 request | polish | Quick check q3: the voice gives two reasons (everything in the body is readable later by anyone who can describe the job; a typo should fail on the laptop), the answer card shows only the typo reason. Not wrong, slightly mismatched. | Left. Both reasons are true; the card holds the brief's planned answer. |
+| 02:16 | S02 gap | polish | "one serverless training run" uses *serverless* five minutes before S07 explains the two meanings of the word. | Left; S07 (12:05–12:20) defines it explicitly and S16 reprises it. |
+| 10:53 | S07 drawers | polish | "320 seconds of timestamps, against 319 billed" next to a pie of ≈ 223 + ≈ 97 + ≈ 6 s, which adds to 326: the parts are rounded from coarse status times. | Left; every number carries "≈" and the INFERRED · A4 tag; the brief's numbers (`training-run.md:28-33`). |
+| 15:07 | S09 fences | polish | The green request token passes over the "rent a machine" label in the centre of the rings for under a second on its way out. | Left; it is motion, not a resting overlap. |
+| 17:38 | S10 pipeline | polish | "property reference, resolved when the step starts" is abstract for someone without SageMaker SDK experience; the PINK string sliding along the edge carries the idea. | Left; the animation and the code panel show it. |
+| 18:12 | S10 pipeline | polish | "processing jobs, the training job's sibling for data work" is the first mention of processing jobs; brief but enough for the DAG. | Left. |
+| 24:44 | S15 lookup | polish | "about seven thousand eight hundred forward and backward passes" counts per pair (2,611 × 3); an ML reader might think of 492 optimiser steps (164 × 3). Both are right; the contrast with ten pairs per lookup holds. | Left. |
+| 03:28 | S03 readers | polish | The small "fine-tune" arrow label touches the MiniLM card (already listed under known limitations). | Left, as before. |
+| 18:58 | S11 gate | polish | The ponder card lets the scoreboard show through (shared kit card; already listed). | Left, as before. |
+| 25:26 | S16 recap | polish | In the journey list the first hop's dot is drawn twice (two pink dots, slightly offset) while it lights. | Left; cosmetic, under a second per hop. |
+
+Counts: 1 wrong, 3 confusing, 10 polish. The wrong item and all three confusing items were fixed at the source; the
+polish items are recorded and left. Everything else Conny would hear (the 319 / 44 s arithmetic, $1.48 / $2.97, the
+0.0016 gap against 0.37 / 38, NDCG@5 = 0.63 at rank 2, 25× CPU vs GPU, cache 11.5 min vs 2 min 40 s, the approved-vs-live
+twist) was re-checked against the brief and holds.
+
+**Re-checks after the fixes.** `explainer.check` on `s04_data`, `s06_kitchen`, `s07_drawers` and `s14_bake`: OK, no
+OUT / SMALL findings, every scene ends on an empty frame. Each was re-rendered at 480p and inspected at 2–3 frames
+around the changed beat. `check_narration(..., 'zh')` returns `[]` (it previously also flagged the bracketed English
+glosses as unspeakable; the subtitles keep them, and bracket-free `say:` forms were added for the 21 affected items,
+which matter only if a Chinese voice is ever made). `tools/release_episode.py --preflight` passes.
+
+**The 720p draft sent on 2026-12-01 predates these fixes.** The files in `output/` (built 15:24–15:44 UTC) still have
+the old S04/S06/S14 narration and the S07 overlap. The released cut is rebuilt from the committed sources by CI, so the
+published video carries the fixes; the draft should not be re-uploaded as is.

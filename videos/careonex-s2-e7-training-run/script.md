@@ -156,12 +156,12 @@ SHOW: The cards flatten into ten rows `(question, passage, 0|1)`. One row expand
 keys fade to GREY while `query`, `passage`, `label` stay lit: "only these three reach the loss" (slide 7).
 SAY: Each candidate becomes a row: this question, this passage, yes or no. The near miss is the most valuable row of all, because it teaches exactly the difference that matters. A row has twelve fields, but only three reach the training: the question, the passage and the label. The rest are for checks and tracing.
 
-SHOW: Counts board (TEAM NOTES, `training-run.md:21`): **304 questions · 2,611 training pairs (889 ✓ / 1,722 ✗) ·
+SHOW: Counts board (TEAM NOTES, `training-run.md:21`): **304 questions (266 train · 38 val) · 2,611 training pairs (889 ✓ / 1,722 ✗) ·
 371 validation pairs from 38 questions · 2,471 unlabelled test pairs from 232 questions**. A small balance scale:
 1,722 vs 889 → `pos_weight = 1,722 / 889 = 1.94` "each right example counts about twice" (`train.py:552-556`;
 MEASURED 1.937). Born-on chip in Conny's colour: "Conny · `4235052` · 11-11 · Marco's rows → the trainer's 12
 fields".
-SAY: In all, three hundred and four questions became two thousand six hundred and eleven training pairs, and only eight hundred and eighty-nine of them are right answers. So each right example counts about twice, a positive weight of one point nine four. Otherwise the model could score well by saying no to everything. Three hundred and seventy-one more pairs, from thirty-eight questions, are kept for validation. Your converter turned Marco's rows into the trainer's twelve fields.
+SAY: In all, there were three hundred and four questions: two hundred and sixty-six of them became two thousand six hundred and eleven training pairs, and only eight hundred and eighty-nine of those pairs are right answers. So each right example counts about twice, a positive weight of one point nine four. Otherwise the model could score well by saying no to everything. Three hundred and seventy-one more pairs, from the other thirty-eight questions, are kept for validation. Your converter turned Marco's rows into the trainer's twelve fields.
 
 SHOW: `SplitWall`: three bins `train · val · test`. Marco's 339 source chunks are split **first** (270 / 39 / 30) by a
 wall that drops before any question appears; then questions grow out of each chunk inside its bin; pair counters
@@ -237,7 +237,7 @@ SHOW: The card unfolds into its 7 members (MEASURED): `sagemaker_entry.py`, `req
 byte-identical". Inside the crate, the toolkit's two moves type out: `pip install -r requirements.txt` (18 pinned
 packages) and `python sagemaker_entry.py --batch-size 16 --epochs 3 …` (the staged `argv.json`, MEASURED). Course
 chip: AC215 L13 16:17 "What goes in the tarball".
-SAY: We never wrote a Dockerfile for training. AWS's deep learning container is a fully equipped kitchen, with CUDA and PyTorch already installed. In script mode we bring only the recipe card: seven files, packed the same way every time, so the same code always gives the same bytes. Inside the kitchen, AWS's toolkit makes two moves. It installs our pinned requirements, and then runs our entry script with the settings as command-line flags.
+SAY: We never wrote a Dockerfile for training. AWS's deep learning container is a fully equipped kitchen, with CUDA and PyTorch already installed. In what AWS calls script mode, we bring only the recipe card: seven files, packed the same way every time, so the same code always gives the same bytes. Inside the kitchen, AWS's toolkit makes two moves. It installs our pinned requirements, and then runs our entry script with the settings as command-line flags.
 
 SHOW: A GREY flashback panel, 11-04: the smoke test pushed its own tiny image `ac215-train-smoke` to ECR and learned
 "SageMaker starts the container as `<image> train`: ENTRYPOINT, not CMD" (chip "see E6";
@@ -519,7 +519,7 @@ SHOW: `ModelConveyor` beat 1: a belt from right to left with a GREY laptop in th
 (download, unpack) → a PINK arrow back up to S3, "publish for serving" (PURPLE INFERRED: the exact command is not in
 the docs), landing in `reranker/models/ac215-rr-marco1-20261112-000941/model/` (9 files, 91.6 MB, published
 2026-11-12; `training-run.md:90-91`).
-SAY: The model is not a service. It is a folder. A person fetches the job's output to a laptop and unpacks it. Then the folder is published back to S3, under a prefix meant for serving: nine files, about ninety megabytes.
+SAY: The model is not a service. It is a folder. A person fetches the job's output to a laptop and unpacks it. Then the folder is published back to S3, under a folder path, a prefix, meant for serving: nine files, about ninety megabytes.
 
 SHOW: A GREY deployer's laptop syncs that folder down and runs `docker build` with it as the build context; a stack of
 layers rises (V-G `LayerStack` from E6): `python:3.12-slim` → `uv` → one slab "deps (+ the cross-encoder extra: CPU

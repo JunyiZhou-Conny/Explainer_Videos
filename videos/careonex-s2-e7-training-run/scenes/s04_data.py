@@ -243,7 +243,7 @@ class TenRows(VoiceScene):
             inner.move_to(bg)
             return VGroup(bg, inner)
 
-        tiles = [tile("304", ["questions"], QUESTION_C),
+        tiles = [tile("304", ["questions", "266 train · 38 val"], QUESTION_C),
                  tile("2,611", ["training pairs", "889 ✓ · 1,722 ✗"], STORE_C),
                  tile("371", ["validation pairs", "from 38 questions"], STORE_C),
                  tile("2,471", ["test pairs, no labels", "from 232 questions"], S.GREY)]
