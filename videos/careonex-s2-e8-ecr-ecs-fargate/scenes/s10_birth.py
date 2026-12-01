@@ -4,7 +4,7 @@
    desk (PINK door :443, PURPLE padlock = certificate, INFERRED), the street sign https://<SERVICE_URL>, the target
    group clipboard, two fence segments (security groups), the scaling dial 1–1, the log group book, the RollbackAlarm
    smoke detector. Every piece then gets a small WHITE hat: "built by the infrastructure hat". TEAM NOTES.
-2. Two dashed GREY "left out on purpose" boxes (cluster → default, networkConfiguration → the ready-made private
+2. Two dashed GREY "left out on purpose" boxes (cluster → default, networkConfiguration → the default
    network, E9). A callout on the ALB and the fences: "you can look; only Express may change them" (E5's doors).
 3. Why a receptionist for one copy: a visitor goes sign → desk → task; the task restarts and its IP label changes
    (10.x.x.7 → 10.x.x.42, ILLUSTRATIVE) while the sign stays put; the stethoscope taps /health before a visitor is
@@ -221,7 +221,7 @@ class BirthOfAService(VoiceScene):
             self.play(FadeOut(VGroup(tags, arr, bld, jsn)), run_time=0.6)
             lo_head = sans("LEFT OUT ON PURPOSE", 20, S.GREY)
             lo1 = left_out("cluster", "the one called default")
-            lo2 = left_out("networkConfiguration", "the ready-made private network (E9)")
+            lo2 = left_out("networkConfiguration", "the account's default network (E9)")
             lo = VGroup(lo_head, lo1, lo2).arrange(DOWN, buff=0.15, aligned_edge=LEFT).move_to([0.0, -0.35, 0])
             vo.wait_until("No cluster")
             self.play(FadeIn(lo_head), Create(lo1[0]), FadeIn(lo1[1]), run_time=0.8)

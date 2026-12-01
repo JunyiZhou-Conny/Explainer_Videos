@@ -393,9 +393,9 @@ Tag TEAM NOTES (`docs/milestone3/iam/as-built/README.md:40`; `README.md:18, 384`
 SAY: One call, and in about five minutes, AWS built all of this. A load balancer with a public HTTPS address. A target group: its list of workers. Security groups: the fences around it. A scaling rule. A log group: the diary for everything the container prints. And a rollback alarm: the smoke detector. Each one was built under the builder's hat.
 
 SHOW: Two dashed GREY "left out on purpose" boxes at the ring's edge: `cluster` → "`default`" and
-`networkConfiguration` → "the account's ready-made private network (E9)". A callout on the security groups and the
+`networkConfiguration` → "the account's default network (E9)". A callout on the security groups and the
 ALB: "you can look; only Express may change them" (E5's doors).
-SAY: Two keys were left out on purpose. No cluster, so it used the one called default. No network, so it used the account's ready-made private network; episode nine walks through it. And a detail from episode five: you can look at all of these, but only Express may change them.
+SAY: Two keys were left out on purpose. No cluster, so it used the one called default. No network, so it used the default network that every AWS account comes with; episode nine walks through it. And a detail from episode five: you can look at all of these, but only Express may change them.
 
 SHOW: Why a receptionist for one copy: the task box restarts and its PINK IP label changes (`10.x.x.7` →
 `10.x.x.42`, `illustrative`) while the street sign stays put; the receptionist's stethoscope taps `/health` before
@@ -473,10 +473,11 @@ SAY: Quick check: Fargate, the load balancer, Bedrock, ECR. Which ones bill whil
 
 SHOW: Tracker lights `canary`. A card "S08 simplified; this is what Express really does". `CanaryTimeline` on the
 11-12 model swap (TEAM NOTES `README.md:329-335, 383-385`): update sent 01:26:08 → new task registered 01:27:56 → a
-traffic pie: a thin YELLOW 5 % stream to the new task beside a fat one to the old, for 3 min → 3 more minutes of
-watching → old task drained 01:35:40 → steady 01:36:42 (10.6 min, MEASURED). The `RollbackAlarm` smoke detector hangs
-over the track.
-SAY: In part one, the new task simply replaced the old one. Express is more careful. It starts the new task next to the old one, and sends it a small taste of traffic: five percent, for three minutes, while it watches a smoke detector. Then it waits three more minutes before it retires the old task. That first small taste is called a canary deploy.
+traffic pie: a thin YELLOW 5 % stream to the new task beside a fat one to the old, for 3 min → all traffic shifts to
+the new task (pie 100 %), the old task stands by for 3 more minutes of watching → old task drained 01:35:40 → steady
+01:36:42 (10.6 min, MEASURED). The `RollbackAlarm` smoke detector hangs over the track. (The 100 % shift after the
+canary bake is AWS's documented Express update behaviour; the team notes only say "waits 3 more minutes".)
+SAY: In part one, the new task simply replaced the old one. Express is more careful. It starts the new task next to the old one, and sends it a small taste of traffic: five percent, for three minutes, while it watches a smoke detector. Then it moves all the traffic to the new task, and keeps watching for three more minutes, with the old task still standing by. Only then does it retire the old task. That first small taste is called a canary deploy.
 
 SHOW: The redeploy recipe in two lines: "same JSON minus `serviceName` and `infrastructureRoleArn`, plus `serviceArn`"
 → `aws ecs update-express-gateway-service` (`README.md:276-288`). A row of five duration bars: resize 9.0 · model swap
@@ -496,8 +497,11 @@ malformed (422) or unknown-path (404) test calls during a deploy can trip the al
 SAY: The smoke detector did. It's the rollback alarm, and it goes off when more than one percent of requests fail in two of three one-minute windows. Server errors always count; client errors only from five a minute. Eight minutes later, a retry of the same deploy went through. Why it fired that night is not recorded. But the same night, the runbook gained a warning: during a deploy, test calls with a broken body or a wrong path can trip the alarm.
 
 SHOW: Errata card (kind): the runbook's "A bad image never takes traffic" (`README.md:289`) with the fix "a bad image
-that passes `/health` takes at most the canary's 5 % before it is rolled back".
-SAY: So the runbook's line, a bad image never takes traffic, is not quite right. A bad image that passes its health check does get its five percent. That's exactly what the alarm is for.
+that passes `/health` takes 5 % for 3 min, then 100 % for 3 min; it is rolled back only if requests fail while the
+alarm watches". A mini track: YELLOW "5 % · 3 min", ORANGE "100 % · 3 min" under the detector, then GREY dashed
+"after: roll back by hand". (Replaces the brief's errata 13 wording "at most the canary's 5 %", which overpromised:
+Codex review, 2026-12-01.)
+SAY: So the runbook's line, a bad image never takes traffic, is not quite right. A bad image that passes its health check gets five percent of the traffic for three minutes, and then all of it for three more. The alarm rolls it back only if enough requests fail in that time. Wrong answers sent with a success code never trip it, and after those six minutes, rolling back is up to you.
 
 SHOW: A GREY dashed box around tag → push → update → wait: "this box is what 'CD' means". "M3: run 6 times by hand
 from the runbook · M5: a GitHub job on merge, once CI has AWS credentials (E11, E12)". Chip "`ci.yml`: builds 8
@@ -609,7 +613,8 @@ recreates it from the runbook." #8 "Why no Kubernetes?" → "One stateless servi
 desired count, canary deploys and a load balancer without a control plane to run."
 SAY: If a teaching fellow asks where your cloud deployment is: in Milestone 3, one container, retrieve with the reranker, ran on ECS Express and Fargate, at four vee CPUs and eight gigabytes, for about six dollars a day. It was deleted on November 26th, because Milestone 4 runs everything locally, and Milestone 5 recreates it from the runbook. And if they ask why not Kubernetes: one stateless service, and no permissions for it. ECS gave us a desired count, canary deploys and a load balancer, with no control plane to run.
 
-SHOW: The "Test yourself" card (BRIEF "Recap", nine questions, answers in `exercises.md`); chips "see E9" (the
+SHOW: The "Test yourself" card (BRIEF "Recap", nine questions; a line under it "answers and hands-on exercises:
+exercises.md, in this episode's folder"); chips "see E9" (the
 request through the receptionist, the three hats, the locker), "see E10" (the diary, the alarm, the bill), "see E11"
 (CI builds, never pushes). Fade all.
 SAY: Before the next episode, pause and test yourself with the questions on screen. You now know the shelf, the standing order, the taxi and the building. Next time, we send one real request through it.

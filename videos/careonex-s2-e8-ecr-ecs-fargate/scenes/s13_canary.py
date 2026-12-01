@@ -1,12 +1,14 @@
 """S13 · Canary, and the rollback nobody pressed.
 
 1. `CanaryTimeline` on the 11-12 model swap (deploy/retrieve/README.md:329-335, 383-385): update sent 01:26:08 → new
-   task registered 01:27:56 → a thin YELLOW 5 % stream beside the fat one for 3 min → 3 more minutes of watching →
-   old task drained 01:35:40 → steady 01:36:42 (10.6 min, MEASURED). The `RollbackAlarm` smoke detector hangs over it.
+   task registered 01:27:56 → a thin YELLOW 5 % stream beside the fat one for 3 min → all traffic to the new task
+   (AWS's documented Express update: 100 % after the canary bake) while the old one stands by for 3 more minutes of
+   watching → old task drained 01:35:40 → steady 01:36:42 (10.6 min, MEASURED). The `RollbackAlarm` hangs over it.
 2. The redeploy recipe (README.md:276-288) and five duration bars (MEASURED; 4e01387 "duration not recorded").
 3. 11-12 00:25 UTC: the 4e01387 deploy, the detector turns RED, the 5 % stream is cut, traffic snaps back. PONDER P5.
 4. The rule (README.md:386-387), the 00:33 retry, PURPLE "not recorded", GREY runbook warning (253bd9d, 01:40).
-5. Errata: "A bad image never takes traffic" (README.md:289) → at most the canary's 5 %.
+5. Errata: "A bad image never takes traffic" (README.md:289) → 5 % for 3 min, then 100 % for 3 min; rolled back
+   only if requests fail while the alarm watches (Codex review 2026-12-01: "at most 5 %" overpromised).
 6. The CD box: tag → push → update → wait, run 6 times by hand (M3); ci.yml builds 8 images, pushes none (MEASURED).
 """
 
@@ -140,23 +142,29 @@ class CanaryRollback(VoiceScene):
             self.play(FadeIn(det, shift=DOWN * 0.2), run_time=0.6)
             self.play(Indicate(det.disc, color=OK_C, scale_factor=1.2), det.led.animate.set_color(OK_C), run_time=0.7)
 
-            vo.wait_until("Then it waits three more minutes")
+            vo.wait_until("Then it moves all the traffic")
+            s_new_fat = stream(alb.box, new.box, 16, S.GREY)
+            pl100 = mono("100 % new", 22, QUESTION_C).next_to(pc, UP, buff=0.1)
+            self.play(FadeOut(s_old), Transform(s_new, s_new_fat), old.animate.set_opacity(0.45),
+                      Transform(pc, pie(0.999).move_to(pc)), FadeOut(pl), FadeIn(pl100), run_time=1.0)
+            flow(self, alb.box, [(new.box, S.WHITE, 4)], rounds=1)
+            vo.wait_until("and keeps watching for three more minutes")
             t6 = tx("01:33:56")
-            band2 = Rectangle(width=t6 - t3, height=0.18, stroke_width=0).set_fill(S.GREY, 0.6)
+            band2 = Rectangle(width=t6 - t3, height=0.18, stroke_width=0).set_fill(AWS_C, 0.6)
             band2.move_to([(t3 + t6) / 2, y, 0])
-            bl2 = serif("3 more min watching", 20, S.GREY).next_to(band2, DOWN, buff=0.12)
-            self.play(GrowFromEdge(band2, LEFT), cursor.animate.set_x(t6), FadeIn(bl2), run_time=1.4)
-            vo.wait_until("before it retires the old task")
+            bl2 = mono("100 % · 3 min", 20, AWS_C).next_to(band2, DOWN, buff=0.12)
+            stand = serif("standing by", 20, S.GREY).next_to(old, RIGHT, buff=0.2)
+            self.play(GrowFromEdge(band2, LEFT), cursor.animate.set_x(t6), FadeIn(bl2), FadeIn(stand), run_time=1.4)
+            self.play(Indicate(det.disc, color=OK_C, scale_factor=1.15), run_time=0.6)
+            vo.wait_until("Only then does it retire the old task")
             t_drain = tick(CANARY[2][0], "old drained", up=False)
             t_steady = tick(CANARY[3][0], "steady", up=True)
-            s_new_fat = stream(alb.box, new.box, 16, S.GREY)
-            self.play(cursor.animate.set_x(tx(CANARY[2][0])), FadeIn(t_drain), FadeOut(s_old),
-                      Transform(s_new, s_new_fat), old.animate.set_opacity(0.2),
-                      Transform(pc, pie(0.999).move_to(pc)), FadeOut(pl), run_time=1.2)
+            self.play(cursor.animate.set_x(tx(CANARY[2][0])), FadeIn(t_drain), old.animate.set_opacity(0.15),
+                      FadeOut(stand), run_time=1.0)
             self.play(cursor.animate.set_x(tx(CANARY[3][0])), FadeIn(t_steady), run_time=0.7)
             meas = VGroup(mono("10.6 min", 24, S.WHITE), evidence_tag("measured")).arrange(RIGHT, buff=0.2)
             meas.move_to([4.4, -0.3, 0])
-            self.play(FadeIn(meas), run_time=0.5)
+            self.play(FadeIn(meas), FadeOut(pl100), run_time=0.5)
 
             vo.wait_until("That first small taste is called a canary deploy")
             canary = chip("canary deploy = the 5 % taste", QUESTION_C, size=22, mono_font=False, fill=0.12
@@ -165,7 +173,7 @@ class CanaryRollback(VoiceScene):
             self.play(FadeIn(canary, scale=0.9), FadeIn(src), Indicate(band, color=QUESTION_C), run_time=0.8)
             self.wait(max(0.1, vo.remaining() - 0.2))
         stage1 = VGroup(card, track, date, t_sent, t_new, t_drain, t_steady, cursor, band, bl, band2, bl2, alb, old,
-                        new, s_old, s_new, pc, det, meas, canary, src)
+                        new, s_new, pc, det, meas, canary, src)
 
         # 2 ---------------------------------------------------------------- the redeploy recipe + durations
         with self.voiceover(SAY[1]) as vo:
@@ -292,8 +300,11 @@ class CanaryRollback(VoiceScene):
             self.play(FadeIn(retry, shift=UP * 0.1), new.animate.set_opacity(1), back.animate.set_opacity(0.3),
                       run_time=0.7)
             vo.wait_until("Why it fired that night")
-            why = VGroup(inferred(size=20), serif("what tripped it on 11-12 is not recorded", 22, GUESS_C)
-                         ).arrange(RIGHT, buff=0.15).move_to([2.6, -2.2, 0])
+            why = VGroup(inferred(size=20), serif("what tripped it, and when, is not recorded", 22,
+                                                  GUESS_C)).arrange(RIGHT, buff=0.15)
+            if why.width > 7.6:
+                why.scale_to_fit_width(7.6)
+            why.next_to(retry, RIGHT, buff=0.3)
             self.play(FadeIn(why), run_time=0.6)
             vo.wait_until("But the same night")
             warn = VGroup(serif("runbook, same night (253bd9d, 01:40): malformed (422) or", 22, S.WHITE),
@@ -325,17 +336,43 @@ class CanaryRollback(VoiceScene):
             st = strike(old_line)
             self.play(Create(st), old_line.animate.set_opacity(0.5), run_time=0.6)
             vo.wait_until("A bad image that passes its health check")
-            fix = serif("A bad image that passes /health takes at most\nthe canary's 5 % before it is rolled back.",
-                        28, OK_C).move_to([1.2, -1.2, 0])
-            pc = pie(0.05, r=0.8).move_to([-5.0, -1.2, 0])
-            pl = mono("5 %", 24, QUESTION_C).next_to(pc, UP, buff=0.1).shift(RIGHT * 0.3)
-            self.play(FadeIn(fix), FadeIn(pc), FadeIn(pl), run_time=0.8)
-            vo.wait_until("That's exactly what the alarm is for")
-            det2 = smoke_detector("RollbackAlarm", size=20).next_to(pc, DOWN, buff=0.35)
-            self.play(FadeIn(det2), run_time=0.4)
-            self.play(Indicate(pc[1], color=ERR_C, scale_factor=1.2), run_time=0.7)
+            fix = serif("A bad image that passes /health takes 5 % for 3 min, then 100 % for 3 min.",
+                        24, OK_C).move_to([0, 0.45, 0])
+            if fix.width > 12.6:
+                fix.scale_to_fit_width(12.6)
+            yb = -1.55
+            seg = [(-5.6, -2.4), (-2.4, 0.8), (0.8, 4.0)]
+            b1 = Rectangle(width=seg[0][1] - seg[0][0], height=0.3, stroke_width=0).set_fill(QUESTION_C, 0.8)
+            b1.move_to([sum(seg[0]) / 2, yb, 0])
+            l1 = mono("5 % · 3 min", 22, QUESTION_C).next_to(b1, DOWN, buff=0.12)
+            self.play(FadeIn(fix), GrowFromEdge(b1, LEFT), FadeIn(l1), run_time=0.9)
+            vo.wait_until("and then all of it for three more")
+            b2 = Rectangle(width=seg[1][1] - seg[1][0], height=0.3, stroke_width=0).set_fill(AWS_C, 0.8)
+            b2.move_to([sum(seg[1]) / 2, yb, 0])
+            l2 = mono("100 % · 3 min", 22, AWS_C).next_to(b2, DOWN, buff=0.12)
+            self.play(GrowFromEdge(b2, LEFT), FadeIn(l2), run_time=0.9)
+            vo.wait_until("The alarm rolls it back only if")
+            br = Brace(VGroup(b1, b2), UP, buff=0.08, color=S.GREY)
+            det2 = smoke_detector("RollbackAlarm", size=20)
+            det2[3].next_to(det2.disc, RIGHT, buff=0.15)
+            det2.next_to(br, UP, buff=0.05)
+            note1 = serif("rolled back only if requests fail (> 1 % in 2 of 3 minutes)", 22, S.WHITE)
+            note1.move_to([0, -2.6, 0])
+            self.play(GrowFromCenter(br), FadeIn(det2), FadeIn(note1), run_time=0.8)
+            vo.wait_until("Wrong answers sent with a success code")
+            ok = Dot(radius=0.13, color=OK_C).set_stroke(S.BG, 2).move_to([-5.4, yb, 0])
+            self.add(ok)
+            self.play(ok.animate.move_to([0.6, yb, 0]), run_time=1.0, rate_func=linear)
+            self.play(FadeOut(ok), run_time=0.3)
+            note2 = serif("a wrong answer with a 200 never trips it", 22, ERR_C).next_to(note1, DOWN, buff=0.12)
+            self.play(FadeIn(note2), run_time=0.5)
+            vo.wait_until("and after those six minutes")
+            b3 = DashedVMobject(Rectangle(width=seg[2][1] - seg[2][0], height=0.3), num_dashes=30
+                                ).set_stroke(S.GREY, 1.5).move_to([sum(seg[2]) / 2, yb, 0])
+            l3 = serif("after: roll back by hand", 22, S.GREY).next_to(b3, DOWN, buff=0.12)
+            self.play(Create(b3), FadeIn(l3), run_time=0.8)
             self.wait(max(0.1, vo.remaining() - 0.2))
-        stage4 = VGroup(eg, st, fix, pc, pl, det2)
+        stage4 = VGroup(eg, st, fix, b1, l1, b2, l2, br, det2, note1, note2, b3, l3)
 
         # 6 ---------------------------------------------------------------- the CD box
         with self.voiceover(SAY[5]) as vo:

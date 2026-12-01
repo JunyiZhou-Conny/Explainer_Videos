@@ -338,11 +338,11 @@ S10:
   - 一个日志组（log group）：容器打印的一切都记在这本日记里。
   - 还有一个回滚警报（rollback alarm）：烟雾报警器。
   - 每一样都是戴着建造者的帽子建的。
-- en: 'Two keys were left out on purpose. No cluster, so it used the one called default. No network, so it used the account''s ready-made private network; episode nine walks through it. And a detail from episode five: you can look at all of these, but only Express may change them.'
+- en: 'Two keys were left out on purpose. No cluster, so it used the one called default. No network, so it used the default network that every AWS account comes with; episode nine walks through it. And a detail from episode five: you can look at all of these, but only Express may change them.'
   zh:
   - 有两个键是故意省略的。
   - 没写 cluster，所以用了名叫 default 的那个。
-  - 没写网络，所以用了账户里现成的私有网络；第 9 集会走一遍。
+  - 没写网络，所以用了每个 AWS 账户自带的默认网络；第 9 集会走一遍。
   - 再加一个第 5 集的细节：这些你都可以查看，但只有 Express 能修改。
 - en: Why a receptionist for a single copy? Because the copy's own address changes every time it restarts or redeploys. The receptionist is the address that stays. And it only sends visitors to a copy whose health check answers.
   zh:
@@ -422,12 +422,13 @@ S12:
   - ECR 按月计费，几美分。
   - Bedrock 只按查询计费。
 S13:
-- en: 'In part one, the new task simply replaced the old one. Express is more careful. It starts the new task next to the old one, and sends it a small taste of traffic: five percent, for three minutes, while it watches a smoke detector. Then it waits three more minutes before it retires the old task. That first small taste is called a canary deploy.'
+- en: 'In part one, the new task simply replaced the old one. Express is more careful. It starts the new task next to the old one, and sends it a small taste of traffic: five percent, for three minutes, while it watches a smoke detector. Then it moves all the traffic to the new task, and keeps watching for three more minutes, with the old task still standing by. Only then does it retire the old task. That first small taste is called a canary deploy.'
   zh:
   - 上半集里，新任务直接替换了旧任务。
   - Express 更谨慎。
   - 它在旧任务旁边启动新任务，先给它尝一小口流量：5%，持续三分钟，同时盯着烟雾报警器。
-  - 然后再等三分钟，才让旧任务退役。
+  - 然后它把全部流量切到新任务，再盯三分钟，旧任务仍在一旁待命。
+  - 直到这时，它才让旧任务退役。
   - 先尝一小口的做法，叫做金丝雀部署（canary deploy）。
 - en: A redeploy reuses the same file. Drop the two fields that can't change, the name and the builder's hat, add the service's ID, and send an update. Each of the four recorded updates took between nine and eleven minutes.
   zh:
@@ -447,11 +448,12 @@ S13:
   - 八分钟后，同一次部署重试，顺利完成了。
   - 那晚它为什么响，没有记录。
   - 但就在同一晚，操作手册里多了一条警告：部署期间，请求体有误或路径错误的测试调用可能触发警报。
-- en: So the runbook's line, a bad image never takes traffic, is not quite right. A bad image that passes its health check does get its five percent. That's exactly what the alarm is for.
+- en: So the runbook's line, a bad image never takes traffic, is not quite right. A bad image that passes its health check gets five percent of the traffic for three minutes, and then all of it for three more. The alarm rolls it back only if enough requests fail in that time. Wrong answers sent with a success code never trip it, and after those six minutes, rolling back is up to you.
   zh:
   - 所以操作手册里那句“坏镜像永远不会接到流量”，并不完全对。
-  - 一个能通过健康检查的坏镜像，确实会拿到它的 5%。
-  - 这正是警报存在的意义。
+  - 一个能通过健康检查的坏镜像，会先拿到 5% 的流量，持续三分钟，然后再拿到全部流量，又是三分钟。
+  - 只有在这段时间里失败的请求足够多，警报才会把它回滚。
+  - 带着成功状态码返回的错误答案永远不会触发它；过了这六分钟，回滚就只能靠你自己了。
 - en: Tag, push, update, wait. That loop is what people call C D, continuous deployment. In Milestone 3 it ran six times, by hand, from the runbook. Our C I builds images, but never pushes them. Episode eleven picks that up.
   zh:
   - 打标签、推送、更新、等待。

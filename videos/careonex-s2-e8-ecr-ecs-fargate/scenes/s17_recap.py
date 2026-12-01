@@ -70,7 +70,7 @@ ERRATA = ["README: ‘deployed’ → it ran 11-11 to 11-26",
           "‘EMF does nothing’ → it shipped 11-12",
           "cloud compose file → points at a deleted host",
           "image size four ways → label each number",
-          "‘a bad image never takes traffic’ → at most the canary’s 5 %"]
+          "‘a bad image never takes traffic’ → 5 % for 3 min, then 100 %"]
 
 TEST = ["Two builds of the deploy image: why bake the model in?",
         "Mac says linux/arm64: two fixes and their cost",
@@ -274,11 +274,14 @@ class LadderTopRecap(VoiceScene):
             see.next_to(card, RIGHT, buff=0.3)
             if see.get_right()[0] > 6.5:
                 see.shift(LEFT * (see.get_right()[0] - 6.5))
+            ans = serif("answers and hands-on exercises: exercises.md, in this episode's folder", 20, S.GREY)
+            ans.next_to(card, DOWN, buff=0.15).align_to(card, LEFT)
             self.play(FadeIn(bg), FadeIn(th), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.15), run_time=1.8)
+            self.play(FadeIn(ans), run_time=0.4)
             vo.wait_until("You now know the shelf")
             self.play(LaggedStart(*[FadeIn(s) for s in see], lag_ratio=0.3), run_time=1.0)
             vo.wait_until("Next time")
             self.play(Indicate(see[0][0], color=PORT_C), run_time=0.8)
         self.wait(3.0)       # the pause to test yourself
-        self.play(FadeOut(VGroup(top, card, see)), run_time=1.0)
+        self.play(FadeOut(VGroup(top, card, see, ans)), run_time=1.0)

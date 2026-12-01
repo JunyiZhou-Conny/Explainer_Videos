@@ -92,6 +92,7 @@ from the runbook. Account id, hostnames, secret ARNs and keys are masked (`<TEAM
 | `exec format error` → "Task stops"; retry on create vs rollback on update | `deploy/retrieve/README.md:436`, `:381-388` | TEAM NOTES / INFERRED |
 | Model-swap timeline 01:25:53 → 01:36:42; canary took 5 % | `deploy/retrieve/README.md:326-338` | TEAM NOTES |
 | Canary 5 % / 3 min + 3 min; `RollbackAlarm` rule; 00:25 rollback, 00:33 retry; 422/404 warning | `deploy/retrieve/README.md:381-390` | TEAM NOTES |
+| After the 3-minute canary bake all traffic shifts to the new task; the old one stands by for the second 3 minutes; rollback only if the alarm fires (so a bad image that passes `/health` can take 100 % for up to 3 min, and wrong answers with a 200 are not caught) | AWS documentation, "Updating an Amazon ECS Express Mode service" (docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-update-full.html), cited in the Codex review of 2026-12-01 | AWS DOCS (not re-checked on our service, which was deleted 11-26) |
 | Rollback note and warning written in `253bd9d` (01:40) | `git log -S "rolled back a deployment"` | MEASURED |
 | Teardown command; ECR stays; `delete-repository --force` later | `deploy/retrieve/README.md:419-430` | TEAM NOTES |
 | Torn down 2026-11-26 after M3 grading; M5 recreates it | `docs/milestone4/design.md:245-250`; `docs/testing.md:166` | TEAM NOTES |
@@ -118,3 +119,5 @@ from the runbook. Account id, hostnames, secret ARNs and keys are masked (`<TEAM
 
 The brief's errata list (BRIEF.md, "Errata and M5 warnings") is the source for the S17 errata chips, for
 example "'secrets left out' → now in the JSON" (`deploy/retrieve/README.md:52` vs `express-service.json:20-25`).
+
+The S13 errata card and the S17 chip for "a bad image never takes traffic" no longer use the brief's fix (errata 13, "at most the canary's 5 %"): that wording overpromised. They now say "5 % for 3 min, then 100 % for 3 min; rolled back only if requests fail while the alarm watches" (Codex review, 2026-12-01).
