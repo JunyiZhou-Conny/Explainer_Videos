@@ -216,6 +216,11 @@
       "bvid": "BV1Jb16zyEEo",
       "title": "CareOneX 第二季 E7 · 一次训练：GPU 计费 319 秒，模型只学了 44 秒，其余时间花在哪了？",
       "pubdate": 1796163605
+    },
+    "careonex-s2-e4-question-tool-and-back": {
+      "bvid": "BV1Eh16zVENY",
+      "title": "CareOneX 第二季 E4 · 一个问题（下）：工具调用、检索与回程。谁决定你听到什么？",
+      "pubdate": 1796164554
     }
   },
   "unmatched": [
