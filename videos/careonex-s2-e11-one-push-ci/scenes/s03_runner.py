@@ -233,7 +233,7 @@ class RunnerLife(VoiceScene):
             note.move_to([RX, RY - 1.2, 0])
             note.align_to(runner.frame, DOWN).shift(UP * 0.25)
             note_src = mono("ci.yml:4", 20, S.GREY).next_to(note, RIGHT, buff=0.2)
-            self.play(FadeIn(note, shift=UP * 0.2, rotate=0.05), FadeIn(note_src), run_time=0.6)
+            self.play(FadeIn(note, shift=UP * 0.2), FadeIn(note_src), run_time=0.6)
             step_name = mono('- name: Unit tests with coverage (just cov)', 20, S.WHITE)
             # (the recipe in the step name, shown just above the sticky note)
             step_name.next_to(note, UP, buff=0.2).set_x(RX)
