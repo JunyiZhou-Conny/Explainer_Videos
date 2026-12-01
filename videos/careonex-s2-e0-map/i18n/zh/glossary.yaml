@@ -1,0 +1,128 @@
+# Chinese subtitle glossary for CareOneX S2 E0 (subtitles only, no voice). See GLOSSARY.md.
+policy: Mandarin first; code names, AWS products and the team's working terms stay in English; numbers as digits; half-width
+  space between Chinese and Latin/digits. Subtitles only (no Chinese voice).
+terms:
+- en: container
+  zh_subtitle: 容器（container）
+- en: permission set
+  zh_subtitle: 权限集（permission set）
+- en: placeholder
+  zh_subtitle: 占位符（placeholder）
+- en: reranker
+  zh_subtitle: 重排序器（reranker）
+- en: contract
+  zh_subtitle: 契约（contract）
+- en: frontend
+  zh_subtitle: 前端（frontend）
+- en: backend
+  zh_subtitle: 后端（backend）
+- en: microservices
+  zh_subtitle: 微服务（microservices）
+- en: runbook
+  zh_subtitle: 部署手册（runbook）
+- en: infrastructure as code
+  zh_subtitle: 基础设施即代码（infrastructure as code）
+allowed_spoken_latin:
+- A
+- API
+- AWS
+- Amazon
+- B
+- Bedrock
+- C
+- CAPTURED
+- CD
+- CI
+- CODE
+- CPU
+- CSS
+- Compose
+- Docker
+- ECS
+- Express
+- GitHub
+- HTML
+- HTTP
+- HTTPS
+- ID
+- IN
+- INFERRED
+- JACC
+- JSON
+- JavaScript
+- Kubernetes
+- LIVE
+- MEASURED
+- MLTSS
+- Milestone
+- Mock
+- NOTES
+- Nadir
+- Nova
+- Pipelines
+- Python
+- READ
+- README
+- S
+- STS
+- SageMaker
+- Sonic
+- TEAM
+- Titan
+- URL
+- Vectors
+- WebSocket
+- ac
+- account
+- agent
+- as
+- backend
+- build
+- code
+- commit
+- container
+- contract
+- demo
+- embedding
+- evaluation
+- frontend
+- git
+- healthy
+- id
+- infrastructure
+- job
+- just
+- k
+- kb-sync
+- key
+- latency
+- library
+- microservices
+- milestone
+- mock
+- mode
+- 'no'
+- not
+- passages
+- permission
+- pipeline
+- placeholder
+- profiles
+- push
+- query
+- requested
+- rerank
+- reranker
+- result
+- retrieval
+- retrieve
+- runbook
+- service
+- set
+- shell
+- status
+- team
+- top
+- ui-cloud
+- used
+- web
