@@ -1,0 +1,7 @@
+00:00 The answer JSON
+01:22 Speakable, sorted, with a sticky note
+04:02 Three events back to Nova
+05:16 When things fail
+07:06 The callback gate
+09:42 Two paths, one retrieve
+10:54 One question, 19 stages
