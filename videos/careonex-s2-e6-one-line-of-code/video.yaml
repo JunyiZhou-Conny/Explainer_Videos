@@ -42,6 +42,7 @@ publish:
     面向 AC215 MLOps 课程的队友和学习者。
     这一集以 CareOneX 项目为贯穿全片的实例。
     英文旁白，中英双语字幕。
+    片尾“自测”题的答案和 8 个免费练习（exercises / answers）：Explainer_Videos 仓库的 videos/careonex-s2-e6-one-line-of-code/exercises.md。
     本视频是个人学习用的非官方讲解，与课程组无关。
   tags_zh: [AC215, MLOps, CareOneX, Docker, Docker Compose, 容器, Dockerfile, 镜像缓存, 教程]
   tid: 231

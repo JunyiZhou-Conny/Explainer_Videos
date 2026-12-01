@@ -9,6 +9,7 @@ S01:
   - 想象一位评分助教，11 月 22 日。
   - 他克隆了我们的仓库，敲下世界上最自然的一条命令：docker compose up。
   - 直到第二天之前，这一条命令会启动我们全部 9 个服务（service）。
+  say: [null, null, "直到第二天之前，这一条命令会启动我们全部 9 个服务。"]
 - en: 'What happened next depends on whose laptop it is, because our containers only get AWS credentials from the laptop''s own sign-in. On a grader''s laptop, seven containers fail at their first AWS call:
     no bill, just a wall of red errors. On a signed-in teammate''s laptop, it is worse. The pipeline fills a bucket and starts a billed knowledge base ingestion, and the voice smoke test sends a recorded
     question to Nova Sonic, also billed.'
@@ -17,6 +18,7 @@ S01:
   - 在助教的笔记本上，7 个容器在第一次调用 AWS 时失败：不花钱，只是满屏红色报错。
   - 在已经登录的队友笔记本上，情况更糟。
   - pipeline 会往 bucket 里写数据，并启动一次收费的知识库导入（ingestion），voice smoke 测试还会把一段录好的问题发给 Nova Sonic，同样收费。
+  say: ["接下来发生什么，取决于这是谁的笔记本，因为我们的容器只能从笔记本自己的登录状态拿到 AWS 凭证。", null, null, "pipeline 会往 bucket 里写数据，并启动一次收费的知识库导入，voice smoke 测试还会把一段录好的问题发给 Nova Sonic，同样收费。"]
 - en: On November twenty-third, you changed one file. Today the same command starts two services, and neither of them calls AWS until someone asks a question.
   zh:
   - 11 月 23 日，你改了一个文件。
@@ -26,6 +28,7 @@ S01:
   - 同一天，你把 retrieve 的门锁成只对这台笔记本开放，还给 web 加了它自己的健康检查（health check）。
   - 第 1 集讲过这些为什么重要。
   - 这一集讲它们是怎么做到的。
+  say: ["同一天，你把 retrieve 的门锁成只对这台笔记本开放，还给 web 加了它自己的健康检查。", null, null]
 - en: Same code, same Dockerfiles, one file changed. To see why that was enough, we will follow one line of code from your editor into a layer, an image, a container, a network, and a door on your laptop.
     By the end you will know what a container really is, what our nine services are, which two start and why, and what happens in the sixteen seconds after you type just up. Most of what you will see in
     part two, you built.
@@ -34,6 +37,7 @@ S01:
   - 为了看清为什么这就够了，我们要跟着一行代码，从你的编辑器走进一个层（layer）、一个镜像（image）、一个容器、一个网络，最后到你笔记本上的一扇门。
   - 看完之后，你会知道容器到底是什么、我们的 9 个服务是什么、哪两个会启动以及为什么，还有敲下 just up 之后那 16 秒里发生了什么。
   - 第二部分里你看到的大部分东西，都是你做的。
+  say: [null, "为了看清为什么这就够了，我们要跟着一行代码，从你的编辑器走进一个层、一个镜像、一个容器、一个网络，最后到你笔记本上的一扇门。", null, null]
 S02:
 - en: 'Is a container a small virtual machine? Most people think so. Let us climb a ladder and find out, one rung at a time. Start with no containers at all. A program running on a computer is a process.
     Every process on the machine shares one floor: one set of files, one list of processes, one network card. Start our retrieve server twice, and the second copy crashes, because port eighty eighty is
@@ -46,6 +50,7 @@ S02:
   - 电脑上运行的一个程序，就是一个进程（process）。
   - 机器上的所有进程共用一层楼：同一套文件、同一张进程列表、同一块网卡。
   - 把我们的 retrieve 服务器启动两次，第二份会崩溃，因为 8080 端口已经被占了。
+  say: [null, null, null, null, "电脑上运行的一个程序，就是一个进程。", null, null]
 - en: A container is that same ordinary process, with walls around it. The Linux kernel gives it its own view of the files, which come from the image, its own list of processes, where it is number one,
     its own network card, and its own users. Those walls are called namespaces. The kernel can also put a meter on each apartment, capping how much processor and memory it may use. Those are called C groups.
   zh:
@@ -54,6 +59,7 @@ S02:
   - 这些墙叫命名空间（namespaces）。
   - 内核还能给每套公寓装一块电表，限制它能用多少处理器和内存。
   - 这叫 cgroups。
+  say: [null, "Linux 内核给它一份自己的视图：自己的文件，来自镜像、自己的进程列表，在里面它是 1 号、自己的网卡、自己的用户。", "这些墙叫命名空间。", null, null]
 - en: Now step outside the walls. From the host, the same process has an ordinary large number, like any other program. One process, two names. Nothing was copied or emulated.
   zh:
   - 现在走到墙外。
@@ -78,6 +84,7 @@ S03:
   zh:
   - 虚拟机（VM）就不一样了。
   - 它是一栋独立的房子，有自己的地基：一整台用软件做出来的电脑，有自己的内核，从头启动。
+  say: ["虚拟机就不一样了。", null]
 - en: Here is the twist. A Mac has no Linux kernel, so Docker Desktop quietly runs one small Linux virtual machine, and every one of our containers lives inside it. The memory you give Docker in its settings
     is that machine's memory. Our README asks for at least four gigabytes, because when the machine runs out, a build is killed with exit code one hundred thirty-seven.
   zh:
@@ -112,6 +119,7 @@ S04:
   - 它的名字是一个标签（tag），跟着 3.12 这条版本线走，而不是某一个确切镜像的指纹（digest）。
   - 我们的 README 说它是“固定的”；准确的说法是固定在 Python 3.12。
   - 第 5 行从另一个镜像里借来一个文件：uv 工具。
+  say: [null, "它的名字是一个标签，跟着 3.12 这条版本线走，而不是某一个确切镜像的指纹。", null, null]
 - en: The four E N V lines are settings, sticky notes on the box rather than files, so they add a thin strip, not a slab.
   zh:
   - 那四行 ENV 是设置，是贴在盒子上的便利贴，不是文件，所以它们只加一条薄薄的设置条，而不是一块板。
@@ -162,7 +170,7 @@ S06:
   - 这是把 chunk 镜像画成的一摞：7 块文件板，加 2 条薄薄的设置条。
   - Docker 会保留它构建过的每一层，只要指令和输入没变，就直接复用。
 - en: 'Edit one line of the chunker. Docker walks up the stack. The base, the uv tool, the settings, the wish list and receipt, and the big library install: all unchanged, all cached. The first layer whose
-    input changed is the copy of our code. That layer, and every layer above it, is rebuilt: three slabs, a few seconds. The user line rebuilds too, although nobody touched it, simply because it sits above
+    input changed is the copy of our code. That layer, and every layer above it, is rebuilt: three slabs, a few seconds. One of those three is the user line: nobody touched it, but it sits above
     the break. It comes after the code on purpose: the same line hands the app folder to the app user.'
   zh:
   - 改动 chunker 的一行。
@@ -170,8 +178,9 @@ S06:
   - 基础镜像、uv 工具、设置、愿望清单和收据、还有那次大的依赖安装：都没变，全部走缓存（cached）。
   - 第一个输入发生变化的层，是复制我们代码的那一层。
   - 这一层以及它上面的每一层都要重建：3 块板，几秒钟。
-  - 创建用户的那一行也会重建，虽然没人动过它，只因为它在断点之上。
+  - 这 3 块里有一块是创建用户的那一行：没人动过它，但它在断点之上。
   - 它故意放在代码之后：同一行还要把 app 文件夹交给 app 用户。
+  say: [null, null, "基础镜像、uv 工具、设置、愿望清单和收据、还有那次大的依赖安装：都没变，全部走缓存。", null, null, null, null]
 - en: 'Now edit the receipt instead. The break moves down, so the slow library install runs again. That is the answer to the two installs: libraries first, code second, so the common edit, a change to our
     code, skips the slow part.'
   zh:
@@ -232,6 +241,7 @@ S08:
   - 镜像完成之前，还有一个概念。
   - 构建只能看到你交给它的那个文件夹，这叫构建上下文（build context）。
   - 我们有 7 个服务只交出自己的文件夹。
+  say: [null, "构建只能看到你交给它的那个文件夹，这叫构建上下文。", null]
 - en: Web is different. The live voice agent is a library that web imports from its sibling folder, voice. So web hands over the whole source folder, and a dot dockerignore file keeps tests, data folders
     and audio recordings out.
   zh:
@@ -274,6 +284,7 @@ S09:
   - 镜像是一摞层，我们的代码烤在里面，所以一次修改就意味着重新构建、换一个新容器。
   - 镜像指定一个程序，而 Compose 可以替换它的参数，所以一个镜像可以当两个服务用。
   - 发布规则（publish rule）决定外面谁可以敲容器的门；我们的规则是：只有这台笔记本。
+  say: [null, null, null, null, "发布规则决定外面谁可以敲容器的门；我们的规则是：只有这台笔记本。"]
 - en: Three words we will need. The bridge is the program in web that serves the page and relays your microphone to the voice agent. Uvicorn is the web server that runs our Python apps. And an intake is
     the callback form the agent saves when a caller wants a person to call back.
   zh:
@@ -289,6 +300,7 @@ S09:
   - 微服务是各自独立部署、通过网络互相通信的独立程序。
   - 按这个意思，我们有两个。
   - web 通过 HTTP 调用 retrieve。
+  say: ["现在是助教一定会问的问题：你们的微服务是什么？", null, null, null, null]
 - en: Beside those two sits a pipeline of six one-shot jobs that never talk to each other, only to a storage bucket, and one test. Retrieve is the search service; the reranker is a library inside it, switched
     off locally. Web serves the page and runs the voice agent inside itself, as a library. There is no voice container for the live call. The test is called voice smoke, a name you gave it on November twenty-sixth,
     so it says what it does.
@@ -298,6 +310,7 @@ S09:
   - web 提供页面，并在自己内部以库的形式运行 voice agent。
   - 实时通话并没有一个 voice 容器。
   - 那个测试叫 voice-smoke，这是你在 11 月 26 日起的名字，让名字说清它做什么。
+  say: ["它们旁边是一条由 6 个一次性任务组成的 pipeline，这些任务彼此从不交谈，只和一个存储 bucket 打交道；另外还有一个测试。", null, null, null, null]
 - en: 'So, in one breath. Nine services, eight images, two by default, one service ever on AWS: retrieve, as a heavier deploy image. Our training script also ran there, inside AWS''s own container.'
   zh:
   - 那么，一口气说完。
@@ -330,6 +343,7 @@ S10:
   - kb-sync 还会写回一个描述知识库的小文件，之后由 retrieve 读取。
   - 跑者之间从不接触。
   - bucket 就是消息总线。
+  say: [null, "ingest 抓取 25 个来源，extract 把它们变成文本，chunk 切分文本，validate 写一份报告，kb-sync 把切块交给知识库，知识库对它们做嵌入，要收费。", null, null, null, null]
 - en: 'Compose also knows an order: each job depends on the previous one finishing successfully. But just run switches that off, with dash dash no deps on every line. Nadir set it up that way in October,
     after the first approach raced. Our design document still says depends on keeps the order; in practice, the order is simply the order of the lines in the justfile. There is a second reason, and you
     can find it yourself.'
@@ -339,6 +353,7 @@ S10:
   - 这是 Nadir 在 10 月设置的，因为最初的做法出现了竞态（race）。
   - 我们的设计文档仍然写着 depends on 保证顺序；实际上，顺序就是 justfile 里各行的顺序。
   - 还有第二个原因，你可以自己找出来。
+  say: [null, null, "这是 Nadir 在 10 月设置的，因为最初的做法出现了竞态。", null, null]
 - en: Because Compose starts every dependency first. Ask K B sync for its status, and the chain walks back through validate, chunk, extract and ingest to data, and runs all five, writing to the bucket,
     before your status check even begins. Dash dash no deps means start only this one. On November twenty-third you added it to status and the other read-only recipes, because just status really had been
     re-running the pipeline first.
@@ -359,6 +374,7 @@ S11:
   - 顶部以 x 开头的块是复制粘贴用的印章。
   - 一组 AWS 设置只定义一次，然后盖到全部 9 个服务上；有几个服务先盖章，再加一行自己的设置。
   - 比如在 kb-sync 上，印章先粘贴共享设置，再加一行：知识库使用的角色（role）。
+  say: [null, null, "比如在 kb-sync 上，印章先粘贴共享设置，再加一行：知识库使用的角色。"]
 - en: 'Values are written like this: use the AWS profile from your shell or your dot env file, and if there is none, fall back to careonex team. A different form, with a question mark, refuses to start
     until you set a value. That form appears only in two optional extra files.'
   zh:
@@ -501,6 +517,7 @@ S15:
   - 把它想成一次彩排：真的舞台、真的灯光、真的演员，再加两个替身，替下那两位要花钱的明星。
   - 这张胶片做三件事。
   - 它打开 mock 模式，选用假的语音提供者（fake provider），并清空借来的文件夹列表。
+  say: [null, null, "它打开 mock 模式，选用假的语音提供者，并清空借来的文件夹列表。"]
 - en: 'Emptying that list is the first lock: your AWS sign-in never even enters the box. The second lock is in retrieve''s code. In mock mode, any attempt to create an Amazon session raises an error instead.
     Two locks on the same door.'
   zh:
@@ -541,10 +558,10 @@ S16:
   - 我们的训练脚本也在那里跑过，用的是 AWS 自己的容器。
   - 启动的是两个。
   - 在有人提问之前，它们一分钱都不花；再加一张胶片，就完全不碰 AWS。
-- en: Pause here and try these. The answers, and eight free exercises you can run on your own laptop, are in the notes.
+- en: Pause here and try these. The answers, and eight free exercises you can run on your own laptop, are in the exercises file named in the video description.
   zh:
   - 在这里暂停，试着回答这些问题。
-  - 答案，以及 8 个可以在你自己笔记本上免费运行的练习，都在说明里。
+  - 答案，以及 8 个可以在你自己笔记本上免费运行的练习，都在视频简介里提到的练习文件里。
 - en: 'That is deliverable two b: containerized, one command, no configuration. And it is yours.'
   zh:
   - 这就是交付物 2b：容器化，一条命令，无需配置。

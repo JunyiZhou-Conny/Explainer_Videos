@@ -224,7 +224,7 @@ class LayerStack(VoiceScene):
             tally.move_to([RIGHT_X, 1.0, 0])
             self.play(FadeIn(tally), run_time=0.6)
 
-            vo.wait_until("The user line rebuilds too")
+            vo.wait_until("One of those three is the user line")
             usr = L[7]
             why = VGroup(serif("nobody touched it:", 22, S.WHITE), serif("it sits above the break", 22, S.WHITE)
                          ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).move_to([RIGHT_X, -0.3, 0])

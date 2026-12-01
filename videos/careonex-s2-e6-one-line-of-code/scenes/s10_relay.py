@@ -241,11 +241,11 @@ class PipelineRelay(VoiceScene):
             rd = serif("← retrieve reads it later", 20, S.GREY).next_to(kbj, RIGHT, buff=0.1)
             if rd.get_right()[0] > 6.5:
                 rd.next_to(kbj, UP, buff=0.06).align_to(kbj, LEFT)
-            self.play(FadeIn(rd), run_time=0.4)
+            self.play(FadeOut(c), FadeOut(titan), FadeIn(rd), run_time=0.4)
             leave(5)
 
             vo.wait_until("The runners never touch each other")
-            self.play(FadeOut(c), FadeOut(titan), FadeOut(rd), run_time=0.3)
+            self.play(FadeOut(rd), run_time=0.3)
             xs = VGroup(*[mark_bad(0.18).move_to((slots[i].get_right() + slots[i + 1].get_left()) / 2)
                           for i in range(5)])
             self.play(LaggedStart(*[FadeIn(x, scale=0.5) for x in xs], lag_ratio=0.12), run_time=0.8)

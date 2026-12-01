@@ -62,7 +62,7 @@ SAY: Picture a grader on November twenty-second. They clone our repository and t
 SHOW: Split in two GREY laptops. Left "grader · no AWS sign-in": seven cards (the six jobs and `voice`) flash RED
 "credential error" one after another; `retrieve` and `web` stay lit. Right "signed-in teammate": GOLD coins drop on
 ORANGE boxes "S3", "Bedrock ingestion (Titan)", "Nova Sonic". Coins on this laptop only. Caption under both
-(`docker-compose.yml:8-10`): "AWS credentials come only from the host's `~/.aws` · nothing is baked into images".
+(`docker-compose.yml:7-9`): "AWS credentials come only from the host's `~/.aws` · nothing is baked into images".
 RED stamp "11-22".
 SAY: What happened next depends on whose laptop it is, because our containers only get AWS credentials from the laptop's own sign-in. On a grader's laptop, seven containers fail at their first AWS call: no bill, just a wall of red errors. On a signed-in teammate's laptop, it is worse. The pipeline fills a bucket and starts a billed knowledge base ingestion, and the voice smoke test sends a recorded question to Nova Sonic, also billed.
 
@@ -204,7 +204,7 @@ SHOW: Run 1. A YELLOW pencil edits `chunker.py:19`: `CHUNKER_VERSION = "6"` → 
 bottom; each unchanged slab turns WHITE "CACHED"; at `COPY careonex_chunk` the slab gets a RED outline "changed";
 every slab above it rebuilds (ORANGE shimmer, a small clock each). Count: "4 slabs + lower strip CACHED · 3 slabs
 rebuilt". Tag INFERRED (until capture L4-d).
-SAY: Edit one line of the chunker. Docker walks up the stack. The base, the uv tool, the settings, the wish list and receipt, and the big library install: all unchanged, all cached. The first layer whose input changed is the copy of our code. That layer, and every layer above it, is rebuilt: three slabs, a few seconds. The user line rebuilds too, although nobody touched it, simply because it sits above the break. It comes after the code on purpose: the same line hands the app folder to the app user.
+SAY: Edit one line of the chunker. Docker walks up the stack. The base, the uv tool, the settings, the wish list and receipt, and the big library install: all unchanged, all cached. The first layer whose input changed is the copy of our code. That layer, and every layer above it, is rebuilt: three slabs, a few seconds. One of those three is the user line: nobody touched it, but it sits above the break. It comes after the code on purpose: the same line hands the app folder to the app user.
 
 SHOW: Run 2. The pencil edits `src/chunk/uv.lock`. The break moves down to `COPY pyproject…`; the thick `uv sync
 --no-install-project` slab rebuilds with a bigger clock. A small tag on the cache mount: "re-runs, but doesn't
@@ -557,7 +557,7 @@ Fargate · 2 which chunk layers rebuild for `chunker.py`, for `uv.lock`; why `we
 with 9, 8, 2, 1 · 6 why `just run` passes `--no-deps` · 7 what profiles change; which command `3fa3d40` made safe ·
 8 real vs fake in `just demo`; the two locks · 9 which syntax would break 2b in `docker-compose.mock.yml`. Chips: "see
 E8" (the shelf and the taxi), "see E11" (CI builds the same 8 images), "see E12" (a stranger's clone).
-SAY: Pause here and try these. The answers, and eight free exercises you can run on your own laptop, are in the notes.
+SAY: Pause here and try these. The answers, and eight free exercises you can run on your own laptop, are in the exercises file named in the video description.
 
 SHOW: Last frame: the M4 deliverable row "2b · Containerized, one command, no configuration · Conny" (`README.md:224`),
 WHITE text, Conny's colour on the name.
