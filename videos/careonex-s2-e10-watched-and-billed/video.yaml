@@ -34,7 +34,7 @@ parts:
     title: "CareOneX S2 E10, part 2: one dollar, followed"
     scenes: [s10_five_prices, s11_coin_slot, s12_meters, s13_reconcile, s14_budgets, s15_idle, s16_checklist, s17_recap]
 publish:
-  title_zh: "CareOneX 第二季 E10 · 被监控，也被计费：检查全绿，怎知调用方拿到好答案？账单谁看？一次 CloudWatch 查询，一美元进账单"
+  title_zh: "CareOneX 第二季 E10 · 被监控，也被计费：一次 CloudWatch 查询，一美元进账单"
   description_zh: |
     检查全是绿的，返回也是 200，可我们怎么知道调用方真的拿到了好答案？这一集从一次检索请求出发，讲清 CloudWatch 指标与 EMF 嵌入式日志格式、
     仪表盘与百分位延迟、三个告警加第四个告警，以及 SNS 如何把告警变成一封邮件。
