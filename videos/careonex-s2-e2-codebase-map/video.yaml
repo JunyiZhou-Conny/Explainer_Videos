@@ -1,0 +1,45 @@
+id: careonex-s2-e2-codebase-map
+title: "CareOneX S2 E2 · 21,154 lines: what every folder is for, and how it grew"
+papers: []                     # not a paper: an explainer of the team's own code (series: videos/careonex-series, season 2)
+audience: "Conny (Junyi) first: knows RAG deeply, new to the infrastructure; then any teammate or public viewer who knows Python and RAG"
+source: "<owner>/AC215_CareOneX milestone4@b75a300 (2026-11-28); design, facts and tags: BRIEF.md (conflict table, SOURCES)"
+# Narrated (Kokoro, af_heart) over a quiet generated music bed (explainer/music.py) that ducks under
+# the voice; the English build also burns the bilingual (Chinese over English) subtitles in
+# (i18n/zh/narration/e2.yaml, subtitles only). The brief's S04b is S05 here; later scenes move up by one.
+voice: {backend: kokoro, voice: af_heart, speed: 0.95}
+burn_subtitles: true
+music: {seed: 2, volume_db: 0}
+scenes:
+  - {file: scenes/s01_one_in_four.py,    cls: OneInFour,      title: "One in four"}
+  - {file: scenes/s02_three_jobs.py,     cls: ThreeRooms,     title: "Three jobs of the code"}
+  - {file: scenes/s03_drawer.py,         cls: ServiceDrawer,  title: "One folder per job"}
+  - {file: scenes/s04_switchboard.py,    cls: Switchboard,    title: "Inside retrieve: 55 / 27 / 18"}
+  - {file: scenes/s05_drawers.py,        cls: TwoDrawers,     title: "Two more drawers: voice and evaluation"}
+  - {file: scenes/s06_rest_of_tree.py,   cls: RestOfTree,     title: "Where tests, docs and deploy live"}
+  - {file: scenes/s07_pipeline_strip.py, cls: PipelineStrip,  title: "The pipeline at a glance"}
+  - {file: scenes/s08_before.py,         cls: BeforeHistory,  title: "Before this history"}
+  - {file: scenes/s09_two_springs.py,    cls: TwoSprings,     title: "Two springs, one river"}
+  - {file: scenes/s10_ten_nineteen.py,   cls: TenNineteen,    title: "10-19, the day the repo got its shape"}
+  - {file: scenes/s11_november.py,       cls: November,       title: "November, the cloud month"}
+  - {file: scenes/s12_m4_week.py,        cls: MFourWeek,      title: "The M4 week"}
+  - {file: scenes/s13_read_history.py,   cls: ReadHistory,    title: "Work that didn't ship, and one stale line"}
+  - {file: scenes/s14_recap.py,          cls: Recap,          title: "Birth certificates and recap"}
+parts:
+  - id: part1
+    title: "CareOneX S2 E2, part 1: the map"
+    scenes: [s01_one_in_four, s02_three_jobs, s03_drawer, s04_switchboard, s05_drawers, s06_rest_of_tree, s07_pipeline_strip]
+  - id: part2
+    title: "CareOneX S2 E2, part 2: the story"
+    scenes: [s08_before, s09_two_springs, s10_ten_nineteen, s11_november, s12_m4_week, s13_read_history, s14_recap]
+# Bilibili metadata for the release (tools/release_episode.py → PUBLISH.json → the Mac publish worker)
+publish:
+  title_zh: "CareOneX 第二季 E2 · 21,154 行代码：每个文件夹是做什么的，又是怎么长成今天这样的"
+  description_zh: |
+    上半场是一张代码地图：CareOneX 仓库里每个文件夹负责什么、彼此怎么连接；
+    下半场讲历史：从提交记录里读出项目是如何一步步长成今天的样子，以及你可以怎样自己读懂一个仓库的历史。
+    面向 AC215 MLOps 课程的队友和同学：熟悉 Python 和 RAG，想快速摸清一个陌生代码库。
+    全片以我们的课程项目 CareOneX 为贯穿案例。
+    英文旁白，中英双语字幕。
+    本视频是个人学习用的非官方讲解，不代表课程组或团队的官方观点。
+  tags_zh: [CareOneX, AC215, MLOps, 代码导读, 代码库, Git历史, 项目结构, RAG, 哈佛, 学习笔记]
+  tid: 231
