@@ -3,6 +3,8 @@
 Conny's review is optional by default since 2026-10-22 (the waiver). Every decision below was taken
 overnight (2026-12-01) without asking, so that a watchable video exists by morning.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## What was built
 
 | File (in `output/`) | Duration | Notes |
