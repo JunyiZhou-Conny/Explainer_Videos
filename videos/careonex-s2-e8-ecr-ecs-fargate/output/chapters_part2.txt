@@ -1,0 +1,9 @@
+00:00 One JSON file builds a building
+02:06 What it built, and a five-minute birth
+03:38 A taxi, not a car: Fargate
+05:18 The meter that runs with nobody in the cab
+06:14 Canary, and the rollback nobody pressed
+08:04 Teardown: what goes, what stays
+08:48 The Kubernetes we didn't use
+10:56 Roads not taken
+12:11 How many microservices? and recap

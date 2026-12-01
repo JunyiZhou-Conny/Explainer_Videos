@@ -1,0 +1,17 @@
+00:00 One variable, eight services
+01:53 Two builds
+03:09 Bake it in
+04:21 Plugs and sockets: amd64
+06:14 A warehouse shelf: ECR
+08:08 Only the top slab travels
+09:32 Run it the way ECS will
+10:41 What an orchestrator promises
+12:26 One JSON file builds a building
+14:33 What it built, and a five-minute birth
+16:04 A taxi, not a car: Fargate
+17:45 The meter that runs with nobody in the cab
+18:40 Canary, and the rollback nobody pressed
+20:30 Teardown: what goes, what stays
+21:14 The Kubernetes we didn't use
+23:23 Roads not taken
+24:38 How many microservices? and recap

@@ -1,0 +1,570 @@
+# Chinese subtitles for CareOneX S2 E8 (no Chinese narrator: these lines are only shown),
+# sentence-aligned to script.md. Technical terms stay in English with a Chinese gloss on first use:
+# ECR, ECS, Fargate, Express Mode, task, service, cluster, task definition, tag, digest, layer, vCPU,
+# load balancer, target group, security group, log group, rollback alarm, canary, Kubernetes, Pod.
+S01:
+- en: 'On your laptop, the web container finds retrieve at one short address: retrieve, port eighty eighty. For Milestone 3, that one string changed. The same setting pointed at an HTTPS address on AWS, and a second setting carried a key.'
+  zh:
+  - 在你的笔记本上，web 容器（container）通过一个很短的地址找到 retrieve：retrieve，端口 8080。
+  - 到了 Milestone 3，这一个字符串变了。
+  - 同一个设置改指向 AWS 上的一个 HTTPS 地址，另一个设置带上了一把密钥（key）。
+- en: 'The voice code learned exactly one new trick: send the key in a header when one is set. Two lines. Everything else was a new address, not new logic. So between the two ends of that string, what got built?'
+  zh:
+  - 语音代码只学会了一招新本事：设置了密钥时，就把它放进请求头（header）发出去。
+  - 两行代码。
+  - 其余的只是换了一个地址，不是新逻辑。
+  - 那么，在这个字符串的两端之间，到底建起了什么？
+- en: 'Quite a lot. On the request''s path: a street sign, which is the address. A padlock, the certificate. A receptionist, the load balancer. A fence. And a tiny rented machine, running our container. Behind the scenes: a shelf for the box, a desk that keeps it running, three hats, a locker for the key, a diary, and a fire alarm. And in the corner, a meter, rolling to about six dollars a day.'
+  zh:
+  - 相当多。
+  - 在请求经过的路上：一块路牌，也就是地址。
+  - 一把挂锁，也就是证书（certificate）。
+  - 一位前台，也就是负载均衡器（load balancer）。
+  - 一道围栏。
+  - 还有一台租来的小机器，运行着我们的容器。
+  - 在幕后：一个放盒子的货架、一张让它一直运行的办公桌、三顶帽子、一个放密钥的储物柜、一本日记，还有一个火警报警器。
+  - 角落里还有一个计价器，跳到大约每天 6 美元。
+- en: Those icons are eight AWS services. ECR stores the box. ECS keeps it running. Fargate is the machine. Elastic Load Balancing answers the door. A certificate locks it. IAM roles say who may do what. Secrets Manager holds the key. And CloudWatch keeps the diary and the alarm. None of them existed on your laptop.
+  zh:
+  - 这些图标对应 8 个 AWS 服务。
+  - ECR 存放盒子。
+  - ECS 让它一直运行。
+  - Fargate 是那台机器。
+  - Elastic Load Balancing（弹性负载均衡）负责应门。
+  - 证书给它上锁。
+  - IAM 角色（role）规定谁可以做什么。
+  - Secrets Manager 保管密钥。
+  - CloudWatch 负责记日记和报警。
+  - 这些在你的笔记本上一个都不存在。
+- en: All of it was built in one November evening, from the runbook written under your Milestone 3 objective. And all of it was switched off on November 26th, because it billed every hour, even when nobody called. By the end of this video you'll know what each piece is, which ones cost money, and why we never touched Kubernetes.
+  zh:
+  - 所有这些都是在 11 月的一个晚上，按照你的 Milestone 3 目标名下写的操作手册（runbook）建起来的。
+  - 又在 11 月 26 日全部关掉了，因为即使没人调用，它也每小时都在计费。
+  - 看完这一集，你会知道每一块是什么、哪些花钱，以及我们为什么从没碰过 Kubernetes。
+- en: One riddle to carry with you. The same image is about two gigabytes on the machine that built it, and 547 megabytes on the shelf. And swapping only the model uploaded just 88 megabytes. How can all three be true?
+  zh:
+  - 带着一个谜题往下看。
+  - 同一个镜像（image），在构建它的机器上大约 2 GB，在货架上是 547 MB。
+  - 而只换模型的那次上传，只有 88 MB。
+  - 这三个数字怎么可能同时成立？
+S02:
+- en: Let's follow the first box that went live, from the laptop to the shelf. The deploy image is two builds, stacked.
+  zh:
+  - 我们跟着第一个上线的盒子，从笔记本走到货架。
+  - 部署镜像是两次构建（build）叠在一起。
+- en: 'Build one is the retrieve recipe you met in episode six, with one switch. A build argument called extras is empty by default. Set it to cross encoder, and both uv sync lines also install torch and the sentence transformers libraries: everything needed to run a cross encoder. That''s the heavy part. On Linux the project asks for the CPU-only build of torch, so the box carries no GPU libraries it would never use.'
+  zh:
+  - 第一次构建就是你在第 6 集见过的 retrieve 配方，只多了一个开关。
+  - 一个叫 EXTRAS 的构建参数（build argument）默认为空。
+  - 把它设成 cross-encoder，两条 uv sync 就会额外安装 torch 和 sentence-transformers 这些库：运行交叉编码器（cross-encoder）所需的一切。
+  - 这是最重的部分。
+  - 在 Linux 上，项目要求只装 CPU 版的 torch，所以盒子里不带那些永远用不上的 GPU 库。
+- en: 'Build two is a recipe of just three instructions. It starts from that crate. It copies one folder into slash models slash reranker. And it sets two settings that switch the reranker on. The trick is the build context. This build points Docker at the model folder itself, the one that holds the model''s label file. So copy dot, copy everything here, means: copy the model. Nothing else from the repo can sneak in.'
+  zh:
+  - 第二次构建的配方只有三条指令。
+  - 它从刚才那个箱子开始。
+  - 它把一个文件夹复制到 /models/reranker。
+  - 再设两个设置，把重排序器（reranker）打开。
+  - 诀窍在于构建上下文（build context）。
+  - 这次构建让 Docker 直接指向模型文件夹本身，也就是放着模型标签文件的那个文件夹。
+  - 所以 COPY .，也就是“复制这里的一切”，意思就是：复制模型。
+  - 仓库里别的东西都混不进来。
+- en: 'One thin slab lands on top: the fine-tuned model, 88 megabytes. The first boxes carried a model Marco trained on his laptop. The SageMaker model from episode seven arrived later that night.'
+  zh:
+  - 一块薄板落在最上面：微调过的模型，88 MB。
+  - 最早的几个盒子装的是 Marco 在他笔记本上训练的模型。
+  - 第 7 集里 SageMaker 训练的模型，那天夜里晚些时候才到。
+S03:
+- en: On your laptop, the model wasn't baked in. Your cross encoder compose file lends the container a folder. The model stays on the laptop, and a read-only tube reaches into the box.
+  zh:
+  - 在你的笔记本上，模型并没有烤进镜像里。
+  - 你的 cross-encoder compose 文件借给容器一个文件夹。
+  - 模型留在笔记本上，一根只读的管子伸进盒子里。
+- en: In the cloud there is no laptop. The tube has nothing to connect to. So the model has to travel inside the box.
+  zh:
+  - 在云上没有笔记本。
+  - 这根管子无处可接。
+  - 所以模型只能装在盒子里一起走。
+- en: 'That turns out to be a feature. The team compared size, start-up time, versioning and permissions. Baking wins where it matters most: the tag on the box now names both the code and the model. What is running? One answer. Quick check: if the model were downloaded at start-up instead, from where, and what would the task need? From S3, with read permission on the model''s path. And a download on every single start.'
+  zh:
+  - 结果这反而是个优点。
+  - 团队比较了大小、启动时间、版本管理和权限。
+  - 在最要紧的地方，烤进去（bake）胜出：盒子上的标签同时写明了代码和模型。
+  - 现在跑的是什么？
+  - 只有一个答案。
+  - 快速检查：如果改成启动时下载模型，从哪里下载，任务（task）又需要什么？
+  - 从 S3 下载，并且需要读取模型路径的权限。
+  - 而且每一次启动都要下载一遍。
+- en: Two guard rails come with the baked model. The base image sets H F hub offline, so the Hugging Face libraries may never download a model while serving. And the loader refuses any model folder without its label file, so every model in a box traces back to a training run.
+  zh:
+  - 烤进去的模型还带着两道护栏。
+  - 基础镜像设置了 HF_HUB_OFFLINE，所以 Hugging Face 的库在提供服务时永远不能下载模型。
+  - 加载器会拒绝任何没有标签文件的模型文件夹，所以盒子里的每个模型都能追溯到一次训练。
+- en: 'One last fact, about where this box was built: on an x eighty-six cloud machine. Hold on to that. It explains the next scene.'
+  zh:
+  - 最后一个事实，关于这个盒子是在哪里构建的：在一台 x86 云端机器上。
+  - 先记住这一点。
+  - 它解释了下一个场景。
+S04:
+- en: 'An image isn''t just files. Its programs are machine code, written for one family of chips. Ask Docker which family, and our deploy image answers: linux, amd sixty-four.'
+  zh:
+  - 镜像不只是一堆文件。
+  - 它里面的程序是机器码，是为某一个芯片家族写的。
+  - 问 Docker 是哪个家族，我们的部署镜像回答：linux/amd64。
+- en: Intel and AMD chips speak x eighty-six, which Docker calls amd sixty-four. Apple's M chips, and AWS's own Graviton chips, speak Arm, which Docker calls arm sixty-four. Different spellings, two families.
+  zh:
+  - Intel 和 AMD 的芯片说 x86，Docker 把它叫做 amd64。
+  - 苹果的 M 系列芯片和 AWS 自家的 Graviton 芯片说 Arm，Docker 把它叫做 arm64。
+  - 拼法不同，家族只有两个。
+- en: 'Our order to AWS has one line for this: CPU architecture, set to x eighty-six. That line is the socket. The image''s platform is the plug. When they match, the box runs.'
+  zh:
+  - 我们给 AWS 的订单里有一行专门管这个：CPU 架构（cpuArchitecture），设为 X86_64。
+  - 这一行就是插座。
+  - 镜像的平台（platform）就是插头。
+  - 两者对上，盒子就能运行。
+- en: 'Now a puzzle. Suppose your Mac builds this image and pushes it to the shelf, unchanged. AWS rents the machine, and the task never starts. Its last words: exec format error.'
+  zh:
+  - 来个小谜题。
+  - 假设你的 Mac 构建了这个镜像，原样推送到货架上。
+  - AWS 租好了机器，可任务一直起不来。
+  - 它最后的遗言是：exec format error。
+- en: The image is arm sixty-four, but the order asked for an x eighty-six machine. The very first instruction means nothing to that chip, so Linux refuses to run it. AWS starts another copy, and it fails the same way.
+  zh:
+  - 镜像是 arm64，但订单要的是一台 x86 机器。
+  - 第一条指令对那块芯片毫无意义，所以 Linux 拒绝运行它。
+  - AWS 再启动一个副本，结果一样失败。
+- en: There are two ways out. Rebuild for amd sixty-four with docker build x and a platform flag. On a Mac that emulates every instruction, one at a time, so it's slow. Or change the socket to Arm. Those tasks are about twenty percent cheaper, but they need an arm sixty-four image.
+  zh:
+  - 有两条出路。
+  - 用 docker buildx 加上 platform 参数，为 amd64 重新构建。
+  - 在 Mac 上这要逐条模拟（emulate）每一条指令，所以很慢。
+  - 或者把插座换成 Arm。
+  - 这种任务大约便宜 20%，但需要一个 arm64 镜像。
+- en: 'Here''s a small twist. The plan you were given said: on a Mac this prints arm sixty-four, so ask for Arm. The file that shipped says x eighty-six, because the image was built on an x eighty-six cloud machine. Both are right for their machine. Milestone 5 gets to choose.'
+  zh:
+  - 这里有个小转折。
+  - 交给你的计划写的是：在 Mac 上这里会显示 arm64，所以请选 Arm。
+  - 而实际提交的文件写的是 x86，因为镜像是在一台 x86 云端机器上构建的。
+  - 对各自的机器来说，两者都没错。
+  - 由 Milestone 5 来选。
+S05:
+- en: Now the shelf. ECR, the Elastic Container Registry, is a warehouse for images inside our own AWS account. Its address starts with the account number, so on screen you'll only ever see a placeholder. Inside the warehouse, a repository is one shelf for one kind of box. Ours is called ac215 retrieve.
+  zh:
+  - 现在来看货架。
+  - ECR，也就是 Elastic Container Registry（容器镜像仓库），是我们自己 AWS 账户里存放镜像的仓库。
+  - 它的地址以账户号码开头，所以屏幕上你只会看到一个占位符（placeholder）。
+  - 在仓库里，一个 repository 就是放一种盒子的一层货架。
+  - 我们的叫 ac215-retrieve。
+- en: 'On each box is a tag: a sticky note with a name you choose. Ours always says two things: which model run is inside, and which code commit. The last tag of the night ends in the commit zero d zero c six f, with Marco''s SageMaker run in front of it. Under the tag is the digest: a fingerprint, shah two fifty-six, computed from the box''s contents. A sticky note can be moved to another box. A fingerprint can''t.'
+  zh:
+  - 每个盒子上有一个标签（tag）：一张写着你自己起的名字的便利贴。
+  - 我们的标签总是写明两件事：里面是哪一次训练的模型，以及哪一个代码提交（commit）。
+  - 那晚最后一个标签以提交 0d0ce6f 结尾，前面是 Marco 的 SageMaker 训练名。
+  - 标签下面是 digest：一枚指纹，sha256，由盒子的内容计算出来。
+  - 便利贴可以挪到另一个盒子上。
+  - 指纹不行。
+- en: 'Five commands put a box on the shelf. Create the repository once, with scan on push: every new box is checked against a list of known vulnerabilities. Get login password hands Docker a short-lived pass for the warehouse. Then build the tag from the model''s name and the current commit, tag the box, and push it.'
+  zh:
+  - 五条命令把一个盒子放上货架。
+  - 先创建一次 repository，并开启推送时扫描（scan on push）：每个新盒子都会对照已知漏洞清单检查一遍。
+  - get-login-password 给 Docker 一张进仓库的短期通行证。
+  - 然后用模型名和当前提交拼出标签，给盒子贴上，再推送（push）。
+- en: 'Five boxes went onto this shelf in one night. Two carried Marco''s laptop model, and three the SageMaker model. Because every tag names its contents, a rollback is simple: point the service at the previous sticky note.'
+  zh:
+  - 那一夜，有五个盒子放上了这层货架。
+  - 两个装的是 Marco 笔记本上的模型，三个装的是 SageMaker 模型。
+  - 因为每个标签都写明了内容，回滚（rollback）很简单：让服务指向上一张便利贴。
+- en: 'Two habits from the runbook. The commands keep the account number inside variables: use their names, never paste their values. And our team badge may only touch repositories whose names start with ac215, the fence from episode five.'
+  zh:
+  - 操作手册里的两个习惯。
+  - 命令把账户号码放在变量里：用变量名，绝不粘贴它的值。
+  - 我们团队的权限只能动名字以 ac215 开头的 repository，这就是第 5 集里的那道围栏。
+- en: 'Quick check: you push a new box under a tag that''s already used. What happens to the old box? The sticky note moves to the new box. The old one stays on the shelf, reachable only by its digest.'
+  zh:
+  - 快速检查：你用一个已经用过的标签推送一个新盒子。
+  - 旧盒子会怎样？
+  - 便利贴挪到新盒子上。
+  - 旧盒子还留在货架上，只能通过它的 digest 找到。
+S06:
+- en: 'In the small hours of November 12th, UTC, the team swapped only the model: Marco''s laptop model out, the SageMaker model in. The recipe starts from the box that is live, pinned by its digest, not its tag, so it is exactly that box. It deletes the old model folder, and copies in the new one.'
+  zh:
+  - UTC 时间 11 月 12 日凌晨，团队只换了模型：换下 Marco 笔记本上的模型，换上 SageMaker 模型。
+  - 这个配方从正在线上的那个盒子开始，用 digest 而不是标签固定，所以一定就是那个盒子。
+  - 它删掉旧的模型文件夹，再复制进新的。
+- en: The image is about two gigabytes. But the push uploaded only about 88 megabytes.
+  zh:
+  - 镜像大约 2 GB。
+  - 可这次推送只上传了大约 88 MB。
+- en: 'Images travel as layers, and each layer has its own fingerprint. Before uploading, Docker asks the shelf, layer by layer: do you already have this one? Python, uv, torch, our code: already there, already there. Only the new top layer, the model, actually travels, plus a tiny layer that records the deletion.'
+  zh:
+  - 镜像是按层（layer）传输的，每一层都有自己的指纹。
+  - 上传之前，Docker 一层一层地问货架：这一层你已经有了吗？
+  - Python、uv、torch、我们的代码：已经有了，已经有了。
+  - 真正上传的只有最上面的新层，也就是模型，外加一个记录删除操作的小层。
+- en: That deletion is worth a closer look. Removing a folder in a new layer doesn't shrink the image. It lays a sheet over the old layer, which stays underneath, bytes and all.
+  zh:
+  - 这个删除值得细看。
+  - 在新的一层里删掉一个文件夹，并不会让镜像变小。
+  - 它只是在旧层上盖了一张纸，旧层连同它的字节都还在下面。
+- en: 'And now the riddle. 88 megabytes is that one new layer. 547 megabytes is what the shelf stores: layers compressed, like vacuum-packed clothes. About two gigabytes is the same layers unpacked on the build machine''s disk. Same box, weighed two ways.'
+  zh:
+  - 现在来解谜。
+  - 88 MB 就是那一个新层。
+  - 547 MB 是货架上存的大小：层被压缩了，就像真空压缩袋里的衣服。
+  - 大约 2 GB 是同样这些层在构建机器硬盘上解压后的大小。
+  - 同一个盒子，两种称法。
+S07:
+- en: 'Before renting anything, rehearse on your own machine, exactly the way ECS will run it: same image, same port, same settings. One thing is missing on a laptop. On ECS, the container gets its credentials from the task role. Here, you lend it your own sign-in folder instead.'
+  zh:
+  - 租任何东西之前，先在自己的机器上彩排，完全按照 ECS 的方式运行：同样的镜像、同样的端口、同样的设置。
+  - 笔记本上少了一样东西。
+  - 在 ECS 上，容器从任务角色（task role）拿到凭证。
+  - 在这里，你改为把自己的登录文件夹借给它。
+- en: Then ask for health, and read the answer, not just the status code. The ok field says true. Inside, the reranker block says loaded, true, with the laptop model's run name, and four threads. One real lookup, the MLTSS income question, reranked in 418 milliseconds, after 891 milliseconds of Bedrock search.
+  zh:
+  - 然后请求 health，并且读一读返回内容，而不只是看状态码。
+  - ok 字段是 true。
+  - 里面的 reranker 部分写着 loaded 为 true，附上笔记本模型的训练名，以及 4 个线程。
+  - 一次真实查询，就是那个 MLTSS 收入问题：Bedrock 检索用了 891 毫秒，重排序用了 418 毫秒。
+- en: Now the twist. Break the model folder and run it again. The server still starts. Health still answers 200, and ok is still true. Only the reranker block says loaded, false, and the log says lookups keep Bedrock's order. A 200 is not the same as working. Read the body.
+  zh:
+  - 现在来个转折。
+  - 把模型文件夹弄坏，再运行一次。
+  - 服务器照样启动。
+  - health 照样返回 200，ok 也照样是 true。
+  - 只有 reranker 部分写着 loaded 为 false，日志说查询保持 Bedrock 的排序。
+  - 200 不等于正常工作。
+  - 要读返回内容。
+- en: 'Quick check: why doesn''t a failed model load stop the server? So that lookups keep answering, in Bedrock''s order, instead of the whole service going dark.'
+  zh:
+  - 快速检查：为什么模型加载失败不会让服务器停下？
+  - 这样查询还能继续回答，按 Bedrock 的顺序，而不是整个服务一片漆黑。
+S08:
+- en: 'The box is on the shelf, and nothing is running yet. A container on your laptop has one big weakness: close the lid, or let it crash, and nobody brings it back. Who restarts it at two in the morning?'
+  zh:
+  - 盒子已经在货架上，但还什么都没在运行。
+  - 笔记本上的容器有一个大弱点：合上盖子，或者让它崩溃，就没有人把它拉起来。
+  - 凌晨两点，谁来重启它？
+- en: 'An orchestrator does. It''s a program with one job: compare what you asked for with what is actually running, and fix the difference, forever. In ECS words, a task definition is the form that describes one copy: image, port, CPU, memory, settings and roles. A task is one running copy. A service is the standing order: keep this many running, behind this address, and roll in new versions without a gap. And a cluster is just the named area where they live. Ours is called default. It''s free, and it was empty.'
+  zh:
+  - 编排器（orchestrator）来。
+  - 它是一个只有一项工作的程序：比较你要求的和实际在运行的，然后弥补差异，永远如此。
+  - 用 ECS 的话说，任务定义（task definition）是描述一个副本的表格：镜像、端口、CPU、内存、设置和角色。
+  - 任务（task）就是一个正在运行的副本。
+  - 服务（service）是一份长期订单：保持这么多个在运行，放在这个地址后面，并且无缝换上新版本。
+  - 集群（cluster）只是它们所在的那个有名字的区域。
+  - 我们的叫 default。
+  - 它不要钱，而且原本是空的。
+- en: 'Watch the loop. Observe: one task running. Compare: one was asked for. Act: nothing. Now the task crashes. Observe: zero. Zero is not one. Act: start a new task from the form. Back to one.'
+  zh:
+  - 看这个循环。
+  - 观察：一个任务在运行。
+  - 比较：要求的是一个。
+  - 行动：什么也不做。
+  - 现在任务崩溃了。
+  - 观察：零个。
+  - 零不等于一。
+  - 行动：按表格启动一个新任务。
+  - 回到一个。
+- en: 'A new version is just a new form. The service starts a task from it next to the old one, waits until its health check passes, and only then retires the old task. Our standing order said: exactly one. Minimum one, maximum one. The default maximum is twenty, and every task bills.'
+  zh:
+  - 新版本不过是一张新表格。
+  - 服务按它在旧任务旁边启动一个新任务，等它的健康检查（health check）通过，然后才让旧任务退役。
+  - 我们的长期订单写的是：正好一个。
+  - 最少一个，最多一个。
+  - 默认的上限是 20 个，而每个任务都计费。
+- en: 'Quick check: scaling is pinned at a maximum of one, yet during every deploy, two tasks ran for several minutes. How? The deploy''s extra task isn''t counted by the scaling target. It''s temporary, and it bills too.'
+  zh:
+  - 快速检查：扩缩容上限固定为一个，可每次部署时都有两个任务同时跑了好几分钟。
+  - 怎么回事？
+  - 部署时多出来的那个任务不算在扩缩容目标里。
+  - 它是临时的，而且同样计费。
+- en: 'So, the end of part one: a box on a shelf, and a standing order not yet filed. Who keeps that promise, and on what machine?'
+  zh:
+  - 上半集到此为止：货架上一个盒子，还有一份尚未提交的长期订单。
+  - 谁来兑现这个承诺，在什么机器上？
+S09:
+- en: 'Part two. Just after eleven at night, UTC, on November 11th, one call to AWS filed the order. Three layers answered it. Express Mode is the builder: one call that also puts up the receptionist, the address, the alarm and the diary. ECS is the orchestrator from part one. And Fargate is the rented machine the task runs on.'
+  zh:
+  - 下半集。
+  - UTC 时间 11 月 11 日晚上 11 点刚过，一次对 AWS 的调用提交了这份订单。
+  - 有三层来响应它。
+  - Express Mode 是建造者：一次调用，同时搭好前台、地址、警报和日记。
+  - ECS 是上半集里的编排器。
+  - Fargate 则是任务运行所在的那台租来的机器。
+- en: 'Without Express, you would do it all by hand: register a task definition, create a load balancer, a listener, a target group, security groups, the service, and the autoscaling. Express folds all of that into one command.'
+  zh:
+  - 没有 Express 的话，这些都得手工做：注册任务定义，创建负载均衡器、监听器（listener）、目标组（target group）、安全组（security group）、服务，以及自动扩缩容。
+  - Express 把这一切折叠成一条命令。
+- en: 'Here is the whole order, thirty-four lines. A name: ac215 retrieve. Three hats: one for the builder, one for the stage hand who sets up each start, and one for our own code. Where the receptionist should knock: slash health. Which box to take from the shelf. And which door it listens on: eighty eighty.'
+  zh:
+  - 这就是完整的订单，34 行。
+  - 一个名字：ac215-retrieve。
+  - 三顶帽子：一顶给建造者，一顶给每次启动时负责布置的场务，一顶给我们自己的代码。
+  - 前台该去敲哪扇门：/health。
+  - 从货架上取哪个盒子。
+  - 以及它在哪扇门上监听：8080。
+- en: 'Two settings: the region, and E M F, which prints one metric line per lookup. One secret, by reference only: the key itself is never in this file. The size of the rented machine: four vee CPUs and eight gigabytes. The chip family. And scaling: exactly one copy. The size has a history. The file was born asking for two vee CPUs and four gigabytes, and changed to four and eight later that night. Scene eleven shows why.'
+  zh:
+  - 两个设置：区域（region），以及 EMF，它让每次查询打印一行指标。
+  - 一个密钥，只按引用给出：密钥本身永远不在这个文件里。
+  - 租来的机器的大小：4 个 vCPU，8 GB。
+  - 芯片家族。
+  - 还有扩缩容：正好一个副本。
+  - 这个大小有段历史。
+  - 这个文件最初要的是 2 个 vCPU 和 4 GB，那天夜里晚些时候改成了 4 和 8。
+  - 第 11 场会讲为什么。
+- en: 'That resize sent a new order with the same box, so a deployment is not always a new image: that night saw five images and six deployments. The committed file keeps placeholders for the account, the tag and the secret. At deploy time, a one-line edit fills them into a temporary copy, and one command sends it.'
+  zh:
+  - 那次改大小用同一个盒子发了一份新订单，所以一次部署不一定是一个新镜像：那一夜有五个镜像、六次部署。
+  - 提交进仓库的文件为账户、标签和密钥保留了占位符。
+  - 部署时，一行编辑把它们填进一份临时副本，再由一条命令发送出去。
+- en: 'Notice what isn''t in the file: no machine, no network, no load balancer. Those are what Express builds for you. Quick check: where in this file is the word Fargate? Nowhere. Express always runs on Fargate. You only say CPU, memory and chip family.'
+  zh:
+  - 注意文件里没有什么：没有机器，没有网络，没有负载均衡器。
+  - 这些正是 Express 替你建的。
+  - 快速检查：这个文件里哪里有 Fargate 这个词？
+  - 哪里都没有。
+  - Express 总是跑在 Fargate 上。
+  - 你只需要说 CPU、内存和芯片家族。
+S10:
+- en: 'One call, and in about five minutes, AWS built all of this. A load balancer with a public HTTPS address. A target group: its list of workers. Security groups: the fences around it. A scaling rule. A log group: the diary for everything the container prints. And a rollback alarm: the smoke detector. Each one was built under the builder''s hat.'
+  zh:
+  - 一次调用，大约五分钟，AWS 就建好了这些。
+  - 一个带公开 HTTPS 地址的负载均衡器。
+  - 一个目标组：它的工作者名单。
+  - 安全组：它周围的围栏。
+  - 一条扩缩容规则。
+  - 一个日志组（log group）：容器打印的一切都记在这本日记里。
+  - 还有一个回滚警报（rollback alarm）：烟雾报警器。
+  - 每一样都是戴着建造者的帽子建的。
+- en: 'Two keys were left out on purpose. No cluster, so it used the one called default. No network, so it used the account''s ready-made private network; episode nine walks through it. And a detail from episode five: you can look at all of these, but only Express may change them.'
+  zh:
+  - 有两个键是故意省略的。
+  - 没写 cluster，所以用了名叫 default 的那个。
+  - 没写网络，所以用了账户里现成的私有网络；第 9 集会走一遍。
+  - 再加一个第 5 集的细节：这些你都可以查看，但只有 Express 能修改。
+- en: Why a receptionist for a single copy? Because the copy's own address changes every time it restarts or redeploys. The receptionist is the address that stays. And it only sends visitors to a copy whose health check answers.
+  zh:
+  - 只有一个副本，为什么还要前台？
+  - 因为副本自己的地址每次重启或重新部署都会变。
+  - 前台就是那个不变的地址。
+  - 而且它只把访客送到健康检查有回应的副本那里。
+- en: 'Here is the birth, from the runbook. The service was created. Three minutes and forty-two seconds later, a task started: time to build the load balancer, find a machine, and download the box, 547 megabytes that unpack to about two gigabytes. Thirty-nine seconds later, the receptionist registered it. Forty-one seconds after that: steady. About five minutes in all.'
+  zh:
+  - 下面是诞生过程，来自操作手册。
+  - 服务创建了。
+  - 3 分 42 秒后，一个任务启动：这段时间用来建负载均衡器、找一台机器、下载盒子，547 MB，解压后大约 2 GB。
+  - 39 秒后，前台登记了它。
+  - 再过 41 秒：稳定（steady）。
+  - 总共大约五分钟。
+- en: 'For about thirty more seconds, the address answered with an error page of its own; episode nine explains why. Then health came back 200: model loaded, two threads.'
+  zh:
+  - 之后大约又有 30 秒，这个地址返回的是它自己的错误页面；第 9 集解释原因。
+  - 然后 health 返回 200：模型已加载，两个线程。
+S11:
+- en: 'Fargate is the serverless part. Not because there is no server, but because it isn''t yours. Owning a machine is like owning a car: you pick it, patch it and park it. Fargate is a taxi. You say how big, you ride, and you pay while the task exists. You never see the engine.'
+  zh:
+  - Fargate 是“无服务器”（serverless）的那部分。
+  - 不是因为没有服务器，而是因为服务器不是你的。
+  - 拥有一台机器就像拥有一辆车：你要挑它、修它、停它。
+  - Fargate 是出租车。
+  - 你说要多大，坐上去，任务存在多久就付多久的钱。
+  - 你永远看不到发动机。
+- en: 'Here, size is speed. The team sent the same lookup twenty times at each size: the MLTSS question again. At two vee CPUs, the median rerank took 976 milliseconds. At four, 559.'
+  zh:
+  - 在这里，大小就是速度。
+  - 团队在每种大小上都把同一个查询发了 20 次：还是那个 MLTSS 问题。
+  - 2 个 vCPU 时，重排序的中位数是 976 毫秒。
+  - 4 个时，559 毫秒。
+- en: And at two vee CPUs, no lookup failed. All twenty came back with passages. So why double the size, and the bill?
+  zh:
+  - 而在 2 个 vCPU 时，没有一次查询失败。
+  - 20 次都带着段落返回了。
+  - 那为什么要把大小，连同账单，翻一倍？
+- en: 'Because the reranker has a one-second deadline, and at two vee CPUs it sat right on it. Four lookups in twenty quietly gave up and kept Bedrock''s order. Nothing failed, but the fine-tuned model didn''t do its job. At four vee CPUs: no fallbacks at all.'
+  zh:
+  - 因为重排序器有一个一秒的截止时间，而在 2 个 vCPU 时它正好卡在线上。
+  - 20 次里有 4 次悄悄放弃，保留了 Bedrock 的顺序。
+  - 什么都没失败，但微调过的模型没起作用。
+  - 4 个 vCPU 时：一次回退（fallback）都没有。
+- en: 'Why did doubling help so much? Our one scoring worker splits its maths over one torch thread per physical core: four at the rehearsal, but two on Fargate, at both sizes. A vee CPU on Fargate is a hyperthread, about half a physical core. So at two vee CPUs, those two threads were probably sharing one core. At four, each had its own.'
+  zh:
+  - 为什么翻倍有这么大帮助？
+  - 我们唯一的打分工作线程把计算分给 torch 线程，每个物理核心一个：彩排时是 4 个，在 Fargate 上两种大小都是 2 个。
+  - Fargate 上的一个 vCPU 是一个超线程（hyperthread），大约半个物理核心。
+  - 所以在 2 个 vCPU 时，那两个线程很可能挤在同一个核心上。
+  - 到了 4 个，每个线程都有了自己的核心。
+- en: 'Two other fixes were possible, and left untried: ask torch for four threads, or raise the deadline. The second would stop the fallbacks, but every lookup would still wait about a second.'
+  zh:
+  - 另有两种修法可行，但没试：让 torch 用 4 个线程，或者放宽截止时间。
+  - 后者能消除回退，但每次查询仍要等大约一秒。
+S12:
+- en: 'Here''s the part nobody shows you on day one. The service bills while it exists, not while it''s used. The task, the load balancer and its public addresses are all on the meter. That''s like the SageMaker training job in episode seven, with one difference: a training job stops by itself. This stops only when you delete it.'
+  zh:
+  - 这是第一天没人告诉你的部分。
+  - 服务只要存在就计费，而不是被使用时才计费。
+  - 任务、负载均衡器和它的公网地址都在计价器上。
+  - 这和第 7 集里的 SageMaker 训练任务很像，只有一点不同：训练任务会自己停下。
+  - 这个只有你删掉它才会停。
+- en: 'Midnight. No callers. The request counter sits at zero, and the meter keeps running: about six dollars a day at four vee CPUs, about three and a half at two. That''s why the plan was always: deploy shortly before grading, and delete right after. Episode ten adds up the whole bill.'
+  zh:
+  - 午夜。
+  - 没有来电。
+  - 请求计数器停在零，计价器却一直在跳：4 个 vCPU 时大约每天 6 美元，2 个时大约 3.5 美元。
+  - 这就是为什么计划一直是：评分前不久再部署，评完马上删除。
+  - 第 10 集会算总账。
+- en: 'Quick check: Fargate, the load balancer, Bedrock, ECR. Which ones bill while nobody calls? Fargate, the load balancer and its addresses, by the hour. ECR by the month, in cents. Bedrock only per lookup.'
+  zh:
+  - 快速检查：Fargate、负载均衡器、Bedrock、ECR。
+  - 没人调用时，哪些在计费？
+  - Fargate、负载均衡器和它的地址，按小时计费。
+  - ECR 按月计费，几美分。
+  - Bedrock 只按查询计费。
+S13:
+- en: 'In part one, the new task simply replaced the old one. Express is more careful. It starts the new task next to the old one, and sends it a small taste of traffic: five percent, for three minutes, while it watches a smoke detector. Then it waits three more minutes before it retires the old task. That first small taste is called a canary deploy.'
+  zh:
+  - 上半集里，新任务直接替换了旧任务。
+  - Express 更谨慎。
+  - 它在旧任务旁边启动新任务，先给它尝一小口流量：5%，持续三分钟，同时盯着烟雾报警器。
+  - 然后再等三分钟，才让旧任务退役。
+  - 先尝一小口的做法，叫做金丝雀部署（canary deploy）。
+- en: A redeploy reuses the same file. Drop the two fields that can't change, the name and the builder's hat, add the service's ID, and send an update. Each of the four recorded updates took between nine and eleven minutes.
+  zh:
+  - 重新部署沿用同一个文件。
+  - 去掉两个不能改的字段，也就是名字和建造者的帽子，加上服务的 ID，再发送一次更新。
+  - 记录下来的四次更新，每次用时 9 到 11 分钟。
+- en: Now look at twenty-five past midnight, UTC, on November 12th. A deploy was undone. Nobody pressed a button.
+  zh:
+  - 现在看 UTC 时间 11 月 12 日零点二十五分。
+  - 一次部署被撤销了。
+  - 没有人按任何按钮。
+- en: 'The smoke detector did. It''s the rollback alarm, and it goes off when more than one percent of requests fail in two of three one-minute windows. Server errors always count; client errors only from five a minute. Eight minutes later, a retry of the same deploy went through. Why it fired that night is not recorded. But the same night, the runbook gained a warning: during a deploy, test calls with a broken body or a wrong path can trip the alarm.'
+  zh:
+  - 是烟雾报警器干的。
+  - 它就是回滚警报：在三个一分钟窗口中有两个超过 1% 的请求失败时，它就会响。
+  - 服务器错误总是算数；客户端错误要每分钟 5 次以上才算。
+  - 八分钟后，同一次部署重试，顺利完成了。
+  - 那晚它为什么响，没有记录。
+  - 但就在同一晚，操作手册里多了一条警告：部署期间，请求体有误或路径错误的测试调用可能触发警报。
+- en: So the runbook's line, a bad image never takes traffic, is not quite right. A bad image that passes its health check does get its five percent. That's exactly what the alarm is for.
+  zh:
+  - 所以操作手册里那句“坏镜像永远不会接到流量”，并不完全对。
+  - 一个能通过健康检查的坏镜像，确实会拿到它的 5%。
+  - 这正是警报存在的意义。
+- en: Tag, push, update, wait. That loop is what people call C D, continuous deployment. In Milestone 3 it ran six times, by hand, from the runbook. Our C I builds images, but never pushes them. Episode eleven picks that up.
+  zh:
+  - 打标签、推送、更新、等待。
+  - 这个循环就是人们说的 CD，持续部署（continuous deployment）。
+  - 在 Milestone 3，它照着操作手册手工跑了六次。
+  - 我们的 CI 会构建镜像，但从不推送。
+  - 第 11 集接着讲。
+S14:
+- en: 'November 26th. Milestone 3 had been graded, and one command switched the meter off: delete express gateway service.'
+  zh:
+  - 11 月 26 日。
+  - Milestone 3 已经评完分，一条命令关掉了计价器：delete-express-gateway-service。
+- en: 'The building came down: the task, the load balancer, the address and its public IPs. And the taxi meter stopped.'
+  zh:
+  - 整栋楼拆掉了：任务、负载均衡器、地址和它的公网 IP。
+  - 出租车计价器也停了。
+- en: Some things stayed. The shelf, with its five boxes, because they cost cents a month and Milestone 5 will need them. Probably the key's locker and the diary too; episodes nine and ten check.
+  zh:
+  - 有些东西留了下来。
+  - 货架和上面的五个盒子留着，因为它们每月只花几美分，而且 Milestone 5 还用得上。
+  - 放密钥的储物柜和日记很可能也还在；第 9 集和第 10 集会去核实。
+- en: 'On your laptop, just u i cloud now fails to connect: the address it points to is gone. Milestone 5 can recreate the service from the runbook, after fixing a few stale lines.'
+  zh:
+  - 在你的笔记本上，just ui-cloud 现在连不上了：它指向的地址已经不存在。
+  - Milestone 5 可以照着操作手册重建这个服务，先修好几处过时的内容。
+S15:
+- en: 'Now, the Kubernetes we didn''t use. Said plainly first: nothing in our repository uses Kubernetes. Here is what stood in for it.'
+  zh:
+  - 现在讲讲我们没用的 Kubernetes。
+  - 先把话说清楚：我们的仓库里没有任何东西用到 Kubernetes。
+  - 下面是替它干活的东西。
+- en: 'Kubernetes is the open-source orchestrator. It makes the same promise as ECS: keep what I declared running. It just has its own words, and many more knobs. In lecture twenty-two, you watched Google run the brain, called the control plane, while your cluster''s worker nodes ran the pods.'
+  zh:
+  - Kubernetes 是开源的编排器。
+  - 它和 ECS 做同样的承诺：让我声明的东西一直运行。
+  - 只是它有自己的一套词，还有多得多的旋钮。
+  - 在第 22 讲里，你看到 Google 运行大脑，也就是控制平面（control plane），而你集群里的工作节点（node）运行 Pod。
+- en: Line the two up, and our project translates almost word for word. A pod is a task. A deployment is our service. The YAML manifest is our JSON file. And the ingress is the load balancer Express built.
+  zh:
+  - 把两边对齐，我们的项目几乎可以逐词翻译。
+  - 一个 Pod 就是一个任务。
+  - 一个 Deployment 就是我们的服务。
+  - YAML 清单（manifest）就是我们的 JSON 文件。
+  - Ingress 就是 Express 建的负载均衡器。
+- en: A health probe is our slash health. The horizontal pod autoscaler is our scaling target, pinned at one. A Kubernetes secret is Secrets Manager plus the stage hand's hat. And kubectl apply is our one create command.
+  zh:
+  - 健康探针（probe）就是我们的 /health。
+  - 水平 Pod 自动扩缩器（HPA）就是我们固定为 1 的扩缩容目标。
+  - Kubernetes 的 Secret 就是 Secrets Manager 加上场务的那顶帽子。
+  - kubectl apply 就是我们那一条创建命令。
+- en: 'The big difference is at the bottom. In Kubernetes you can see the nodes, the machines your pods run on. With Fargate there are none to see. And the brain: a managed Kubernetes charges a fee for its control plane, while ECS runs its brain with no cluster fee. Underneath, both share one idea: desired state, kept by a loop.'
+  zh:
+  - 最大的区别在最下面。
+  - 在 Kubernetes 里你看得见节点，也就是 Pod 运行在上面的机器。
+  - 用 Fargate，根本没有节点可看。
+  - 还有大脑：托管的 Kubernetes 要为控制平面收费，而 ECS 运行自己的大脑，不收集群费。
+  - 说到底，两边共享同一个理念：期望状态（desired state），由一个循环来维持。
+- en: So here's a question for Milestone 5, which wants web, retrieve and the voice agent all in the cloud, deployed on every merge.
+  zh:
+  - 那么给 Milestone 5 一个问题：它希望 web、retrieve 和 voice agent 都上云，每次合并（merge）都自动部署。
+- en: 'Kubernetes starts to pay off when several services share one cluster''s machines, with one manifest style for all of them, portable to another cloud. ECS Express still wins on what you don''t have to run: no control plane to patch and pay for, about two dollars forty a day on AWS''s Kubernetes before a single machine. Our team badge has no Kubernetes permissions at all, and the runbook already works. One stateless service, no permissions, and a brain we''d pay for: that''s why not Kubernetes.'
+  zh:
+  - 当好几个服务共享一个集群的机器、用同一种清单写法、还能搬到另一朵云上时，Kubernetes 就开始划算了。
+  - ECS Express 赢在你不必运行的东西上：没有控制平面要打补丁、要付钱，在 AWS 的 Kubernetes 上，一台机器都还没有就要每天大约 2.40 美元。
+  - 我们团队的权限里根本没有 Kubernetes 的权限，而且操作手册已经能用。
+  - 一个无状态服务、没有权限、还有一个要付钱的大脑：这就是不用 Kubernetes 的原因。
+S16:
+- en: 'The project''s first plan named Google Cloud: Cloud Run and Vertex AI. What we built is on AWS. Lecture fourteen sorted deployment options in a two-by-two: what you hand over, and who runs the machine. Cloud Run sits in the cell where you hand over a container, and the platform runs it. ECS Express lands in the same cell.'
+  zh:
+  - 项目最早的计划写的是 Google Cloud：Cloud Run 和 Vertex AI。
+  - 我们实际建在 AWS 上。
+  - 第 14 讲用一个二乘二的表格给部署方式分类：你交出去的是什么，以及谁来运行机器。
+  - Cloud Run 位于“交出一个容器、由平台运行”的那一格。
+  - ECS Express 也落在同一格。
+- en: 'AWS''s closest match to Cloud Run was App Runner. It no longer takes new customers, and AWS points people to ECS Express instead, so that''s what we used. It behaves like Cloud Run where it matters: hand over an image, get an HTTPS address. And it differs where it cost us. Cloud Run can scale to zero. ECS Express can''t.'
+  zh:
+  - AWS 上和 Cloud Run 最接近的是 App Runner。
+  - 它已经不再接受新客户，AWS 建议改用 ECS Express，所以我们用了它。
+  - 在要紧的地方它和 Cloud Run 一样：交出一个镜像，拿到一个 HTTPS 地址。
+  - 而它的不同之处让我们花了钱。
+  - Cloud Run 可以缩到零（scale to zero）。
+  - ECS Express 不行。
+- en: The service ran from November 11th to the 26th, mostly idle after grading. On Cloud Run, those idle days would have cost almost nothing. On ECS Express, the whole run came to roughly eighty to ninety dollars, by our arithmetic. Episode ten checks it against the bill.
+  zh:
+  - 服务从 11 月 11 日跑到 26 日，评分之后大多闲着。
+  - 如果用 Cloud Run，这些闲置的日子几乎不花钱。
+  - 用 ECS Express，按我们的计算，整段运行大约花了 80 到 90 美元。
+  - 第 10 集会拿它和账单对一对。
+- en: 'One more road not taken: infrastructure as code, like Pulumi in lecture twenty. We have one JSON file and the AWS command line instead.'
+  zh:
+  - 还有一条没走的路：基础设施即代码（infrastructure as code），比如第 20 讲里的 Pulumi。
+  - 我们用的是一个 JSON 文件加 AWS 命令行。
+S17:
+- en: 'Back to episode six''s ladder: a process, a container, a virtual machine, and Docker Desktop''s hidden one. Fargate adds the last rung: one container in its own tiny virtual machine.'
+  zh:
+  - 回到第 6 集的阶梯：进程、容器、虚拟机，以及 Docker Desktop 隐藏的那台虚拟机。
+  - Fargate 加上了最后一级：一个容器，住在它自己的小虚拟机里。
+- en: So, how many microservices did we run in the cloud? One. Retrieve, with the reranker inside it as a library. Everything else on AWS is a service we call, not one we run. The voice agent and the web page never ran there. And since November 26th, nothing does.
+  zh:
+  - 那么，我们在云上跑了几个微服务（microservice）？
+  - 一个。
+  - retrieve，重排序器作为一个库（library）在它里面。
+  - AWS 上其余的都是我们调用的服务，而不是我们运行的。
+  - voice agent 和网页从来没在那里运行过。
+  - 而从 11 月 26 日起，那里什么都没在运行。
+- en: 'If a teaching fellow asks where your cloud deployment is: in Milestone 3, one container, retrieve with the reranker, ran on ECS Express and Fargate, at four vee CPUs and eight gigabytes, for about six dollars a day. It was deleted on November 26th, because Milestone 4 runs everything locally, and Milestone 5 recreates it from the runbook. And if they ask why not Kubernetes: one stateless service, and no permissions for it. ECS gave us a desired count, canary deploys and a load balancer, with no control plane to run.'
+  zh:
+  - 如果助教（TF）问你云端部署在哪里：在 Milestone 3，一个容器，也就是带着重排序器的 retrieve，跑在 ECS Express 和 Fargate 上，4 个 vCPU、8 GB，每天大约 6 美元。
+  - 它在 11 月 26 日被删除，因为 Milestone 4 一切都在本地运行，Milestone 5 会照着操作手册重建它。
+  - 如果他们问为什么不用 Kubernetes：只有一个无状态服务，也没有相应的权限。
+  - ECS 给了我们期望副本数、金丝雀部署（canary）和负载均衡器，而且不用运行控制平面。
+- en: Before the next episode, pause and test yourself with the questions on screen. You now know the shelf, the standing order, the taxi and the building. Next time, we send one real request through it.
+  zh:
+  - 下一集之前，暂停一下，用屏幕上的问题考考自己。
+  - 现在你知道了货架、长期订单、出租车和那栋楼。
+  - 下一集，我们让一个真实的请求从中走一遍。
