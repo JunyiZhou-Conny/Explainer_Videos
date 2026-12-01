@@ -4,6 +4,8 @@
 episode overnight, without a human review. Every decision below was taken without asking anyone and is written down
 here so it can be revisited.
 
+**Human review:** listening sign-off given by Conny on 2026-12-01 for the whole of season 2, before publication: 「I sign off on season 2, publish it」.
+
 ## Outputs (720p30, built 2026-12-01)
 
 | File (in `output/`) | Duration | Notes |
