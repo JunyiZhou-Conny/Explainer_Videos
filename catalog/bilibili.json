@@ -246,6 +246,11 @@
       "bvid": "BV1Me1rzcETM",
       "title": "CareOneX 第二季 E11 · 一次推送：十四个绿勾，绿色到底证明了什么",
       "pubdate": 1796182574
+    },
+    "careonex-s2-e1-three-addresses": {
+      "bvid": "BV1Vp1rzBEqW",
+      "title": "CareOneX 第二季 E1 · 一个程序，三个地址：为什么 localhost:8080 在你的 Mac 上能用，在 web 容器里却不行？",
+      "pubdate": 1796183521
     }
   },
   "unmatched": [
